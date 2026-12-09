@@ -6,9 +6,9 @@
 
 An unofficial native PC port of the arcade game *Cadillacs and Dinosaurs* (Capcom, 1993, CPS-1 board with QSound)
 for macOS, Linux (Steam Deck included) and Windows, made by static recompilation: a beat-'em-up for up to three
-players, with free play, a stage to start at, a score attack, viewers for its stages and characters, the board's own
-settings and cheats. It is the first game here from the
-CPS-2's older brother, the CPS-1.
+players (four with the port's own fourth), with free play, a stage to start at, a score attack, viewers for its stages
+and characters, the board's own settings and cheats. It is the first game here from the CPS-2's older brother, the
+CPS-1.
 
 > **Beta.** The game plays through its first stages in made-up play and its code is checked instruction by instruction, but
 > nobody has played it by hand yet, and its sound has not been listened to. Expect rough edges, and please
@@ -37,6 +37,12 @@ about a second. No key is in this repository.
 
 - **Three players at once**, each with a keyboard layout or a gamepad of their own (the board as it left the factory
   takes three, each with a coin chute).
+- **Four players**, the port's own (Board page, **Players**: "Four, a chute each" or "Four, one chute"; three or two
+  as the board can too): a fourth player for the game, with its panel among the others' (four of 12 columns where the
+  board has three of 16) and the enemy it last hit under it, its score, lives, continues and place among the best
+  scores, its column at a stage's end, the team attack with any of the others, a green "4P" over it as it comes back
+  in, and at the character select a green "4P" cursor and a box of its own (the four boxes made 12 columns each). Enemies go for the fourth as for the
+  others, and the four meet the enemies three would.
 - Plays with a keyboard, a gamepad or an arcade stick; every key and button can be changed, for each player, in the
   launcher, where the buttons are called what the game calls them: **Attack** and **Jump** (both together: the special
   attack). On a gamepad they start on X and Y, as the collection's other games have their first two buttons (in the
@@ -79,7 +85,7 @@ about a second. No key is in this repository.
   no key file. The launcher checks every file by checksum and tells you which is missing or different. Japan's `dinoj`
   (930201) plays too, as [a version of its own](../dinoj/README.md).
 - One of: macOS 13 or later (Apple silicon or Intel); Linux x86_64 or SteamOS; Windows 10 or 11, 64-bit.
-- For three players: three gamepads, or keys chosen for the second and third players on the Controllers page.
+- For three or four players: a gamepad each, or keys chosen for the other players on the Controllers page.
 
 ## Playing
 

@@ -18,6 +18,10 @@ void ModesBeforeFrame(Machine &machine);
 void ModesFrame(Machine &machine);
 void ModesState(Archive &ar);
 void BoardFrame(Machine &machine);
+void RegisterFour(); // four.cpp
+void FourFrame(Machine &machine);
+bool FourPlayers();
+uint32_t FourthRecord();
 
 namespace {
     using namespace dino;
@@ -78,6 +82,7 @@ namespace {
 
     void Frame(Machine &machine) {
         BoardFrame(machine);
+        FourFrame(machine);
         ModesFrame(machine);
         ViewerFrame(machine);
         if (ChoicesLeftOut()) {
@@ -85,8 +90,8 @@ namespace {
             return; // (free play and the cheats are not the board's own game)
         }
         FreePlay(machine);
-        for (int n = 0; n < kPlayers; n++) {
-            const uint32_t p = Player(n);
+        for (int n = 0; n < (FourPlayers() ? kPlayers + 1 : kPlayers); n++) {
+            const uint32_t p = n < kPlayers ? Player(n) : FourthRecord();
             if (Ram8(p + kInPlay) != 1) {
                 continue;
             }
@@ -110,6 +115,7 @@ void RegisterGame() {
     RegisterMusic();
     RegisterBoard();
     RegisterModes();
+    RegisterFour();
     game.features.push_back({"free_play", "Game", "Free play", "Start works without a coin.", kFeatureEnhanced});
     game.features.push_back({"skip_intro", "Game", "Straight to the title",
                              "Goes straight to the title when the game starts or resets.",

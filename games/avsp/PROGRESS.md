@@ -69,7 +69,7 @@ modes). The player mode (A5+1CE) takes 3 (four, a chute each) and 4 (four on one
 settings memory keeps them (00405C would put back the factory's past 2).
 - Records: the object pool after the third record (FF8680, 24 of 0x80) moves to FFF400-FFFFFF, unused, and FF8680 is
   the fourth record. The rest of the old pool's place (FF8780-FF927F) is spare RAM for what the fourth needs of its own.
-- 126 loops over the records count four. The places that do something for each of three in turn (the coins, the
+- 128 loops over the records count four. The places that do something for each of three in turn (the coins, the
   controls, being drawn, joining, the sounds by place, enemies choosing whom to go for, the grab, the hits' memory,
   tables in work RAM of one entry per place, skipping a scene) do it for the fourth: found by the listing's direct
   names of the third's record (0x5xx, 0x6xx of A5) and its reads of +D1 (the place). The count of players (A5+20E)
@@ -84,7 +84,7 @@ settings memory keeps them (00405C would put back the factory's past 2).
   (Video::objectsTaken) or from the copy's map.
 - A chute each: the chutes' records (A5+186, 18E, 196; after them A5+19E on are other things) get a fourth in spare
   RAM, counted by the game's own 00163A from coin bit 7 (0015E4); its credits in the joining states and the title's
-  checks (the "lea 0x186(a5),a4" by place of 00E6DC-00EEF8, 004774, 001762). On one chute the fourth's coin is the
+  checks (the "lea 0x186(a5),a4" by place of 00E6DC-00EEF8, 00478C, 001762). On one chute the fourth's coin is the
   first's.
 - Choosing a character: the game lets a cursor stand only where no other is (A5+1CC), and four players fill the four
   characters, so none could move. With four, a cursor goes to any character no one has chosen (079892), the first to
@@ -94,6 +94,13 @@ settings memory keeps them (00405C would put back the factory's past 2).
   (00E994, 00EA2A, 00EA5A), and one chosen moves the others on it to the next one free (00EAB2).
 - High scores: the fourth's name entry is ranked against all three others (00F29A, 00F342), and its line is marked in
   the table as the others' are (010060).
+- The scenes' walk-ins: each player walks a script of its own (+C4; commands at 0214DC). 021F28 gives them out from
+  the scene's table (three by A5+237, the scene's entry by A5+22C): the four characters, then three slots' scripts,
+  in the characters' order. With four in, whoever plays the last character has a fourth slot that is no script (the
+  first script's own first word), which would leave the scene waiting for it: that player walks the third slot's
+  script, 0x18 nearer in its places (0215E8), beside the one who walks it too. Scenes 0E and 24 give a script by character.
+- Save states: four players or not is the state's player mode (A5+1CE), as the board's start has it, so a state of
+  four loads where three were played.
 - Checked: made-up play to round 3 (several seeds) and scripted play of each of the above, in both modes; the
   translated code against the interpreter, and online play's frames run again (tools/check_rollback.sh). Played by
   hand with four on one keyboard.

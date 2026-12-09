@@ -21,10 +21,12 @@
 // With three players or two, none of this does anything but the test menu's two more modes: the game runs as the
 // board does.
 #include "avsp.h"
+#include "hook_calls.h"
 
 #include <algorithm>
 #include <cstring>
 #include <iterator>
+#include <vector>
 
 namespace cps2recomp {
 
@@ -32,26 +34,22 @@ namespace {
     using namespace avsp;
 
     bool g_four = false;
+    // The test menu's Players (A5+1CE) for four: a chute each, one chute (game.cpp's kFourChutes, kFourOneChute)
+    constexpr uint8_t kModeFourChutes = 3, kModeFourOneChute = 4;
 
     // Whether an address register holds player N's record: the game has them from lea (00FFxxxx) and from movea.w of
     // its word pointers (FFFFxxxx)
     bool IsRecord(uint32_t a, int n) {
         return (a & 0xFFFFFF) == Player(n);
     }
-
-    // A routine of the game's run from a hook, with the registers kept as they were (the game's code after the hook
-    // has them as it left them)
-    void CallKeeping(M68K &c, uint32_t address) {
-        uint32_t d[8], a[8];
-        std::copy(std::begin(c.d), std::end(c.d), d);
-        std::copy(std::begin(c.a), std::end(c.a), a);
-        const bool n = c.flagN, z = c.flagZ, v = c.flagV, carry = c.flagC, x = c.flagX;
-        const uint32_t pc = c.pc; // (Call leaves it at its own return place)
-        Call(c, address);
-        c.pc = pc;
-        std::copy(std::begin(d), std::end(d), c.d);
-        std::copy(std::begin(a), std::end(a), c.a);
-        c.flagN = n, c.flagZ = z, c.flagV = v, c.flagC = carry, c.flagX = x;
+    // The place (0-3) of the player whose record an address register holds; -1 if none
+    int RecordPlace(uint32_t a) {
+        for (int p = 0; p < 4; p++) {
+            if (IsRecord(a, p)) {
+                return p;
+            }
+        }
+        return -1;
     }
 
     constexpr uint32_t kPool = kVars + 0x7400; // (FFF400: the pool of 24 objects of 0x80, with four players)
@@ -74,14 +72,13 @@ namespace {
     constexpr uint32_t kChute4 = kSpare + 0x4D0;    // the fourth's coin chute's record, with a chute each (ChutesFour)
     constexpr uint32_t kChosen = kSpare + 0x4E0;    // a byte for each player: chosen at the character select
     constexpr uint32_t kModeText = kSpare + 0x500;  // the test menu's words for the four players' modes (ModeWords)
-    // A hook that calls the game's code for the fourth (as a bsr would, back to the same place) keeps in kCalled that
-    // it has, until the call is back
+    constexpr uint32_t kTitleSeen = kSpare + 0x520; // frames left in which the title's coin letters were last seen (PutCredits)
+    constexpr uint32_t kScriptShared = kSpare + 0x521; // a bit for each player walking the third slot's scene script too (SceneScriptFour)
+    // A hook that calls the game's code for the fourth as a bsr would (hook_calls.h's RunAsBsr) keeps in kCalled + n
+    // that it has, until the call is back
     enum : uint32_t { kCalledJoin = 0, kCalledForEach = 1, kCalledPanel = 8, kCalledColumn = 16 };
-    bool Called(uint32_t n) {
+    bool Running(uint32_t n) {
         return Ram8(kCalled + n) != 0;
-    }
-    void SetCalled(uint32_t n, bool called) {
-        SetRam8(kCalled + n, called ? 1 : 0);
     }
 
     // A count of 2 (the third player's) set for a loop over the records: 3 instead. The instruction is moveq (2
@@ -133,9 +130,12 @@ namespace {
             if (loop.address != c.pc) {
                 continue;
             }
-            uint32_t &d = c.d[loop.reg];
-            d = loop.size == 2 ? 3u : (d & 0xFFFF0000u) | 3u;
-            c.flagN = c.flagZ = c.flagV = c.flagC = false;
+            if (loop.size == 2) {
+                c.d[loop.reg] = 3; // (moveq: the whole register)
+                c.flagN = c.flagZ = c.flagV = c.flagC = false;
+            } else {
+                SetWord(c, loop.reg, 3);
+            }
             c.pc += loop.size;
             c.cycles += loop.size == 2 ? 4 : 8;
             return true;
@@ -195,8 +195,7 @@ namespace {
             frames = static_cast<uint8_t>((frames << 1) | (Ram8(kVars + at) >> 7));
         }
         SetRam8(kChute4 + 5, frames);
-        c.a[6] = kChute4;
-        CallKeeping(c, 0x00163A); // (A6 put back: 001604 sets it again)
+        CallKeeping(c, 0x00163A, [&] { c.a[6] = kChute4; });
         return false;
     }
     bool ServiceCreditFour(M68K &c) { // 001634: the service switch's credit, one each
@@ -213,7 +212,7 @@ namespace {
     }
     bool CreditsSumFour(M68K &c) { // 001762: the credits of all the chutes, in D0
         if (FourChutes()) {
-            c.d[0] = (c.d[0] & 0xFFFFFF00u) | ((c.d[0] + Ram8(kChute4 + 6)) & 0xFF);
+            SetLow8(c.d[0], static_cast<uint8_t>(c.d[0] + Ram8(kChute4 + 6)));
         }
         return false;
     }
@@ -308,9 +307,7 @@ namespace {
         if (!g_four) {
             return false;
         }
-        c.d[2] &= 0xF;
-        c.flagZ = (c.d[2] & 0xFFFF) == 0;
-        c.flagN = c.flagV = c.flagC = false;
+        SetWord(c, 2, static_cast<uint16_t>(c.d[2] & 0xF)); // (andi.w #F)
         c.pc += 4;
         c.cycles += 8;
         return true;
@@ -319,9 +316,7 @@ namespace {
         if (!g_four) {
             return false;
         }
-        c.d[0] = (c.d[0] & 0xFFFFFF00u) | (c.d[0] & 0xF);
-        c.flagZ = (c.d[0] & 0xFF) == 0;
-        c.flagN = c.flagV = c.flagC = false;
+        SetByte(c, 0, static_cast<uint8_t>(c.d[0] & 0xF)); // (andi.b #F)
         c.pc += 4;
         c.cycles += 8;
         return true;
@@ -382,10 +377,7 @@ namespace {
             SetRam16(kVars + 0x21E, static_cast<uint16_t>(Ram16(kVars + 0x21E) + 1));
             SetRam16(kVars + 0x1B4, static_cast<uint16_t>(Ram16(kVars + 0x1B4) + 1));
             if (Ram8(kVars + 0x1DE) != 0) {
-                const uint32_t d0 = c.d[0];
-                c.d[0] = 1;
-                CallKeeping(c, 0x018C62);
-                c.d[0] = d0;
+                CallKeeping(c, 0x018C62, [&] { c.d[0] = 1; });
             }
         }
         return false;
@@ -399,38 +391,28 @@ namespace {
         SetRam8(p + kInPlay, 1);
         SetRam16(p + 0xE4, 0);
         SetRam16(p + 0xE6, 0);
-        const uint32_t a6 = c.a[6];
-        c.a[6] = p;
-        CallKeeping(c, 0x0212F8); // (D1 as the third's call left it, as for each after the first)
-        c.a[6] = a6;
+        CallKeeping(c, 0x0212F8, [&] { c.a[6] = p; }); // (D1 as the third's call left it, as for each after the first)
         return false;
     }
 
     // --- Joining later. A task (00E658) runs each record's own state for joining (00E68C, by +D4: "insert coin",
     // "press start", taking a credit) for the first, the second and, unless only two can play (A5+1C6), the third;
-    // 00E680 follows them
     // 00E680 follows them. The fourth's is called here as the game calls the others' (a bsr, back to 00E680), not by
     // Call: a state can wait for the next frame, and a task that waits has to be the game's own code.
     bool JoinStates(M68K &c) {
         if (!g_four || Ram8(kTwoPlayers) != 0) {
             return false;
         }
-        if (Called(kCalledJoin)) { // (back from the fourth's)
-            SetCalled(kCalledJoin, false);
-            return false;
+        if (!Running(kCalledJoin)) {
+            c.a[6] = Player(3); // (A6 is the third's here, and 00E680 does not read it)
         }
-        SetCalled(kCalledJoin, true);
-        c.a[6] = Player(3); // (A6 is the third's here, and 00E680 does not read it)
-        c.Push32(0x00E680);
-        c.pc = 0x00E68C;
-        c.cycles += 18;
-        return true;
+        return RunAsBsr(c, kCalled + kCalledJoin, 0x00E68C);
     }
     // 00EF14: whether the record's player (A6) has just pressed Start, its bit in D1 from its place (+D1): 0, 1 or 2,
     // anything not 0 or 2 taken for 1. The fourth's is bit 3.
     bool JoinStart(M68K &c) { // 00EF2E
         if (g_four && Ram8(c.a[6] + 0xD1) == 3) {
-            c.d[1] = (c.d[1] & 0xFFFFFF00u) | 3;
+            SetLow8(c.d[1], 3);
         }
         return false;
     }
@@ -444,21 +426,17 @@ namespace {
         if (Ram8(kVars + 0x6E89) < 4) {
             c.pc = 0x01E342;
         } else {
-            c.d[0] = (c.d[0] & 0xFFFF0000u) | 3;
+            SetLow16(c.d[0], 3);
             c.a[1] = Player(3);
             c.pc = 0x01E302;
         }
         c.cycles += 20;
         return true;
     }
-    // 07983E: a cursor (A6) is given its player's look, by its player (+3): two bytes from 07986C (+D, a colour of
-    // its own, and +E the colour: 0F, 0D, 0E) and its animation from the list at 079A06 (an offset each: the fourth's
-    // is not there). The fourth's is the first's (its label "1P", made "4P" in the object list: FourObjects) in a
-    // colour of its own.
-    constexpr uint32_t kFirstList = 0x079A0C; // (079A06 + its first offset)
     // (the players' own are 0F, 0D and 0E, which stay; 09, at the select screen, is a red one laid out as those are: in
     // play it is something else, and the fourth's cursor is drawn in kInPlayColour there, FourObjects)
     constexpr uint8_t kLabelColour = 0x09;
+
     // --- A dropped weapon (09E22A): its owner is looked for among the records by character (+D2, D6 2 down to 0: four
     // with kLoops, the place in D5), and if found two objects of kind 16 follow it: the owner's label with an arrow (+3 the
     // place: 07B766's animations, the fourth's an animation of something else) and the character's sign, in the
@@ -485,42 +463,41 @@ namespace {
     // mode), and kept by the settings memory if not past 2 (00405C). 3 and 4 too: four with a chute each, four on one
     // chute (game.cpp's PutChoices makes them so).
     bool ModesDown(M68K &c) { // 0B51C0 (moveq #2,d1: below 0)
-        c.d[1] = (c.d[1] & 0xFFFFFF00u) | 4;
+        SetLow8(c.d[1], kModeFourOneChute);
         c.pc += 2;
         c.cycles += 4;
         return true;
     }
-    bool ModesUp(M68K &c) { // 0B51CA (cmpi.b #2,d1: past the last)
-        const uint8_t mode = static_cast<uint8_t>(c.d[1]);
-        c.flagZ = mode == 4;
-        c.flagC = mode < 4;
-        c.flagN = static_cast<int8_t>(mode - 4) < 0;
+    // (cmpi.b #4: the flags)
+    void CompareToLast(M68K &c, uint8_t mode) {
+        c.flagZ = mode == kModeFourOneChute;
+        c.flagC = mode < kModeFourOneChute;
+        c.flagN = static_cast<int8_t>(mode - kModeFourOneChute) < 0;
         c.flagV = false;
+    }
+    bool ModesUp(M68K &c) { // 0B51CA (cmpi.b #2,d1: past the last)
+        CompareToLast(c, static_cast<uint8_t>(c.d[1]));
         c.pc += 4;
         c.cycles += 8;
         return true;
     }
     bool ModeKept(M68K &c) { // 00405C (cmpi.b #2,5(a0): a mode past it is the factory's again; 4 here)
-        const uint8_t mode = Ram8(c.a[0] + 5);
-        c.flagZ = mode == 4;
-        c.flagC = mode < 4;
-        c.flagN = static_cast<int8_t>(mode - 4) < 0;
-        c.flagV = false;
+        CompareToLast(c, Ram8(c.a[0] + 5));
         c.pc += 6;
         c.cycles += 16;
         return true;
     }
     bool ModeWords(M68K &c) { // 0B51F0 (lsl.w #5,d1, the mode's words: from 0B51FC)
         const uint8_t mode = static_cast<uint8_t>(c.d[1]);
-        if (mode < 3) {
+        if (mode < kModeFourChutes) {
             return false;
         }
-        const char *words = mode == 3 ? "4 PLAYERS 4 CHUTERS MODE" : "4 PLAYERS 1 CHUTER  MODE";
+        const char *words = mode == kModeFourChutes ? "4 PLAYERS 4 CHUTERS MODE" : "4 PLAYERS 1 CHUTER  MODE";
         for (uint32_t n = 0; n < 24; n++) {
             SetRam8(kModeText + n, static_cast<uint8_t>(words[n]));
         }
         c.a[1] = kModeText;
-        c.d[2] = (c.d[2] & 0xFFFFFF00u) | 0x17;
+        SetLow8(c.d[2], 0x17);
         c.pc = 0x0B4F08;
         c.cycles += 30;
         return true;
@@ -592,12 +569,9 @@ namespace {
     }
     bool SpreadFour(M68K &c) { // 07982E (a cursor put at its first character), 0798EE (each move's frame)
         if (g_four) {
-            if (c.pc == 0x07982E) {
-                for (int p = 0; p < 4; p++) {
-                    if (IsRecord(c.a[3], p)) {
-                        SetRam8(kChosen + static_cast<uint32_t>(p), 0);
-                    }
-                }
+            const int place = RecordPlace(c.a[3]);
+            if (c.pc == 0x07982E && place >= 0) {
+                SetRam8(kChosen + static_cast<uint32_t>(place), 0);
             }
             SpreadCursorsFour();
         }
@@ -649,10 +623,8 @@ namespace {
         }
         const uint32_t self = c.a[3] & 0xFFFFFF;
         const uint8_t character = Ram8(self + kCharacter) & 3;
-        for (int p = 0; p < 4; p++) {
-            if (IsRecord(self, p)) {
-                SetRam8(kChosen + static_cast<uint32_t>(p), 1);
-            }
+        if (RecordPlace(self) >= 0) {
+            SetRam8(kChosen + static_cast<uint32_t>(RecordPlace(self)), 1);
         }
         for (int p = 0; p < 4; p++) {
             const uint32_t record = Player(p);
@@ -704,13 +676,15 @@ namespace {
                     break;
                 }
             }
-            const uint32_t a6 = c.a[6];
-            c.a[6] = record;
-            CallKeeping(c, 0x00EBAC); // (its panel shows the one it is on now)
-            c.a[6] = a6;
+            CallKeeping(c, 0x00EBAC, [&] { c.a[6] = record; }); // (its panel shows the one it is on now)
         }
         return false;
     }
+    // 07983E: a cursor (A6) is given its player's look, by its player (+3): two bytes from 07986C (+D, a colour of
+    // its own, and +E the colour: 0F, 0D, 0E) and its animation from the list at 079A06 (an offset each: the fourth's
+    // is not there). The fourth's is the first's (its label "1P", made "4P" in the object list: FourObjects) in a
+    // colour of its own.
+    constexpr uint32_t kFirstList = 0x079A0C; // (079A06 + its first offset)
     bool CursorLook(M68K &c) {
         if (!g_four || Ram8(c.a[6] + 3) != 3) {
             return false;
@@ -719,21 +693,10 @@ namespace {
         SetRam8(c.a[6] + 0xE, kLabelColour);
         SetRam16(c.a[6] + 0x2E, 0x8000);
         c.a[0] = kFirstList;
-        c.d[0] = (c.d[0] & 0xFFFF0000u) | 6;
+        SetLow16(c.d[0], 6);
         Call(c, 0x016526); // (016518's end: the animation at A0 started)
         c.pc = 0x079864;
         return true;
-    }
-
-    // --- A scene's end. 021EF8 gives each player a walk out of the scene (+C4) from the scene's table, which has one
-    // for each of three places (offsets 0, 2, 4): the places are handed out in the order of the characters (+CA). The
-    // fourth place (6) is not in the tables: the player there walks as the third's does (and is never done walking
-    // otherwise, and the scene never ends). 021F62 reads the walk's offset.
-    bool WalkOut(M68K &c) {
-        if (g_four && (c.d[1] & 0xFFFF) >= 6) {
-            c.d[1] = (c.d[1] & 0xFFFF0000u) | 4;
-        }
-        return false;
     }
 
     // --- What the program does for each of three players one after the other, written out: done for the fourth
@@ -775,24 +738,18 @@ namespace {
     // 00852C: whether anyone is in play still (+00 of the three or'd into D0, then bne)
     bool AnyoneFour(M68K &c) { // 008538
         if (g_four) {
-            const uint8_t v = static_cast<uint8_t>(c.d[0] | Ram8(Player(3)));
-            c.d[0] = (c.d[0] & 0xFFFFFF00u) | v;
-            c.flagZ = v == 0;
-            c.flagN = (v & 0x80) != 0;
-            c.flagV = c.flagC = false;
+            SetByte(c, 0, static_cast<uint8_t>(c.d[0] | Ram8(Player(3))));
         }
         return false;
     }
     // 01E3A8: whether everyone who joined has chosen (+03 of each in A5+1BF and'd into D0, then tst.b d0)
     bool ChosenFour(M68K &c) { // 01E3CE
         if (g_four && (Ram8(kStarters) & 8)) {
-            c.d[0] = (c.d[0] & 0xFFFFFF00u) | (c.d[0] & Ram8(Player(3) + 3) & 0xFF);
+            SetLow8(c.d[0], static_cast<uint8_t>(c.d[0] & Ram8(Player(3) + 3)));
         }
         return false;
     }
 
-    // 00EDD8: the buttons just pressed by the record's player (A6), from the board's by its place: 0 and 1, and 2 for
-    // anything else. The fourth's are A5+6A, and +6B the frame before's.
     // --- Skipping a scene (the story before a round, the select screen's wait...): 0158C8, 017090 and 0170F2 set A5+23A
     // if a button of the first three who are playing is held (A5+64, 66, 68 against a bit each of A5+1BF, or its copy
     // at A5-6EF6, and 70 or 7F); the fourth's too, from A5+6A, where each tests A5+23A
@@ -807,10 +764,11 @@ namespace {
         }
         return false;
     }
+    // 00EDD8: the buttons just pressed by the record's player (A6), from the board's by its place: 0 and 1, and 2 for
+    // anything else. The fourth's are A5+6A, and +6B the frame before's.
     bool PressedFour(M68K &c) { // 00EE0C
         if (g_four && IsRecord(c.a[6], 3)) {
-            const uint8_t v = static_cast<uint8_t>(~Ram8(kVars + 0x6B) & Ram8(kVars + 0x6A));
-            c.d[0] = (c.d[0] & 0xFFFFFF00u) | v;
+            SetLow8(c.d[0], static_cast<uint8_t>(~Ram8(kVars + 0x6B) & Ram8(kVars + 0x6A)));
         }
         return false;
     }
@@ -820,7 +778,7 @@ namespace {
         if (!g_four) {
             return false;
         }
-        c.d[1] = (c.d[1] & 0xFFFF0000u) | 3;
+        SetLow16(c.d[1], 3);
         c.a[4] = Player(3);
         c.pc += 4;
         c.cycles += 8;
@@ -846,24 +804,19 @@ namespace {
             if (each.address != c.pc) {
                 continue;
             }
-            if (Called(kCalledForEach + n)) { // (back from the fourth's)
-                SetCalled(kCalledForEach + n, false);
-                return false;
+            const uint32_t called = kCalledForEach + static_cast<uint32_t>(n);
+            if (!Running(called)) {
+                if (Ram8(Player(3)) == 0) {
+                    return false;
+                }
+                if (each.score) {
+                    c.d[0] = 0x28;
+                    c.d[1] = 3;
+                } else {
+                    c.a[1] = Player(3);
+                }
             }
-            if (Ram8(Player(3)) == 0) {
-                return false;
-            }
-            SetCalled(kCalledForEach + n, true);
-            if (each.score) {
-                c.d[0] = 0x28;
-                c.d[1] = 3;
-            } else {
-                c.a[1] = Player(3);
-            }
-            c.Push32(each.address);
-            c.pc = each.routine;
-            c.cycles += 18;
-            return true;
+            return RunAsBsr(c, kCalled + called, each.routine);
         }
         return false;
     }
@@ -873,11 +826,7 @@ namespace {
     // fourth's would be the first's distance. It has its own pair in the spare RAM.
     bool GrabFour(M68K &c) { // 016896, after the third's
         if (g_four) {
-            const uint32_t a0 = c.a[0], a1 = c.a[1];
-            c.a[0] = kGrab;
-            c.a[1] = Player(3);
-            CallKeeping(c, 0x01689A);
-            c.a[0] = a0, c.a[1] = a1;
+            CallKeeping(c, 0x01689A, [&] { c.a[0] = kGrab, c.a[1] = Player(3); });
         }
         return false;
     }
@@ -916,8 +865,8 @@ namespace {
         if (!g_four || (c.d[0] & 0xFFFF) != 12) {
             return false;
         }
-        c.d[1] = (c.d[1] & 0xFFFF0000u) | 0x120;
-        c.d[2] = c.d[2] & 0xFFFF0000u;
+        SetLow16(c.d[1], 0x120);
+        SetLow16(c.d[2], 0);
         c.pc = 0x019688;
         c.cycles += 28;
         return true;
@@ -930,39 +879,79 @@ namespace {
         return false;
     }
 
+    // --- The scenes' scripts: as a scene begins (the round's start, a stop on the way) the players walk in, each by a
+    // script of its own (+C4: its commands at 0214DC). 021F28 gives them out from the scene's table (A5+237, A5+22C):
+    // four characters, then a script for each of three slots (word offsets), taken in the characters' order, +CA the
+    // slot. With four in, whoever plays the last of the four characters has a fourth slot, past the three: the first
+    // script's own first word, which points to no script: that player walks the third slot's instead, and the script's places (0215E8: x, y) are a little nearer for them,
+    // so they are beside that player and not on them. (021F7C and 021FB2, scenes 0E and 24: a script by character.)
+    constexpr int16_t kScriptNearer = -0x18;
+    void SetShared(int place, bool shared) {
+        const uint8_t bit = static_cast<uint8_t>(1 << place);
+        SetRam8(kScriptShared, static_cast<uint8_t>(shared ? Ram8(kScriptShared) | bit : Ram8(kScriptShared) & ~bit));
+    }
+    bool SceneScriptFour(M68K &c) { // 021F62 (move.w 0(a0,d1.w),d0: the slot's script), A1 the record
+        const int place = RecordPlace(c.a[1]);
+        if (!g_four || place < 0) {
+            return false;
+        }
+        const bool past = (c.d[1] & 0xFFFF) >= 6;
+        SetShared(place, past);
+        if (past) {
+            SetLow16(c.d[1], 4);
+        }
+        return false;
+    }
+    bool SceneScriptOwnFour(M68K &c) { // 021F8E, 021FC4: a script by character
+        const int place = RecordPlace(c.a[1]);
+        if (g_four && place >= 0) {
+            SetShared(place, false);
+        }
+        return false;
+    }
+    bool ScenePlaceFour(M68K &c) { // 0215F8, the script's place put (x +10, y +14 and +18)
+        const int place = RecordPlace(c.a[6]);
+        if (g_four && place >= 0 && (Ram8(kScriptShared) & (1 << place))) {
+            const uint32_t p = c.a[6] & 0xFFFFFF;
+            SetRam16(p + 0x14, static_cast<uint16_t>(Ram16(p + 0x14) + kScriptNearer));
+            SetRam16(p + 0x18, Ram16(p + 0x14));
+        }
+        return false;
+    }
+
     // --- A byte read by place (move.b 0xD1(a6),dN): for the tables of three that follow it, the fourth takes the
     // third's. The sounds a player makes (002000-0037FF: a table of three by place for each, the player's own channel
     // of sounds) and which of a target's three bytes (+68, +69, +6A) keeps the last attack of each place's player,
     // which the fourth shares with the third (one more byte there, +6B, is the target's own).
     struct PlaceRead {
         uint32_t address;
-        uint8_t from, field, to; // (A register, its field, D register)
+        uint8_t field, to; // (the record's (A6) field, D register)
         bool any;                // (whatever the record: the field is a place given by a player)
     };
     constexpr PlaceRead kPlaceReads[] = {
-        {HookAt(0x002036), 6, 0xD1, 1, false}, {HookAt(0x00207C), 6, 0xD1, 1, false}, {HookAt(0x0020B6), 6, 0xD1, 1, false},
-        {HookAt(0x0020E0), 6, 0xD1, 1, false}, {HookAt(0x00211E), 6, 0xD1, 1, false}, {HookAt(0x00217E), 6, 0xD1, 1, false},
-        {HookAt(0x002208), 6, 0xD1, 1, false}, {HookAt(0x0029AE), 6, 0xD1, 1, false}, {HookAt(0x0029F2), 6, 0xD1, 1, false},
-        {HookAt(0x002BD6), 6, 0xD1, 1, false}, {HookAt(0x002C00), 6, 0xD1, 1, false}, {HookAt(0x002C2A), 6, 0xD1, 1, false},
-        {HookAt(0x002C54), 6, 0xD1, 1, false}, {HookAt(0x002C7E), 6, 0xD1, 1, false}, {HookAt(0x002CA8), 6, 0xD1, 1, false},
-        {HookAt(0x002CD2), 6, 0xD1, 1, false}, {HookAt(0x002CFC), 6, 0xD1, 1, false}, {HookAt(0x002D26), 6, 0xD1, 1, false},
-        {HookAt(0x002D50), 6, 0xD1, 1, false}, {HookAt(0x002D7E), 6, 0xD1, 1, false}, {HookAt(0x002DA8), 6, 0xD1, 1, false},
-        {HookAt(0x002DD2), 6, 0xD1, 1, false}, {HookAt(0x002DFC), 6, 0xD1, 1, false}, {HookAt(0x002E26), 6, 0xD1, 1, false},
-        {HookAt(0x002E50), 6, 0xD1, 1, false}, {HookAt(0x002E7A), 6, 0xD1, 1, false}, {HookAt(0x002EB4), 6, 0xD1, 1, false},
-        {HookAt(0x002EEC), 6, 0xD1, 1, false}, {HookAt(0x002F32), 6, 0xD1, 1, false}, {HookAt(0x002F5C), 6, 0xD1, 1, false},
-        {HookAt(0x002F86), 6, 0xD1, 1, false}, {HookAt(0x002FB0), 6, 0xD1, 1, false}, {HookAt(0x002FEA), 6, 0xD1, 1, false},
-        {HookAt(0x003024), 6, 0xD1, 1, false}, {HookAt(0x00304E), 6, 0xD1, 1, false}, {HookAt(0x003078), 6, 0xD1, 1, false},
-        {HookAt(0x0030A2), 6, 0xD1, 1, false}, {HookAt(0x0030CC), 6, 0xD1, 1, false}, {HookAt(0x0030F6), 6, 0xD1, 1, false},
-        {HookAt(0x003130), 6, 0xD1, 1, false}, {HookAt(0x003168), 6, 0xD1, 1, false}, {HookAt(0x0031AE), 6, 0xD1, 1, false},
-        {HookAt(0x0031D8), 6, 0xD1, 1, false}, {HookAt(0x003202), 6, 0xD1, 1, false}, {HookAt(0x00322C), 6, 0xD1, 1, false},
-        {HookAt(0x003266), 6, 0xD1, 1, false}, {HookAt(0x0032A0), 6, 0xD1, 1, false}, {HookAt(0x0032CA), 6, 0xD1, 1, false},
-        {HookAt(0x0032F4), 6, 0xD1, 1, false}, {HookAt(0x00331E), 6, 0xD1, 1, false}, {HookAt(0x003348), 6, 0xD1, 1, false},
-        {HookAt(0x003372), 6, 0xD1, 1, false}, {HookAt(0x00339C), 6, 0xD1, 1, false}, {HookAt(0x0033C6), 6, 0xD1, 1, false},
-        {HookAt(0x0033F0), 6, 0xD1, 1, false}, {HookAt(0x00341A), 6, 0xD1, 1, false}, {HookAt(0x003444), 6, 0xD1, 1, false},
-        {HookAt(0x00346E), 6, 0xD1, 1, false}, {HookAt(0x0037B6), 6, 0xD1, 1, false}, {HookAt(0x0037E0), 6, 0xD1, 1, false},
+        {HookAt(0x002036), 0xD1, 1, false}, {HookAt(0x00207C), 0xD1, 1, false}, {HookAt(0x0020B6), 0xD1, 1, false},
+        {HookAt(0x0020E0), 0xD1, 1, false}, {HookAt(0x00211E), 0xD1, 1, false}, {HookAt(0x00217E), 0xD1, 1, false},
+        {HookAt(0x002208), 0xD1, 1, false}, {HookAt(0x0029AE), 0xD1, 1, false}, {HookAt(0x0029F2), 0xD1, 1, false},
+        {HookAt(0x002BD6), 0xD1, 1, false}, {HookAt(0x002C00), 0xD1, 1, false}, {HookAt(0x002C2A), 0xD1, 1, false},
+        {HookAt(0x002C54), 0xD1, 1, false}, {HookAt(0x002C7E), 0xD1, 1, false}, {HookAt(0x002CA8), 0xD1, 1, false},
+        {HookAt(0x002CD2), 0xD1, 1, false}, {HookAt(0x002CFC), 0xD1, 1, false}, {HookAt(0x002D26), 0xD1, 1, false},
+        {HookAt(0x002D50), 0xD1, 1, false}, {HookAt(0x002D7E), 0xD1, 1, false}, {HookAt(0x002DA8), 0xD1, 1, false},
+        {HookAt(0x002DD2), 0xD1, 1, false}, {HookAt(0x002DFC), 0xD1, 1, false}, {HookAt(0x002E26), 0xD1, 1, false},
+        {HookAt(0x002E50), 0xD1, 1, false}, {HookAt(0x002E7A), 0xD1, 1, false}, {HookAt(0x002EB4), 0xD1, 1, false},
+        {HookAt(0x002EEC), 0xD1, 1, false}, {HookAt(0x002F32), 0xD1, 1, false}, {HookAt(0x002F5C), 0xD1, 1, false},
+        {HookAt(0x002F86), 0xD1, 1, false}, {HookAt(0x002FB0), 0xD1, 1, false}, {HookAt(0x002FEA), 0xD1, 1, false},
+        {HookAt(0x003024), 0xD1, 1, false}, {HookAt(0x00304E), 0xD1, 1, false}, {HookAt(0x003078), 0xD1, 1, false},
+        {HookAt(0x0030A2), 0xD1, 1, false}, {HookAt(0x0030CC), 0xD1, 1, false}, {HookAt(0x0030F6), 0xD1, 1, false},
+        {HookAt(0x003130), 0xD1, 1, false}, {HookAt(0x003168), 0xD1, 1, false}, {HookAt(0x0031AE), 0xD1, 1, false},
+        {HookAt(0x0031D8), 0xD1, 1, false}, {HookAt(0x003202), 0xD1, 1, false}, {HookAt(0x00322C), 0xD1, 1, false},
+        {HookAt(0x003266), 0xD1, 1, false}, {HookAt(0x0032A0), 0xD1, 1, false}, {HookAt(0x0032CA), 0xD1, 1, false},
+        {HookAt(0x0032F4), 0xD1, 1, false}, {HookAt(0x00331E), 0xD1, 1, false}, {HookAt(0x003348), 0xD1, 1, false},
+        {HookAt(0x003372), 0xD1, 1, false}, {HookAt(0x00339C), 0xD1, 1, false}, {HookAt(0x0033C6), 0xD1, 1, false},
+        {HookAt(0x0033F0), 0xD1, 1, false}, {HookAt(0x00341A), 0xD1, 1, false}, {HookAt(0x003444), 0xD1, 1, false},
+        {HookAt(0x00346E), 0xD1, 1, false}, {HookAt(0x0037B6), 0xD1, 1, false}, {HookAt(0x0037E0), 0xD1, 1, false},
         // (a target's +68-6A: 01CF1C and 01D03E look, 01D0BE and 027EF8 keep; 01D116 by the place in +65)
-        {HookAt(0x01CF3C), 6, 0xD1, 0, false}, {HookAt(0x01D054), 6, 0xD1, 0, false}, {HookAt(0x01D0BE), 6, 0xD1, 0, false},
-        {HookAt(0x027EFE), 6, 0xD1, 0, false}, {HookAt(0x01D12C), 6, 0x65, 0, true},
+        {HookAt(0x01CF3C), 0xD1, 0, false}, {HookAt(0x01D054), 0xD1, 0, false}, {HookAt(0x01D0BE), 0xD1, 0, false},
+        {HookAt(0x027EFE), 0xD1, 0, false}, {HookAt(0x01D12C), 0x65, 0, true},
     };
     bool PlaceReadFour(M68K &c) {
         if (!g_four) {
@@ -972,17 +961,11 @@ namespace {
             if (read.address != c.pc) {
                 continue;
             }
-            if (!read.any && !IsRecord(c.a[read.from], 3)) {
+            if (!read.any && !IsRecord(c.a[6], 3)) {
                 return false;
             }
-            uint8_t v = Ram8(c.a[read.from] + read.field);
-            if (v == 3) {
-                v = 2;
-            }
-            c.d[read.to] = (c.d[read.to] & 0xFFFFFF00u) | v;
-            c.flagZ = v == 0;
-            c.flagN = (v & 0x80) != 0;
-            c.flagV = c.flagC = false;
+            const uint8_t v = Ram8(c.a[6] + read.field);
+            SetByte(c, read.to, v == 3 ? 2 : v);
             c.pc += 4;
             c.cycles += 12;
             return true;
@@ -1036,7 +1019,7 @@ namespace {
         }
         return false;
     }
-    // 04A7B0 and 0637BA: an enemy going for another player than the one it has (its word pointer at +28), chosen by
+    // 04A7B0, 0637BA and 065D4A: an enemy going for another player than the one it has (its word pointer at +28), chosen by
     // that one's place from a table of three: one of the others in play (at random when there are two), into +28,
     // and D0 0; or D0 1 if there is none.
     bool OtherFour(M68K &c) {
@@ -1161,20 +1144,19 @@ namespace {
 
     // --- The panels at the top of the screen (and each player's gauge at the bottom), drawn by the game in the text
     // screen's map, 16 columns for each player (the gauges 15). The fourth's is drawn as a fourth, in the map's columns
-    // past the picture (48-63), and what the picture shows is made from the four (Panels, below).
+    // past the picture (48-63), and what the picture shows is made from the four (ShowCopy, PutTogether, below).
     constexpr uint32_t kFourthPanel = 0x1800; // (16 columns of 0x80)
     // A table of three by place (and three more after them for two players) of where in the text screen, read with
-    // movea.l $table(pc,d0.w),aN: the fourth's is the first's 16 columns on
+    // movea.l $table(pc,d0.w),a0: the fourth's is the first's 16 columns on
     struct PanelTable {
         uint32_t address, table;
-        uint8_t reg;
     };
     constexpr PanelTable kPanelTables[] = {
-        {HookAt(0x0ADDCE), 0x0ADDA2, 0}, // (the lives, "x2")
-        {HookAt(0x0AE09E), 0x0AE07A, 0}, // (the name)
-        {HookAt(0x0AE222), 0x0AE1FA, 0}, // (the health)
-        {HookAt(0x00EBB4), 0x00EB90, 0}, // (joining: offsets in the screen)
-        {HookAt(0x00EC1E), 0x00EC02, 0}, {HookAt(0x00EF60), 0x00EF44, 0},
+        {HookAt(0x0ADDCE), 0x0ADDA2}, // (the lives, "x2")
+        {HookAt(0x0AE09E), 0x0AE07A}, // (the name)
+        {HookAt(0x0AE222), 0x0AE1FA}, // (the health)
+        {HookAt(0x00EBB4), 0x00EB90}, // (joining: offsets in the screen)
+        {HookAt(0x00EC1E), 0x00EC02}, {HookAt(0x00EF60), 0x00EF44},
     };
     bool IsFourth(M68K &c) {
         return g_four && IsRecord(c.a[6], 3);
@@ -1185,7 +1167,7 @@ namespace {
         }
         for (const PanelTable &t : kPanelTables) {
             if (t.address == c.pc) {
-                c.a[t.reg] = c.ReadProgram(t.table, 2) + kFourthPanel;
+                c.a[0] = c.ReadProgram(t.table, 2) + kFourthPanel;
                 c.pc += 4;
                 c.cycles += 18;
                 return true;
@@ -1211,8 +1193,8 @@ namespace {
         if (!IsFourth(c)) {
             return false;
         }
-        c.d[3] = (c.d[3] & 0xFFFF0000u) | 0x0A40;
-        c.d[2] = (c.d[2] & 0xFFFF0000u) | kFourthColour;
+        SetLow16(c.d[3], 0x0A40);
+        SetLow16(c.d[2], kFourthColour);
         c.pc = 0x0AE13A;
         c.cycles += 28;
         return true;
@@ -1228,26 +1210,16 @@ namespace {
         c.cycles += 18;
         return true;
     }
-    // 00F266: where a player's continue count goes in the screen (A0 the screen's start), by 00F236's choice of three
-    // (0x88, 0x888, 0x1088)
     // A new high score's place among the players' own, as it is entered: 00F29A compares the record's score (+E0) with
     // each other player's still playing or entering a name (by their place, from a table of three: 00F236), a bit each
     // in +FB for those it has, one place down (+FA) for each as high, and one down for each lower one also entering
     // (+EB); 00F342, each frame, those it has not got yet. With four, with each of the other three.
-    uint32_t OwnRecord(M68K &c) {
-        for (int p = 0; p < 4; p++) {
-            if (IsRecord(c.a[6], p)) {
-                return static_cast<uint32_t>(p);
-            }
-        }
-        return 4;
-    }
     bool RankFour(M68K &c) { // 00F29A
-        const uint32_t own = OwnRecord(c);
-        if (!g_four || Ram8(kTwoPlayers) != 0 || own > 3) {
+        const int own = RecordPlace(c.a[6]);
+        if (!g_four || Ram8(kTwoPlayers) != 0 || own < 0) {
             return false;
         }
-        const uint32_t self = Player(static_cast<int>(own));
+        const uint32_t self = Player(own);
         for (int q = 0; q < 4; q++) {
             const uint32_t other = Player(q);
             if (other == self) {
@@ -1272,11 +1244,11 @@ namespace {
         return true;
     }
     bool RankAgainFour(M68K &c) { // 00F342
-        const uint32_t own = OwnRecord(c);
-        if (!g_four || Ram8(kTwoPlayers) != 0 || own > 3) {
+        const int own = RecordPlace(c.a[6]);
+        if (!g_four || Ram8(kTwoPlayers) != 0 || own < 0) {
             return false;
         }
-        const uint32_t self = Player(static_cast<int>(own));
+        const uint32_t self = Player(own);
         for (int q = 0; q < 4; q++) {
             const uint32_t other = Player(q);
             if (other == self || (Ram8(self + 0xFB) & (1 << q))) {
@@ -1312,6 +1284,8 @@ namespace {
         c.cycles += 30;
         return true;
     }
+    // 00F266: where a player's continue count goes in the screen (A0 the screen's start), by 00F236's choice of three
+    // (0x88, 0x888, 0x1088)
     bool ContinueFour(M68K &c) { // 00F266
         if (!IsFourth(c) || Ram8(kTwoPlayers) != 0) {
             return false;
@@ -1344,8 +1318,9 @@ namespace {
             if (each.address != c.pc) {
                 continue;
             }
-            if (Called(kCalledPanel + n)) {
-                SetCalled(kCalledPanel + n, false);
+            const uint32_t called = kCalled + kCalledPanel + static_cast<uint32_t>(n);
+            if (Ram8(called) != 0) { // (back from the fourth's)
+                SetRam8(called, 0);
                 return false;
             }
             const uint32_t p = Player(3);
@@ -1366,7 +1341,7 @@ namespace {
                     c.Push32(each.address);
                     c.Push32(0x0AE050); // (0ADE7C's rts goes on to 0AE050, as the two bsr's in a row)
                     to = 0x0ADE7C;
-                    SetCalled(kCalledPanel + n, true);
+                    SetRam8(called, 1);
                     c.pc = to;
                     c.cycles += 36;
                     return true;
@@ -1389,7 +1364,7 @@ namespace {
                 to = 0x0AE698;
                 break;
             }
-            SetCalled(kCalledPanel + n, true);
+            SetRam8(called, 1);
             c.Push32(each.address);
             c.pc = to;
             c.cycles += 18;
@@ -1444,7 +1419,7 @@ namespace {
     };
     bool LayoutFour(M68K &c) { // subq.w #1,d0 with D0 the count, before the layouts' table
         if (g_four) {
-            c.d[0] = (c.d[0] & 0xFFFF0000u) | 3;
+            SetLow16(c.d[0], 3);
         }
         return false;
     }
@@ -1468,22 +1443,18 @@ namespace {
             if (column.third != c.pc) {
                 continue;
             }
-            if (Called(kCalledColumn + n)) {
-                SetCalled(kCalledColumn + n, false);
+            const uint32_t called = kCalledColumn + static_cast<uint32_t>(n);
+            if (Running(called)) {
                 c.a[4] = Ram32(kKeptA4 + 4 * n); // (the record before the fourth's: the third's is 0x100 on)
-                return false;
+            } else {
+                if (Ram8(Player(3)) == 0) {
+                    return false;
+                }
+                SetRam32(kKeptA4 + 4 * n, c.a[4]);
+                c.a[3] = column.at + 0x800;
+                c.a[4] = Player(3);
             }
-            if (Ram8(Player(3)) == 0) {
-                return false;
-            }
-            SetCalled(kCalledColumn + n, true);
-            SetRam32(kKeptA4 + 4 * n, c.a[4]);
-            c.a[3] = column.at + 0x800;
-            c.a[4] = Player(3);
-            c.Push32(column.third);
-            c.pc = column.routine;
-            c.cycles += 18;
-            return true;
+            return RunAsBsr(c, kCalled + called, column.routine);
         }
         return false;
     }
@@ -1520,7 +1491,7 @@ namespace {
         }
         const uint8_t bits = static_cast<uint8_t>(c.d[0] & 0xF);
         const int count = (bits & 1) + (bits >> 1 & 1) + (bits >> 2 & 1) + (bits >> 3 & 1);
-        c.d[0] = (c.d[0] & 0xFFFFFF00u) | (count == 0 ? 8 : count == 1 ? 5 : 6);
+        SetLow8(c.d[0], count == 0 ? 8 : count == 1 ? 5 : 6);
         c.pc = 0x0AD18C;
         c.cycles += 14;
         return true;
@@ -1581,8 +1552,8 @@ namespace {
         }
         c.a[0] = kHeading;
         c.a[1] = c.a[3];
-        c.d[1] = (c.d[1] & 0xFFFFFF00u) | 9;
-        c.d[6] = (c.d[6] & 0xFFFF0000u) | 0xF;
+        SetLow8(c.d[1], 9);
+        SetLow16(c.d[6], 0xF);
         c.pc = 0x0AD398;
         c.cycles += 40;
         return true;
@@ -1594,24 +1565,11 @@ namespace {
         if (!g_four || Ram16(kVars + 0x1E8) == 0x14 || Ram8(kVars + 0x6E80) != 0x14) {
             return false;
         }
-        const uint32_t a6 = c.a[6], a1 = c.a[1];
         auto pair = [&](uint32_t attacker, uint32_t target) {
             if (Ram8(attacker) == 0 || Ram8(attacker + 0x9E) != 0 || Ram16(attacker + 0x18) != Ram16(target + 0x18)) {
                 return;
             }
-            c.a[6] = attacker;
-            c.a[1] = target;
-            const bool n = c.flagN, z = c.flagZ, v = c.flagV, carry = c.flagC, x = c.flagX;
-            uint32_t d[8], a[8];
-            std::copy(std::begin(c.d), std::end(c.d), d);
-            std::copy(std::begin(c.a), std::end(c.a), a);
-            const uint32_t pc = c.pc;
-            Call(c, 0x01D03E);
-            const bool hit = !c.flagZ;
-            c.pc = pc;
-            std::copy(std::begin(d), std::end(d), c.d);
-            std::copy(std::begin(a), std::end(a), c.a);
-            c.flagN = n, c.flagZ = z, c.flagV = v, c.flagC = carry, c.flagX = x;
+            const bool hit = !CallKeeping(c, 0x01D03E, [&] { c.a[6] = attacker, c.a[1] = target; }).z;
             if (hit) {
                 SetRam8(target + 0x65, Ram8(attacker + 0xD1));
                 SetRam8(attacker + 0x6E, 1);
@@ -1626,7 +1584,6 @@ namespace {
         for (int p = 0; p < 3; p++) {
             pair(Player(3), Player(p));
         }
-        c.a[6] = a6, c.a[1] = a1;
         return false;
     }
 
@@ -1635,7 +1592,8 @@ namespace {
     // tile (0x18000 on, which an object entry reaches with its bank bits, in its y word: 2000 for 0x10000 on). The
     // fourth's cursor draws the first's label in its own colour (kLabelColour); in the object list the board has taken,
     // those entries are made to show the new tiles (FourObjects). In play (when a player drops in, and over a dropped
-    // weapon) the label is over an arrow and the cursor has a flash about it: those are copied too, shaded in reds.
+    // weapon) the label is over an arrow, with a flash about a player put in and the weapon's sparkle under it (the
+    // marker's animations, 8800-8CFF; colour 09 shows nothing else in play): those are copied too, shaded in reds.
     const char *const kFourDigit[16] = {
         "................", "................", "................", "........0000000.",
         ".......00222220.", "......004424420.", ".....0042044420.", "....00420044420.",
@@ -1645,12 +1603,13 @@ namespace {
     constexpr size_t kTileBytes = 128;
     constexpr uint32_t kFirstLabel = 0x8D04, kLabelP = 0x8D05;
     constexpr size_t kFourLooks = 4;
-    constexpr uint32_t kFourFlash = 0x8C80; // (the cursor's flash in play: 8C80-8CFF)
-    constexpr size_t kFourFlashRows = 8;
+    constexpr uint32_t kFourFlash = 0x8800; // (the marker's animations in play: 8800-8CFF)
+    constexpr size_t kFourFlashRows = 0x50;
     // Colour 0C in play (the second player's, never changed: white and yellows, then reds from pen 9, the last two
-    // brown): the labels' and the flash's shading made its reds 9-12, lightest to darkest
+    // brown): the labels' and the flash's shading made its reds 9-12, lightest to darkest (the flash's brightest, pen
+    // 1, too: 0C's 1 is white)
     constexpr uint16_t kInPlayColour = 0x0C;
-    constexpr uint8_t kInPlayPens[16] = {0, 1, 9, 9, 10, 10, 11, 11, 12, 12, 12, 12, 12, 12, 12, 15};
+    constexpr uint8_t kInPlayPens[16] = {0, 9, 9, 9, 10, 10, 11, 11, 12, 12, 12, 12, 12, 12, 12, 15};
     uint32_t g_fourLabel = 0; // (the new "4" tile, 0: none)
     // --- The picture "CONTINUE?" is 14 columns of the 8-pixel tiles (0EC0-0ECD over 0ED0-0EDD), two more than a
     // panel's: "CONTINUE" again in 12, without its "?" and three of the columns of pixels between its letters (the
@@ -1663,15 +1622,23 @@ namespace {
     // clear (15, its shadow 7): made again from that (FE60 on: after the names', AddNames)
     constexpr uint32_t kStoryContinueAt = kContinueAt + 0x60;
     uint16_t g_continue = 0, g_storyContinue = 0; // (the first new tile, 0: none)
-    bool AddContinue(std::vector<uint8_t> &graphics, uint32_t fromCode, uint32_t toCode, int shadow, int clear) {
-        const size_t from = kScrollTiles + fromCode * 64, to = kScrollTiles + toCode * 64;
-        if (graphics.size() < to + 32 * 64) {
+    // Whether the scroll screens' tiles (8 x 8, 64 bytes) from `first` are blank (all pen 15): not in use
+    bool BlankTiles(const std::vector<uint8_t> &graphics, uint32_t first, size_t count) {
+        const size_t from = kScrollTiles + first * 64, bytes = count * 64;
+        if (graphics.size() < from + bytes) {
             return false;
         }
-        for (size_t n = to; n < to + 32 * 64; n++) {
+        for (size_t n = from; n < from + bytes; n++) {
             if (graphics[n] != 0xFF) {
                 return false; // (not blank: in use)
             }
+        }
+        return true;
+    }
+    bool AddContinue(std::vector<uint8_t> &graphics, uint32_t fromCode, uint32_t toCode, int shadow, int clear) {
+        const size_t from = kScrollTiles + fromCode * 64, to = kScrollTiles + toCode * 64;
+        if (!BlankTiles(graphics, toCode, 32)) {
+            return false;
         }
         int columns[96], count = 0;
         for (int x = 0; x <= kContinueLast && count < 96; x++) {
@@ -1784,7 +1751,7 @@ namespace {
                 }
             }
         }
-        // ... and the rest of the cursor in play (8C80-8CFF: the flash about a player put in), the same (at+32 on)
+        // ... and the rest of the marker in play (8800-8CFF: the flash, the weapon's sparkle), the same (at+32 on)
         for (size_t n = 0; n < 16 * kFourFlashRows; n++) {
             for (int y = 0; y < 16; y++) {
                 for (int x = 0; x < 16; x++) {
@@ -1950,9 +1917,8 @@ namespace {
     // "Maj.Schaefer", each 0x20 on), too wide for 12 columns: in the small letters instead
     const char *const kNames[4] = {"P.WARRIOR", "KUROSAWA", "P.HUNTER", "SCHAEFER"};
     constexpr uint16_t kNameColour = 0x0007; // (the name pictures')
-    // ... drawn kNameShift pixels to the right (off the portrait's edge), in tiles of their own after CONTINUE's (FE20 on,
-    // 16 a name): the letters fill their 8 columns, so a narrow one ('.', 'I') is kept to its own pixels and one
-    // blank on each side, to leave room in the 9 columns for "P.WARRIOR"
+    // ... drawn kNameShift pixels to the right (off the portrait's edge), in tiles of their own after CONTINUE's (FE20
+    // on, 16 a name: DrawName)
     constexpr int kNameShift = 2, kNameTiles = 9;
     constexpr uint32_t kNamesAt = kContinueAt + 32;
     uint16_t g_names = 0; // (the first name's first tile, 0: none)
@@ -1989,18 +1955,6 @@ namespace {
     constexpr size_t kPanelNameCount = sizeof(kPanelNames) / sizeof(kPanelNames[0]);
     constexpr uint32_t kPanelNamesAt = 0xF000;
     uint16_t g_panelNames = 0; // (the first one's first tile, 0: none)
-    bool BlankTiles(const std::vector<uint8_t> &graphics, uint32_t first, size_t count) {
-        const size_t from = kScrollTiles + first * 64, bytes = count * 64;
-        if (graphics.size() < from + bytes) {
-            return false;
-        }
-        for (size_t n = from; n < from + bytes; n++) {
-            if (graphics[n] != 0xFF) {
-                return false; // (not blank: in use)
-            }
-        }
-        return true;
-    }
     // A name in the small letters in kNameTiles tiles from `to`, kNameShift pixels to the right (less for a name that
     // would not fit then): the letters fill their 8 columns, so a narrow one ('.', 'I') is kept to its own pixels and
     // one blank on each side, to leave room in the 9 columns ("P.WARRIOR")
@@ -2406,7 +2360,33 @@ namespace {
             const uint16_t code = cell.code & 0xEFFF;
             return cell.Blank() || code == 0x0100 || code == 0x0101 || code == 0x0110 || code == 0x0111;
         };
+        // (only on the title, where the game has the others' letters: the warning and the version at the start show
+        // the credits too, with other text in rows 22-25 or none)
+        bool letters = false;
+        for (int row = 22; row <= 25; row++) {
+            for (int col = 0; col < 48; col++) {
+                const Cell cell = game.Get(col, row);
+                const uint16_t code = cell.code & 0xEFFF;
+                if (blank(cell)) {
+                    continue;
+                }
+                if (code < 0x0160 || code > 0x01DF) {
+                    return;
+                }
+                letters = true;
+            }
+        }
+        // (none: the title's, blinking off, if they were there a moment ago; or another screen's)
+        if (letters) {
+            SetRam8(kTitleSeen, 20);
+        } else if (Ram8(kTitleSeen) == 0 || !(Ram8(kVars + 0x18) & 0x10)) {
+            return;
+        } else {
+            SetRam8(kTitleSeen, static_cast<uint8_t>(Ram8(kTitleSeen) - 1));
+        }
         const bool credits = Ram8(kChute4 + 6) != 0;
+        // (INSERT COIN blinks, 16 frames on and 16 off, by the frame count A5+18; PRESS START does not)
+        const bool shown = credits || !(Ram8(kVars + 0x18) & 0x10);
         for (int word = 0; word < 2; word++) {
             const int top = 22 + 2 * word;
             Cell rows[2][4][kPanelWide];
@@ -2421,7 +2401,7 @@ namespace {
                 }
             }
             const uint16_t *letters = credits ? (word == 0 ? kPress : kStart) : (word == 0 ? kInsert : kCoin);
-            const int many = credits ? 5 : (word == 0 ? 6 : 4);
+            const int many = !shown ? 0 : credits ? 5 : (word == 0 ? 6 : 4);
             const uint16_t colour = credits ? 0x0B : 0x09;
             for (int n = 0; n < many; n++) { // (each letter two columns: its tile and the next)
                 rows[0][3][count[3]] = {letters[n], colour};
@@ -2584,35 +2564,6 @@ void RegisterFour() {
     AddHook(0x01B854, "PoolRun", PoolRun);
     AddHook(0x07C05E, "PoolLook", PoolLook);
     AddHook(0x0012D2, "CoinFour", CoinFour);
-    AddHook(0x0166D8, "ControlsFour", ControlsFour);
-    AddHook(0x00843E, "CountPlayers", CountPlayers);
-    AddHook(0x0AA9F6, "DrawFour", DrawFour);
-    AddHook(0x01762E, "ClearFour", ClearFour);
-    AddHook(0x01BC50, "ClearFour74", ClearFour74);
-    AddHook(0x0051AA, "StartsFree", StartsFree);
-    AddHook(0x0051BE, "StartsPressed", StartsPressed);
-    AddHook(0x005278, "StartsPaid", StartsPaid);
-    AddHook(0x005388, "StartsTaken", StartsTaken);
-    AddHook(0x008274, "GameSetUp", GameSetUp);
-    AddHook(0x00834C, "GameStarts", GameStarts);
-    AddHook(0x00E680, "JoinStates", JoinStates);
-    AddHook(0x00EF2E, "JoinStart", JoinStart);
-    AddHook(0x01E2F4, "Cursors", Cursors);
-    AddHook(0x07983E, "CursorLook", CursorLook);
-    AddHook(0x079892, "MoveFour", MoveFour);
-    AddHook(0x07982E, "SpreadFour", SpreadFour);
-    AddHook(0x0798EE, "SpreadFour", SpreadFour);
-    AddHook(0x0798A4, "CursorMovedFour", CursorMovedFour);
-    AddHook(0x0798B0, "ChooseFourPlayers", ChooseFourPlayers);
-    AddHook(0x0798C4, "ChosenMovesFour", ChosenMovesFour);
-    AddHook(0x00E994, "JoinPassFour", JoinPassFour);
-    AddHook(0x00EA2A, "JoinPassFour", JoinPassFour);
-    AddHook(0x00EA5A, "JoinPassFour", JoinPassFour);
-    AddHook(0x00EAB2, "JoinChosenFour", JoinChosenFour);
-    AddHook(0x0B51C0, "ModesDown", ModesDown);
-    AddHook(0x0B51CA, "ModesUp", ModesUp);
-    AddHook(0x0B51F0, "ModeWords", ModeWords);
-    AddHook(0x00405C, "ModeKept", ModeKept);
     AddHook(0x0015E4, "ChutesFour", ChutesFour);
     AddHook(0x001634, "ServiceCreditFour", ServiceCreditFour);
     AddHook(0x00478C, "AnyCoinFour", AnyCoinFour);
@@ -2622,9 +2573,37 @@ void RegisterFour() {
     for (const uint32_t address : kJoinChutes) {
         AddHook(address, "JoinChuteFour", JoinChuteFour);
     }
+    AddHook(0x0166D8, "ControlsFour", ControlsFour);
+    AddHook(0x0AA9F6, "DrawFour", DrawFour);
+    AddHook(0x01762E, "ClearFour", ClearFour);
+    AddHook(0x01BC50, "ClearFour74", ClearFour74);
+    AddHook(0x00843E, "CountPlayers", CountPlayers);
+    AddHook(0x0051AA, "StartsFree", StartsFree);
+    AddHook(0x0051BE, "StartsPressed", StartsPressed);
+    AddHook(0x005278, "StartsPaid", StartsPaid);
+    AddHook(0x005388, "StartsTaken", StartsTaken);
+    AddHook(0x008274, "GameSetUp", GameSetUp);
+    AddHook(0x00834C, "GameStarts", GameStarts);
+    AddHook(0x00E680, "JoinStates", JoinStates);
+    AddHook(0x00EF2E, "JoinStart", JoinStart);
+    AddHook(0x01E2F4, "Cursors", Cursors);
     AddHook(0x09E28E, "WeaponLabel", WeaponLabel);
     AddHook(0x09E2E2, "WeaponSign", WeaponSign);
-    AddHook(0x021F62, "WalkOut", WalkOut);
+    AddHook(0x0B51C0, "ModesDown", ModesDown);
+    AddHook(0x0B51CA, "ModesUp", ModesUp);
+    AddHook(0x00405C, "ModeKept", ModeKept);
+    AddHook(0x0B51F0, "ModeWords", ModeWords);
+    AddHook(0x07982E, "SpreadFour", SpreadFour);
+    AddHook(0x0798EE, "SpreadFour", SpreadFour);
+    AddHook(0x079892, "MoveFour", MoveFour);
+    AddHook(0x0798A4, "CursorMovedFour", CursorMovedFour);
+    AddHook(0x0798B0, "ChooseFourPlayers", ChooseFourPlayers);
+    AddHook(0x0798C4, "ChosenMovesFour", ChosenMovesFour);
+    AddHook(0x00E994, "JoinPassFour", JoinPassFour);
+    AddHook(0x00EA2A, "JoinPassFour", JoinPassFour);
+    AddHook(0x00EA5A, "JoinPassFour", JoinPassFour);
+    AddHook(0x00EAB2, "JoinChosenFour", JoinChosenFour);
+    AddHook(0x07983E, "CursorLook", CursorLook);
     uint32_t last = 0;
     for (const Also &also : kAlso) {
         if (also.address != last) { // (two at one place: one hook does both)
@@ -2634,10 +2613,10 @@ void RegisterFour() {
     }
     AddHook(0x008538, "AnyoneFour", AnyoneFour);
     AddHook(0x01E3CE, "ChosenFour", ChosenFour);
-    AddHook(0x00EE0C, "PressedFour", PressedFour);
     AddHook(0x015918, "SkipFour", SkipFour);
     AddHook(0x0170DC, "SkipFour", SkipFour);
     AddHook(0x017142, "SkipFour", SkipFour);
+    AddHook(0x00EE0C, "PressedFour", PressedFour);
     AddHook(0x00ED46, "FromFourth", FromFourth);
     AddHook(0x00EE1E, "FromFourth", FromFourth);
     for (const ForEach &each : kForEach) {
@@ -2651,6 +2630,10 @@ void RegisterFour() {
     AddHook(0x019680, "DropInFour", DropInFour);
     AddHook(0x01C902, "DropFlashFour", DropFlashFour);
     AddHook(0x01C984, "DropFlashFour", DropFlashFour);
+    AddHook(0x021F62, "SceneScriptFour", SceneScriptFour);
+    AddHook(0x021F8E, "SceneScriptOwnFour", SceneScriptOwnFour);
+    AddHook(0x021FC4, "SceneScriptOwnFour", SceneScriptOwnFour);
+    AddHook(0x0215F8, "ScenePlaceFour", ScenePlaceFour);
     for (const PlaceRead &read : kPlaceReads) {
         AddHook(read.address, "PlaceReadFour", PlaceReadFour);
     }
@@ -2660,14 +2643,13 @@ void RegisterFour() {
     AddHook(0x04A7B0, "OtherFour", OtherFour);
     AddHook(0x0637BA, "OtherFour", OtherFour);
     AddHook(0x065D4A, "OtherFour", OtherFour);
+    AddHook(0x05F4C6, "LevelFour", LevelFour);
     for (const Moved &moved : kMoved) {
         AddHook(moved.address, "MovedFour", MovedFour);
     }
     AddHook(0x01D714, "ClearOwnHits", ClearOwnHits);
     AddHook(0x017546, "ClearOwnWords", ClearOwnWords);
     AddHook(0x00F0D8, "HighScoreFour", HighScoreFour);
-    AddHook(0x01793A, "HighClearFour", HighClearFour);
-    AddHook(0x010060, "HighLineFour", HighLineFour);
     for (const PanelTable &t : kPanelTables) {
         AddHook(t.address, "PanelTableFour", PanelTableFour);
     }
@@ -2675,16 +2657,17 @@ void RegisterFour() {
     AddHook(0x0AE132, "LabelFour", LabelFour);
     AddHook(0x0AEC0E, "BigTextFour", BigTextFour);
     AddHook(0x0AECB2, "BigTextFour", BigTextFour);
-    AddHook(0x00F266, "ContinueFour", ContinueFour);
     AddHook(0x00F29A, "RankFour", RankFour);
     AddHook(0x00F342, "RankAgainFour", RankAgainFour);
+    AddHook(0x01793A, "HighClearFour", HighClearFour);
+    AddHook(0x010060, "HighLineFour", HighLineFour);
+    AddHook(0x00F266, "ContinueFour", ContinueFour);
     for (const PanelEach &each : kPanelEach) {
         AddHook(each.address, "PanelEachFour", PanelEachFour);
     }
     AddHook(0x0AE330, "TagNewGame", TagNewGame);
     AddHook(0x0AE332, "TagLeaves", TagLeaves);
     AddHook(0x0AE3B2, "TagHit", TagHit);
-    AddHook(0x000E2C, "ShowCopy", ShowCopy);
     for (uint32_t at : kLayouts) {
         AddHook(at, "LayoutFour", LayoutFour);
     }
@@ -2694,14 +2677,14 @@ void RegisterFour() {
             AddHook(column.routine, "ColumnNoOne", ColumnNoOne);
         }
     }
-    AddHook(0x0AC81A, "HeadingFour", HeadingFour);
     AddHook(0x0ACEE6, "PlaceColumnA", PlaceColumnA);
     AddHook(0x0ACF7A, "PlaceColumnB", PlaceColumnB);
     AddHook(0x0AD188, "BestFour", BestFour);
-    AddHook(0x0AD2CE, "ResultsClearedFour", ResultsClearedFour);
     AddHook(0x0ABBBA, "TitleFour", TitleFour);
-    AddHook(0x05F4C6, "LevelFour", LevelFour);
+    AddHook(0x0AD2CE, "ResultsClearedFour", ResultsClearedFour);
+    AddHook(0x0AC81A, "HeadingFour", HeadingFour);
     AddHook(0x01CB24, "HitsFour", HitsFour);
+    AddHook(0x000E2C, "ShowCopy", ShowCopy);
 }
 
 } // namespace cps2recomp

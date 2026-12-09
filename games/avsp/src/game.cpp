@@ -4,6 +4,7 @@
 // Alien vs. Predator: what the game's own sources add to the port (see PROGRESS.md): free play, the board's
 // settings, cheats, and where a game starts.
 #include "avsp.h"
+#include "state.h"
 
 #include <iterator>
 
@@ -146,6 +147,16 @@ namespace {
         SetRam8(kCoinSettingByte, on ? 0x00 : 0x10);
     }
 
+    // A state loaded (a file, rewind, rollback): four players or not as the state's player mode has it, as the
+    // board's start set it from there (PutChoices); a state of four loaded where three were played needs the fourth
+    void State(Archive &ar) {
+        ModesState(ar);
+        if (!ar.Saving()) {
+            const uint8_t mode = Ram8(kSetPlayerMode);
+            SetFourPlayers(mode == kFourChutes || mode == kFourOneChute);
+        }
+    }
+
     void Frame(Machine &machine) {
         FourVideo(machine); // (four players: the "4P" cursor, drawn from the object list the board takes)
         // The test menu shows and saves the variables: the board's own go back while its switch is held, and the
@@ -202,7 +213,7 @@ void RegisterGame() {
     AddHook(0x008352, "GameBegins", GameBegins);
     game.beforeFrame = ModesBeforeFrame;
     game.frame = Frame;
-    game.state = ModesState;
+    game.state = State;
     OwnFeatures({"start_round"});
 }
 

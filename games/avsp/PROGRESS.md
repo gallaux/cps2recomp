@@ -111,4 +111,3 @@ settings memory keeps them (00405C would put back the factory's past 2).
 - The stage viewer shows only what a scene has loaded when it starts: round 7's first scene stops before its last
   part, and round 4's second has a few black patches where its background loads later.
 - Weapon cheats (the guns' heat, the Predators' cannon): not found yet.
-- The sound has not been listened to.

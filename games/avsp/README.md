@@ -8,8 +8,8 @@ An unofficial native PC port of the arcade game *Alien vs. Predator* (Capcom, 19
 (Steam Deck included) and Windows, made by static recompilation: a beat-'em-up for up to three players, with free
 play, a round to start at, a score attack, viewers for its stages and characters, the board's own settings and cheats.
 
-> **Beta.** The game plays through its first rounds in made-up play and its code is checked instruction by instruction, but
-> nobody has played it by hand yet. Expect rough edges, and please [report what you find](#feedback-and-contributing).
+> **Beta.** The game is played by hand, four players included, and its code is checked instruction by instruction.
+> Expect rough edges, and please [report what you find](#feedback-and-contributing).
 
 **No game files are included.** You need your own copy of the game: the arcade ROM set `avspu` (USA, 940520) with its
 key file, from a board you own. This project cannot help you get one.

@@ -24,6 +24,10 @@ is a trademark of its owners.
 
 ![Three players: Hannah, Jack and Mustapha](../../docs/screenshots/dino/three-players.png)
 
+![The title for four on one chute: up to four players](../../docs/screenshots/dino/four-players-title.png)
+
+![Four players: Hannah, Mess, Jack and Mustapha facing a dinosaur](../../docs/screenshots/dino/four-players.png)
+
 ## What it is
 
 The game's 68000 program is translated ahead of time into C++ and compiled into the port, and so is its sound

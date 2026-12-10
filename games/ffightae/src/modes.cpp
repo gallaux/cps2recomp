@@ -18,15 +18,18 @@ namespace {
     enum { kShowAll, kShowStory, kShowDemonstrations, kShowTitleOnly };
     constexpr uint32_t kBootFrames = 120;
 
+    // (AE's rankings show is where its own demonstration begins: some 30 frames in, a game of three players from the
+    // player select, with no credit paid (kPaid) and Final Fight's demonstration flag (kDemo) not set. So it is one of
+    // the demonstrations here, and leaving it out is what keeps that game from starting.)
     bool Wanted(uint16_t s, int show) {
         if (show == kShowStory) {
             return s == kShowStory1 || s == kShowStory2 || s == kShowStory3;
         }
         if (show == kShowDemonstrations) {
-            return s == kShowDemo1 || s == kShowDemo2 || s == kShowDemo3;
+            return s == kShowDemo1 || s == kShowDemo2 || s == kShowDemo3 || s == kShowRanking;
         }
         if (show == kShowTitleOnly) {
-            return s == kShowProfiles || s == kShowRanking || s == kShowTitle;
+            return s == kShowProfiles || s == kShowTitle;
         }
         return true;
     }
@@ -94,16 +97,17 @@ void DescribeViewer(beat::Description &d); // viewer.cpp
 void RegisterModes() {
     beat::Description d;
     DescribeViewer(d);
-    d.shows = {"The story only", "The demonstrations only", "The title & rankings"};
-    d.showsWords = "What attract mode plays: everything the board does, or only the story, only the demonstration fights, "
-                   "or only the title and rankings, over and over.";
+    d.shows = {"The story only", "The demonstrations only", "The title & profiles"};
+    d.showsWords = "What attract mode plays: everything the board does, or only the story, only the demonstration fights "
+                   "(AE's three-player one too), or only the title and the characters' profiles, over and over.";
     d.showBegun = [](const Machine &machine) { return machine.frame > kBootFrames; };
     d.canStart = [](const Machine &machine) { return machine.frame > kBootFrames; };
     d.credit = [] { SetRam8(kCredits, 1); };
     d.credits = [] { return static_cast<int>(Ram8(kCredits)); };
+    // (a game paid for: AE's own demonstration plays from the player select with neither flag set)
     d.inGame = [] {
         const uint16_t step = Ram16(kStep);
-        return step >= 2 && step <= 0xE && Ram8(kDemo) == 0 && Ram8(kContinueScreen) == 0;
+        return step >= 2 && step <= 0xE && Ram8(kDemo) == 0 && Ram8(kPaid) != 0 && Ram8(kContinueScreen) == 0;
     };
     d.score = [] { return FromBcd(Ram32(Player(0) + kScore)); };
     beat::Register(d);

@@ -39,8 +39,9 @@ and QSound.
 
 - **Three players at once**, each with a keyboard layout or a gamepad of their own, with **Attack** and **Jump**.
 - **Play options**: free play, straight to the title screen, and start at any stage (Stages 1–6 or Bonus 1–2).
-- **Alternative modes**: attract mode with selectable shows (everything, story only, demonstrations only, or title &
-  rankings), score attack (one credit, continues off), and a stage viewer covering all 18 areas.
+- **Alternative modes**: attract mode with selectable shows (everything, story only, demonstrations only with AE's
+  three-player one, or the title & profiles), score attack (player 1 alone, one credit, continues off, the best score
+  kept), and a stage viewer covering all 18 areas.
 - **Board settings**: Final Fight's DIP switches, which AE keeps on its settings screen, on the Board page
   (Difficulty 1 & 2, Lives, Bonus life, Continue, Demo sound, 2 coins to start); each as the board is set unless
   chosen, taken when the board starts and after the test menu, the settings screen's own record left as it is. AE's
@@ -69,7 +70,10 @@ your two sets are the ones above.
 - A full playthrough by hand.
 - The music: six pieces were heard asked for where their names say (the title, player select, stages 1, 3 and 5, the
   bonus stage); the others are named as Final Fight numbers them, and not heard on AE yet.
-- The alternative modes (attract mode's shows, score attack, the stage viewer) are Final Fight's, on the same
-  addresses, and not tried on AE yet; score attack counts player 1's score.
+- The stage viewer shows each area within its own limits, but away from an area's first screen some of the floor and
+  the far layer can be blank or another part of the map, as in Final Fight's: the game fills its maps in as a game
+  goes on, and the viewer only moves the camera.
+- The picture is drawn from the port's model of the board's video chips, as for Armored Warriors, not yet from the
+  game's own drawing code.
 
 [PROGRESS.md](PROGRESS.md) has how it was made and what is known of the game's memory.

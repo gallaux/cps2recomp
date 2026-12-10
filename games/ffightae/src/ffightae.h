@@ -17,6 +17,7 @@ constexpr int kPlayers = 3;
 constexpr uint32_t kStep = 0xFF8000;            // word: 0 title/attract, 2 char select, 4 stage setup, 6 play, 8 area clear, A stage clear, C ending, E bonus
 constexpr uint32_t kCredits = 0xFF804D;         // byte: low byte of 0x4C(a5) word, 0..9
 constexpr uint32_t kFreePlay = 0xFF807E;        // byte: 1 = free play (000E0A, from kSwitchesC bit 2)
+constexpr uint32_t kPaid = 0xFF8082;            // byte: 1 = a game paid for is on (001182, as a credit is taken)
 constexpr uint32_t kInitialLives = 0xFF8085;    // byte: starting lives (000E0A, from kSwitchesC bits 0-1)
 constexpr uint32_t kDemoSoundOff = 0xFF8088;    // byte: 1 = demo sound off (000E42, from kSwitchesC bit 5, every frame)
 constexpr uint32_t kContinue = 0xFF8089;        // byte: 1 = a game over can be continued (000E0A, kSwitchesC bit 6)

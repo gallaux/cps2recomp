@@ -763,6 +763,19 @@
 		<rom name="ff_18.11c" size="131072" crc="375c66e7" sha1="36189e23209ce4ae5d9cbabd1574540d0591e7b3"/>
 		<rom name="ff_19.12c" size="131072" crc="1ef137f9" sha1="974b5e72aa28b87ebfa7438efbdfeda769dedf5e"/>
 	</game>
+	<game name="ffightae_cps2">
+		<description>Final Fight Anniversary Edition (CPS-2)</description>
+		<rom name="ff-23m.8h" size="524288" crc="b598d599" sha1="f4e5ebc3c1900fbfb004f8e6532ffb8593622fe5"/>
+		<rom name="ff-22m.7h" size="524288" crc="3615cfb9" sha1="f83ebdb084505b3c35513f40666ad828846339d2"/>
+		<rom name="ff-5m.7a" size="4194304" crc="3f4028c5" sha1="4a4cf19422f4f0fc66ce18ea082320c5adb59750"/>
+		<rom name="ff-7m.9a" size="4194304" crc="be3858b0" sha1="ec9e1be10bba4c3b8bf35fca821cd7f4025dfb4a"/>
+		<rom name="ff-1m.3a" size="4194304" crc="ed622314" sha1="f7155a41d4fdbcdd4e626b86de18c391125298e3"/>
+		<rom name="ff-3m.5a" size="4194304" crc="d65b53e9" sha1="6df4aa177a38407814a35a3560da4e9c301b3fa0"/>
+		<rom name="sz3.01" size="131072" crc="7ee68d38" sha1="d533226911c23be34aa9df7d7ee37a0b2cf407ab"/>
+		<rom name="sz3.02" size="131072" crc="72445dc4" sha1="14fca7596ac45ba655016eef5b6120f9f9671c23"/>
+		<rom name="sz3.11m" size="4194304" crc="71af8d5a" sha1="8e9dfcd1d44f792cff4b13f8b8f73aa8f9b0a2ec"/>
+		<rom name="phoenix.key" size="20" crc="2cf772b0" sha1="eff33c65a4f3862c231f9e4d6fefa7b34398dbf2"/>
+	</game>
 	<game name="ffightj" cloneof="ffight" romof="ffight">
 		<description>Final Fight (Japan)</description>
 		<year>1989</year>

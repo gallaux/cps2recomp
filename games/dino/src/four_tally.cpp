@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 Tommy McLeroy
+// Copyright (C) 2026 cps2recomp contributors. Part of cps2recomp.
 //
 // Cadillacs and Dinosaurs' fourth player (four.cpp): its column in the stage's end tally.
 //

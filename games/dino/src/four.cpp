@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 Tommy McLeroy
+// Copyright (C) 2026 cps2recomp contributors. Part of cps2recomp.
 //
 // Cadillacs and Dinosaurs: a fourth player (the Board page's Players, "Four, a chute each" or "Four, one chute"), as
 // Alien vs. Predator has one (games/avsp/src/four.cpp). The game is made for three: it keeps three player records of

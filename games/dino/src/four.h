@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 Tommy McLeroy
+// Copyright (C) 2026 cps2recomp contributors. Part of cps2recomp.
 //
 // Cadillacs and Dinosaurs' fourth player (four.cpp has how it is made): what its sources share. Its places in the program
 // are the World release's only (family.h's kFour): the Japanese one lists them as none.

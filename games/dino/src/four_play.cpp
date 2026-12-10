@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 Tommy McLeroy
+// Copyright (C) 2026 cps2recomp contributors. Part of cps2recomp.
 //
 // Cadillacs and Dinosaurs' fourth player (four.cpp): the camera, its panel's parts, its score, its place among the best
 // scores, and what the game does for each player at a stage's start and end.

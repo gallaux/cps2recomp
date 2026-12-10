@@ -9,8 +9,9 @@ for macOS, Linux (Steam Deck included) and Windows, made by static recompilation
 players, with free play, a stage to start at, a score attack, viewers for its stages and characters, the board's own
 settings and cheats. It is the first game here from the CPS-2's older brother, the CPS-1.
 
-> **Beta.** The game is played by hand, with three and with four, and its code is checked instruction by instruction.
-> Expect rough edges, and please [report what you find](#feedback-and-contributing).
+> **Beta.** The game plays from start to ending, with three players and with four, and its code is checked instruction
+> by instruction, but it has been played on few machines and controllers yet. Expect rough edges, and please [report
+> what you find](#feedback-and-contributing).
 
 **No game files are included.** You need your own copy of the game: the arcade ROM set `dino` (World, 930201), from a
 board you own. This project cannot help you get one.

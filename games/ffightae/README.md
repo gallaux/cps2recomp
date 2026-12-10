@@ -4,21 +4,23 @@
 > project has ported. This page is about Final Fight Anniversary Edition; the [main page](../../README.md) says how to
 > download and play.
 
-An unofficial native PC port of *Final Fight Anniversary Edition*, the community's remake of Capcom's 1989 *Final
+An unofficial native PC port of *Final Fight Anniversary Edition*, Arcade Atavism's remake of Capcom's 1989 *Final
 Fight* for the CPS-2 board, for macOS, Linux (Steam Deck included) and Windows, made by static recompilation: a
 beat-'em-up for up to three players, with free play, a stage to start at, score attack, attract mode show selection,
 stage viewer, the board's settings, a custom soundtrack and cheats.
 
-> **Beta.** Every stage plays with three players in made-up play (each started with Start at stage), and the rollback
-> and online checks pass, though a full playthrough by hand has not been tested yet.
+> **Made by Arcade Atavism: [patreon.com/arcade_atavism](https://www.patreon.com/arcade_atavism).** Final Fight
+> Anniversary Edition is the work of grego2d, Gnawtor and griefspammer, the team behind Final Fight 30th Anniversary
+> Edition, who brought it to the CPS-2 and released it on 31 August 2022. It is their game, not this project's: get
+> it with [their installer](https://github.com/originalgrego/FinalFightAE-CPS2-Installer), and support them on their
+> page.
 
 **No game files are included.** Anniversary Edition is not sold or dumped from a board: you make it yourself, from
 your own *Final Fight* (`ffight`, World) and *Street Fighter Alpha 3* (`sfa3`) arcade sets, with its makers'
 installer (below). This project cannot help you get either set.
 
-Final Fight Anniversary Edition is made by grego2d and the AE team, not by this project; get it from
-[its installer](https://github.com/originalgrego/FinalFightAE-CPS2-Installer) and support them there. This project is
-not affiliated with, endorsed by, or sponsored by Capcom or AE's makers. *Final Fight* is a trademark of Capcom.
+This project is not affiliated with, endorsed by, or sponsored by Capcom or Arcade Atavism. *Final Fight* is a
+trademark of Capcom.
 
 ![The title](../../docs/screenshots/ffightae/title.png)
 

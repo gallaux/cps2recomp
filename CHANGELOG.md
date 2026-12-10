@@ -26,7 +26,7 @@
   and the port fills in what it lacks: the enemies' choice of whom to go for, the scenes' places to walk to, the bonus
   counts, the ending, and every panel and line of the screen laid out in four columns. The Board page has the
   board's settings (players and coin chutes, difficulty, extend, lives, continue, demo sound); free play, straight to
-  the title, a stage to start at, attract mode, score attack, infinite health, lives and time, and the music named
+  the title, a stage to start at, attract mode, score attack, the stage viewer, infinite health, lives and time, and the music named
   for a custom soundtrack.
 - **Japanese win pose** in Marvel vs. Capcom (Game page): Morrigan's and Lilith's win pose with the other let down tied
   up, which only Japanese boards show, in any region's set: with its button held as the round is won, or one time in

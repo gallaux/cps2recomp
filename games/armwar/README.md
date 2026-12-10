@@ -45,7 +45,8 @@ program; what the program expects of the board is code written for this project,
 - **Start at stage**: a new game starts at the beginning of any of stages 1-7.
 - **Alternative modes** (the in-game menu): **attract mode**, all of the board's show or only the story, the
   demonstrations or the mechs' and pilots' files, with its sound on; **score attack**, one player and one credit from
-  stage 1 on the board's own settings, the best score kept.
+  stage 1 on the board's own settings, the best score kept; the **stage viewer**, each part of the seven stages with
+  nobody on it, scrolled with the stick or by itself (Infinite: every part in turn).
 - **Cheats**: infinite health, infinite lives, infinite time (the stage's clock stands still).
 - **Custom soundtrack**: your own music files in place of the board's music ([how](../../docs/SOUNDTRACK.md)); the
   game's pieces are named in `songs.txt` (each stage's music, the bosses', the briefing, continue, the ending).
@@ -55,7 +56,8 @@ program; what the program expects of the board is code written for this project,
 - The bonus count with a column per player (after some of the stages' sections) is laid out for four, but it has not
   been seen with four yet; the fourth's column is drawn at once rather than counted up, and it does not count for the
   "WIN".
-- No stage or model viewer yet; the music is named by where it plays, not by listening, and a few
+- No model viewer yet. In the stage viewer some parts show black at the very top or bottom, past the map's end
+  (under the panels in play), and Infinite stops at stage 3's ride, whose camera is the game's. The music is named by where it plays, not by listening, and a few
   pieces are not placed.
 
 [PROGRESS.md](PROGRESS.md) has how it was made and what is known of the game's memory.

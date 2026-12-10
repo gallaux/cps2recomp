@@ -34,6 +34,8 @@ void ModesFrame(Machine &machine);
 void ModesState(Archive &ar);
 void RegisterTitle(); // title.cpp
 void TitleFrame(Machine &machine);
+bool ViewerPart(uint8_t &stage, uint8_t &part); // viewer.cpp
+void ViewerFrame(Machine &machine);
 
 namespace {
     using namespace armwar;
@@ -96,6 +98,12 @@ namespace {
     // game, the stages after it are counted on at 0374FE): the stage chosen, of the seven (0-6; 7, begun so, goes on to
     // the ending in seconds)
     bool GameBegins(M68K &) {
+        uint8_t viewedStage = 0, viewedPart = 0;
+        if (ViewerPart(viewedStage, viewedPart)) {
+            SetRam8(kStage, viewedStage);
+            SetRam8(kStage + 1, viewedPart);
+            return false;
+        }
         const int stage = ChoicesLeftOut() ? 0 : FeatureValue("start_stage");
         if (stage > 0 && stage < kStages - 1 && Ram8(kVars + 0x1DA) != 0) { // (A5+1DA: a game is on)
             SetRam8(kStage, static_cast<uint8_t>(stage));
@@ -141,6 +149,7 @@ namespace {
     // each (A5+5E on), as Cadillacs and Dinosaurs has it
     void Frame(Machine &machine) {
         ModesFrame(machine);
+        ViewerFrame(machine);
         TitleFrame(machine);
         if (ChoicesLeftOut()) {
             return; // (free play and the cheats are not the board's own game)

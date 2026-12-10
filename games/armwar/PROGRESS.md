@@ -130,8 +130,25 @@ What it lacks for the fourth, in src/four.cpp (none of it does anything with two
   part begins, or to 2A; score attack's game is the board's own (ChoicesLeftOut: the Board page, free play, the
   cheats and the stage to start at left out), continue off.
 
+## The stage viewer (2026-12-10)
+
+- The camera: a record at FF858A, across at +14 and up and down at +18, its limits across at +0E (left, moved up after
+  it at 0178A8) and +0A (right), clamped at 017872; each frame 015F2A (or 018D46) runs the part's routine (017A4C)
+  and then draws the new columns and rows (015F42: a column as +14's bit 4 changes, on the left (x-80) if it went back
+  past the place it had, +28, unless +25 is set, else on the right (x+270)). Found by the writes to +14 in play.
+- Each part's limits and the camera's start: a table by stage and part at FBD16 (left, top, right, bottom, x, y),
+  read at 003B78 (from the data image, `program.bin.data`: the code image has the opcodes deciphered). The scripts
+  move the limits as the waves come and go (the right one to 0C0 or 200 in stage 2, say).
+- A part ends at 00CE9A (mode 0E next part, 10 next stage, by the stage's count of parts at 00CEC0), called by the
+  scripts. The players are kept in the picture by 017602-017824 (four across, four up and down).
+- The viewer (viewer.cpp): the place put in after the part's routine with the limits round it and +25 cleared, the
+  screen drawn whole (015ED0) each frame, the players not kept in the picture, the part's end held. Stage 1's part 0
+  is the landing (about 770 frames, then the town by itself): left out. Checked by pictures of all 19 parts over
+  12,000 frames each, Fast, and Infinite for 30,000.
+
 ## Not done yet
 
 - The bonus count with a column per player, laid out for four, not yet seen with four on the screen; the fourth's
   column is drawn at once, not counted up, and it does not count for the "WIN" (A5-45FB, for three).
-- No stage or model viewer. The music is named by where it plays, not by listening.
+- No model viewer. The stage viewer's Infinite stops at stage 3's ride (part 0, the game's own camera: no end to get
+  to). The music is named by where it plays, not by listening.

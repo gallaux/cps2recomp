@@ -6,10 +6,10 @@
 
 An unofficial native PC port of the arcade game *Armored Warriors* (Capcom, 1994, CPS-2 board) for macOS, Linux
 (Steam Deck included) and Windows, made by static recompilation: a mech beat-'em-up for up to three players, with free
-play, a stage to start at, a score attack, a stage viewer, the board's own settings and cheats.
+play, a stage to start at, a score attack, viewers for its stages and mechs, the board's own settings and cheats.
 
-> **Beta.** The game is played by hand, with three and with four, and through all its stages in made-up play.
-> Expect rough edges.
+> **Beta.** The game is played by hand, with three and with four, and through all its stages in made-up play; its code
+> is checked instruction by instruction. Expect rough edges, and please [report what you find](#feedback-and-contributing).
 
 **No game files are included.** You need your own copy of the game: the arcade ROM set `armwar` (Europe, 941024) with
 its key file, from a board you own. This project cannot help you get one.
@@ -72,11 +72,48 @@ what the program left out for it.
 
 ![Four players: Blodia, Reptos, Guldin and Fordy in one fight](../../docs/screenshots/armwar/four-players.png)
 
+## What you need
+
+- The ROM set `armwar` (*Armored Warriors*, Europe 941024): `armwar.zip` or a folder with the set's files, including
+  `armwar.key`. The launcher checks every file by checksum and tells you which is missing or different.
+- One of: macOS 13 or later (Apple silicon or Intel); Linux x86_64 or SteamOS; Windows 10 or 11, 64-bit.
+- For three players: three gamepads, or keys chosen for the second and third players on the Controllers page.
+
+## Playing
+
+Armored Warriors comes with [CPS-2 Recomp](../../README.md#getting-started): open its launcher and show it your ROM set
+(drop `armwar.zip` or its folder on the window, or choose the folder you keep your sets in), then press **Play** beside
+Armored Warriors. From a terminal, `cps2recomp-launcher --play armwar` starts it straight away; the game's own program
+(`armwar`, beside the launcher) runs by itself too: `armwar --help` lists what it takes.
+
+## Building from source
+
+With your own ROM set in `rom/armwar/` (ignored by Git), from the repository's top:
+
+```sh
+make GAME=armwar            # twice the first time
+make GAME=armwar run
+make GAME=armwar check
+```
+
+[PROGRESS.md](PROGRESS.md) has what was found of the game; [docs/BUILDING.md](../../docs/BUILDING.md) has every
+platform.
+
 ## Not done yet
 
 - In the stage viewer some parts show black at the very top or bottom, past the map's end (under the panels in
   play); stage 3's ride moves by itself, as in play.
 - The model viewer shows the mechs with the arms and legs they start with, not the parts picked up in play.
 - The music is named by where it plays; seven pieces are not heard yet (some of them the other endings).
+
+## Feedback and contributing
+
+Bug reports and pull requests are welcome: see [CONTRIBUTING.md](../../CONTRIBUTING.md) for the rules (above all:
+nothing from the game, ever).
+
+## License and credits
+
+GPL-3.0-only (see [LICENSE](../../LICENSE)); [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) lists what comes
+from other projects. The repository holds no game data: the addresses in its sources are numbers.
 
 [PROGRESS.md](PROGRESS.md) has how it was made and what is known of the game's memory.

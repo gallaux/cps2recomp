@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 Tommy McLeroy
+// Copyright (C) 2026 cps2recomp contributors. Part of cps2recomp.
 //
 // Alien vs. Predator: a fourth player. The game is made for three: it keeps three player records of 0x100 from FF8380
 // and walks them three at a time, and much of its code is written out once for each player. The board reads a fourth

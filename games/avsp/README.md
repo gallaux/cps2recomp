@@ -21,6 +21,10 @@ is a trademark of its owners.
 
 ![Three players: Linn Kurosawa and the two Predators](../../docs/screenshots/avsp/three-players.png)
 
+![The title for four on one chute: up to four players](../../docs/screenshots/avsp/four-players-title.png)
+
+![Four players: the Predator Warrior, Schaefer, the Predator Hunter and Kurosawa in one fight](../../docs/screenshots/avsp/four-players.png)
+
 ## What it is
 
 The game's 68000 program is translated ahead of time into C++ and compiled into the port, and so is its sound

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Final Fight Anniversary Edition** (beta: `games/ffightae`, set `ffightae_cps2`): grego2d's CPS-2 remake of Final
+  Fight, made by its installer from the player's own `ffight` and `sfa3` sets. Three players, QSound, AE's settings
+  screen; the port adds Final Fight's free play, straight to the title, a stage to start at, attract mode show
+  selection, score attack, the stage viewer, the Board page (its settings over the EEPROM's), cheats and a named
+  custom soundtrack. The toolkit reads a "phoenix" key as no cipher, and `board = cps2 output_mirror` gives the object
+  registers at FFFFF0 as well as 400000, as AE writes them.
 - **Online: every waiting room player's ping** (asked on Discord): each player in the waiting room shows "Ping ~38 ms"
   beside their flag, the same guess as for a hosted match, so you can pick whom to invite.
 - **Mars Matrix: the enemies' hit boxes**: the bodies of the enemies that hurt on touch as boxes, those a ship flies

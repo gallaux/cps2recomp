@@ -41,8 +41,16 @@ What it lacks for the fourth, in src/four.cpp (none of it does anything with two
 - The bonus count with a column per player (037B5C: layouts for one to three, by A5+1DF; src/four_tally.cpp): three's
   columns are 16 apart, each written out with its own places; with four each place is moved 4k + 2 columns left
   (30 places, 0382EA on) and the fourth's column drawn as the third's 12 further on, with the game's routines
-  (038946, 03896C, 0389E4, 005826), its bonus put in its score at once and the "PERFECT" 20000 given to it (038704).
-  Seen with four, played by hand.
+  (038946, 03896C, 0389E4, 005826). The count runs a frame at a time (03844E): each player's step at +120 (0 begin,
+  2 count, 4 "PERFECT", 6 "WIN", 8 wait), a timer each (A5-4601, -4600, -45FF: 60 frames, then a tick every 3,
+  038994 taking one off the count and putting 1000 in the bonus and the score, 002606 the tick's sound), a bit each in
+  A5-45FE once its count is out (7: all three, on to the "PERFECT", decided by the first, A5-45FC), and the "WIN"
+  (20000, with the text 45, 42 or 46 at 00507A) for those with the most (A5-45FB, a bit each, worked out at 0382DE).
+  With four the fourth's step and timer are its record's +120 and +127 (a byte nothing else uses), run between the
+  second's and the third's (03847E) as the third's would be: the others wait for its count (038532), it has bit 8 of
+  the "WIN" (038448), and each "WIN" is drawn under its column where it is with four. Seen with four in made-up play
+  (`--auto 1:600:4` and others, `board_player_mode=5`: the four counting down together, the "PERFECT" and the first's
+  "WIN"), and by hand before the count ran a frame at a time.
 - The panels at the top (src/four_panels.cpp): with four the program puts them 12 columns apart (00C914) and has short
   names for them ("BL x1"), but draws the rest for 16: the "1P-" (008E20) over the score's first digits, the life bar
   (0080E6, 008188) eleven tiles long into the next panel and the fourth's off the picture, the full name (008D86) over
@@ -146,8 +154,31 @@ What it lacks for the fourth, in src/four.cpp (none of it does anything with two
   is the landing (about 770 frames, then the town by itself): left out. Checked by pictures of all 19 parts over
   12,000 frames each, Fast, and Infinite for 30,000.
 
+## The model viewer, Infinite, the bonus count with four (2026-12-10)
+
+- A player's animation: a table of word offsets (+DC), one for each move the game asks for (+D0; +D1 the one
+  playing, 025F1A starting another when they differ), from 12B8B8 by the mech (+D2), its arms (+D3) and legs (+D4)
+  at 007F16 (12B8C8 and 12B8D8: other tables, by +D4 and +D5). A frame is 26 bytes, stepped at 005BD4 into the
+  record (+40, +44, +A4, +48 the picture, +B0, +B4, +B8, +4C the time: its low byte counted down at +4D, its top bit
+  the next word an offset to where it goes on); the frame playing is +30. Found by a log of the first player's
+  record each frame in made-up play (+30 the only field with a hundred addresses in the program).
+- The record drawn: 00E1F0 (its picture from 233262 by +48, its objects written from A4 on; 00ED16 after it: what
+  the debug flags at A5+CB add). The mech chosen at the select: 019AA6 copies the first player's cursor (A5+15DA) to
+  +D2. Each player's objects start at a place of its own (0195D4: 708008, 708048, 708088, 7080C8).
+- The viewer (viewer.cpp): a game begun as the stage viewer's, the cursor on the mech chosen, its animations the
+  table its mech starts with (arms 0, legs 0: 107 to 120 moves each, each once), a frame put in as 005BEE puts one
+  with +4D kept high, its objects those 00E1F0 writes for it. Checked by pictures of the four on stage 1 and 3 and
+  of an animation.
+- Infinite and a part with the game's own camera (stage 3's ride): a way of 1800 pixels from where it begins that
+  the camera does not follow, so that Infinite goes on from it (all 18 parts in turn, fast, over 40,000 frames).
+- The music: the board's show with its sound on gave four more (story 16, files 20, best scores 08, QSound 1E).
+- Entries: the block check with four (`--auto 8:600:4`) found two jump tables read as instructions (046AF8,
+  075028: `move.b 0x57(a0),d0` and a table of two words right after the `jmp`, the first a step on, the second back),
+  run with the fourth's record in A6. Every table of that shape (a `jmp` through a table right after it, which ends
+  where its first target forward begins) was looked for in the listing: 325 targets the translator had not seen,
+  added to entries.txt.
+
 ## Not done yet
 
-- The bonus count with a column per player: the fourth's column is drawn at once, not counted up, and it does not count for the "WIN" (A5-45FB, for three).
-- No model viewer. The stage viewer's Infinite stops at stage 3's ride (part 0, the game's own camera: no end to get
-  to). The music is named by where it plays.
+- The model viewer: the mechs with the arms and legs they start with. The music: 13, 1D, 29, 2A, 2D, 2E and DC not
+  heard yet (1D, 2A, 2D and DC asked for in the ending's code, 03C000-03EDFF; 13 by an enemy at 092C26).

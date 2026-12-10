@@ -41,11 +41,16 @@ program; what the program expects of the board is code written for this project,
 - **Alternative modes** (the in-game menu): **attract mode**, all of the board's show or only the story, the
   demonstrations or the mechs' and pilots' files, with its sound on; **score attack**, one player and one credit from
   stage 1 on the board's own settings, the best score kept; the **stage viewer**, each part of the seven stages with
-  nobody on it, scrolled with the stick or by itself (Infinite: every part in turn).
+  nobody on it, scrolled with the stick or by itself (Infinite: every part in turn); the **model viewer**, Blodia,
+  Reptos, Guldin or Fordy by themselves, on a part of a stage or on white or black, from a quarter of their size to
+  25 times, moved with your controls or going through any of their animations, in slow motion if you like.
 - **Rapid fire**: a button held down is pressed again and again, for the first button (Attack) or for all of them.
 - **Cheats**: infinite health, infinite lives, infinite time (the stage's clock stands still).
 - **Custom soundtrack**: your own music files in place of the board's music ([how](../../docs/SOUNDTRACK.md)); the
-  game's pieces are named in `songs.txt` (each stage's music, the bosses', the briefing, continue, the ending).
+  game's pieces are named in `songs.txt` (the story, the files, each stage's music, the bosses', the briefing,
+  continue, the ending).
+
+![The model viewer: Reptos by itself on a stage](../../docs/screenshots/armwar/model-viewer.png)
 
 ## Four players
 
@@ -69,10 +74,9 @@ what the program left out for it.
 
 ## Not done yet
 
-- In the bonus count with a column per player (after some of the stages' sections) the fourth's column is drawn at
-  once rather than counted up, and it does not count for the "WIN".
-- No model viewer yet. In the stage viewer some parts show black at the very top or bottom, past the map's end
-  (under the panels in play), and Infinite stops at stage 3's ride, whose camera is the game's.
-- The music is named by where it plays, and a few pieces are not placed.
+- In the stage viewer some parts show black at the very top or bottom, past the map's end (under the panels in
+  play); stage 3's ride moves by itself, as in play.
+- The model viewer shows the mechs with the arms and legs they start with, not the parts picked up in play.
+- The music is named by where it plays; seven pieces are not heard yet (some of them the other endings).
 
 [PROGRESS.md](PROGRESS.md) has how it was made and what is known of the game's memory.

@@ -14,8 +14,15 @@ void RegisterMusic() {
     // Found by made-up play (CPS2RECOMP_SOUNDTRACK_LOG beside the stage, A5+1D0): four players from stage 1, and from
     // stages 5, 6 and 7 (Start at stage) to the ending, and one player to a continue and a game over. Each is named
     // where it was first heard: the game plays a piece for a kind of place, so several are heard again later. Named
-    // by where they play, not by listening: those not heard yet are listed by their numbers only.
+    // by where they play, not by listening. The board's show with its sound on (the Board page's demo sound) gave the
+    // story's, the files', the best scores' and QSound's (by the show's step, A5+6). Not heard yet, and so not named:
+    // 13 (asked for by an enemy, 092C26), 1D, 2A, 2D and DC (from the ending's code, 03C000-03EDFF: endings the game
+    // picks by the players' continues), 29 and 2E.
     TheGame().songs = {
+        {0x16, "story", "The story (the board's show)"},
+        {0x20, "files", "The mechs' and pilots' files (the board's show)"},
+        {0x08, "best_scores", "The best scores (the board's show)"},
+        {0x1E, "qsound", "QSound's logo (the board's show)"},
         {0x01, "opening", "A game's opening"},
         {0x06, "briefing", "A stage's briefing"},
         {0x23, "stage_start", "A stage begins (stage 1, 3; stage 5's second part)", true},

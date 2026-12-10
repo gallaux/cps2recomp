@@ -6,13 +6,24 @@
 // has each player's column 16 text columns on from the one before, written out for each with its own places: the
 // label ("1P", 0382E4), the bonus's picture and its count (x1, 038308, 0384B8), the bonus (00005826's big digits,
 // 038580).
+//
+// Three's count, a frame at a time (03844E): each player's step (+120: 0 begin, 2 count, 4 "PERFECT", 6 "WIN", 8
+// wait), with a timer each (A5-4601, -4600, -45FF). Counting, every 3 frames after the first 60 a player's count goes
+// down by one and 1000 goes into its bonus and its score (038994), with the count's tick (002606); one whose count is
+// out sets its bit in A5-45FE, and with all three (7) they go on. "PERFECT" (20000 each, 0386C6) is the first's to
+// decide, the others' to follow (A5-45FC); "WIN" (20000 more, with "WIN" under the column: the text 45, 42, 46 at
+// 00507A) goes to those with the most (A5-45FB: a bit each, 1, 2, 4, worked out at 0382DE), as the first's timer
+// runs out.
+//
 // With four:
 // - the three columns are put 12 columns apart (kColumns: each place the count names moved by its column, 4k + 2 to
-//   the left), so that a fourth fits on the right;
+//   the left), so that a fourth fits on the right, and so is each "WIN" (WinTextFour);
 // - the fourth's column is drawn as the third's is, 12 columns on, with the game's own routines (038946, 03896C,
-//   0389E4, 005826) when the count begins (TallyFour), its bonus put in its score then (1000 for each of +109, as
-//   038994 counts it); the "PERFECT" bonus (20000, 0386C6) given to it as to the others. It does not count for the
-//   "WIN" (A5-45FB, worked out for three at 0382DE).
+//   0389E4, 005826) when the count begins (TallyFour);
+// - the fourth counts as the others do, its step (+120 of its record) and timer (+127, a byte the program never
+//   uses) run between the second's and the third's (StepFour, as the third's would be): the same ticks, the
+//   "PERFECT" when the others have it, the "WIN" when it has the most (bit 8 of A5-45FB, WinFour); the others wait
+//   for it as for each other (HoldFour).
 #include "armwar.h"
 #include "hook_calls.h"
 
@@ -69,6 +80,17 @@ namespace {
         return false;
     }
 
+    // A sum of BCD longs
+    uint32_t BcdAdd(uint32_t a, uint32_t b) {
+        uint32_t sum = 0, carry = 0;
+        for (int digit = 0; digit < 8; digit++) {
+            const uint32_t d = ((a >> (4 * digit)) & 0xF) + ((b >> (4 * digit)) & 0xF) + carry;
+            carry = d > 9 ? 1 : 0;
+            sum |= (d > 9 ? d - 10 : d) << (4 * digit);
+        }
+        return sum;
+    }
+
     // The bonus shown in a column (+138, BCD) at the third's place for it (9011D0), in big digits (005826)
     void DrawBonus(M68K &c, uint32_t p) {
         CallKeeping(c, 0x005826, [&] {
@@ -77,9 +99,61 @@ namespace {
             SetLow16(c.d[2], 3);
         });
     }
+    // Its count (+109, "x1") at the third's place for it (9014C4: 0389E4)
+    void DrawCount(M68K &c, uint32_t p) {
+        CallKeeping(c, 0x0389E4, [&] {
+            c.a[0] = p;
+            c.a[4] = Fourth(0x9014C4);
+        });
+    }
+    // An amount (BCD) into its score, as 038598-0385AC put 1000 in: +138 the amount for 00550E and 00551E, then
+    // what it was
+    void IntoScore(M68K &c, uint32_t p, uint32_t amount) {
+        const uint32_t shown = Ram32(p + 0x138);
+        SetRam32(p + 0x138, amount);
+        CallKeeping(c, 0x00550E, [&] {
+            c.a[0] = p;
+            c.a[3] = p + 0x13C;
+        });
+        CallKeeping(c, 0x00551E, [&] { c.a[0] = p; });
+        SetRam32(p + 0x138, shown);
+    }
+    // 20000 into its bonus and its score (the "PERFECT" and the "WIN", as 038744-038796 for the third)
+    void Bonus20000(M68K &c, uint32_t p) {
+        SetRam32(p + 0x138, BcdAdd(Ram32(p + 0x138), 0x20000));
+        DrawBonus(c, p);
+        IntoScore(c, p, 0x20000);
+    }
 
-    // 0382DE (three's count begins): the fourth's column, as 0383CC-038420 and 038508-03852A draw the third's; its
-    // bonus into its score
+    // "WIN" in big letters (2 x 2 tiles: 094A, 0100, 00C4, 00CE, colour 1; the text 45, 42, 46 at F67D6, F67AC,
+    // F67E4) from a column, at row 11, as 00507A draws it
+    void DrawWin(uint32_t column) {
+        constexpr uint16_t kTiles[] = {0x094A, 0x0100, 0x00C4, 0x00CE};
+        uint32_t at = kVideo + column * kColumn + 0x11 * 4;
+        for (const uint16_t tile : kTiles) {
+            SetRam16(at, tile);
+            SetRam16(at + 2, 1);
+            SetRam16(at + 0x80, static_cast<uint16_t>(tile + 1));
+            SetRam16(at + 0x82, 1);
+            SetRam16(at + 4, static_cast<uint16_t>(tile + 0x10));
+            SetRam16(at + 6, 1);
+            SetRam16(at + 0x84, static_cast<uint16_t>(tile + 0x11));
+            SetRam16(at + 0x86, 1);
+            at += 2 * kColumn;
+        }
+    }
+    // Three's "WIN" columns (the texts' first: 3, 0x13, 0x24), and where each goes with four
+    constexpr uint32_t kWinColumn[] = {0x03, 0x13, 0x24};
+    uint32_t WinColumn(int player) {
+        return (Moved(kVideo + kWinColumn[player] * kColumn) - kVideo) / kColumn;
+    }
+
+    // The fourth's step and timer in its record, the tally's own (A5-45FE, -45FC, -45FB, -4601) and the first's step
+    constexpr uint32_t kStep = 0x120, kTimer = 0x127, kCount = 0x109;
+    constexpr uint32_t kDone = kVars - 0x45FE, kPerfect = kVars - 0x45FC, kWins = kVars - 0x45FB,
+                       kFirstTimer = kVars - 0x4601;
+
+    // 0382DE (three's count begins): the fourth's column, as 0383CC-038420 draws the third's; its step to begin
     bool TallyFour(M68K &c) {
         if (!FourCount()) {
             return false;
@@ -103,49 +177,115 @@ namespace {
         });
         SetRam16(Fourth(0x901448), 0x58);
         SetRam16(Fourth(0x901448) + 2, 0);
-        CallKeeping(c, 0x0389E4, [&] { // (its count, x1)
-            c.a[0] = p;
-            c.a[4] = Fourth(0x9014C4);
-        });
-        Draw2x2(Fourth(0x9015D0), 0x80, 3);
-        const uint8_t count = Ram8(p + 0x109); // (BCD)
-        SetRam32(p + 0x138, static_cast<uint32_t>(count) << 12); // (BCD: count thousands)
-        if (count != 0) {
-            CallKeeping(c, 0x00550E, [&] { // (into its score: a3 just past what is added, as 038592-0385A4)
-                c.a[0] = p;
-                c.a[3] = p + 0x13C;
-            });
-            CallKeeping(c, 0x00551E, [&] { c.a[0] = p; });
-        }
-        SetRam8(p + 0x109, 0);
-        DrawBonus(c, p);
+        SetRam8(p + kStep, 0);
         return false;
     }
 
-    // 038704 (the first player given the "PERFECT" bonus, 20000, at 0386C6: the others are given it after): the
-    // fourth's too
-    bool PerfectFour(M68K &c) {
+    // 038448 (three's "WIN" worked out): the fourth's, against the most of the three
+    bool WinFour(M68K &c) {
+        if (!FourCount()) {
+            return false;
+        }
+        uint8_t most = 0;
+        for (int n = 0; n < 3; n++) {
+            most = Ram8(Player(n) + kCount) > most ? Ram8(Player(n) + kCount) : most;
+        }
+        const uint8_t count = Ram8(Player(3) + kCount);
+        if (count > most) {
+            SetRam8(kWins, 8);
+        } else if (count == most && count != 0) {
+            SetRam8(kWins, Ram8(kWins) | 8);
+        }
+        return false;
+    }
+
+    // 03847E (the second's step done, the third's to come): the fourth's, as 0384A0-0388B4 have the third's
+    bool StepFour(M68K &c) {
         if (!FourCount()) {
             return false;
         }
         const uint32_t p = Player(3);
-        const uint32_t shown = Ram32(p + 0x138);
-        SetRam32(p + 0x138, 0x20000);
-        CallKeeping(c, 0x00550E, [&] {
-            c.a[0] = p;
-            c.a[3] = p + 0x13C;
-        });
-        CallKeeping(c, 0x00551E, [&] { c.a[0] = p; });
-        // (the bonus shown, BCD, with 20000 more)
-        uint32_t sum = 0, carry = 0;
-        for (int digit = 0; digit < 8; digit++) {
-            uint32_t d = ((shown >> (4 * digit)) & 0xF) + ((0x20000u >> (4 * digit)) & 0xF) + carry;
-            carry = d > 9 ? 1 : 0;
-            sum |= (d > 9 ? d - 10 : d) << (4 * digit);
+        switch (Ram8(p + kStep)) {
+        case 0: // (0384A0: its bonus 0, its count drawn, 60 frames to the first tick)
+            SetRam8(p + kStep, 2);
+            SetRam32(p + 0x138, 0);
+            DrawCount(c, p);
+            CallKeeping(c, 0x038946, [&] {
+                c.a[4] = Fourth(0x9015D0);
+                SetLow16(c.d[0], 0x80);
+                SetLow16(c.d[1], 3);
+            });
+            SetRam8(p + kTimer, 0x3C);
+            break;
+        case 2: // (03852C: on when every count is out)
+            if (Ram8(kDone) == 7 && Ram8(p + kCount) == 0) {
+                SetRam8(p + kStep, 4);
+            } else if (Ram8(p + kCount) != 0) {
+                SetRam8(p + kTimer, static_cast<uint8_t>(Ram8(p + kTimer) - 1));
+                if (Ram8(p + kTimer) == 0) {
+                    SetRam8(p + kTimer, 3);
+                    CallKeeping(c, 0x038994, [&] { c.a[0] = p; }); // (one off its count, 1000 on its bonus)
+                    DrawCount(c, p);
+                    DrawBonus(c, p);
+                    IntoScore(c, p, 0x1000);
+                    // (the tick: the third's step makes it when the third counts too, at the same frames)
+                    if (Ram8(Player(2) + kCount) == 0 || Ram8(Player(2) + kStep) != 2) {
+                        CallKeeping(c, 0x002606);
+                    }
+                }
+            }
+            break;
+        case 4: // (038728: the "PERFECT" when the first has given it, 1, or not, FF)
+            if (Ram8(kPerfect) != 0) {
+                if ((Ram8(kPerfect) & 0x80) == 0) {
+                    Bonus20000(c, p);
+                }
+                SetRam8(p + kStep, 6);
+            }
+            break;
+        case 6: // (0387FE: the "WIN" as the first's timer runs out, before the third sets it again)
+            if (Ram8(kFirstTimer) == 0) {
+                SetRam8(p + kStep, 8);
+                if (Ram8(kWins) & 8) {
+                    DrawWin(WinColumn(2) + 12);
+                    Bonus20000(c, p);
+                    CallKeeping(c, 0x002606);
+                }
+            }
+            break;
+        default:
+            break;
         }
-        SetRam32(p + 0x138, sum);
-        DrawBonus(c, p);
         return false;
+    }
+
+    // 038532 (cmpi.b #7,A5-45FE: every count out?): not while the fourth's is counting (on as for one not out, 038554)
+    bool HoldFour(M68K &c) {
+        if (FourCount() && Ram8(Player(3) + kStep) == 2 && Ram8(Player(3) + kCount) != 0) {
+            c.pc = 0x038554;
+            return true;
+        }
+        return false;
+    }
+
+    // 0387BC, 038820, 03887C (jsr 00507A: "WIN" under the first's, second's, third's column): with four, under the
+    // column where it is
+    bool WinText(M68K &c, int player, uint32_t next) {
+        if (!FourCount()) {
+            return false;
+        }
+        DrawWin(WinColumn(player));
+        c.pc = next;
+        return true;
+    }
+    bool WinTextFirst(M68K &c) {
+        return WinText(c, 0, 0x0387C0);
+    }
+    bool WinTextSecond(M68K &c) {
+        return WinText(c, 1, 0x038824);
+    }
+    bool WinTextThird(M68K &c) {
+        return WinText(c, 2, 0x038880);
     }
 } // namespace
 
@@ -154,7 +294,12 @@ void RegisterFourTally() {
         AddHook(place.address, "ColumnFour", ColumnFour);
     }
     AddHook(0x0382DE, "TallyFour", TallyFour);
-    AddHook(0x038704, "PerfectFour", PerfectFour);
+    AddHook(0x038448, "WinFour", WinFour);
+    AddHook(0x03847E, "StepFour", StepFour);
+    AddHook(0x038532, "HoldFour", HoldFour);
+    AddHook(0x0387BC, "WinTextFirst", WinTextFirst);
+    AddHook(0x038820, "WinTextSecond", WinTextSecond);
+    AddHook(0x03887C, "WinTextThird", WinTextThird);
 }
 
 } // namespace cps2recomp

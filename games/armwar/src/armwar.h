@@ -46,4 +46,15 @@ constexpr uint32_t kLives = 0x159;     // byte: lives left (shown "x1", 008426; 
 constexpr int kStages = 8;
 constexpr uint32_t kStage = kVars + 0x1D0, kClockFrames = kVars - 0x6196;
 
+// The board's show (00CB14: a step at A5+6, by 2, each part with its own steps at A5+8): 0 and 2 the board's start and
+// "PRESENTED BY CAPCOM", 4 the story, then the title (6), a mech's and its pilot's files (8), a demonstration (0A), and
+// again (0C-10); the best scores (12), a notice (14) and QSound's (16); the same again (18-28); 2A back to 0. A5+1DA is
+// set while a game is on (not in the demonstrations, found from RAM through the show).
+constexpr uint32_t kShowStep = kVars + 0x06, kShowPartStep = kVars + 0x08, kGameOn = kVars + 0x1DA;
+constexpr uint16_t kShowStory = 0x04, kShowTitle = 0x06, kShowEnd = 0x2A;
+// The board's settings the game keeps (0EA802 copies them in): continue (0 off) and demo sound (0 off)
+constexpr uint32_t kSetContinue = kVars + 0xD3, kSetDemoSound = kVars + 0xD5;
+// Player 1's score (long, BCD, 9999999 at most)
+constexpr uint32_t kScore = 0x190;
+
 } // namespace cps2recomp::armwar

@@ -117,8 +117,21 @@ What it lacks for the fourth, in src/four.cpp (none of it does anything with two
 - The music: the sound program's table at 0x9006 (0x2DD songs, as Alien vs. Predator's). Named from made-up play with
   CPS2RECOMP_SOUNDTRACK_LOG beside the stage: from stage 1, from stages 5-7 to the ending, one player to a game over.
 
+## Straight to the title, attract mode, score attack (2026-12-10)
+
+- The board's show (00CB14): a step at A5+6, by 2, each part with its own steps at A5+8 (table 00CB20): 0 and 2 the
+  board's start and "PRESENTED BY CAPCOM" (01E7F8), 4 the story (01D9FC), then the title (6: 01A608), a mech's and
+  its pilot's files (8: 01ABFE), a demonstration (0A: 01E894); again (0C-10); the best scores (12: 01C9D8), a notice
+  shown by A5+DB (14: 01EDFC) and QSound's (16: 01E9FC, with the sound setting A5+E5 at 0); the same again (18-28); 2A
+  back to 0. Found from RAM through the show beside pictures of it. A5+1DA is set while a game is on, not in the
+  demonstrations.
+- Straight to the title (title.cpp): run unseen until the title's step has run a few frames, or credits are in.
+- The menu's modes (modes.cpp, the toolkit's beat/beat.h): attract mode moves the step on to the next part wanted as a
+  part begins, or to 2A; score attack's game is the board's own (ChoicesLeftOut: the Board page, free play, the
+  cheats and the stage to start at left out), continue off.
+
 ## Not done yet
 
 - The bonus count with a column per player, laid out for four, not yet seen with four on the screen; the fourth's
   column is drawn at once, not counted up, and it does not count for the "WIN" (A5-45FB, for three).
-- No viewers (stage, model) or score attack. The music is named by where it plays, not by listening.
+- No stage or model viewer. The music is named by where it plays, not by listening.

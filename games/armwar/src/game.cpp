@@ -2,7 +2,9 @@
 // Copyright (C) 2026 Tommy McLeroy
 //
 // Armored Warriors: what the game's own sources add to the port: the board's settings (four players too: four.cpp),
-// free play, a stage to start at, cheats.
+// free play, a stage to start at, cheats, straight to the title (title.cpp) and the menu's alternative modes
+// (modes.cpp: attract mode, score attack). In those modes the player's own choices are left out (ChoicesLeftOut): the
+// board as it is set, no free play, no cheats, the first stage.
 //
 // The board's settings: the settings memory's record (A5-3980, as the test menu's System and Game configuration pages
 // have them, factory values from 0EBFEE) is copied by 0EA802 into the game's: +0 coin (A5+E4), +1 continue (D3: 0 off,
@@ -25,12 +27,18 @@ namespace cps2recomp {
 
 void RegisterFour(); // four.cpp
 void RegisterMusic(); // music.cpp
+void RegisterModes(); // modes.cpp
+bool ChoicesLeftOut();
+void ModesBeforeFrame(Machine &machine);
+void ModesFrame(Machine &machine);
+void ModesState(Archive &ar);
+void RegisterTitle(); // title.cpp
+void TitleFrame(Machine &machine);
 
 namespace {
     using namespace armwar;
 
     constexpr const char *kBoardPage = "Board";
-    constexpr uint32_t kSetContinue = kVars + 0xD3, kSetDemoSound = kVars + 0xD5;
     constexpr uint32_t kSetDifficulty = kVars + 0xE7, kSetExtend = kVars + 0xE8, kSetLives = kVars + 0xE9;
 
     // The Players choices (after "As the board is set"): the chuter mode, and four or not
@@ -52,6 +60,9 @@ namespace {
 
     // 000EE8 (0012BE next): the choices into the board's settings
     bool SettingsIn(M68K &) {
+        if (ChoicesLeftOut()) {
+            return false;
+        }
         for (const Setting &setting : kSettings) {
             const int choice = FeatureValue(setting.name);
             if (choice > 0) {
@@ -70,6 +81,9 @@ namespace {
     // table at 0013EC gives it 0 for one chute (3) and 2 for three with a count each (6), the other way round for four:
     // put as the credits are.
     bool SettingsOut(M68K &) {
+        if (ChoicesLeftOut()) {
+            return false;
+        }
         const int mode = FeatureValue("board_player_mode");
         if (mode > 0 && mode <= static_cast<int>(std::size(kPlayerModes)) && kPlayerModes[mode - 1].four) {
             SetRam8(kPlayerCount, 2);
@@ -82,7 +96,7 @@ namespace {
     // game, the stages after it are counted on at 0374FE): the stage chosen, of the seven (0-6; 7, begun so, goes on to
     // the ending in seconds)
     bool GameBegins(M68K &) {
-        const int stage = FeatureValue("start_stage");
+        const int stage = ChoicesLeftOut() ? 0 : FeatureValue("start_stage");
         if (stage > 0 && stage < kStages - 1 && Ram8(kVars + 0x1DA) != 0) { // (A5+1DA: a game is on)
             SetRam8(kStage, static_cast<uint8_t>(stage));
             SetRam8(kStage + 1, 0);
@@ -98,6 +112,7 @@ namespace {
         for (uint16_t &held : machine.players) {
             held = static_cast<uint16_t>(held & ~(kKick1 | kKick2 | kKick3));
         }
+        ModesBeforeFrame(machine);
     }
 
     // The cheats: health and lives kept up for those in, the stage's clock stopped
@@ -124,7 +139,12 @@ namespace {
     // A5+D4, still shows "INSERT COIN" in the empty players' panels and never leaves the attract show for its title):
     // with one count for all (the chuter modes but 2 and 6, 001164: A5+5E), as many as can play; with a count each, two
     // each (A5+5E on), as Cadillacs and Dinosaurs has it
-    void Frame(Machine &) {
+    void Frame(Machine &machine) {
+        ModesFrame(machine);
+        TitleFrame(machine);
+        if (ChoicesLeftOut()) {
+            return; // (free play and the cheats are not the board's own game)
+        }
         Cheats();
         if (!FeatureOn("free_play")) {
             return;
@@ -144,6 +164,8 @@ namespace {
 void RegisterGame() {
     Game &game = TheGame();
     RegisterMusic();
+    RegisterTitle();
+    RegisterModes();
     game.pages.push_back({kBoardPage, "", "The board's own settings, as its test menu has them (System and Game configuration): each as "
                                           "the board is set unless chosen here. Taken when the game starts or is reset."});
     constexpr const char *kAsSet = "As the board is set";
@@ -180,6 +202,7 @@ void RegisterGame() {
     RegisterFour();
     game.beforeFrame = BeforeFrame;
     game.frame = Frame;
+    game.state = ModesState;
 }
 
 } // namespace cps2recomp

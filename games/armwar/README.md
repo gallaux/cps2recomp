@@ -41,7 +41,11 @@ program; what the program expects of the board is code written for this project,
   chosen.
 - **Free play**: Start works without a coin (off unless chosen): the credits are kept up, as the collection's other
   beat-'em-ups have it.
+- **Straight to the title**: the board's start, Capcom's notice and the story run unseen.
 - **Start at stage**: a new game starts at the beginning of any of stages 1-7.
+- **Alternative modes** (the in-game menu): **attract mode**, all of the board's show or only the story, the
+  demonstrations or the mechs' and pilots' files, with its sound on; **score attack**, one player and one credit from
+  stage 1 on the board's own settings, the best score kept.
 - **Cheats**: infinite health, infinite lives, infinite time (the stage's clock stands still).
 - **Custom soundtrack**: your own music files in place of the board's music ([how](../../docs/SOUNDTRACK.md)); the
   game's pieces are named in `songs.txt` (each stage's music, the bosses', the briefing, continue, the ending).
@@ -51,7 +55,7 @@ program; what the program expects of the board is code written for this project,
 - The bonus count with a column per player (after some of the stages' sections) is laid out for four, but it has not
   been seen with four yet; the fourth's column is drawn at once rather than counted up, and it does not count for the
   "WIN".
-- No viewers (stage, model) or score attack yet; the music is named by where it plays, not by listening, and a few
+- No stage or model viewer yet; the music is named by where it plays, not by listening, and a few
   pieces are not placed.
 
 [PROGRESS.md](PROGRESS.md) has how it was made and what is known of the game's memory.

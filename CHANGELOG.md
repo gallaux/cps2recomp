@@ -2,14 +2,8 @@
 
 ## Unreleased
 
-- **Four players in Alien vs. Predator** (a three-player game): the Board page's Players has "Four, one chute" and
-  "Four, a chute each" (the board's test menu too, in System Configuration). A fourth panel at the top of the screen,
-  a "4P" cursor at the character select, the fourth's own credits and place in the high scores; the four meet the
-  enemies three would.
-- **Four players in Cadillacs and Dinosaurs** (a three-player game; in `dino`): the Board page's Players has "Four, a
-  chute each" and "Four, one chute". The fourth's panel among the others', its score, lives, continues and place in
-  the best scores, the team attack with any of the others, its own cursor and box at the character select; enemies
-  go for it as for the others, and the four meet the enemies three would.
+- **Shaders beside a Windows build**: `make GAME=<id>` puts `librashader.dll` and `shaders/` beside the game when they
+  are missing, from `tools/librashader.sh`'s folder or another game's build (`tools/shaders_beside.sh`).
 - **Final Fight Anniversary Edition** (`games/ffightae`, set `ffightae_cps2`): Arcade Atavism's CPS-2 remake of Final
   Fight ([patreon.com/arcade_atavism](https://www.patreon.com/arcade_atavism)), made by its installer from the player's
   own `ffight` and `sfa3` sets. Three players, QSound, AE's settings screen; the port adds Final Fight's free play,
@@ -17,8 +11,14 @@
   page (its settings over the EEPROM's), cheats, side art and a named custom soundtrack. The toolkit reads a "phoenix"
   key as no cipher, and `board = cps2 output_mirror` gives the object registers at FFFFF0 as well as 400000, as AE
   writes them.
-- **Shaders beside a Windows build**: `make GAME=<id>` puts `librashader.dll` and `shaders/` beside the game when they
-  are missing, from `tools/librashader.sh`'s folder or another game's build (`tools/shaders_beside.sh`).
+- **Four players in Cadillacs and Dinosaurs** (a three-player game; in `dino`): the Board page's Players has "Four, a
+  chute each" and "Four, one chute". The fourth's panel among the others', its score, lives, continues and place in
+  the best scores, the team attack with any of the others, its own cursor and box at the character select; enemies
+  go for it as for the others, and the four meet the enemies three would.
+- **Four players in Alien vs. Predator** (a three-player game): the Board page's Players has "Four, one chute" and
+  "Four, a chute each" (the board's test menu too, in System Configuration). A fourth panel at the top of the screen,
+  a "4P" cursor at the character select, the fourth's own credits and place in the high scores; the four meet the
+  enemies three would.
 - **Online: every waiting room player's ping** (asked on Discord): each player in the waiting room shows "Ping ~38 ms"
   beside their flag, the same guess as for a hosted match, so you can pick whom to invite.
 - **Mars Matrix: the enemies' hit boxes**: the bodies of the enemies that hurt on touch as boxes, those a ship flies

@@ -18,6 +18,13 @@ file). Only the versions named below work for each game, and this project cannot
 [`dat/cps2recomp.dat`](dat/cps2recomp.dat) lists every set and the files each game reads, with their sizes and checksums,
 for a ROM manager (clrmamepro, ROMVault) to check your sets or rebuild them.
 
+> **This is the `main-play` branch**: upstream's `main`, merged in as it moves on, with two new games,
+> [Armored Warriors](games/armwar/README.md) and [Final Fight Anniversary Edition](games/ffightae/README.md)
+> (Arcade Atavism's), both for three players, and four players at once in three of the three-player beat-'em-ups,
+> each in a section of its own below: [Alien vs. Predator](#four-players-in-alien-vs-predator),
+> [Cadillacs and Dinosaurs](#four-players-in-cadillacs-and-dinosaurs) and
+> [Armored Warriors](#four-players-in-armored-warriors).
+
 ![The model viewer: Psylocke at 1.5x, going through her animations](docs/screenshots/msh/model-viewer-psylocke.gif)
 
 ![The colour editor: Rogue's green suit turned purple and her yellows pink, colour by colour](docs/screenshots/xmvsf/colour-editor-rogue.gif)
@@ -96,12 +103,14 @@ Alien vs. Predator is a three-player game; the port adds a fourth player of its 
 chute" or "Four, a chute each" in the Board page's **Players** setting: a fourth panel at the top of the screen, a
 "4P" cursor at the character select, its own credits and place in the high scores, and enemies as for three.
 [More on the game's page](games/avsp/README.md#four-players).
+
 ## Four players in Cadillacs and Dinosaurs
 
 Cadillacs and Dinosaurs is a three-player game; the port adds a fourth player of its own, in `dino`. Choose "Four, a
 chute each" or "Four, one chute" in the Board page's **Players** setting: the fourth's panel among the others', its
 own cursor and box at the character select, the team attack with any of the others, and enemies as for three.
 [More on the game's page](games/dino/README.md#four-players).
+
 ## Four players in Armored Warriors
 
 Armored Warriors is a three-player game, but its program has a fourth player that none of the board's settings

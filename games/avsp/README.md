@@ -8,7 +8,7 @@ An unofficial native PC port of the arcade game *Alien vs. Predator* (Capcom, 19
 (Steam Deck included) and Windows, made by static recompilation: a beat-'em-up for up to three players, with free
 play, a round to start at, a score attack, viewers for its stages and characters, the board's own settings and cheats.
 
-> **Beta.** The game is played by hand, four players included, and its code is checked instruction by instruction.
+> **Beta.** The game is played by hand, with three and with four, and its code is checked instruction by instruction.
 > Expect rough edges, and please [report what you find](#feedback-and-contributing).
 
 **No game files are included.** You need your own copy of the game: the arcade ROM set `avspu` (USA, 940520) with its
@@ -21,10 +21,6 @@ is a trademark of its owners.
 
 ![Three players: Linn Kurosawa and the two Predators](../../docs/screenshots/avsp/three-players.png)
 
-![The title for four on one chute: up to four players](../../docs/screenshots/avsp/four-players-title.png)
-
-![Four players: the Predator Warrior, Schaefer, the Predator Hunter and Kurosawa in one fight](../../docs/screenshots/avsp/four-players.png)
-
 ## What it is
 
 The game's 68000 program is translated ahead of time into C++ and compiled into the port, and so is its sound
@@ -33,11 +29,6 @@ program; what the program expects of the board is code written for this project,
 - **Three players at once**, each with a keyboard layout or a gamepad of their own. The board as it left the
   factory takes two; the Board page's **Players** setting lets a third join (on in Enhanced): three sharing one coin
   chute, or each with a chute of their own.
-- **Four players**, the port's own: the Board page's **Players** setting has "Four, one chute" and "Four, a chute
-  each" (the board's test menu has them too, in System Configuration). Four panels at the top of the screen where the
-  board has three, a "4P" cursor, its own credits with a chute each, a place in the high scores. At the character
-  select any character no one has chosen can be highlighted, and the first to choose one has it. The four meet the
-  enemies three would.
 - Plays with a keyboard, a gamepad or an arcade stick; every key and button can be changed, for each player, in the
   launcher, where the buttons are called what the game calls them: **Attack**, **Jump** and **Shoot**. On a gamepad
   they start on X, Y and the right shoulder, as the collection's other games have their first three buttons (in the
@@ -75,6 +66,23 @@ program; what the program expects of the board is code written for this project,
 
 ![The model viewer: the Predator Hunter at twice its size, in the hive of round 4](../../docs/screenshots/avsp/model-viewer.png)
 
+## Four players
+
+Alien vs. Predator is a three-player game. The port adds a fourth player of its own, which the board's program does
+not have.
+
+- The Board page's **Players** setting has "Four, one chute" and "Four, a chute each" (the board's test menu has them
+  too, in System Configuration).
+- Four panels at the top of the screen where the board has three, a "4P" cursor, the fourth's own credits with a
+  chute each, and its place in the high scores.
+- At the character select any character no one has chosen can be highlighted, and the first to choose one has it.
+- The four meet the enemies three would.
+- For four players: a gamepad each, or keys chosen for the other players on the Controllers page.
+
+![The title for four on one chute: up to four players](../../docs/screenshots/avsp/four-players-title.png)
+
+![Four players: the Predator Warrior, Schaefer, the Predator Hunter and Kurosawa in one fight](../../docs/screenshots/avsp/four-players.png)
+
 ## What you need
 
 - The ROM set `avspu` (*Alien vs. Predator*, USA 940520): `avspu.zip` (with `avsp.zip` beside it, if your collection
@@ -84,7 +92,7 @@ program; what the program expects of the board is code written for this project,
   940520). Some older collections have the set without its key file, or with older dumps of four graphics ROMs
   (`avp.14m`, `16m`, `18m`, `20m`): those will not do.
 - One of: macOS 13 or later (Apple silicon or Intel); Linux x86_64 or SteamOS; Windows 10 or 11, 64-bit.
-- For three or four players: a gamepad each, or keys chosen for the other players on the Controllers page.
+- For three players: three gamepads, or keys chosen for the second and third players on the Controllers page.
 
 ## Playing
 

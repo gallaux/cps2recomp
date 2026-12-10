@@ -58,7 +58,7 @@ for a ROM manager (clrmamepro, ROMVault) to check your sets or rebuild them.
 | [**Vampire Savior 2**](games/vsav2/README.md) (1997) | `vsav2` (Japan 970913) | Donovan, Phobos and Pyron back; in English too, with the [English Translation](games/vsav2/README.md#in-english) patch, and with Gallon, Aulbath, Sasquatch and Dee in [Vampire Savior 2 Arrange](games/vsav2/README.md#vampire-savior-2-arrange); all five Darkstalkers games in one in [Darkstalkers Chronicle EX](games/vsav2/README.md#darkstalkers-chronicle-ex) |
 | [**Vampire Hunter 2**](games/vhunt2/README.md) (1997) | `vhunt2` (Japan 970929) | Night Warriors' cast on Vampire Savior's engine; in English too, with the [English Translation](games/vhunt2/README.md#in-english) patch, and with Jedah, Lilith, Q-Bee, B.B. Hood and Dee in [Night Warriors 2 Arrange](games/vhunt2/README.md#night-warriors-2-arrange) |
 | [**Vampire Savior Definitive**](games/vsav_definitive/README.md) (beta) | `vsavj` and `vsav2` (and `dstlk`, `nwarr`, `sfa`, `sfa2u`, `sfa3u`, `ssf2xjr1`, `msh`, `xmvsf`, `mshvsf`, `mvsc`, `xmcota`, `sgemf`, `cybots`, `sf2`, `sf2ce`, `sf2hf` for their stages) | Vampire Savior with all eighteen characters, and other games' stages |
-| [**Alien vs. Predator**](games/avsp/README.md) (1994) | `avspu` (USA 940520) | Beat-'em-up: three players (four, the port's own), a stage to start at, score attack |
+| [**Alien vs. Predator**](games/avsp/README.md) (1994) | `avspu` (USA 940520) | Beat-'em-up: three players, a stage to start at, score attack |
 | [**Street Fighter II: The World Warrior**](games/sf2/README.md) (1991, CPS-1) | `sf2` (World 910522) | The first, eight characters to choose; on the classic CPS-1 |
 | [**Street Fighter II: Champion Edition**](games/sf2ce/README.md) (1992, CPS-1) | `sf2ce` (World 920513) | The bosses playable, mirror matches; on the classic CPS-1 |
 | [**Street Fighter II: Champion Edition (Japan)**](games/sf2cej/README.md) (1992, CPS-1) | `sf2cejb` (Japan 920513), [`sf2cejc`](games/sf2cejc/README.md) (Japan 920803) | The Japanese board's own program: Japanese names and quotes, versus on 1 credit |
@@ -87,6 +87,13 @@ Each game's page has all it does, with pictures.
 | | | |
 | --- | --- | --- |
 | [![Street Fighter Alpha 2: training mode](docs/screenshots/sfa2/training.png)](games/sfa2/README.md) | [![Vampire Savior: training mode](docs/screenshots/vampire_savior/training.png)](games/vampire_savior/README.md) | [![Cadillacs and Dinosaurs: three players](docs/screenshots/dino/three-players.png)](games/dino/README.md) |
+
+## Four players in Alien vs. Predator
+
+Alien vs. Predator is a three-player game; the port adds a fourth player of its own. Choose "Four, one
+chute" or "Four, a chute each" in the Board page's **Players** setting: a fourth panel at the top of the screen, a
+"4P" cursor at the character select, its own credits and place in the high scores, and enemies as for three.
+[More on the game's page](games/avsp/README.md#four-players).
 
 ## Training mode
 

@@ -406,7 +406,7 @@ namespace {
         }
         const uint32_t a0 = c.a[0], a1 = c.a[1], d0 = c.d[0], pc = c.pc;
         c.a[0] = kFourth;
-        Call(c, 0x08C346); // (D6 counted on)
+        CallFree(c, 0x08C346); // (D6 counted on)
         c.pc = pc;
         c.a[0] = a0, c.a[1] = a1, c.d[0] = d0;
         if ((c.d[6] & 0xFF) == 4) { // (the game divides for two and three)

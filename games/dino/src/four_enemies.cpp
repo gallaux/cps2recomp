@@ -155,6 +155,8 @@ namespace {
     // - 00191E, how far the player (A0) is from the enemy, under 0x50 near: on to a place of the enemy's own.
     // The fourth is looked at too, before the third. Run as a call whose return is twice the place Call ends at, so
     // that a routine leaving its caller's caller ends there too (the stack then shows which it did).
+    // The look takes none of the 68000's time (CallFree): when none is near, the game's own look goes on, and time
+    // taken here could end the run before it, which would ask this hook again.
     constexpr uint32_t kCallEnd = 0x00FEDCBA; // (as runtime/recomp.cpp's CallGuest's)
     struct Look {
         uint32_t address; // (the third's lea 0x3574(a5),a0)
@@ -183,7 +185,7 @@ namespace {
             c.a[0] = kFourth;
             bool found;
             if (look.near) {
-                Call(c, look.routine);
+                CallFree(c, look.routine);
                 found = static_cast<uint16_t>(c.d[0]) < 0x50;
                 if (found) {
                     c.pc = look.near;
@@ -191,7 +193,7 @@ namespace {
                 }
             } else {
                 c.Push32(kCallEnd);
-                Call(c, look.routine);
+                CallFree(c, look.routine);
                 if (c.a[7] == a7) {
                     found = true; // (it left its caller's caller: both returns taken)
                 } else {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 Tommy McLeroy
+// Copyright (C) 2026 Tommy McLeroy and cps2recomp contributors. Part of cps2recomp.
 //
 // Final Fight Anniversary Edition: the menu's "Alternative modes" (beat/beat.h): attract mode with selectable shows,
 // score attack and the stage viewer (no model viewer: Final Fight's has none either). Final Fight's

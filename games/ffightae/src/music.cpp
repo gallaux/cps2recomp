@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 Tommy McLeroy
+// Copyright (C) 2026 cps2recomp contributors. Part of cps2recomp.
 //
 // Final Fight Anniversary Edition: its music, for a custom soundtrack (port/soundtrack.h, machine/soundtrack.h). AE's
 // sound program is Street Fighter Alpha 3's (driver 1.71) with Final Fight's music and effects put in, so its table

@@ -15,6 +15,10 @@ stage viewer, the board's settings, a custom soundtrack and cheats.
 > it with [their installer](https://github.com/originalgrego/FinalFightAE-CPS2-Installer), and support them on their
 > page.
 
+> The game plays from start to ending, with three players, and its code is checked instruction by instruction, but it
+> has been played on few machines and controllers yet. Expect rough edges, and please [report what you
+> find](#feedback-and-contributing).
+
 **No game files are included.** Anniversary Edition is not sold or dumped from a board: you make it yourself, from
 your own *Final Fight* (`ffight`, World) and *Street Fighter Alpha 3* (`sfa3`) arcade sets, with its makers'
 installer (below). This project cannot help you get either set.
@@ -69,13 +73,22 @@ your two sets are the ones above.
 
 ## Not done yet
 
-- A full playthrough by hand.
 - The music: six pieces were heard asked for where their names say (the title, player select, stages 1, 3 and 5, the
   bonus stage); the others are named as Final Fight numbers them, and not heard on AE yet.
 - The stage viewer shows each area within its own limits, but away from an area's first screen some of the floor and
   the far layer can be blank or another part of the map, as in Final Fight's: the game fills its maps in as a game
   goes on, and the viewer only moves the camera.
-- The picture is drawn from the port's model of the board's video chips, as for Armored Warriors, not yet from the
-  game's own drawing code.
+- The picture is drawn from the port's model of the board's video chips, not yet from the game's own drawing code.
+
+## Feedback and contributing
+
+Bug reports and pull requests are welcome: see [CONTRIBUTING.md](../../CONTRIBUTING.md) for the rules (above all:
+nothing from the game, ever).
+
+## License and credits
+
+GPL-3.0-only (see [LICENSE](../../LICENSE)); [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) lists what comes
+from other projects. The repository holds no game data: the addresses in its sources are numbers. Final Fight
+Anniversary Edition itself is Arcade Atavism's ([patreon.com/arcade_atavism](https://www.patreon.com/arcade_atavism)).
 
 [PROGRESS.md](PROGRESS.md) has how it was made and what is known of the game's memory.

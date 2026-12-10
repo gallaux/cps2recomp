@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 Tommy McLeroy
+// Copyright (C) 2026 Tommy McLeroy and cps2recomp contributors. Part of cps2recomp.
 //
 // Final Fight Anniversary Edition: game-side features (free play, straight to the title, start stage, the Board page,
 // cheats, custom soundtrack, and beat-'em-up modes). Final Fight's (games/ffight/src/game.cpp) for AE's board: a

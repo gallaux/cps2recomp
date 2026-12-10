@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 Tommy McLeroy
+// Copyright (C) 2026 Tommy McLeroy and cps2recomp contributors. Part of cps2recomp.
 //
 // Final Fight Anniversary Edition: the game's addresses in 68000 RAM and ROM. AE is Final Fight's World program
 // patched in place (its routines jump out to new code from 0x0D0000 on), so its work RAM is Final Fight's

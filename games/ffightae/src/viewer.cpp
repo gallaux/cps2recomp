@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 Tommy McLeroy
+// Copyright (C) 2026 Tommy McLeroy and cps2recomp contributors. Part of cps2recomp.
 //
 // Final Fight Anniversary Edition: the stage viewer (beat/beat.h), Final Fight's (games/ffight/src/viewer.cpp): AE's
 // stages, areas and camera are Final Fight's.

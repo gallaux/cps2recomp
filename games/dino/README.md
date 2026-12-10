@@ -10,9 +10,8 @@ players (four with the port's own fourth), with free play, a stage to start at, 
 and characters, the board's own settings and cheats. It is the first game here from the CPS-2's older brother, the
 CPS-1.
 
-> **Beta.** The game plays through its first stages in made-up play and its code is checked instruction by instruction, but
-> nobody has played it by hand yet, and its sound has not been listened to. Expect rough edges, and please
-> [report what you find](#feedback-and-contributing).
+> **Beta.** The game is played by hand, four players included, and its code is checked instruction by instruction.
+> Expect rough edges, and please [report what you find](#feedback-and-contributing).
 
 **No game files are included.** You need your own copy of the game: the arcade ROM set `dino` (World, 930201), from a
 board you own. This project cannot help you get one.

@@ -218,11 +218,9 @@ Checked: made-up play of four through every stage (start at stage 1-8), stage 1 
 eighth stage to the ending's end, game overs, the best scores of all four and new games, both coin modes; input
 movies of the select (all four on one character, the time out), joins in play (two and three at once), the title's
 coin chutes; the translated code against the interpreter with four and with three; online play's frames run again
-(tools/check_rollback.sh, players = 4, and over stage 1 and the second stage's car).
+(tools/check_rollback.sh, players = 4, and over stage 1 and the second stage's car). Played by hand with four.
 
 ## Not done yet
 
 - Five pieces of music not placed (fanfares played once).
 - Weapon cheats (the guns' ammunition): not found yet.
-- Nobody has played it by hand; the sound has not been listened to (it plays: the chip is written and the output is
-  loud in play, quiet in the attract with demo sound off).

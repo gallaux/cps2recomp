@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 Tommy McLeroy
+// Copyright (C) 2026 Tommy McLeroy and cps2recomp contributors. Part of cps2recomp.
 //
 // Armored Warriors: the stage viewer (the toolkit's beat/beat.h). A stage is a part of one of the seven (armwar.h,
 // kStage: A5+1D0 the stage, 1D1 its part): the viewer begins a game at it, unseen, and then has the camera.

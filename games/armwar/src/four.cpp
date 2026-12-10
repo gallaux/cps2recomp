@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 Tommy McLeroy
+// Copyright (C) 2026 cps2recomp contributors. Part of cps2recomp.
 //
 // Armored Warriors: four players. The program has a fourth player of its own, never switched on by the board's
 // settings (game.cpp sets the player count A5+D6 to 2): its record (A5+1ACA), its controls (A5+BB), joining on Start 4,

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 Tommy McLeroy
+// Copyright (C) 2026 Tommy McLeroy and cps2recomp contributors. Part of cps2recomp.
 //
 // Armored Warriors: "Straight to the title" (the Game page), as in the other games. When the board starts (switched
 // on, or reset from the menu), everything before the title is run unseen and unheard, as fast as it goes: the board's

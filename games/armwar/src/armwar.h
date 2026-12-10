@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 Tommy McLeroy
+// Copyright (C) 2026 cps2recomp contributors. Part of cps2recomp.
 //
 // Armored Warriors (armwar, Europe 941024): names for what is known of the game's memory, with how each was found.
 // The game keeps its variables at A5 = FF8000.

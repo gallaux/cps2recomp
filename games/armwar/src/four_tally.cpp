@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 Tommy McLeroy
+// Copyright (C) 2026 cps2recomp contributors. Part of cps2recomp.
 //
 // Armored Warriors: the bonus count with a column per player after some sections, with four. The program has the
 // count for one, two and three (037B5C, by the players in, A5+1DF; four.cpp takes four as three), and three's (0382CC)

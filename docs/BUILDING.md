@@ -55,6 +55,7 @@ the build tells you which one is missing or different.
 | [1941: Counter Attack](../games/1941/README.md) | `1941` | `1941u` (USA 900227) |
 | [19XX](../games/x19xx/README.md) | `x19xx` | `19xxu` (USA 951207) |
 | [1944: The Loop Master](../games/1944/README.md) | `1944` | `1944u` (USA 000620) |
+| [Armored Warriors](../games/armwar/README.md) | `armwar` | `armwar` (Europe 941024) |
 | [Cadillacs and Dinosaurs (Japan)](../games/dinoj/README.md) | `dinoj` | `dinoj` (Japan 930201) |
 | [The Punisher (Japan)](../games/punisherj/README.md) | `punisherj` | `punisherj` (Japan 930422) |
 | [Ghouls'n Ghosts (Japan)](../games/daimakair/README.md) | `daimakair` | `daimakair` (Japan, the resale version) |

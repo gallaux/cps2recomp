@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 Tommy McLeroy
+// Copyright (C) 2026 Tommy McLeroy and cps2recomp contributors. Part of cps2recomp.
 //
 // Armored Warriors: the menu's "Alternative modes" (the toolkit's beat/beat.h): what they need of the game.
 //

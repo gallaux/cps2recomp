@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 Tommy McLeroy
+// Copyright (C) 2026 cps2recomp contributors. Part of cps2recomp.
 //
 // Armored Warriors: its music, for a custom soundtrack (port/soundtrack.h, machine/soundtrack.h). The sound program
 // keeps a table of its songs at 0x9006, four bytes a song, after a word of how many there are (0x2DD), as Alien vs.

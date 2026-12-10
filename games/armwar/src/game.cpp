@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 Tommy McLeroy
+// Copyright (C) 2026 Tommy McLeroy and cps2recomp contributors. Part of cps2recomp.
 //
 // Armored Warriors: what the game's own sources add to the port: the board's settings (four players too: four.cpp),
 // free play, a stage to start at, cheats, straight to the title (title.cpp) and the menu's alternative modes

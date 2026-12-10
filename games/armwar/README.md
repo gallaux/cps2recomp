@@ -8,8 +8,9 @@ An unofficial native PC port of the arcade game *Armored Warriors* (Capcom, 1994
 (Steam Deck included) and Windows, made by static recompilation: a mech beat-'em-up for up to three players, with free
 play, a stage to start at, a score attack, viewers for its stages and mechs, the board's own settings and cheats.
 
-> **Beta.** The game is played by hand, with three and with four, and through all its stages in made-up play; its code
-> is checked instruction by instruction. Expect rough edges, and please [report what you find](#feedback-and-contributing).
+> **Beta.** The game plays from start to ending, with three players and with four, and its code is checked instruction
+> by instruction, but it has been played on few machines and controllers yet. Expect rough edges, and please [report
+> what you find](#feedback-and-contributing).
 
 **No game files are included.** You need your own copy of the game: the arcade ROM set `armwar` (Europe, 941024) with
 its key file, from a board you own. This project cannot help you get one.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (C) 2026 Tommy McLeroy
+// Copyright (C) 2026 cps2recomp contributors. Part of cps2recomp.
 //
 // Armored Warriors: what the text screen shows of each player with four. The program puts the four panels 12 columns
 // apart (00C914: the panel at +19C) where three have 16, but draws everything in them as for 16, each into the next:

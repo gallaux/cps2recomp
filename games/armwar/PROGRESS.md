@@ -82,8 +82,12 @@ What it lacks for the fourth, in src/four.cpp (none of it does anything with two
   as one of two, was never gone for. With four the fourth takes the third's place where the third is not in.
 - 03742A adds up the health of those in of the first three against marks for their number (037466: low 00DD14,
   high 00DD1C): with four the fourth's too, against 20/10E (the table's steps carried on).
+- The difficulty eased by the continues used (00DC4C, A5+1EE): the continues (+193, BCD) of those in of the first
+  three, added up, against a most for their number (00DC9E: 6, 11, 16), then an amount from a row for their number
+  (00DCA2: 2 at 2, 3, 4 continues; 4 at 4, 7, 10; 6 at 6, 11, 16). With four the fourth's continues too, and four's
+  row as the rows go on: 2 at 5, 4 at 13, 6 at 21, 21 at most.
 - Looked over and left: the play time counted for three (000C52, A5+226-22E: bookkeeping, nothing reads it in play);
-  the difficulty by continues (00DC4C, three's continues); 0E515A-0E5298 (a scene's choice by who is in and their
+  0E515A-0E5298 (a scene's choice by who is in and their
   mechs, for three: with four it takes the first three's); 0828DC (an enemy's choice of whom among the first three,
   with a count kept in +E8 that a fourth would not fit).
 - A coin chute each (cabinet setting 6): the fourth's count (A5+61) and coin record (A5+A6) are there, but the coins
@@ -117,5 +121,4 @@ What it lacks for the fourth, in src/four.cpp (none of it does anything with two
 
 - The bonus count with a column per player, laid out for four, not yet seen with four on the screen; the fourth's
   column is drawn at once, not counted up, and it does not count for the "WIN" (A5-45FB, for three).
-- The difficulty by continues at 00DC4C counts three players' continues.
 - No viewers (stage, model) or score attack. The music is named by where it plays, not by listening.

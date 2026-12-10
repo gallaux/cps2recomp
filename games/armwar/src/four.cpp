@@ -24,6 +24,8 @@
 //   the third's place when it is not in (OneTargetFour, TwoTargetsFour).
 // - The health of those in, added up against marks for their count (03742A, by which 00DD14 or 00DD1C): the fourth's
 //   too, with four's marks (HealthMarksFour).
+// - The difficulty eased by the continues used (00DC4C): the fourth's continues too, with four's amounts
+//   (ContinuesFour).
 // - A scene's spots for the players to walk to (009FFC): four tables have none for four, and the fourth's are made
 //   from three's (SpotFour).
 // - The arrow over a player who comes back in (0E167A): the fourth's showed "1P"; the board's own "4P" (ArrowFour).
@@ -316,6 +318,35 @@ namespace {
         return true;
     }
 
+    // 00DC4C: the difficulty (A5+1EE) eased by the continues used (+193, BCD) by those in of the first three, added up
+    // (99 at most): against a most for their number (00DC9E: 6, 11, 16), a level (00DC2C) picks an amount from a row
+    // for their number (00DCA2: 2 at 2, 3, 4 continues; 4 at 4, 7, 10; 6 at 6, 11, 16), taken off at 00DC94. With four
+    // the fourth's continues too, and four's row as the rows go on: 2 at 5, 4 at 13, 6 at 21, 21 at most.
+    int FromBcd(uint8_t v) {
+        return (v >> 4) * 10 + (v & 0xF);
+    }
+    bool ContinuesFour(M68K &c) { // 00DC7A (subq.b #1,d0: d0 how many, d1 their continues)
+        if (!FourthIn()) {
+            return false;
+        }
+        int continues = FromBcd(static_cast<uint8_t>(c.d[1])) + FromBcd(Ram8(Player(3) + 0x193));
+        continues = continues > 99 ? 99 : continues;
+        const int count = (c.d[0] & 0xFF) + 1;
+        if (count < 4) { // (the fourth and two others or fewer: the rows the game has)
+            SetLow8(c.d[0], static_cast<uint8_t>(count));
+            SetLow8(c.d[1], static_cast<uint8_t>((continues / 10) << 4 | continues % 10));
+            return false;
+        }
+        const int eased = continues >= 21 ? 6 : continues >= 13 ? 4 : continues >= 5 ? 2 : 0;
+        if (eased == 0) {
+            Return(c);
+            return true;
+        }
+        SetRam8(kVars + 0x1EE, static_cast<uint8_t>(Ram8(kVars + 0x1EE) - eased));
+        c.pc = 0x00DDE8; // (as 00DC98 goes on)
+        return true;
+    }
+
     // 0E3DE8, the same enemy with one or two players in (by A5+1DF): 0E3E00 goes for the first in of the first three,
     // 0E3EB6 for two of them (A0+7 which one, then the other); the fourth, one of those left in, was never gone for.
     // With four: where the third is not in, the fourth in its place.
@@ -464,6 +495,7 @@ void RegisterFour() {
     AddHook(0x00A03C, "SpotFour", SpotFour);
     AddHook(0x0E16DC, "ArrowFour", ArrowFour);
     AddHook(0x037448, "HealthMarksFour", HealthMarksFour);
+    AddHook(0x00DC7A, "ContinuesFour", ContinuesFour);
     // enemies
     AddHook(0x09645C, "PickFour", PickFour);
     AddHook(0x0AD64A, "PickFour", PickFour);

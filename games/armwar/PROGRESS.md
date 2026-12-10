@@ -42,7 +42,7 @@ What it lacks for the fourth, in src/four.cpp (none of it does anything with two
   columns are 16 apart, each written out with its own places; with four each place is moved 4k + 2 columns left
   (30 places, 0382EA on) and the fourth's column drawn as the third's 12 further on, with the game's routines
   (038946, 03896C, 0389E4, 005826), its bonus put in its score at once and the "PERFECT" 20000 given to it (038704).
-  Not seen on the screen with four yet: made-up play has not reached it since.
+  Seen with four, played by hand.
 - The panels at the top (src/four_panels.cpp): with four the program puts them 12 columns apart (00C914) and has short
   names for them ("BL x1"), but draws the rest for 16: the "1P-" (008E20) over the score's first digits, the life bar
   (0080E6, 008188) eleven tiles long into the next panel and the fourth's off the picture, the full name (008D86) over
@@ -148,7 +148,6 @@ What it lacks for the fourth, in src/four.cpp (none of it does anything with two
 
 ## Not done yet
 
-- The bonus count with a column per player, laid out for four, not yet seen with four on the screen; the fourth's
-  column is drawn at once, not counted up, and it does not count for the "WIN" (A5-45FB, for three).
+- The bonus count with a column per player: the fourth's column is drawn at once, not counted up, and it does not count for the "WIN" (A5-45FB, for three).
 - No model viewer. The stage viewer's Infinite stops at stage 3's ride (part 0, the game's own camera: no end to get
-  to). The music is named by where it plays, not by listening.
+  to). The music is named by where it plays.

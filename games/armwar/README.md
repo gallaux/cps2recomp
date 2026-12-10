@@ -8,8 +8,8 @@ An unofficial native PC port of the arcade game *Armored Warriors* (Capcom, 1994
 (Steam Deck included) and Windows, made by static recompilation: a mech beat-'em-up for up to three players on the
 board, and four in the port.
 
-> **Early.** The game's code is translated and it plays through its stages in made-up play with four players, but
-> nobody has played it by hand yet and it has few features of its own so far. Expect rough edges.
+> **Beta.** The game is played by hand, four players included, and through all its stages in made-up play with four.
+> Expect rough edges.
 
 **No game files are included.** You need your own copy of the game: the arcade ROM set `armwar` (Europe, 941024) with
 its key file, from a board you own. This project cannot help you get one.
@@ -53,11 +53,10 @@ program; what the program expects of the board is code written for this project,
 
 ## Not done yet
 
-- The bonus count with a column per player (after some of the stages' sections) is laid out for four, but it has not
-  been seen with four yet; the fourth's column is drawn at once rather than counted up, and it does not count for the
-  "WIN".
+- In the bonus count with a column per player (after some of the stages' sections) the fourth's column is drawn at
+  once rather than counted up, and it does not count for the "WIN".
 - No model viewer yet. In the stage viewer some parts show black at the very top or bottom, past the map's end
-  (under the panels in play), and Infinite stops at stage 3's ride, whose camera is the game's. The music is named by where it plays, not by listening, and a few
-  pieces are not placed.
+  (under the panels in play), and Infinite stops at stage 3's ride, whose camera is the game's.
+- The music is named by where it plays, and a few pieces are not placed.
 
 [PROGRESS.md](PROGRESS.md) has how it was made and what is known of the game's memory.

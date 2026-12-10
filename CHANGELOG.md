@@ -21,7 +21,7 @@
   the others and says why, since a second hosted match could never be reached. To play while you wait, host one game
   with Arcade while waiting on. A game started to host beside another now stops with a clear message instead of
   hosting a match nobody can join.
-- **Armored Warriors** (early: `games/armwar`, ROM set `armwar`, Europe 941024): Capcom's mech beat-'em-up, for up to
+- **Armored Warriors** (beta: `games/armwar`, ROM set `armwar`, Europe 941024): Capcom's mech beat-'em-up, for up to
   four players. The board plays three; the fourth is the program's own, never switched on by the board's settings,
   and the port fills in what it lacks: the enemies' choice of whom to go for, the scenes' places to walk to, the bonus
   counts, the ending, and every panel and line of the screen laid out in four columns. The Board page has the

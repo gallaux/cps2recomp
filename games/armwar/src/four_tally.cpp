@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Tommy McLeroy
 //
-// Armored Warriors: the bonus count with a column per player after some sections, with four (not yet seen on the
-// screen with four: made-up play has not reached one since). The program has the count for one, two and three
-// (037B5C, by the players in, A5+1DF; four.cpp takes four as three), and three's (0382CC) has each player's column 16
-// text columns on from the one before, written out for each with its own places: the label ("1P", 0382E4), the
-// bonus's picture and its count (x1, 038308, 0384B8), the bonus (00005826's big digits, 038580).
+// Armored Warriors: the bonus count with a column per player after some sections, with four. The program has the
+// count for one, two and three (037B5C, by the players in, A5+1DF; four.cpp takes four as three), and three's (0382CC)
+// has each player's column 16 text columns on from the one before, written out for each with its own places: the
+// label ("1P", 0382E4), the bonus's picture and its count (x1, 038308, 0384B8), the bonus (00005826's big digits,
+// 038580).
 // With four:
 // - the three columns are put 12 columns apart (kColumns: each place the count names moved by its column, 4k + 2 to
 //   the left), so that a fourth fits on the right;

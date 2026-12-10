@@ -169,15 +169,17 @@ namespace {
     // marker has gone).
     constexpr uint32_t kMarkPalette = 0x12;
     uint32_t g_markObject = 0, g_markList = 0;
-    bool g_markDrawn = false; // (each frame anew)
     constexpr uint32_t kMarkWas = kOwn + 0x40;   // (what palette 12 had: 16 words; in the work RAM, as a save state keeps it)
     constexpr uint32_t kMarkSaved = kOwn + 0x60; // (a byte: 1 while it is kept there)
+    // (a byte: 1 once the marker is drawn in this object list, which can be begun in one frame and done in the next;
+    // in the work RAM, so that a frame run again after a rollback finds it as the first time)
+    constexpr uint32_t kMarkDrawn = kOwn + 0x61;
     bool MarkerOfFour(uint32_t o) {
         return Ram8(o) != 0 && Ram16(o + 0x20) == 0x38 && Ram16(o + 0x26) == 0 && Ram8(o + 2) == 3 &&
                Ram32(o + 0x40) == At(0x093C82) && Ram16(o + 0x58) == (kFourth & 0xFFFF);
     }
     bool ListBegunFour(M68K &c) { // 013FB0, the object list begun
-        g_markDrawn = false;
+        SetRam8(kMarkDrawn, 0);
         return false;
     }
     bool DrawBeforeFour(M68K &c) { // 01405A (bsr 0141F8; A0 the object)
@@ -232,11 +234,11 @@ namespace {
                                            (b * num / den));
             SetRam16(slot + pens[0] * 2, colour);
         }
-        g_markDrawn = true;
+        SetRam8(kMarkDrawn, 1);
         return false;
     }
     bool ListDoneFour(M68K &c) { // 014064, all drawn
-        if (Ram8(kMarkSaved) != 0 && !g_markDrawn) {
+        if (Ram8(kMarkSaved) != 0 && Ram8(kMarkDrawn) == 0) {
             for (uint32_t n = 0; n < 16; n++) {
                 SetRam16(kObjectPalettes + kMarkPalette * 0x20 + n * 2, Ram16(kMarkWas + n * 2));
             }

@@ -1166,7 +1166,8 @@ bool Machine::LeaveSoundRequest(const uint8_t request[16]) {
 
 // The classic CPS-1's Z80 map (as MAME's CPS-1 driver records it): ROM, a bank of it, its RAM, the YM2151, the OKI
 // and the 68000's two latches
-// Only the multiplier operands and a QSound CPS-1's settings memory (which answers a bit at a time, as it is clocked: a
+// Only the multiplier operands (the CPS-B's on a CPS-1, at 800140 on; a CPS-2's at 804140, the same registers) and a
+// QSound CPS-1's settings memory (which answers a bit at a time, as it is clocked: a
 // block that writes its lines and reads the bit needs it to) need trial side effects. RAM writes stay in the checker's overlay;
 // sound requests, video writes and other I/O are applied once by the reference interpreter.
 void Machine::BeginCheck() {
@@ -1177,10 +1178,9 @@ void Machine::BeginCheck() {
     }
 }
 void Machine::CheckWrite(uint32_t address, unsigned size, uint32_t value) {
-    if (!m_cps1) return;
     const unsigned bytes = 1u << size;
     for (unsigned i = 0; i < bytes; ++i) {
-        if (((address + i) & 0xFFFFFF) == 0xF1C007) {
+        if (m_cps1 && ((address + i) & 0xFFFFFF) == 0xF1C007) {
             const uint8_t lines = static_cast<uint8_t>(value >> (8 * (bytes - 1 - i)));
             eeprom.SetLines(lines & 0x80, lines & 0x40, lines & 0x01);
         }

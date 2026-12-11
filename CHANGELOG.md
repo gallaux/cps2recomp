@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Four players in Alien vs. Predator** (a three-player game): the Board page's Players has "Four, one chute" and
+  "Four, a chute each" (the board's test menu too, in System Configuration, but not in Pure). A fourth panel at the top of the screen,
+  a "4P" cursor at the character select, the fourth's own credits and place in the high scores; the four meet the
+  enemies three would.
 - **Four players in Cadillacs and Dinosaurs** (a three-player game; in `dino`): the Board page's Players has "Four, a
   chute each" and "Four, one chute". The fourth's panel among the others', its score, lives, continues and place in
   the best scores, the team attack with any of the others, its own cursor and box at the character select; enemies

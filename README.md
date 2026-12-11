@@ -89,6 +89,13 @@ Each game's page has all it does, with pictures.
 | --- | --- | --- |
 | [![Street Fighter Alpha 2: training mode](docs/screenshots/sfa2/training.png)](games/sfa2/README.md) | [![Vampire Savior: training mode](docs/screenshots/vampire_savior/training.png)](games/vampire_savior/README.md) | [![Cadillacs and Dinosaurs: three players](docs/screenshots/dino/three-players.png)](games/dino/README.md) |
 
+## Four players in Alien vs. Predator
+
+Alien vs. Predator is a three-player game; the port adds a fourth player of its own. Choose "Four, one
+chute" or "Four, a chute each" in the Board page's **Players** setting: a fourth panel at the top of the screen, a
+"4P" cursor at the character select, its own credits and place in the high scores, and enemies as for three.
+[More on the game's page](games/avsp/README.md#four-players).
+
 ## Four players in Armored Warriors
 
 Armored Warriors is a three-player game, but its program has a fourth player that none of the board's settings

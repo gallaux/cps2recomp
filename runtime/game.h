@@ -116,6 +116,12 @@ struct Game {
     void (*beforeFrame)(Machine &machine) = nullptr; // with the players' input set, before the game runs a frame
     void (*frame)(Machine &machine) = nullptr;       // after every frame the game ran
     void (*state)(Archive &ar) = nullptr;            // the game sources' own state, for save states
+    // Work RAM that only the picture uses (inclusive ranges, FFxxxx, in order): values the game keeps for the video's registers,
+    // which an option that shows the picture sooner changes (One frame less: each game's src/early_picture.cpp) and the
+    // game never reads for its play. Port::StateHash leaves them out, so two machines
+    // whose pictures are set apart (online, a match replay) still agree on the game
+    std::vector<std::pair<uint32_t, uint32_t>> pictureOnlyRam;
+    bool pictureOnlyRegisters = false; // (... and the CPS-A's registers left out too: such an option sets them sooner)
     // For a game whose sources can ask for a wider picture (video.h, Video::wide): how many columns the
     // widest will have with the player's choices as they are, so that the window starts in its shape
     int (*widestPicture)() = nullptr;
@@ -186,6 +192,12 @@ struct Game {
     std::vector<Song> songs;
 };
 Game &TheGame();
+// Tiles of the game sources' own: a function given the graphics just as they are read (16 x 16 tiles of 128 bytes,
+// video/video.cpp), before anything draws from them, to add tiles after them or change some. Set from a static
+// initializer of the game's sources (the graphics are read before RegisterGame); the port calls AdjustGraphics.
+using GraphicsFn = void (*)(std::vector<uint8_t> &graphics);
+bool SetGraphicsAdjust(GraphicsFn fn);
+void AdjustGraphics(std::vector<uint8_t> &graphics);
 // The patched set played ("" for the game's own or another region's; docs/TOOLKIT.md): said before RegisterGame, so that
 // the game's sources can offer what the patch adds
 const std::string &PatchedSet();

@@ -2080,7 +2080,7 @@ int ScreenSide(int player) {
 }
 } // namespace
 
-// Free play as the board keeps it (game.cfg's board_free_play in its settings memory; issue #712), between frames: the
+// Free play as the board keeps it (game.cfg's board_free_play in its settings memory; issue #712), before every frame: the
 // menu's Free play (or the launcher's) put in the settings memory when it changes, and at the start; free play
 // switched in the game's test menu taken into the menu's. Only with the player's own settings memory, offline, and not
 // while a replay or a movie plays (whose board is not the player's)
@@ -2117,7 +2117,6 @@ void Port::SyncBoardFreePlay(bool start) {
 }
 
 bool Port::Tick() {
-    SyncBoardFreePlay(false);
     if (boardNote && !menu.IsOpen()) {
         boardNote = false;
         hostNote = "BOARD SETTINGS CHANGED: RESET THE GAME TO PUT THEM IN";
@@ -4245,6 +4244,8 @@ void Port::RollbackFrame(const uint16_t *real) {
     for (uint64_t at = wrong; at <= frame; at++) {
         RollbackTest::Kept &k = t.kept[at % RollbackTest::kKept];
         if (at != wrong) {
+            // (before each, as RunFrame does: the first's state, kept after it, has it already)
+            SyncBoardFreePlay(false);
             keep(k);
         }
         k.used = guessed(k.real.data(), at);
@@ -5689,6 +5690,7 @@ void Port::RunFrame() {
         }
     }
     g_callFrame = frame;
+    SyncBoardFreePlay(false); // (before every frame, a fast-forward's too: not once a tick, which runs as many as it may)
     if (!g_callFile.empty()) {
         machine->cpu.callLog = frame >= g_callFrom && frame <= g_callTo ? LogCall : nullptr;
     }

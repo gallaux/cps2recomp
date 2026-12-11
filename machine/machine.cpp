@@ -249,7 +249,8 @@ void Machine::RunFrame() {
 
 void Machine::RunLine() {
     // (Board::outputMirror: the object registers as the program last wrote them at FFFFF0-FFFFFB, where work RAM
-    // keeps them; a write to 400000 is put there too, WriteRegister)
+    // keeps them; a write to 400000 is put there too, WriteRegister). This feeds only the board model's objectRegs, not
+    // NativeVideo's.
     if (m_roms.board.outputMirror) {
         for (int n = 0; n < 6; n++) {
             objectRegs[n] = Word(&ram[0xFFF0 + n * 2]);

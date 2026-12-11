@@ -26,6 +26,13 @@
   folder) and shows in the attract and the name entry as you left it. A score made with a cheat on, in a training
   session or in one of the menu's modes (Score attack aside), online, or in a replay is not kept. Every game but Ring of
   Destruction.
+- **Final Fight Anniversary Edition** (`games/ffightae`, set `ffightae_cps2`): Arcade Atavism's CPS-2 remake of Final
+  Fight ([patreon.com/arcade_atavism](https://www.patreon.com/arcade_atavism)), made by its installer from the player's
+  own `ffight` and `sfa3` sets. Three players, QSound, AE's settings screen; the port adds Final Fight's free play,
+  straight to the title, a stage to start at, attract mode show selection, score attack, the stage viewer, the Board
+  page (its settings over the EEPROM's), cheats, side art and a named custom soundtrack. The toolkit reads a "phoenix"
+  key as no cipher, and `board = cps2 output_mirror` gives the object registers at FFFFF0 as well as 400000, as AE
+  writes them.
 - **Online: every waiting room player's ping** (asked on Discord): each player in the waiting room shows "Ping ~38 ms"
   beside their flag, the same guess as for a hosted match, so you can pick whom to invite.
 - **Free play is the board's own** (issue #712): the menu's Free play now sets the board's own free play, the coin mode

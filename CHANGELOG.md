@@ -17,6 +17,8 @@
   page (its settings over the EEPROM's), cheats, side art and a named custom soundtrack. The toolkit reads a "phoenix"
   key as no cipher, and `board = cps2 output_mirror` gives the object registers at FFFFF0 as well as 400000, as AE
   writes them.
+- **Shaders beside a Windows build**: `make GAME=<id>` puts `librashader.dll` and `shaders/` beside the game when they
+  are missing, from `tools/librashader.sh`'s folder or another game's build (`tools/shaders_beside.sh`).
 - **Online: every waiting room player's ping** (asked on Discord): each player in the waiting room shows "Ping ~38 ms"
   beside their flag, the same guess as for a hosted match, so you can pick whom to invite.
 - **Mars Matrix: the enemies' hit boxes**: the bodies of the enemies that hurt on touch as boxes, those a ship flies

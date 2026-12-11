@@ -1,6 +1,6 @@
 # Regions and patches
 
-Every ROM set CPS-2 Recomp plays: 129 of Capcom's and 46 patched ones, and 2 mods. No game files and no patches are
+Every ROM set CPS-2 Recomp plays: 129 of Capcom's and 47 patched ones, and 2 mods. No game files and no patches are
 included.
 
 <!-- Made by tools/versions.py from games/*/game.cfg and games/*/patched/*.cfg: change those, not this. -->
@@ -124,8 +124,9 @@ regions: they run on the same program, and play as the board plays in that regio
 
 ## Patches
 
-All of these are by Steve Gordon (strygo), from [arcadepatches.com](https://arcadepatches.com/). Get the kit from the patch's page
-and make the set from your own ROM set, as its readme says. Then show the launcher the zip it makes, with the original
+Steve Gordon (strygo) made most of these, at [arcadepatches.com](https://arcadepatches.com/). The Patch column links
+to each patch's page. Get the kit or the patch files from that page, and make the set from your own ROM set as the
+patch's readme says. Then show the launcher the zip it makes, with the original
 game's zip beside it. Only the version in the table works: an earlier or later one has other files.
 
 ### Darkstalkers patches
@@ -198,6 +199,7 @@ game's zip beside it. Only the version in the table works: an earlier or later o
 | [Cyberbots EX](https://arcadepatches.com/cybots-ex/) | `cybotsex` | rc1 | The arcade game with everything the Saturn and PlayStation versions added, in English: a console mode, and Devilotte, Chiyomaru & Tessan, Shade and Zero Akuma to play | `cybotsj`, Cyberbots Saturn disc and Cyberbots PlayStation disc (Japan) |
 | [Cyberbots EX (Japan)](https://arcadepatches.com/cybots-ex/) | `cybotsexj` | rc1 | The same, in Japanese | `cybotsj`, Cyberbots Saturn disc and Cyberbots PlayStation disc (Japan) |
 | [Cyberbots English Restoration](https://arcadepatches.com/cybots-restoration/) | `cybotsru` | rc1 | The Japanese game in English | `cybotsj` |
+| [Super Puzzle Fighter II X'](https://github.com/KScl/puzzle-fighter-x-prime) | `spf2xpri` | v1 | The X' balance of Super Puzzle Fighter II Turbo HD Remix on the arcade game: new drop patterns, other attack strengths for some characters, a diamond that always sends 80%, and Devilot, Akuma and Dan on the character select | `spf2t` |
 
 ## Mods with a program of their own
 

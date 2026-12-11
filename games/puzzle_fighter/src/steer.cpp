@@ -89,7 +89,24 @@ namespace {
         SetRam16(first, Ram16(player + kPairNow));
         SetRam16(other, Ram16(player + kPairNow + 2));
         uint16_t under = 0;
-        if (Ram16(player + kPairNow) == kDiamond) {
+        if (XPrime()) {
+            // X' (0119A6 in the X' program) has no diamond trick. Either gem of the pair can be the diamond. In both
+            // cases the code sets kHalfAttack, so the attack is 80%. A wall under the diamond counts as the diamond.
+            // This branch is a C++ version of code in KScl's patch (zlib license; see THIRD_PARTY_NOTICES.md). It is
+            // an altered version, not the patch's original code.
+            if (Ram16(player + kPairNow) == kDiamond) {
+                under = Ram16(first + kBelow);
+            } else if (Ram16(player + kPairNow + 2) == kDiamond) {
+                under = Ram16(other + kBelow);
+            } else {
+                return;
+            }
+            SetRam8(player + kHalfAttack, 1);
+            SetRam8(player + kNoCounterBreaks, 1);
+            if (under == kWall) {
+                under = kDiamond;
+            }
+        } else if (Ram16(player + kPairNow) == kDiamond) {
             SetRam8(player + kNoCounterBreaks, 1);
             under = Ram16(first + kBelow);
             if (under == 0 || under == kWall) {

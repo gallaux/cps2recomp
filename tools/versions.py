@@ -49,8 +49,9 @@ regions: they run on the same program, and play as the board plays in that regio
 PATCHES = """
 ## Patches
 
-All of these are by Steve Gordon (strygo), from [arcadepatches.com](https://arcadepatches.com/). Get the kit from the patch's page
-and make the set from your own ROM set, as its readme says. Then show the launcher the zip it makes, with the original
+Steve Gordon (strygo) made most of these, at [arcadepatches.com](https://arcadepatches.com/). The Patch column links
+to each patch's page. Get the kit or the patch files from that page, and make the set from your own ROM set as the
+patch's readme says. Then show the launcher the zip it makes, with the original
 game's zip beside it. Only the version in the table works: an earlier or later one has other files.
 """
 
@@ -88,8 +89,8 @@ def region(rom_name):
 
 def about(path, comment):
     """A patched set's description and what it is made from, out of its file's opening comment"""
-    text = re.search(r"by Steve Gordon \(strygo\): (.*?)\. (?:A patch|The player makes)", comment)
-    source = re.search(r"their own (.*?)(?:,? whose | \(Street|;)", comment)
+    text = re.search(r"by [^:]+: (.*?)\. (?:A patch|The player makes)", comment)
+    source = re.search(r"their own (.*?)(?:,? whose | \(Street|;|\. )", comment)
     if not text or not source:
         sys.exit("versions.py: %s: its opening comment does not say what it is and what it is made from" % path)
     what = text.group(1)
@@ -134,7 +135,7 @@ def page():
         for path in sorted(glob.glob(os.path.join(ROOT, "games", game, "patched", "*.cfg"))):
             patch, comment = read(path)
             what, made = about(path, comment)
-            version = re.search(r"\brc\d+\b", one(patch, "rom_name"))
+            version = re.search(r"\b(?:rc|v)\d+\b", one(patch, "rom_name"))
             patches.setdefault(group, []).append(["[%s](%s)" % (one(patch, "name"), one(patch, "mod_url")), "`%s`" % one(patch, "rom_set"),
                                                   version.group(0) if version else "–", what, made])
     count = {"sets": len(sets), "mods": len(mods), "patches": sum(len(rows) for rows in patches.values())}

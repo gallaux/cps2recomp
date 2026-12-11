@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Muscle Bomber Duo x Ring of Destruction** (early; `games/mbombrd_rod`, sets `mbombrd` and `ringdest` side by side):
+  the project's own mix. Muscle Bomber Duo's two against two, up to four players and online, with Ring of Destruction's
+  fourteen wrestlers (Saber, Black Widow, The Wraith and Ortega on Biff's, Gunloc's, Jumbo's and Grater's moves, with
+  their own frames, build and lines), its rings, player select, versus and result portraits. The toolkit lets a CPS-1
+  game draw objects and scroll tiles from a CPS-2 set's graphics (`Video::extraTiles`, `paletteTaken`), keep some of
+  video RAM its own (`Machine::videoWritten`, `PutVideoWord`), and show a guest's stage with a camera that is not a
+  routine's record (`Guest::Camera::Set`); `--object-log`, `--layer-mask` and `--dump-graphics` for tools.
 - **Shaders beside a Windows build**: `make GAME=<id>` puts `librashader.dll` and `shaders/` beside the game when they
   are missing, from `tools/librashader.sh`'s folder or another game's build (`tools/shaders_beside.sh`).
 - **Final Fight Anniversary Edition** (`games/ffightae`, set `ffightae_cps2`): Arcade Atavism's CPS-2 remake of Final

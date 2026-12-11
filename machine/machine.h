@@ -71,6 +71,10 @@ public:
     // A second program, of another set (a game's game.cfg names it: extra_set), seen by the 68000 at `base` on: for
     // a game that runs code and reads tables of another made from the same program (the CPS-2 board leaves
     // A00000-EFFFFF unused). As data and as program (deciphered) both; reads only.
+    // ... that set, for a game's own sources that read its tables directly (none: the game has no extra set)
+    const RomSet *ExtraSet() const {
+        return m_extra;
+    }
     void SetExtraProgram(const RomSet *extra, uint32_t base) {
         m_extra = extra;
         m_extraBase = base;
@@ -162,6 +166,9 @@ public:
     }
     uint64_t dmaCounted = 0; // (CPS2RECOMP_BUS_LOG: the DMA's clocks since the last frame)
     std::FILE *ramLog = nullptr; // (--ram-log) work RAM written at the start of every vertical blank
+    // (--object-log) at every vertical blank the object list the board has just taken (Video::LatchedObjects, 1024
+    // entries of four words, in the host's order) and the six object registers: 8,204 bytes a frame
+    std::FILE *objectLog = nullptr;
     // The game's music from the player's files (machine/soundtrack.h): sees the game's sound requests
     Soundtrack soundtrack;
     // A request left for the sound side as the game leaves one (sixteen bytes, the last written last), not seen by
@@ -292,7 +299,29 @@ private:
         if (nativeVideo.Active()) {
             nativeVideo.VideoWritten(address); // (with the mark just made)
         }
+        if (videoWritten) {
+            videoWritten(*this, address);
+        }
     }
+
+public:
+    // For a game's own sources that keep some of video RAM their own (Muscle Bomber Duo x Ring of Destruction's faces in
+    // the panel): told after each write of the game's code to video RAM, to put their own back at once
+    void (*videoWritten)(Machine &machine, uint32_t address) = nullptr;
+    // ... and their own word written there (900000-92FFFF): a scroll screen's map entry's tile word with `fromExtra`, a
+    // tile of the extra set's graphics; the native side told, as of the game's
+    void PutVideoWord(uint32_t address, uint16_t value, bool fromExtra = false) {
+        videoRam[address - 0x900000] = static_cast<uint8_t>(value >> 8);
+        videoRam[address - 0x900000 + 1] = static_cast<uint8_t>(value);
+        if (!scrollFromExtra.empty() && (address & 2) == 0) {
+            scrollFromExtra[(address - 0x900000) / 4] = fromExtra ? 1 : 0;
+        }
+        if (nativeVideo.Active()) {
+            nativeVideo.VideoWritten(address);
+        }
+    }
+
+private:
     // (a CPS+'s extra tile bit for each entry of a bank, kept after the two banks in objectRam; null on a CPS-2)
     uint8_t *SecondHalf(int bank) {
         return m_roms.board.plus ? &objectRam[0x4000 + bank * 0x400] : nullptr;

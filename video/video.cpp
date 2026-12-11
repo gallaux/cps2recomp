@@ -58,23 +58,19 @@ void Video::Reset() {
 
 // The palette in video RAM is up to six pages of 512 colours (objects, scroll 1-3, two for stars);
 // the control register says which pages are there. A colour is 4 bits each of brightness, red, green, blue.
+// (the upload as native_video::DecodePalette reads it, and paletteTaken's change)
 void Video::CopyPalette() {
-    const uint32_t base = (static_cast<uint32_t>(m_src.cpsA[kPaletteBase]) * 256) & ~0x3FFu & 0x3FFFF;
-    const uint16_t control = m_src.cpsB[m_src.board.paletteControl / 2];
-    uint32_t at = base;
+    const native_video::PaletteUpload upload = DecodePalette();
     for (int page = 0; page < 6; page++) {
-        if (control & (1u << page)) {
+        if (upload.pages & (1u << page)) {
             for (int n = 0; n < 0x200; n++) {
-                const uint16_t colour = Word(&m_src.videoRam[at & 0x3FFFF]);
-                at += 2;
+                const uint16_t colour = upload.colours[page][n];
                 const unsigned bright = 0x0F + ((colour >> 12) << 1);
                 const unsigned r = ((colour >> 8) & 0x0F) * 0x11 * bright / 0x2D;
                 const unsigned g = ((colour >> 4) & 0x0F) * 0x11 * bright / 0x2D;
                 const unsigned b = (colour & 0x0F) * 0x11 * bright / 0x2D;
                 m_palette[0x200 * page + n] = r | (g << 8) | (b << 16);
             }
-        } else if (at != base) {
-            at += 0x400; // (a page left out after the first still takes its room)
         }
     }
 }
@@ -154,7 +150,9 @@ void Video::DrawScroll(int which, int rasterLine, uint16_t *pens, uint8_t *prior
         }
         // Where the tile is in the graphics ROMs: a CPS-2's scroll screens' tiles are in the second 8 MB; a CPS-1's
         // are where the objects' are (its board's PAL maps tile numbers to ROMs; the games here have them in order)
-        const uint32_t tiles = m_src.board.cps1 ? 0 : 0x800000;
+        // (a tile of the extra set's, a CPS-2's: where a CPS-2 has it, in its graphics, whatever this board is)
+        const bool extra = m_extraGraphics && m_scrollFromExtra && m_scrollFromExtra[(base + index * 4) / 4];
+        const uint32_t tiles = m_src.board.cps1 && !extra ? 0 : 0x800000;
         uint32_t at;
         int rowBytes;
         switch (which) {
@@ -172,7 +170,7 @@ void Video::DrawScroll(int which, int rasterLine, uint16_t *pens, uint8_t *prior
             rowBytes = 16;
             break;
         }
-        if (!m_src.board.gfxMap.empty()) {
+        if (!m_src.board.gfxMap.empty() && !extra) {
             // (a CPS-1 whose PAL does not keep the tiles in order: Street Fighter II's)
             static const uint8_t kKinds[3] = {GfxRange::kScroll1, GfxRange::kScroll2, GfxRange::kScroll3};
             const int64_t mapped = MapTile(m_src.board, kKinds[which], code << (which == 0 ? 0 : which == 1 ? 1 : 3));
@@ -181,14 +179,12 @@ void Video::DrawScroll(int which, int rasterLine, uint16_t *pens, uint8_t *prior
             }
             at = static_cast<uint32_t>(mapped) * 64 + (which == 0 && (column & 1) ? 4 : 0);
         }
-        if (m_src.board.plus && (attr & native_video::kScrollSecondHalf)) {
+        if (m_src.board.plus && !extra && (attr & native_video::kScrollSecondHalf)) {
             at += native_video::kHalfBytes;
         }
         const int line = static_cast<int>(y & (size - 1));
         const bool flipX = attr & 0x20, flipY = attr & 0x40;
         at += static_cast<uint32_t>(flipY ? size - 1 - line : line) * rowBytes;
-        // (a tile of the extra set's: in its graphics)
-        const bool extra = m_extraGraphics && m_scrollFromExtra && m_scrollFromExtra[(base + index * 4) / 4];
         const uint8_t *graphics = extra ? m_extraGraphics : m_src.graphics;
         if (at + rowBytes > (extra ? m_extraGraphicsSize : m_src.graphicsSize)) {
             continue;
@@ -337,6 +333,10 @@ void Video::DrawObjectsCps1(int rasterLine, uint16_t *pens, const uint8_t *high,
         const bool flipX = attr & 0x20, flipY = attr & 0x40;
         const uint16_t colour = static_cast<uint16_t>((attr & 0x1F) * 16);
         const int shift = wide.side - kFirstColumn - (wide.object ? wide.object(code, attr, i / 4) : 0);
+        // (an entry of the extra set's: extraTiles)
+        const uint32_t extraTile = extraTiles && m_extraGraphics && i / 4 < 0x100 ? extraTiles[i / 4] : 0;
+        const uint8_t *const graphics = extraTile ? m_extraGraphics : m_src.graphics;
+        const size_t graphicsSize = extraTile ? m_extraGraphicsSize : m_src.graphicsSize;
         for (int ty = 0; ty < down; ty++) {
             const int sy = (y + ty * 16) & 0x1FF;
             if (rasterLine < sy || rasterLine >= sy + 16) {
@@ -350,9 +350,10 @@ void Video::DrawObjectsCps1(int rasterLine, uint16_t *pens, const uint8_t *high,
                     continue;
                 }
                 const int cx = flipX ? across - 1 - tx : tx, cy = flipY ? down - 1 - ty : ty;
-                const uint32_t tile = (code & ~0xFu) + ((code + cx) & 0xF) + 0x10 * cy;
+                const uint32_t tile = extraTile ? native_video::BlockTile(extraTile & ~kExtraTile, cx, cy, flipX || flipY, false)
+                                                : (code & ~0xFu) + ((code + cx) & 0xF) + 0x10 * cy;
                 uint32_t at = tile * 128 + static_cast<uint32_t>(flipY ? 15 - line : line) * 8;
-                if (!m_src.board.gfxMap.empty()) {
+                if (!extraTile && !m_src.board.gfxMap.empty()) {
                     // (through the graphics mapper, in units of 8x8 tiles as the scroll screens; a tile it has no
                     // range for is not drawn)
                     const int64_t mapped = MapTile(m_src.board, GfxRange::kObjects, tile << 1);
@@ -361,12 +362,12 @@ void Video::DrawObjectsCps1(int rasterLine, uint16_t *pens, const uint8_t *high,
                     }
                     at = static_cast<uint32_t>(mapped) * 64 + static_cast<uint32_t>(flipY ? 15 - line : line) * 8;
                 }
-                if (at + 8 > m_src.graphicsSize) {
+                if (at + 8 > graphicsSize) {
                     continue;
                 }
                 uint8_t pixels[16];
-                Unpack(&m_src.graphics[at], pixels);
-                Unpack(&m_src.graphics[at + 4], pixels + 8);
+                Unpack(&graphics[at], pixels);
+                Unpack(&graphics[at + 4], pixels + 8);
                 for (int k = 0; k < 16; k++) {
                     const int px = sx + k;
                     if (px < 0 || px >= width || claimed[px]) {

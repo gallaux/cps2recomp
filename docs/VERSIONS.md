@@ -110,6 +110,7 @@ regions: they run on the same program, and play as the board plays in that regio
 | [Cyberbots: Fullmetal Madness Japan](../games/cybotsj/README.md) | `cybotsj` (Japan 950420) | – |
 | [Dimahoo](../games/dimahoo/README.md) | `dimahoou` (USA 000121) | `dimahoo` (Europe 000121), `gmahou` (Japan 000121) |
 | [Final Fight](../games/ffight/README.md) | `ffight` (World, set 1) | `ffightj` (Japan) |
+| [Final Fight Anniversary Edition](../games/ffightae/README.md) | `ffightae_cps2` (CPS-2) | – |
 | [Ghouls n Ghosts](../games/ghouls/README.md) | `ghouls` (World) | – |
 | [Ghouls n Ghosts Japan](../games/daimakair/README.md) | `daimakair` (Japan Resale Ver.) | – |
 | [Giga Wing](../games/gigawing/README.md) | `gigawing` (USA 990222) | `gigawinga` (Asia 990222), `gigawingh` (Hispanic 990222), `gigawingb` (Brazil 990222), `gigawingj` (Japan 990223) |

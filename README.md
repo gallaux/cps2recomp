@@ -94,6 +94,12 @@ Alien vs. Predator is a three-player game; the port adds a fourth player of its 
 chute" or "Four, a chute each" in the Board page's **Players** setting: a fourth panel at the top of the screen, a
 "4P" cursor at the character select, its own credits and place in the high scores, and enemies as for three.
 [More on the game's page](games/avsp/README.md#four-players).
+## Four players in Cadillacs and Dinosaurs
+
+Cadillacs and Dinosaurs is a three-player game; the port adds a fourth player of its own, in `dino`. Choose "Four, a
+chute each" or "Four, one chute" in the Board page's **Players** setting: the fourth's panel among the others', its
+own cursor and box at the character select, the team attack with any of the others, and enemies as for three.
+[More on the game's page](games/dino/README.md#four-players).
 
 ## Training mode
 

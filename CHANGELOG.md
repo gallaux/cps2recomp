@@ -3,7 +3,7 @@
 ## Unreleased
 
 - **Four players in Alien vs. Predator** (a three-player game): the Board page's Players has "Four, one chute" and
-  "Four, a chute each" (the board's test menu too, in System Configuration). A fourth panel at the top of the screen,
+  "Four, a chute each" (the board's test menu too, in System Configuration, but not in Pure). A fourth panel at the top of the screen,
   a "4P" cursor at the character select, the fourth's own credits and place in the high scores; the four meet the
   enemies three would.
 - **Shaders beside a Windows build**: `make GAME=<id>` puts `librashader.dll` and `shaders/` beside the game when they

@@ -471,9 +471,14 @@ bool BoardSaysFreePlay(Eeprom &eeprom) {
            (*EepromByte(eeprom, g_boardFreePlay->bytes[0].at) & g_boardFreePlay->mask) == g_boardFreePlay->on;
 }
 
-// The board's setting as it is (the first place the board keeps it)
+// The board's setting as it is (the first place the board keeps it); -1 when there is none, or the byte is blank (0xFF: a
+// new settings memory the game has not written its defaults to is not a coin mode to go back to)
 int BoardFreePlaySetting(Eeprom &eeprom) {
-    return g_boardFreePlay && !g_boardFreePlay->dip ? *EepromByte(eeprom, g_boardFreePlay->bytes[0].at) & g_boardFreePlay->mask : -1;
+    if (!g_boardFreePlay || g_boardFreePlay->dip) {
+        return -1;
+    }
+    const uint8_t byte = *EepromByte(eeprom, g_boardFreePlay->bytes[0].at);
+    return byte == 0xFF ? -1 : byte & g_boardFreePlay->mask;
 }
 
 // Free play put in the board's settings memory, or taken out (every place the board keeps it): off, the setting `off`
@@ -2150,7 +2155,10 @@ void Port::SyncBoardFreePlay(bool start) {
         boardFreePlay.test = boardFreePlay.test || machine->testSwitch;
     }
     if (!board && BoardFreePlayAgrees(eeprom)) {
-        boardFreePlay.off = BoardFreePlaySetting(eeprom); // (the coin mode free play goes back to when it is switched off)
+        const int setting = BoardFreePlaySetting(eeprom); // (the coin mode free play goes back to when it is switched off)
+        if (setting >= 0) {
+            boardFreePlay.off = setting;
+        }
     }
     if (wanted != boardFreePlay.put || (start && (wanted != board || !BoardFreePlayAgrees(eeprom)))) {
         // (the menu's Free play switched; at the start, the launcher's choice over the game's last run's)

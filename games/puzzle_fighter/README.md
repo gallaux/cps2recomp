@@ -127,6 +127,31 @@ With **Hidden characters** on (Game page; for player 1, player 2 or both) a kick
 light kick Devilot, medium kick Akuma, hard kick Dan. The board's own codes still work, and a person
 playing one of them sends three quarters of the usual attack, as on the board.
 
+## X' (X Prime)
+
+[Super Puzzle Fighter II X'](https://github.com/KScl/puzzle-fighter-x-prime) by KScl puts the X' balance of *Super
+Puzzle Fighter II Turbo HD Remix* on the arcade game. The patch makes these changes:
+
+- Ryu, Sakura, Morrigan, Hsien-Ko and Felicia have new drop patterns.
+- Chun-Li sends 120% of the usual attack.
+- Devilot sends 85% of the usual attack. In the original game, she sends 75%.
+- Akuma sends 100% of the usual attack and takes 120% of each attack sent to him. In the original game, he sends 75%.
+- A diamond always sends 80% of the usual attack. X' removes the diamond trick.
+- To choose Devilot, Akuma or Dan, move the cursor down from the bottom row of the character select. You do not need
+  a code.
+- The board's settings have free play on by default. In this port, the Free play option decides, as in the original
+  game.
+- Handicaps are off by default, as in HD Remix. To use them, set Handicap to On on the Board page.
+- The screen shows an X' mark during a match, and "X' BALANCE PATCH" on the title screen.
+
+[Sirlin's write-up](https://www.sirlin.net/articles/balancing-puzzle-fighter) gives the reasons for the changes.
+
+This repository does not include the patch. To make the set, apply the IPS files from the patch's
+[release](https://github.com/KScl/puzzle-fighter-x-prime/releases) to your own `spf2t` set. The patch's readme gives
+the steps. Then show the launcher the zip, with `spf2t.zip` beside it. The launcher then lists X' as a mod of Super
+Puzzle Fighter II Turbo, with its own settings and saves. All of this port's features work with X'. The port supports
+only v1 of the patch. To play X' online, both players need the X' set.
+
 ## The picture
 
 The Display page (in the launcher and the in-game menu) says how the picture fits the window or screen:

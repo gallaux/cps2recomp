@@ -23,6 +23,7 @@
 #include "video_record.h"
 #include "zoom.h"
 #include "../recomp-common/scene_page.h"
+#include "../runtime/score_table.h"
 
 #include <array>
 #include <cstdint>
@@ -286,6 +287,16 @@ struct Port {
         int ticks = 0;       // (how long it has been held, for the notice)
     } rewind;
     bool rewindHeld = false; // (set by the window each tick; tests: 'w' switches it)
+    // The ranking kept (runtime/score_table.h, game.cfg's score_table): scores.bin beside the EEPROM's file. Only in
+    // the player's own play: never online, in a match replay, a movie or a test of rollback (ScoresOn); a score made
+    // with a cheat on or in one of the port's modes is not kept (ScoresFair)
+    cps2recomp::ScoreTable scores;
+    std::string scoresPath;
+    bool scoresWereOn = true;
+    bool ScoresOn() const;
+    bool ScoresFair() const;
+    void SaveScores(bool atEnd);
+    void ScoresPutOver(); // (after a state put back that the player chose: a save state, rewind, the practice point)
     bool RewindOn() const;
     void RewindKeep(const uint16_t *pressed); // (each frame, before it runs)
     bool RewindTick();                        // (a tick while held: false if there was nothing to go back to)

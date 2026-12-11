@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Four players in Cadillacs and Dinosaurs** (a three-player game; in `dino`): the Board page's Players has "Four, a
+  chute each" and "Four, one chute". The fourth's panel among the others', its score, lives, continues and place in
+  the best scores, the team attack with any of the others, its own cursor and box at the character select; enemies
+  go for it as for the others, and the four meet the enemies three would.
 - **Shaders beside a Windows build**: `make GAME=<id>` puts `librashader.dll` and `shaders/` beside the game when they
   are missing, from `tools/librashader.sh`'s folder or another game's build (`tools/shaders_beside.sh`).
 - **Online: invitations made at the same moment connect** (asked on Discord): two players who press Invite on each

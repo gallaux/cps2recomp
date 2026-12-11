@@ -88,6 +88,13 @@ Each game's page has all it does, with pictures.
 | --- | --- | --- |
 | [![Street Fighter Alpha 2: training mode](docs/screenshots/sfa2/training.png)](games/sfa2/README.md) | [![Vampire Savior: training mode](docs/screenshots/vampire_savior/training.png)](games/vampire_savior/README.md) | [![Cadillacs and Dinosaurs: three players](docs/screenshots/dino/three-players.png)](games/dino/README.md) |
 
+## Four players in Cadillacs and Dinosaurs
+
+Cadillacs and Dinosaurs is a three-player game; the port adds a fourth player of its own, in `dino`. Choose "Four, a
+chute each" or "Four, one chute" in the Board page's **Players** setting: the fourth's panel among the others', its
+own cursor and box at the character select, the team attack with any of the others, and enemies as for three.
+[More on the game's page](games/dino/README.md#four-players).
+
 ## Training mode
 
 Every fighting game has a full training mode, from the in-game menu (not yet the two classic Street Fighter II games):

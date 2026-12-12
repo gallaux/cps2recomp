@@ -64,6 +64,9 @@ enum : unsigned {
     // Set on the launcher: the in-game menu shows it and can only put it back to its first choice (off). For a
     // monitor's resolution, where a mode the monitor cannot take, chosen while playing, could harm it
     kFeatureLauncherOnly = 1024,
+    // Off on both machines in online play, whatever page it is on (port/netplay.cpp: Shared), and so in the match's
+    // record and its replay: a help the board never had that would make the match unfair (Puzzle Fighter's up drop)
+    kFeatureNotOnline = 2048,
 };
 
 // The category of a game's Advanced options: rare, narrow ones (a fix for one game's own board fault, say), set once on

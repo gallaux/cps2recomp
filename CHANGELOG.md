@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Puzzle Fighter: Up drops the pair is off by default**, no longer on in Enhanced, and it never works in online play,
+  where both players play the board's game.
 - **Four players in Alien vs. Predator** (a three-player game): the Board page's Players has "Four, one chute" and
   "Four, a chute each" (the board's test menu too, in System Configuration, but not in Pure). A fourth panel at the top of the screen,
   a "4P" cursor at the character select, the fourth's own credits and place in the high scores; the four meet the

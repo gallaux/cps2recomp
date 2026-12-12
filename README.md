@@ -54,7 +54,7 @@ for a ROM manager (clrmamepro, ROMVault) to check your sets or rebuild them.
 | [**Marvel Super Heroes vs. Street Fighter**](games/mshvsf/README.md) (1997) | `mshvsf` (Europe 970625) | Tag-team co-op, and 2 vs 2 for four players |
 | [**Marvel Super Heroes vs. Street Fighter (Japan)**](games/mshvsfj/README.md) (1997) | `mshvsfj` (Japan 970707) | Norimaro, and the [EX](games/mshvsfj/README.md#marvel-super-heroes-vs-street-fighter-ex) patch: Cyber-Akuma and Apocalypse to play, a console mode, four colours a fighter |
 | [**Marvel vs. Capcom**](games/mvsc/README.md) (1998) | `mvsc` (Europe 980123) | Tag-team co-op, and 2 vs 2 for four players |
-| [**Super Puzzle Fighter II Turbo**](games/puzzle_fighter/README.md) (1996) | `spf2t` (Europe 960529), [`spf2tu`](games/spf2tu/README.md) (USA 960620) | A puzzle training mode and CPU battle |
+| [**Super Puzzle Fighter II Turbo**](games/puzzle_fighter/README.md) (1996) | `spf2t` (Europe 960529), [`spf2tu`](games/spf2tu/README.md) (USA 960620) | A puzzle training mode and CPU battle, and the [X'](games/puzzle_fighter/README.md#x-x-prime) patch: the X' balance of HD Remix |
 | [**Darkstalkers: The Night Warriors**](games/dstlk/README.md) (1994) | `dstlk` (Europe 940705) | Huitzil and Pyron at a switch |
 | [**Vampire: The Night Warriors**](games/vampj/README.md) (1994) | `vampj` (Japan 940705) | Darkstalkers' Japanese version; in English too, with the [English Restoration](games/vampj/README.md#in-english) patch, and the [EX](games/vampj/README.md#darkstalkers-ex) patch: Huitzil and Pyron to play, a console mode |
 | [**Night Warriors: Darkstalkers' Revenge**](games/nwarr/README.md) (1995) | `nwarr` (Europe 950316) | Huitzil and Pyron at a switch |
@@ -104,19 +104,19 @@ chute" or "Four, a chute each" in the Board page's **Players** setting: a fourth
 "4P" cursor at the character select, its own credits and place in the high scores, and enemies as for three.
 [More on the game's page](games/avsp/README.md#four-players).
 
-## Four players in Cadillacs and Dinosaurs
-
-Cadillacs and Dinosaurs is a three-player game; the port adds a fourth player of its own, in `dino`. Choose "Four, a
-chute each" or "Four, one chute" in the Board page's **Players** setting: the fourth's panel among the others', its
-own cursor and box at the character select, the team attack with any of the others, and enemies as for three.
-[More on the game's page](games/dino/README.md#four-players).
-
 ## Four players in Armored Warriors
 
 Armored Warriors is a three-player game, but its program has a fourth player that none of the board's settings
 switch on. The port switches it on: choose "Four, one chute" or "Four, a chute each" in the Board page's **Players**
 setting, with every panel laid out for four and enemies as for three.
 [More on the game's page](games/armwar/README.md#four-players).
+
+## Four players in Cadillacs and Dinosaurs
+
+Cadillacs and Dinosaurs is a three-player game; the port adds a fourth player of its own, in `dino`. Choose "Four, a
+chute each" or "Four, one chute" in the Board page's **Players** setting: the fourth's panel among the others', its
+own cursor and box at the character select, the team attack with any of the others, and enemies as for three.
+[More on the game's page](games/dino/README.md#four-players).
 
 ## Training mode
 
@@ -233,6 +233,7 @@ Linux, the Steam Deck and Windows can play each other.
   ([docs/TIMING.md](docs/TIMING.md)) and checked frame by frame against the boards' FPGA cores
   ([the proof](docs/ACCURACY.md)). **Slowdown → None** gives it every clock instead.
 - **Run-ahead** (Auto picks as many frames as this machine can afford, never past the game's own lag) **Early frame** (experimental: a press starts the next frame at once: about 6 ms less lag) and, in the fighting games (not the Slam Masters ones), **One frame less** (experimental: the picture the game holds back a frame shown at once: 16 ms less lag, the game the same; [how it is measured](docs/LATENCY.md)), the board's operator settings, free play, rapid fire, and straight to the title at start-up.
+- **Your high scores kept**: the ranking stays from one play to the next (the board forgets it at power off).
 - **A custom soundtrack**: your own music files in place of the board's music ([how](docs/SOUNDTRACK.md)).
 - **Multi game**: play several games one after another, such as an endless battle through every stage of each
   ([more](docs/MODES.md#multi-game)).

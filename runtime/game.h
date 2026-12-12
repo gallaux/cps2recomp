@@ -64,6 +64,9 @@ enum : unsigned {
     // Set on the launcher: the in-game menu shows it and can only put it back to its first choice (off). For a
     // monitor's resolution, where a mode the monitor cannot take, chosen while playing, could harm it
     kFeatureLauncherOnly = 1024,
+    // Off on both machines in online play, whatever page it is on (port/netplay.cpp: Shared), and so in the match's
+    // record and its replay: a help the board never had that would make the match unfair (Puzzle Fighter's up drop)
+    kFeatureNotOnline = 2048,
 };
 
 // The category of a game's Advanced options: rare, narrow ones (a fix for one game's own board fault, say), set once on
@@ -116,6 +119,12 @@ struct Game {
     void (*beforeFrame)(Machine &machine) = nullptr; // with the players' input set, before the game runs a frame
     void (*frame)(Machine &machine) = nullptr;       // after every frame the game ran
     void (*state)(Archive &ar) = nullptr;            // the game sources' own state, for save states
+    // Work RAM that only the picture uses (inclusive ranges, FFxxxx, in order): values the game keeps for the video's registers,
+    // which an option that shows the picture sooner changes (One frame less: each game's src/early_picture.cpp) and the
+    // game never reads for its play. Port::StateHash leaves them out, so two machines
+    // whose pictures are set apart (online, a match replay) still agree on the game
+    std::vector<std::pair<uint32_t, uint32_t>> pictureOnlyRam;
+    bool pictureOnlyRegisters = false; // (... and the CPS-A's registers left out too: such an option sets them sooner)
     // For a game whose sources can ask for a wider picture (video.h, Video::wide): how many columns the
     // widest will have with the player's choices as they are, so that the window starts in its shape
     int (*widestPicture)() = nullptr;

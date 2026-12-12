@@ -5,6 +5,7 @@
 // settings, cheats, and where a game starts.
 #include "avsp.h"
 #include "state.h"
+#include "settings.h"
 
 #include <iterator>
 
@@ -25,6 +26,22 @@ void RegisterFour(); // four.cpp
 bool FourPlayers();
 void FourVideo(Machine &machine);
 void SetFourPlayers(bool four);
+void FourState(Archive &ar); // four.cpp
+bool FeaturesPure();
+
+// Whether settings.ini's preset was Pure when the game started (no file: Pure): the board exactly. Read once, as the board
+// starts: a switch changed in the menu later makes the file's preset "custom".
+bool FeaturesPure() {
+    static int pure = -1;
+    if (pure < 0) {
+        recomp::Ini settings(SettingsPath());
+        if (!SettingsPath().empty()) {
+            settings.load();
+        }
+        pure = recomp::Preset(settings) == "pure" ? 1 : 0;
+    }
+    return pure == 1;
+}
 
 namespace {
     using namespace avsp;
@@ -70,9 +87,14 @@ namespace {
         }
         // (as 003C5E works them out from the player mode, 003D3C-003D5A: the factory's 2 is two players on one chute;
         // and four.cpp's 3 and 4, which 003C5E would take for two)
+        // (a four kept in the settings memory by the test menu (Enhanced's) is the board's two in Pure, which has only
+        // three modes; one the Board page chooses is four in either)
         const uint8_t mode = Ram8(kSetPlayerMode);
-        const bool four = mode == kFourChutes || mode == kFourOneChute;
+        const bool four = (mode == kFourChutes || mode == kFourOneChute) && (FeatureValue("board_player_mode") > 0 || !FeaturesPure());
         SetFourPlayers(four);
+        if (mode > 2 && !four) { // (Pure with a four kept: the board's own, which 003C5E has made of it)
+            return;
+        }
         SetRam8(kOneChute, mode == 1 || mode == 2 || mode == kFourOneChute ? 1 : 0);
         SetRam8(kTwoPlayers, mode == 2 ? 1 : 0);
     }
@@ -151,6 +173,7 @@ namespace {
     // board's start set it from there (PutChoices); a state of four loaded where three were played needs the fourth
     void State(Archive &ar) {
         ModesState(ar);
+        FourState(ar);
         if (!ar.Saving()) {
             const uint8_t mode = Ram8(kSetPlayerMode);
             SetFourPlayers(mode == kFourChutes || mode == kFourOneChute);

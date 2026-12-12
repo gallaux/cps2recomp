@@ -1,0 +1,116 @@
+# Warriors of Fate: progress
+
+## How it is made (2026-12-11)
+
+- **The ROM set** `wof` (World 921031, revision C, the parent set). No key file; the PAL dumps in the set are not read.
+  A merged set (MAME's, with `wofr1`, `wofu`, `wofj`, `wofa` and the bootlegs in folders of their own) is read too: the
+  World release's files are at its top.
+- **The board**: a CPS-1 with QSound (`board = cps1`), as Cadillacs and Dinosaurs'. Its CPS-B-21 is set up as MAME's
+  table of the chips has it for this game (QS1): layer control at 22, priority masks 24 26 28 2A, palette control 2C,
+  layer enable bits 10 08 04, no ID register. Its graphics PAL (TK263B) is Cadillacs and Dinosaurs' CD63B: two banks
+  of 0x8000 tiles, every kind of tile in each, so no `gfx_map`. The program is two ROMs of words (`tk2e_23c.8f`,
+  `tk2e_22c.7f`), the graphics two rows of four.
+- **The sound program** (`tk2_qa.5k`): its first 32 KB are enciphered (Kabuki); `machine/kabuki.cpp` works the key
+  out from the program's first instructions, as for Cadillacs and Dinosaurs. It is Capcom's QSound driver, the same
+  layout as Cadillacs and Dinosaurs': its table of songs at 0x8006, 0x15A of them.
+- **The video library** (docs/NATIVE_VIDEO.md): `video_writes` is every `move` or `clr` to a CPS-A register, or to the
+  CPS-B's layer control, priority masks or palette control, in the listing (36 instructions). A census of 12,000 frames
+  of made-up play (`CPS2RECOMP_VIDEO_CENSUS`) saw those and one more, 0075E2's write to 800140 at the start, which is
+  no video register. Without the list the picture drawn from the game's side is black. `--video check` over 4,000
+  frames: every palette upload, object list, line and picture the same from both sides.
+- **Translated code**: `make explore` with no cheats found 56,014 instructions; again with the cheats, 2 entries more:
+  round 1 is long, and made-up play is still in it after 40,000 frames. Made-up play from each of the 14 parts (Start
+  at stage, four seeds each, 40,000 frames) found 1,068 entries more: 61,054 instructions (33 left to the interpreter,
+  26 of them data a guess took for code). The sound program is all translated (2,204 instructions). The video_writes
+  were looked for again in the larger listing: the same 36.
+
+## What is known of the game (wof.h has the names)
+
+A5 is FF8000.
+
+- **Coins**: three chute records of 0x10 bytes at A5-1D12 (FF62EE; 006C62 walks them), credits at +9.
+- **Settings**: the settings memory is 0x80 bytes, read a byte at a time (0108E8) into A5-7F24 (FF00DC). Its first
+  eight bytes are a signature (0106E8 checks them against 010B02, and writes 010B02's defaults when they differ); the
+  rest of the 0x80 is filler from that table. 01070C copies bytes 8-10 into the variables the game plays by, and the
+  coin set-up (010756-0107D8) works the rest out from them. The test menu's System Configuration page (05E336) shows
+  them; its words are in tables of text from 05E6B6, and the page was seen with a new board's values:
+  - +08 coin mode (0 1 coin 1 credit ... 8 "2 coins start, 1 coin continue", 9 FREE PLAY; A5-1C4F)
+  - +09 continue (on; A5-1C4C), +0A demo sound (off; A5-1C4D), +0B monitor flip (off; A5-1C55), +0C sound (QSound)
+  - +0D play mode (0 three players with three chutes, 1 three with one, 2 two with one; A5-1C4E): the coin set-up
+    sets A5-1C46 (three players) and A5-1C44 (a chute each) from 0107EE's table
+  - +0E difficulty (0-7, 3 normal; A5-1C50), +0F number of players, lives on Start and on a continue (0-7, 1 "start 2
+    continue 2"; A5-1C48: 010804's table), +10 extend (0 none, 1 100,000, 2 300,000, 3 four scores; A5-1C57)
+  - Coin mode 9 has the coin set-up set the game's own free play (A5-1C5A, `st`) and clear a chute each.
+- **The game's step**, A5-1CDE (word; jump table at 00AD8E): 0 a game begins (00ADB6), 4 a stage's start (00AE90), 8
+  it is played (00AEC6), 0C a stage's end, 10 the ending, 14 a game over, 1C the clock run out.
+- **The stage**, A5-78 (byte, 0-0D): 00AE3A-00AE48 set it as a game begins (from a byte of the board's that is 0, and
+  the game takes it as it is when it is); 00B01C steps it on; past 0D, the ending. Started at each (`start_stage`) and
+  looked at: 0 round 1, 1 round 2, 2 the feast and the eating contest, 3 round 3, 4 its second half (the hall, the
+  assassins), 5 the scene after it and round 4, 6 round 5, 7 its second half (the villagers), 8 round 6, 9 the training
+  dummies, 0A round 7, 0B the Red Cliffs' fire and round 8, 0C round 9, 0D the last fight with Akkila-Orkhan. No byte
+  of memory that follows the round's number was found across the 14 starts: the banner seems to take it from the stage.
+- **The clock**: A5+1B2 seconds (byte, binary) and A5+1B3 a fraction below them, 4 taken from the word every frame
+  (011EF6) while the step is 8; A5+1B4 minutes. Shown when a player comes in. Infinite time keeps the fraction at FC.
+- **Players**: three records of 0xE0 from A5+3E1C (FFBE1C, FFBEFC, FFBFDC: 002112 starts them). +00 in play (1),
+  +20 the character, +22 the player's number, +82 health (word, 0x68 full: 05ACC4 as a life begins; below 0 as it is
+  lost). Lives are a byte each from A5-65 (FF7F9B; 003038 shows them less one by the name: 2 a new game's), scores BCD
+  longs from A5-74 (002FDA).
+- **The ranking** (the score ranking shown after a game over, from 00CA90): ten entries of eight bytes at A5-800
+  (FF7800: the score, a BCD long, then the name's letters and the character), a pointer to each place's entry before
+  them at A5-828 (ten longs), and the high score shown in play at A5-1C2C (raised at 000DF0 as a score passes it).
+  006BF4 makes them from 006C12 as the board starts: 100,000 down to 10,000. `score_table` keeps the three (CRC
+  78f21ce3, the same through 20,000 frames of attract mode). The attract show's "Character ranking" is not drawn from
+  it.
+- **The board's start** (006AA2): the version's screen and a wait of 0x78 frames (006B78), the warning (006B98) and a
+  wait of 0xB4 (006B9E), then the attract show's task (006BC6). Straight to the title leaves out the two waits.
+
+## What the sources add (src/)
+
+- **Free play**: the game's own (A5-1C5A set, a chute each cleared) every frame; off, the game's own put back from the
+  coin mode. `board_free_play` (game.cfg) makes the menu's Free play the settings memory's coin mode 9, so the test menu
+  shows it and the two stay one.
+- **Straight to the title**: the board's start runs unseen (`SetFastForward`) from its first frame to the attract
+  show's start (a hook at 006BC6), as online play expects: `Port::OnlineSkipIntro` steps the board while it is on,
+  and the match begins at the title. Hooks on the two waits (006B78, 006B9E) go on past them, so the title fades in at
+  frame 120 where it was at 500. (Skipping the waits alone, the match began at frame 1, and its replay without the
+  network came apart from it at frame 89.)
+- **Start at stage**: a hook at 00AE50, as the stage has been set, puts the choice in.
+- **Cheats**: health back to 0x68, lives to 2 and the clock's fraction held, every frame while the step is 8.
+- **The Board page**: the choices are put in the variables before the coin set-up (a hook at 010756) and every frame
+  but while the test switch is held; a game's start (00ADB6) runs the coin set-up again when any is chosen, as The
+  Punisher's do.
+- **Music**: the pieces heard in attract mode with its sound and from the start of each part of the game.
+
+Nothing the sources keep lasts from one frame to the next: each frame's work is done from the game's memory.
+
+## What was checked
+
+- `tools/check.sh` (what `make GAME=wof check` runs): translated code against the interpreter, and two runs alike, over
+  12,000 frames from the board's start, and from round 5 and round 7 with free play, straight to the title and the
+  cheats. (`make GAME=wof check` itself stops at check-common on this branch, whose recomp-common/ differs from its
+  recorded copy.)
+- `--video check` over 6,000 frames of made-up play: every palette upload, object list, line and picture the same from
+  the game's side and the board's.
+- `tools/check_rollback.sh` (`make GAME=wof check-rollback`): the same over 12,000 frames (2,718 rollbacks), three ways;
+  again with a stage to start at and the Board page's choices (FEATURES=start_stage=6,board_lives=3,...).
+- `tools/check_online.sh` (`make GAME=wof check-online`): host and join the same over 2,998 frames, and the match
+  replayed without the network the same (compared by hand: the script's `diff <(...)` cannot read its pipes under
+  MSYS2's sh started from PowerShell, so it says FAILED with no frame).
+
+- Made-up play from each of the 14 parts (Start at stage, with free play and straight to the title), each seen at its
+  start.
+- Free play with no coin; the settings memory's coin mode set to 9 with it and back to 0 without; the test menu's
+  System Configuration page with it (FREE PLAY, and the rest as a new board has them).
+- Infinite health, lives and time with player 1 standing among the enemies of round 1: health at 0x68, lives at 2
+  through three deaths, the clock at 3:00.
+- The ranking kept (Keep the ranking): one made-up player with free play and no continue, from a new board, to its
+  game over: 65,900 went into the ranking, fifth on the game's Score ranking screen, and scores.bin was written. The
+  board started again from that saves folder had the same table at frame 300 and at 9,000.
+- The Board page: lives "3, continue 3" gave three lives each, "Two, one chute" two players, difficulty 7 the
+  variable 7.
+
+## Next
+
+- Play it through to the ending, with three players.
+- Attract mode and score attack (beat/beat.h), and the stage and model viewers, as Cadillacs and Dinosaurs has.
+- Side art (docs/SIDE_ART.md) and a widescreen.

@@ -1,0 +1,99 @@
+# Warriors of Fate Recomp
+
+> Part of **[CPS-2 Recomp](../../README.md)**: one download and one launcher for every Capcom arcade game this
+> project has ported. This page is about Warriors of Fate; the [main page](../../README.md) says how to download and
+> play.
+
+An unofficial native PC port of the arcade game *Warriors of Fate* (Capcom, 1992, CPS-1 board with QSound) for macOS,
+Linux (Steam Deck included) and Windows, made by static recompilation: a beat-'em-up for up to three players, with free
+play, a round to start at, the board's own settings and cheats.
+
+> **Beta.** The game plays from each of its rounds, with one player and with three, and its code is checked
+> instruction by instruction, but it has not been played through to its ending yet, and has been played on few machines
+> and controllers. Expect rough edges, and please [report what you find](#feedback-and-contributing).
+
+**No game files are included.** You need your own copy of the game: the arcade ROM set `wof` (World, 921031), from a
+board you own. This project cannot help you get one.
+
+This project is not affiliated with, endorsed by, or sponsored by Capcom, Hiroshi Motomiya or Shueisha. *Warriors of
+Fate* is a trademark of its owners.
+
+![The title](../../docs/screenshots/wof/title.png)
+
+![Three players: Portor, Kassar and Subotai in round 1](../../docs/screenshots/wof/three-players.png)
+
+## What it is
+
+The game's 68000 program is translated ahead of time into C++ and compiled into the port, and so is its sound
+program. What the program expects of the board is code written for this project, not an emulator: the CPS-1's
+video (its objects among the scroll screens, as its layer control orders them), its inputs for three players, its
+settings memory and QSound. It is the same board as Cadillacs and Dinosaurs'.
+
+The board's sound CPU deciphers its program as it reads it (Capcom's Kabuki chip), and no ROM set carries its key.
+The port works the key out from your own ROM when it loads it, from how Capcom's sound program always starts, in
+about a second. No key is in this repository.
+
+- **Three players at once**, each with a keyboard layout or a gamepad of their own (the board as it left the factory
+  takes three, each with a coin chute).
+- Plays with a keyboard, a gamepad or an arcade stick; every key and button can be changed, for each player, in the
+  launcher, where the buttons are called what the game calls them: **Attack** and **Jump** (both together: the special
+  attack).
+- An in-game menu (Esc or `F1`; on a gamepad, the left stick's click or Start and Select together) with save states,
+  speed (1/8 to 8x), pause and frame advance, the cheats, every feature, and a Reset all options row.
+- **Pure** plays exactly as the board does. **Enhanced** (the default) adds free play. Every other feature is a
+  switch of its own.
+- **Start at stage**: a new game starts at the beginning of any of its nine rounds, the two bonus rounds, the second
+  halves of rounds 3 and 5, or the last fight.
+- **Custom soundtrack**: your own music files in place of the board's music ([how](../../docs/SOUNDTRACK.md));
+  the game names its pieces in `songs.txt` (each round's, the bonus rounds', the story's scenes).
+- **The ranking is kept** from one play to the next (Game page, Keep the ranking), as in the collection's other games.
+- **Cheats**: infinite health, infinite lives and infinite time (the round's clock stands still), for every player.
+- The board's operator settings on the Board page (players and coin chutes, difficulty, lives on Start and on a
+  continue, extend, continue, demo sound), each as the board is set unless you choose; or the game's own test menu from
+  the in-game menu. The menu's Free play is the board's own coin mode FREE PLAY.
+- **Straight to the title**: at a start or a reset, the board's version screen and its warning are left out.
+- The picture your way (Display page): sharp, whole pixels or smooth; 4:3, square pixels or the whole screen; and
+  the window's size. Run-ahead takes a frame or two of input lag away.
+- Online play with the collection's other games ([docs/ONLINE.md](../../docs/ONLINE.md)).
+- Your ROM set is only ever read. Settings, save states and the board's settings memory go in your own user folder, or
+  beside the launcher in [portable mode](../../docs/LAUNCHER.md#portable-mode).
+
+## What you need
+
+- The ROM set `wof` (*Warriors of Fate*, World 921031): `wof.zip` or a folder with the set's files. It has no key
+  file. The launcher checks every file by checksum and tells you which is missing or different. A merged set (with
+  `wofj`, `wofu` and the others inside) is read too: the port takes the World release's files from it.
+- One of: macOS 13 or later (Apple silicon or Intel); Linux x86_64 or SteamOS; Windows 10 or 11, 64-bit.
+- For three players: three gamepads, or keys chosen for the second and third players on the Controllers page.
+
+## Playing
+
+Warriors of Fate comes with [CPS-2 Recomp](../../README.md#getting-started): open its launcher and show it your ROM set
+(drop `wof.zip` or its folder on the window, or choose the folder you keep your sets in), then press **Play** beside
+Warriors of Fate. From a terminal, `cps2recomp-launcher --play wof` starts it straight away; the game's own program
+(`wof`, beside the launcher) runs by itself too: `wof --help` lists what it takes.
+
+## Building from source
+
+With your own ROM set in `rom/wof/` (ignored by Git), from the repository's top:
+
+```sh
+make GAME=wof            # twice the first time
+make GAME=wof explore    # once: finds the game's code by made-up play and translates it
+make GAME=wof run
+make GAME=wof check
+```
+
+[PROGRESS.md](PROGRESS.md) has what was found of the game; [docs/TOOLKIT.md](../../docs/TOOLKIT.md) has the CPS-1
+board; [docs/BUILDING.md](../../docs/BUILDING.md) has every platform.
+
+## Feedback and contributing
+
+Bug reports and pull requests are welcome: see [CONTRIBUTING.md](../../CONTRIBUTING.md) for the rules (above all:
+nothing from the game, ever).
+
+## License and credits
+
+GPL-3.0-only (see [LICENSE](../../LICENSE)); [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) lists what comes
+from other projects. The repository holds no game data and no key: the names header's addresses are numbers, and the
+sound program's key is worked out from the player's own ROM.

@@ -147,6 +147,9 @@ namespace {
     enum class Share { Host, Own, Off, Keep };
     Share Shared(const Feature &feature) {
         const std::string category = feature.category, name = feature.name;
+        if (feature.flags & kFeatureNotOnline) {
+            return Share::Off; // (never in a match: runtime/game.h)
+        }
         if (name == "keyboard_only" || name == "run_ahead" || name == "early_frame" || name == "one_frame_less" || name == "rewind" || name == "practice_point") return Share::Own; // (this machine's input devices; its picture)
         if (name == "custom_colours") {
             return Share::Off; // (custom colours: each player's own library, which the other side has not)

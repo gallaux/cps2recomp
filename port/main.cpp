@@ -1242,6 +1242,13 @@ void RegisterPortFeatures() {
                                   "board's own amplifier took some of it away). Soft takes off the harshest of it; Softer, "
                                   "more, for a warmer sound. Off: the sound as the chip makes it.",
                                   0, {"Off", "Soft", "Softer"}});
+    // (volume: the frontend's gain on the sound and the soundtrack, frontend_sdl.cpp; each player's own online)
+    static const char *const kVolumes[] = {"100%", "95%", "90%", "85%", "80%", "75%", "70%", "65%", "60%", "55%", "50%",
+                                           "45%",  "40%", "35%", "30%", "25%", "20%", "15%", "10%", "5%",  "0%"};
+    TheGame().features.push_back({"volume", "Sound", "Volume",
+                                  "How loud the game is: its sound and the custom soundtrack, 100% as the board has it. "
+                                  "Mute (the menu's first page) silences it whatever this says.",
+                                  kFeatureSlider, {std::begin(kVolumes), std::end(kVolumes)}});
     // (custom_soundtrack: soundtrack.h; for a game whose sources say where its sound program's songs are)
     if (TheGame().songCount) {
         TheGame().features.push_back({"custom_soundtrack", "Sound", "Custom soundtrack",
@@ -2409,6 +2416,10 @@ bool Port::Tick() {
                     lines.push_back({0.5f, 0, 0, InvitationLine(*net)});
                 }
             }
+            // (where the players on this network join, the online service not needed: their launcher lists it too)
+            if (net->Hosting() && !net->lan.empty() && net->Invited().empty()) {
+                lines.push_back({0.5f, 0, 0, recomp::i18n::TrFormat("On this network: {}", {net->lan})});
+            }
             lines.push_back({0.5f, 0, 0, rejoin.empty() ? "Esc: give up" : "Esc: quit"});
             for (size_t n = 0; n < lines.size(); n++) {
                 lines[n].y = 0.5f + (static_cast<float>(n) - (lines.size() - 1) / 2.0f) * 0.1f;
@@ -2672,6 +2683,9 @@ void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, b
     if (waitingHost) {
         const std::string code = waitingHost->code;
         said += status(code.empty() ? "HOSTING" : ("HOSTING  CODE " + code + (waitingHost->Listed() ? "  IN THE LOBBY" : "")).c_str(), said, OverlayOpacity(), true);
+        if (!waitingHost->lan.empty() && waitingHost->Invited().empty()) {
+            said += status(("ON THIS NETWORK " + waitingHost->lan).c_str(), said, OverlayOpacity(), true);
+        }
     } else if (tick < hostNoteUntil) {
         said += status(hostNote.c_str(), said, OverlayOpacity(), true);
     }
@@ -2757,6 +2771,9 @@ void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, b
                     }
                     said += status(invited.c_str(), said, OverlayOpacity(), true);
                 }
+            }
+            if (net->Hosting() && !net->lan.empty() && net->Invited().empty()) {
+                said += status(("ON THIS NETWORK " + net->lan).c_str(), said, OverlayOpacity(), true);
             }
         }
     }

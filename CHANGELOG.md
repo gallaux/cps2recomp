@@ -2,11 +2,19 @@
 
 ## Unreleased
 
+- **Arcade sticks: the lever on the Controls pages**: a stick in its PC or analog mode sends its lever as the left
+  stick, and in 2.7.0 neither the in-game menu's new Controls tab nor the launcher's Controllers page heard it pushed
+  for Up, Down, Left or Right, so the directions "wouldn't set". Pushed the way the direction goes, the lever now ends
+  the wait with a note: it moves that direction already (the left stick always does), and the launcher's Controllers,
+  Set up buttons makes it the d-pad everywhere, the launcher too. Pushed another way, it says to press a button.
+  (recomp-common #206)
 - **Final Fight: hit boxes** (Cheats page): where each player, enemy, boss and thing can be hit (blue) and every attack
   (red), drawn from the boxes the game tests, as its own test-mode overlay places them, with each picture's objects. A
   score made with them on is still kept. The beat-'em-up toolkit has them for the other beat-'em-ups to take up.
 - **Final Fight**: every instruction of cerroverb's MAME traces ([ffight-disasm](https://github.com/cerroverb/ffight-disasm))
   now runs translated (1,186 more), and the game's addresses are named from that disassembly.
+- **Capcom Sports Club in widescreen**: the rays behind WINNING TEAM after the tournament reach the picture's edges,
+  and the results after a soccer match no longer show specks of the match at their sides.
 - **Online play on the same network, no internet needed** (#751): a host's game says what it hosts on its network while
   it waits, and the launcher's Online page lists those matches under **On this network**, joined straight at the host's
   address; nothing goes through the online service. The host's waiting screen shows its address on the network, and
@@ -24,6 +32,10 @@
   its player 2 outfit and two of Duo's. Duo's own rings are an option. The toolkit lets a game read its extra set's
   tables (`Machine::ExtraSet`) and show a guest's stage with a camera that is not a routine's record
   (`Guest::Camera::Set`); `--object-log`, `--layer-mask` and `--dump-graphics` for tools.
+- **Another dump of a graphics or samples file plays, with a warning** (#773): when a set's program, sound program and key
+  are right, a graphics or QSound samples file with another checksum is taken by its name if its size is right, and the
+  launcher says which. Online, a set with other samples meets only one with the same (`RomSet::differing`,
+  `machine/romsizes.h`, made by `tools/romdat.py`).
 
 ## 2.7.0
 

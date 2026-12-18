@@ -1410,6 +1410,10 @@ bool Port::Init(std::string &error) {
     if (!LoadRomSet(opt.romPath, list, roms, error, opt.romSet)) {
         return false;
     }
+    for (const std::string &name : roms.differing) {
+        fprintf(stderr, "%s: %s is not the file this port is made from (another checksum): the picture or sound may be wrong\n",
+                GAME_NAME, name.c_str());
+    }
     AdjustGraphics(roms.graphics); // (the game sources' own tiles, if they have some: runtime/game.h)
     if (roms.patched) {
         SetPatchedSet(roms.set);
@@ -6115,9 +6119,14 @@ void Port::RunFrame() {
                 bind.type = SDL_EVENT_GAMEPAD_BUTTON_DOWN;
                 bind.gbutton.button = SDL_GAMEPAD_BUTTON_SOUTH;
                 break;
+            case 'j': // (the left stick pushed up: an arcade stick's lever, as SDL reads many)
+                bind.type = SDL_EVENT_GAMEPAD_AXIS_MOTION;
+                bind.gaxis.axis = SDL_GAMEPAD_AXIS_LEFTY;
+                bind.gaxis.value = -32768;
+                break;
             default: break;
             }
-            if (key == 'w' || key == 'n' || key == 'z' || key == 'g') {
+            if (key == 'w' || key == 'n' || key == 'z' || key == 'g' || key == 'j') {
                 fprintf(stderr, "controls: %s\n", menu.BindListen(bind) ? "taken" : "not listening");
                 return Menu::Action::None;
             }

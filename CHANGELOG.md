@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Volume for every game**: a slider on the Sound page, in the in-game menu and on the launcher's game page, from
+  100% down to 0% in 5% steps, on a perceptual curve; it sets the game's sound and the custom soundtrack, and Mute still
+  silences both. By Chanh Allaux.
 - **Arcade sticks: the lever on the Controls pages**: a stick in its PC or analog mode sends its lever as the left
   stick, and in 2.7.0 neither the in-game menu's new Controls tab nor the launcher's Controllers page heard it pushed
   for Up, Down, Left or Right, so the directions "wouldn't set". Pushed the way the direction goes, the lever now ends

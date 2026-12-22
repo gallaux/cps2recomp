@@ -59,6 +59,7 @@ the build tells you which one is missing or different.
 | [Dungeons & Dragons: Tower of Doom](../games/ddtod/README.md) | `ddtod` | `ddtod` (Europe 940412) |
 | [Dungeons & Dragons: Shadow over Mystara](../games/ddsom/README.md) | `ddsom` | `ddsomu` (USA 960619) |
 | [Battle Circuit](../games/batcir/README.md) | `batcir` | `batcir` (Europe 970319) |
+| [Knights of the Round](../games/knights/README.md) | `knights` | `knights` (World 911127) |
 | [Final Fight Anniversary Edition](../games/ffightae/README.md) | `ffightae` | `ffightae_cps2` (made by its installer) |
 | [Ultra Final Fighter](../games/ffightsf2/README.md) | `ffightsf2` | `ffightsf2`, `ffightst` or `ffights2` (made by the [Super Final Fighter](https://github.com/TimeLincoln/super-final-fighter) ROM builder) |
 | [Cadillacs and Dinosaurs (Japan)](../games/dinoj/README.md) | `dinoj` | `dinoj` (Japan 930201) |

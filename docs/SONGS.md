@@ -21,6 +21,7 @@ no name for yet by number.
 - [Final Fight](#final-fight) (19)
 - [Giga Wing](#giga-wing) (16)
 - [Hyper Street Fighter II](#hyper-street-fighter-ii) (43)
+- [Knights of the Round](#knights-of-the-round) (31)
 - [Marvel Super Heroes](#marvel-super-heroes) (22)
 - [Marvel Super Heroes vs. Street Fighter](#marvel-super-heroes-vs-street-fighter) (29)
 - [Marvel vs. Capcom](#marvel-vs-capcom) (28)
@@ -410,6 +411,42 @@ no name for yet by number.
 | `ranking` | `3A` | Score ranking (played once) |
 | `ryu_ending` | `23` | Ryu's ending |
 | `staff_roll` | `3C` | Staff roll |
+
+## Knights of the Round
+
+| File name | Number | What it is |
+|---|---|---|
+| `credit` | `00` | Credit In |
+| `player_select` | `1A` | Player Select |
+| `stage_map` | `1B` | Stage Map |
+| `stage_1` | `01` | Stage 1 |
+| `boss_1` | `0D` | Stage 1's Boss |
+| `stage_2` | `02` | Stage 2 |
+| `boss_2` | `0E` | Stage 2, Part 2 (Boss) |
+| `stage_3` | `03` | Stage 3 (and Stage 7, Parts 1, 3 and 5) |
+| `stage_4` | `04` | Stage 4 |
+| `stage_4_part_2` | `05` | Stage 4, Part 2 |
+| `stage_5` | `06` | Stage 5 |
+| `boss_5` | `10` | Stage 5's Boss |
+| `stage_6` | `07` | Stage 6 |
+| `stage_6_part_2` | `08` | Stage 6, Part 2 |
+| `boss_6` | `11` | Stage 6's Boss |
+| `stage_7_part_2` | `16` | Stage 7, Parts 2 and 4 (and the staff) |
+| `boss_7` | `13` | Stage 7, Part 5's Boss |
+| `stage_7_part_6` | `09` | Stage 7, Part 6 |
+| `last_boss` | `12` | The Last Boss |
+| `last_boss_beaten` | `14` | The Last Boss Beaten |
+| `part_clear` | `1D` | Part Clear |
+| `boss_beaten` | `1E` | Boss Beaten |
+| `stage_clear` | `0B` | Stage Clear |
+| `ending` | `0A` | Ending |
+| `ending_2` | `18` | Ending 2 |
+| `name_entry` | `19` | Name Entry |
+| `ranking` | `1C` | Ranking |
+| `theme_0c` | `0C` | Theme 0C |
+| `theme_0f` | `0F` | Theme 0F |
+| `theme_15` | `15` | Theme 15 |
+| `theme_17` | `17` | Theme 17 |
 
 ## Marvel Super Heroes
 

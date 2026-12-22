@@ -1,0 +1,70 @@
+# Knights of the Round: progress
+
+## How it is made
+
+- **The ROM set**: `knights` (World 911127, the parent set). No key file. Its program is two files of words; the second
+  half (080000 on) is data alone. `knightsu` and `knightsj` have the same date and the same second half, but their
+  words are of other lengths, so what comes after them sits elsewhere (some 210,000 words of the first half differ from
+  the World set's): other programs to the translator, not an `other_set`.
+- **The board**: classic CPS-1 (`cps1-classic`, a 10 MHz 68000, YM2151 + OKI MSM6295) with a CPS-B-21 (MAME's
+  `CPS_B_21_BT4`; no ID to read), player 3 on the C-board (`in34=36,38`; the program reads 800177 for player 3 and
+  never player 4), and the graphics PAL KR63B (`gfx_map`).
+- **Timing**: the CPS-1's rules, as [docs/TIMING.md](../../docs/TIMING.md) has them.
+- `video_writes`: the listing's moves to the video's registers; a census of 5,000 frames of play saw no other.
+
+## What was checked
+
+- `check.sh` over `movies/ladder.txt` (60,000 frames: the title, stages 1 and 2, stage 3 up to its boss) and the same
+  comparison over `movies/ending.txt` (51,000 frames, `start_stage=6`: stage 7, its boss, the ending, the staff, the
+  ranking and a new game): the translated code does what the interpreter does.
+- `check-blocks` over 30,000 frames of the first and all of the second: 295 million blocks of the 68000's and 87
+  million of the Z80's.
+- `check-rollback` (6,000 frames: as set, with every feature, and not drawn); `check-online` with two machines
+  (3,000 frames) and with three, one player at each (`PEOPLE=1,1,1 HOST_FEATURES=online_match_players=1`, 2,000
+  frames): every machine and the replay the same.
+- The native picture against the board's (`--video check`): no difference over 9,000 frames of the show and of three
+  players' play.
+- A state saved at frame 3000 and loaded in a program started afresh: the same 3,000 frames after it. The title skipped
+  or not: the same.
+- Every stage started from (Start at stage), and gone through from there by made-up play; the stage viewer over all
+  nineteen parts, to their ends and back; attract mode with each of its choices; score attack's start; each choice of
+  Players; the cheats.
+- Exploring (`make explore`, then two dozen runs more from each stage, with one, two and three players): 2,594
+  entries, the last million frames adding 11.
+- **Not checked**: a play from start to end by hand; the sound by ear; the launcher's pages; macOS and Linux; the
+  board's speed beside a real board's.
+
+## What is known of the game (`src/knights.h`)
+
+- `A5 = FF8000`. The program is a set of tasks, sixteen records of 10 bytes from `FF804C` (000D9E runs them; `trap #0`
+  starts one, `trap #3` has it wait).
+- **Mode** `FFA4AA`: 0 the show, 1 a game, 2 a credit in, 3 the knights chosen.
+- **The game task** (010368): its step `FFA400` (the table at 0103AC: 2 the select, 4 the game set up, 6 the stage's map,
+  8 the stage set up, C play, E a part over, 10 the stage over, 12 the ending). **Stage** `FFA4C4` (0-6), **part**
+  `FFA4C5`; both cleared at 0063B0 as a game begins (hooked just after: "Start at stage"), the part moved on at
+  010506, asked by the stage's own objects, and the stage at 00C7E4.
+- **Players**: three `120`-byte records from `FFAB9C`: `+00` in play, `+06` full health (50), `+08` health, `+10`
+  across, `+B0` the knight (0 Lancelot, 1 Arthur, 2 Perceval), `+B2` his level (00B3B6 gives one who joins the least
+  the stage asks), `+DA` lives left (BCD), `+F0` score (BCD). Who is in: `FFA4A5`, a bit each.
+- **Enemies**: sixteen `C0`-byte records from `FFB37C`, `+08` health.
+- **Credits**: a byte a chute from `FFA450`. The DIP switches are read and worked out in every vertical blank (00104C),
+  so a change counts at once, but for the chutes' (000FDC, at the board's start).
+- **Clock**: `FFE7D8`: minutes, seconds (BCD) and frames of a second (`FFE7DB`), counted at 000BAE.
+- **Camera** (scroll 2's record, `FFA75C`): across `+10`, up `+14`, the part's right end `+26` (the first word of its
+  table at 078480). It follows the players at 01A99C and only ever goes on; 01A944 draws a column.
+- **Show** (00F680): its part `FFA406` (the table at 00F6C0: 2 the sword, 4 the story, 6 the title, 8 a knight, A how to
+  play, C a demonstration, E the ranking), the part's step `FFA408`, its round of three `FF8AAE` (the story comes in
+  place of the sword in the second).
+- **Ranking**: fifty entries of 12 bytes from `FFE53A`, copied from 00113A.
+- **Sound**: the song table is at `1106` of the sound program, `75` entries; a stage's music is the table at 007812.
+
+## Known faults
+
+- None known. "DIFFENCE" and "PARCEVAL" in the show are the board's own spellings.
+
+## Next
+
+- A fourth player of the port's own, as The King of Dragons and the other three-player games have.
+- Widescreen, and a model viewer.
+- The USA and Japanese sets, as games of their own.
+- The bonus part of stage 3 (`FFA4C5` = 4) in the stage viewer; names for four tunes not met in play; side art.

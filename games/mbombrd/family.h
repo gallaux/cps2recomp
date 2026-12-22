@@ -31,7 +31,7 @@ inline constexpr Place kPlaceList[] = {
 };
 inline constexpr auto kPlaces = std::to_array(kPlaceList);
 
-// What the game's own sources add to the shared ones (games/<id>/src; none for this game but this)
-inline void RegisterOwnSources() {}
+// What the game's own sources add to the shared ones (games/<id>/src): widescreen (src/widescreen.cpp)
+void RegisterOwnSources();
 
 } // namespace cps2recomp::slammast::family

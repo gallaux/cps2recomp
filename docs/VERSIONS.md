@@ -1,6 +1,6 @@
 # Regions and patches
 
-Every ROM set CPS-2 Recomp plays: 133 of Capcom's, 1 community game, 54 patched ones, and 2 mods. No game files and no patches are
+Every ROM set CPS-2 Recomp plays: 138 of Capcom's, 1 community game, 54 patched ones, and 5 mods. No game files and no patches are
 included.
 
 <!-- Made by tools/versions.py from games/*/game.cfg and games/*/patched/*.cfg: change those, not this. -->
@@ -48,6 +48,13 @@ regions: they run on the same program, and play as the board plays in that regio
 | [Vampire Savior USA](../games/vsavu/README.md) | `vsavu` (USA 970519) | `vsav` (Europe 970519), `vsava` (Asia 970519), `vsavh` (Hispanic 970519), `vsavb` (Brazil 970519) |
 | [Vampire Savior 2](../games/vsav2/README.md) | `vsav2` (Japan 970913) | – |
 | [Vampire Savior Definitive](../games/vsav_definitive/README.md) | `vsavj` (Japan 970519), with `vsav2` | – |
+
+### Dungeons & Dragons
+
+| Game | Made from | Also plays |
+| --- | --- | --- |
+| [Dungeons & Dragons: Shadow over Mystara](../games/ddsom/README.md) | `ddsomu` (USA 960619) | `ddsomj` (Japan 960619), `ddsoma` (Asia 960619) |
+| [Dungeons & Dragons: Tower of Doom](../games/ddtod/README.md) | `ddtod` (Europe 940412) | – |
 
 ### Marvel
 
@@ -106,6 +113,7 @@ regions: they run on the same program, and play as the board plays in that regio
 | [1944: The Loop Master](../games/1944/README.md) | `1944u` (USA 000620) | `1944` (Europe 000620), `1944j` (Japan 000620) |
 | [Alien vs. Predator](../games/avsp/README.md) | `avspu` (USA 940520) | `avsp` (Europe 940520), `avspj` (Japan 940520), `avspa` (Asia 940520), `avsph` (Hispanic 940520) |
 | [Armored Warriors](../games/armwar/README.md) | `armwar` (Europe 941024) | – |
+| [Battle Circuit](../games/batcir/README.md) | `batcir` (Europe 970319) | – |
 | [Cadillacs and Dinosaurs](../games/dino/README.md) | `dino` (World 930201) | – |
 | [Cadillacs and Dinosaurs Japan](../games/dinoj/README.md) | `dinoj` (Japan 930201) | – |
 | [Capcom Sports Club](../games/csclub/README.md) | `csclub` (Europe 971017) | – |
@@ -184,12 +192,12 @@ game's zip beside it. Only the version in the table works: an earlier or later o
 | [Street Fighter Alpha 2 English Restoration](https://arcadepatches.com/sfa2-restoration/) | `sfa2ru` | rc2 | The Japanese game in English | `sfz2j` |
 | [Street Fighter Zero 2 English Restoration (Asia)](https://arcadepatches.com/sfa2-restoration/) | `sfz2ra` | rc2 | In English, with the Zero title | `sfz2j` |
 | [Street Fighter Zero 2 Restoration (Japan)](https://arcadepatches.com/sfa2-restoration/) | `sfz2rj` | rc2 | The Japanese text, with its fixes | `sfz2j` |
-| [Street Fighter Alpha 3 MAX](https://arcadepatches.com/sfa3-double-upper-cps2/) | `sfa3max` | rc2 (rc1 too) | The PSP's Alpha 3 MAX as an arcade set, with Guile, Fei Long, Dee Jay, T. Hawk, Evil Ryu, Shin Akuma, Eagle, Maki, Yun and Ingrid | `sfa3`, `sfa3u`, `sfz3j` and `qsound`, Alpha Anthology disc (PlayStation 2, USA), Zero Fighter's Generation disc (PlayStation 2, Japan), Zero 3 Upper GD-ROM (NAOMI) and Alpha 3 MAX disc (PSP, USA) |
-| [Street Fighter Alpha 3 English Restoration](https://arcadepatches.com/sfa3-restoration/) | `sfa3ru` | rc7 | The Japanese game in English | `sfz3j` |
-| [Street Fighter Alpha 3 Upper](https://arcadepatches.com/sfa3-upper-cps2/) | `sfa3up` | rc5 | The NAOMI's Zero 3 Upper as an arcade set, in English, with Guile, Fei Long, Dee Jay, T. Hawk, Evil Ryu and Shin Akuma | `sfa3`, `sfa3u`, `sfz3j` and `qsound`, Alpha Anthology disc (PlayStation 2, USA), Zero Fighter's Generation disc (PlayStation 2, Japan) and Zero 3 Upper GD-ROM (NAOMI) |
-| [Street Fighter Zero 3 Double Upper (Japan)](https://arcadepatches.com/sfa3-double-upper-cps2/) | `sfz3dup` | rc2 | Alpha 3 MAX as Japan has it, with the Japanese text and names | `sfa3`, `sfa3u`, `sfz3j` and `qsound`, Alpha Anthology disc (PlayStation 2, USA), Zero Fighter's Generation disc (PlayStation 2, Japan), Zero 3 Upper GD-ROM (NAOMI) and Zero 3 Double Upper disc (PSP, Japan) |
-| [Street Fighter Zero 3 Restoration (Japan)](https://arcadepatches.com/sfa3-restoration/) | `sfz3rj` | rc7 | The Japanese text, with its fixes | `sfz3j` |
-| [Street Fighter Zero 3 Upper (Japan)](https://arcadepatches.com/sfa3-upper-cps2/) | `sfz3up` | rc5 | The NAOMI's Zero 3 Upper as an arcade set, with the Japanese text | `sfa3`, `sfa3u`, `sfz3j` and `qsound`, Alpha Anthology disc (PlayStation 2, USA), Zero Fighter's Generation disc (PlayStation 2, Japan) and Zero 3 Upper GD-ROM (NAOMI) |
+| [Street Fighter Alpha 3 MAX](https://arcadepatches.com/sfa3-double-upper-cps2/) | `sfa3max` | rc4 (rc2, rc1 too) | The PSP's Alpha 3 MAX as an arcade set, with Guile, Fei Long, Dee Jay, T. Hawk, Evil Ryu, Shin Akuma, Eagle, Maki, Yun and Ingrid | `sfa3`, `sfa3u`, `sfz3j` and `qsound`, Alpha Anthology disc (PlayStation 2, USA), Zero Fighter's Generation disc (PlayStation 2, Japan), Zero 3 Upper GD-ROM (NAOMI) and Alpha 3 MAX disc (PSP, USA) |
+| [Street Fighter Alpha 3 English Restoration](https://arcadepatches.com/sfa3-restoration/) | `sfa3ru` | rc8 (rc7 too) | The Japanese game in English | `sfz3j` |
+| [Street Fighter Alpha 3 Upper](https://arcadepatches.com/sfa3-upper-cps2/) | `sfa3up` | rc7 (rc5 too) | The NAOMI's Zero 3 Upper as an arcade set, in English, with Guile, Fei Long, Dee Jay, T. Hawk, Evil Ryu and Shin Akuma | `sfa3`, `sfa3u`, `sfz3j` and `qsound`, Alpha Anthology disc (PlayStation 2, USA), Zero Fighter's Generation disc (PlayStation 2, Japan) and Zero 3 Upper GD-ROM (NAOMI) |
+| [Street Fighter Zero 3 Double Upper (Japan)](https://arcadepatches.com/sfa3-double-upper-cps2/) | `sfz3dup` | rc4 (rc2 too) | Alpha 3 MAX as Japan has it, with the Japanese text and names | `sfa3`, `sfa3u`, `sfz3j` and `qsound`, Alpha Anthology disc (PlayStation 2, USA), Zero Fighter's Generation disc (PlayStation 2, Japan), Zero 3 Upper GD-ROM (NAOMI) and Zero 3 Double Upper disc (PSP, Japan) |
+| [Street Fighter Zero 3 Restoration (Japan)](https://arcadepatches.com/sfa3-restoration/) | `sfz3rj` | rc8 (rc7 too) | The Japanese text, with its fixes | `sfz3j` |
+| [Street Fighter Zero 3 Upper (Japan)](https://arcadepatches.com/sfa3-upper-cps2/) | `sfz3up` | rc7 (rc5 too) | The NAOMI's Zero 3 Upper as an arcade set, with the Japanese text | `sfa3`, `sfa3u`, `sfz3j` and `qsound`, Alpha Anthology disc (PlayStation 2, USA), Zero Fighter's Generation disc (PlayStation 2, Japan) and Zero 3 Upper GD-ROM (NAOMI) |
 | [Street Fighter Alpha 2 EX](https://arcadepatches.com/sfa2-ex/) | `sfa2ex` | rc6 (rc5 too) | Alpha 2 Gold with a console mode, its own training and more | `sfz2al` and Street Fighter Alpha Anthology disc (PlayStation 2, USA) |
 | [Street Fighter Alpha 2 Gold](https://arcadepatches.com/sfa2-gold/) | `sfa2g` | rc10 (rc9 too) | The home version's Cammy and the rest put into Zero 2 Alpha | `sfz2al` and Street Fighter Alpha Anthology disc (PlayStation 2, USA) |
 | [Street Fighter Zero 2 Alpha English Restoration](https://arcadepatches.com/sfz2al-restoration/) | `sfz2alr` | rc2 | The Japanese script in English | `sfz2al` |
@@ -223,3 +231,6 @@ Community editions of *Hyper Fighting*, each a ROM set of its own, under that ga
 | --- | --- |
 | [Street Fighter II Hyper Fighting CSL Edition](../games/sf2hf_csl/README.md) | `sf2hf_csl` |
 | [Street Fighter II Hyper Fighting CSL Remix Edition](../games/sf2hf_cslr/README.md) | `sf2hf_cslr` |
+| [Ultra Final Fighter](../games/ffightsf2/README.md) | `ffightsf2` |
+| [Super Final Fighter](../games/ffightsf2/README.md) | `ffights2` |
+| [Super Final Fighter Turbo](../games/ffightsf2/README.md) | `ffightst` |

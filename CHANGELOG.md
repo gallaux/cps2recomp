@@ -2,6 +2,69 @@
 
 ## Unreleased
 
+- **CPS+ 2.0 soundtracks** (by strygo, arcadepatches.com): put a game's `.cpk` packs in `soundtracks/` beside `settings.ini`, then
+  choose the recording and its volume on the Sound page. The board still plays the effects.
+- **The QSound games are quieter, as the board is**: their sound came out about 6 dB too loud. A custom soundtrack is louder
+  beside the effects than it was: `volume` in `soundtrack.ini` turns it down.
+- **Battle Circuit** (early; `games/batcir`, set `batcir`, Europe 970319), by TimeLincoln: Capcom's 1997 beat-'em-up for up
+  to four players at one machine or online (four on one chute in Enhanced), with Cyber Blue, Captain Silver, Yellow Iris,
+  Alien Green and Pink Ostrich. Free play (the board's own, kept in its settings memory), straight to the title, cheats
+  (infinite health, and infinite time: the stage's LIMIT TIME stands still), score attack, attract mode (all of it, or only
+  the story or the demonstrations), the custom soundtrack, and the board's settings on the Board page (players and chutes,
+  difficulty, lives, extra lives, continue, demo sound).
+- **Street Fighter Alpha 3 English Restoration rc8** (`sfa3ru`, `sfz3rj`) is the version supported: Guy's stage shows the US
+  Mega Man sign in English. Sets made with the rc7 kit still play.
+- **Street Fighter Alpha 3 MAX rc4 and Upper rc7** (strygo's 2026-12-20 releases; `sfa3max` and `sfz3dup`, `sfa3up` and
+  `sfz3up`) are the versions supported. The sets made with the earlier kits (MAX and Double Upper rc2, Upper rc5) still play,
+  so remake them only if you want the new release. Fixes in both include the jump-turn animation of T. Hawk, Guile, Fei
+  Long and Dee Jay, Shin M. Bison's intro against Rose, the life bars' colours and Evil Ryu's ending. In the USA sets,
+  Survival shows English ordinals and CUSTOM COMBO FINISH is in English.
+  MAX also takes HBMAME's zip, as Upper and Double Upper already did.
+- **Ultra Final Fighter** (early; `games/ffightsf2`, set `ffightsf2`, a mod of Final Fight): Final Fight with the cast of
+  Ultra Street Fighter II's backport, seventeen fighters and three secret forms, for one or two players. Their own strings,
+  specials and supers, a block, a character select with eight palettes each, and their own Street Fighter II endings,
+  played from the player's own `usf2u` set. Two more versions, each with the cast and moves its game has: **Super Final
+  Fighter Turbo** (`ffightst`, from `ssf2t`) and **Super Final Fighter** (`ffights2`, from `ssf2`). The sets are made from
+  the player's own ROMs by the [Super Final Fighter](https://github.com/TimeLincoln/super-final-fighter) builder.
+- **For ports of mods** (the toolkit): a CPS-1 set with more object tiles than 16 bits can number (`gfx_map` past 0x1FFFF
+  only); a beat-'em-up's own bars over the picture (`drawnBoxes`); a button panel with a place left empty; the other sets a
+  guest's board can be (`guest_sets`), a patched set as a guest (`GAME/SET`), and a mod's own patched sets as rows.
+- **Saves and settings from before are back**: a launcher update in December kept each game's things in a new folder and
+  began with an empty one, leaving the old folder unused. The old folder is now moved in, and where the game has been
+  played since, the two are joined: nothing is written over, and a file both have is kept in `earlier/`.
+- **Super Street Fighter II Turbo: Akuma on the character screen** (Hidden characters, Game page: **Beside the grid**). He has
+  his own place with his face, right of M. Bison: move there and press any button, no code. The three punches for Akuma
+  and two buttons for an old version still work, and are what the choice **Buttons** (On, before) gives alone. In the
+  Japanese and the USA and World sets.
+- **Dungeons & Dragons: Shadow over Mystara** (early; `games/ddsom`, set `ddsomu`, USA 960619, and `ddsomj` and
+  `ddsoma`, Japan and Asia 960619): Capcom's 1996 fantasy beat-'em-up for up to four players at one machine or online
+  (four on one chute in Enhanced), with the Fighter, the Cleric, the Elf, the Dwarf, the Thief and the Magic-User. Free
+  play (the board's own, kept in its settings memory), straight to the title, cheats (infinite health, infinite time:
+  the stage's clock and its HURRY UP stand still, and infinite silver), score attack, attract mode (all of it, or only
+  the story or the demonstrations), the custom soundtrack, the ranking kept from one play to the next, and the board's
+  settings on the Board page (players and chutes, difficulty, continue, demo sound).
+- **Dungeons & Dragons: Tower of Doom** (early; `games/ddtod`, set `ddtod`, Europe 940412): Capcom's 1993 fantasy
+  beat-'em-up for up to four players at one machine or online, with the Fighter, the Cleric, the Elf and the Dwarf, who
+  level up, shop and choose their way across the map. Free play (the board's own, which its test menu hides), straight to
+  the title, cheats (infinite health, infinite time: the stage's hidden clock that ends a game with TIME OVER, and
+  infinite silver), score attack, attract mode (all of it, or only the story, the demonstrations or the characters'
+  files), the custom soundtrack, the ranking kept from one play to the next, and the board's settings on the Board page
+  (players and chutes, difficulty, continue, demo sound and its five languages).
+- **Four players with four buttons each** (`board = cps2 four_buttons` in a game.cfg): Capcom's four-player cabinet
+  (MAME's `cps2_4p4b`) has each player's fourth button on the top line of its byte, players 1 and 2 at 804000 and 3
+  and 4 at 804010; the machine read players 3 and 4 there with three buttons, and nobody's fourth.
+- **Muscle Bomber Duo in widescreen** (Display page, off unless switched on): the whole game in 16:9. In a match more of
+  the ring and the crowd on each side, in all eight of the ladder's rings, and the wrestlers go to the wide picture's
+  edges (the camera waits as long before it follows them); the front corner posts and their ropes are drawn wherever the
+  wide picture shows them, and so are the wrestlers and everyone else who comes in from the sides. The entrances show
+  the arena right to its ends, their lasers and spotlights across the whole picture. The title, the select, the versus
+  screen, the results and the ratings have their backgrounds carried on to the sides, and the ending's bars, text box
+  and credits pages reach the picture's edges.
+- Added **Korean** to the launcher and in-game menus. Expanded Brazilian Portuguese and Spanish coverage
+  for the library, filters, game setup, controller help, online play and replays. The original arcade text is unchanged.
+
+- **Show side art folder**: a row on Display > Bezels and side art that opens the folder your own left.png,
+  right.png and split.png go in; a picture put there shows at once, without starting the game again.
 - **The King of Dragons** (early; `games/kod`, set `kod`, World 910805, and `kodj`, Japan 910805): Capcom's 1991
   fantasy beat-'em-up on the classic CPS-1, for up to three players at one machine or online, or four with the port's own
   fourth player (the Board page's Players: its panel among four of 12 columns, the title's four chutes), with the Elf,

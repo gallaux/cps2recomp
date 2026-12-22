@@ -7,6 +7,7 @@
 
 #include <cstring>
 
+#include "../recomp-common/i18n.h"
 #include "../recomp-common/menu_layout.h"
 #include "../recomp-common/icon.h"
 #include "../assets/icon/icon_png.h"
@@ -29,6 +30,9 @@ namespace {
     // them), and the online match's own (its menu, Port::OpenOnlineMenu, has those). training_mode is a session's own
     // state, which Start and Reset set: never a row.
     bool InGameMenu(const cps2recomp::Feature &feature) {
+    if (feature.flags & cps2recomp::kFeatureHidden) {
+        return false;
+    }
         const std::string name = feature.name, category = feature.category;
         if (category == "Arcade monitor") {
             return false; // (the CRT: its Settings)
@@ -58,7 +62,7 @@ namespace {
         static const char *const kOrder[] = {
             "free_play", "run_ahead", "early_frame", "one_frame_less", "rewind", "rewind_countdown", "practice_point", "rapid_fire",                                   // Game
             "display_shader", "display_shape", "display_scaling", "overlay_opacity", "custom_colours", "widescreen_walls", "input_lag", "fps_counter", "speedrun_timer", // Display
-            "volume", "custom_soundtrack", "sound_filter",                                                                  // Sound
+            "volume", "cpsplus_soundtrack", "cpsplus_volume", "custom_soundtrack", "sound_filter",                                                                  // Sound
             "hit_boxes", "frame_data", "frame_meter", "input_display", "damage_readout", "health_refill", "gauge_refill",
             "restart_at", "frame_log",                                                                            // Training
         };
@@ -254,13 +258,14 @@ void Menu::Configure(bool withStates) {
     for (const size_t i : *of) {
         m_ids.push_back(game.features[i].name);
         const cps2recomp::Feature &feature = game.features[i];
-        std::string description = feature.description;
+        // Translate each part before joining it. The catalog holds the individual hints.
+        std::string description = recomp::Tr(feature.description);
         if (!strcmp(feature.category, recomp::layout::kBoard)) {
-            description += std::string(" ") + kBoardWhen;
+            description += std::string(" ") + recomp::Tr(kBoardWhen);
         }
         if (decided && decided(i)) {
-            description += " During an online match it stays as the match has it (the host's, set before hosting, or off "
-                           "for both), and can't be changed here.";
+            description += std::string(" ") + recomp::Tr("During an online match it stays as the match has it (the host's, set before hosting, or off "
+                                                        "for both), and can't be changed here.");
         }
         config.features.push_back({feature.category, feature.title, description, {feature.choices.begin(), feature.choices.end()},
                                    (feature.flags & cps2recomp::kFeatureFavourites) != 0, (feature.flags & cps2recomp::kFeatureSlider) != 0});
@@ -534,8 +539,8 @@ void Menu::StartListening(int player, int action) {
     m_listening = true;
     m_bindPlayer = player;
     m_bindAction = action;
-    m_menu.Note("Press a key or gamepad button for player " + std::to_string(player + 1) + "'s " +
-                controls->ActionTitle(action) + "   Esc: unchanged   Backspace: no key");
+    m_menu.Note(recomp::i18n::TrFormat("Press a key or gamepad button for player {}'s {}   Esc: unchanged   Backspace: no key",
+                                        {std::to_string(player + 1), recomp::Tr(controls->ActionTitle(action))}));
 }
 
 bool Menu::BindListen(const SDL_Event &event) {
@@ -547,11 +552,11 @@ bool Menu::BindListen(const SDL_Event &event) {
     std::string said;
     const Controls::Heard heard = controls->Listen(event, m_bindPlayer, m_bindAction, taken, said);
     if (heard == Controls::Heard::Refused) {
-        m_menu.Note(said + "   Esc: unchanged");
+        m_menu.Note(recomp::Tr(said) + "   " + recomp::Tr("Esc: unchanged"));
     } else if (heard != Controls::Heard::Nothing) {
         m_listening = false;
         Configure(m_withStates); // (the rows say what each action has now)
-        m_menu.Note(heard == Controls::Heard::Cancelled ? std::string("Unchanged.")
+        m_menu.Note(heard == Controls::Heard::Cancelled ? std::string(recomp::Tr("Unchanged."))
                     : heard == Controls::Heard::Already ? said
                                                         : controls->Row(m_bindPlayer, m_bindAction));
     }
@@ -612,7 +617,7 @@ Menu::Action Menu::Act(const recomp::Menu::Chosen &chosen) {
             if (row == controls->Actions()) {
                 controls->Reset(player);
                 Configure(m_withStates);
-                m_menu.Note("Player " + std::to_string(player + 1) + "'s controls are back as they first were.");
+                m_menu.Note(recomp::i18n::TrFormat("Player {}'s controls are back as they first were.", {std::to_string(player + 1)}));
             } else {
                 StartListening(player, row);
             }

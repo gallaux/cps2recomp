@@ -367,7 +367,7 @@ void EndModes() {
 void BeforeFrame(Machine &machine) {
     if (g.mode == Mode::Attract) {
         // (Start or a coin ends it, and is the game's: a game can begin from the show)
-        if ((machine.players[0] | machine.players[1] | machine.players[2]) & (kStart | kCoin)) {
+        if ((machine.players[0] | machine.players[1] | machine.players[2] | machine.players[3]) & (kStart | kCoin)) {
             End();
             return;
         }
@@ -446,10 +446,15 @@ namespace {
                 }
             }
         }
-        if (boxes.empty() && g_boxesBefore.empty() && g_boxesListed.empty() && cps2recomp::Boxes().empty()) {
+        std::vector<HudBox> drawn;
+        if (g_d.drawnBoxes && !viewing) {
+            g_d.drawnBoxes(drawn);
+        }
+        if (boxes.empty() && drawn.empty() && g_boxesBefore.empty() && g_boxesListed.empty() && cps2recomp::Boxes().empty()) {
             return;
         }
-        const std::vector<HudBox> shown = g_boxesListed;
+        std::vector<HudBox> shown = g_boxesListed;
+        shown.insert(shown.end(), drawn.begin(), drawn.end());
         const uint32_t listed = static_cast<uint32_t>(crc32(0, machine.ObjectsToCome(), 0x2000));
         if (listed != g_listed) {
             g_listed = listed;

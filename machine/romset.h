@@ -55,6 +55,10 @@ struct Board {
     // maps them, for a program that writes them there (game.cfg's `board = cps2 output_mirror`: Final Fight AE).
     // Capcom's own games write 400000, and work RAM there is theirs, so only a game that says so has it.
     bool outputMirror = false;
+    // (a CPS-2) four players with four buttons each, as Capcom wired its four-player cabinets of 1993-96 (MAME's
+    // cps2_4p4b: Dungeons & Dragons): each player's fourth button is the top line of its byte (804000 for players 1
+    // and 2, 804010 for 3 and 4), where a six-button game has its kicks elsewhere (game.cfg's `board = cps2 four_buttons`)
+    bool fourButtons = false;
     // The CPS-B-21's multiplier: the registers of its two factors, then of the product's low and high words (byte
     // offsets: `board = cps1-classic mult=06,04,02,00`; the defaults are the chip's as it comes)
     uint8_t multiply[4] = {0x00, 0x02, 0x04, 0x06};
@@ -90,6 +94,21 @@ struct GfxTable {
     }
 };
 bool MakeGfxTable(const Board &board, GfxTable &table);
+
+// A CPS-1's object entry has 16 bits of tile, 2 MB more than a game's own graphics at the most. A set made for this port
+// whose gfx_map goes on past them has a 17th: an entry with bit 7 of its attributes, which the board has no use for, takes
+// it from bit 13 of its y (of which the board uses nine).
+inline bool MoreObjectTiles(const Board &board) {
+    for (const GfxRange &range : board.gfxMap) {
+        if ((range.kinds & GfxRange::kObjects) && range.end >= 0x20000) {
+            return true;
+        }
+    }
+    return false;
+}
+inline uint32_t MoreObjectTile(uint16_t tile, uint16_t y, uint16_t attributes) {
+    return tile | ((attributes & 0x80) && (y & 0x2000) ? 0x10000u : 0u);
+}
 
 // game.cfg's `gfx_map`: the banks' sizes (hex, up to four), "|", then kind:start-end:bank for each range, the kind
 // one of objects, scroll1, scroll2, scroll3 (hex). "": none. False if it cannot be read.

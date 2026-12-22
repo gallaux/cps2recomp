@@ -67,6 +67,9 @@ enum : unsigned {
     // Off on both machines in online play, whatever page it is on (port/netplay.cpp: Shared), and so in the match's
     // record and its replay: a help the board never had that would make the match unfair (Puzzle Fighter's up drop)
     kFeatureNotOnline = 2048,
+    // Never the player's to choose, so on no page of the menu or the launcher: what an online match decides for every
+    // machine (Game::withoutGuest)
+    kFeatureHidden = 4096,
     // A choice shown as a slider, in the menu and on the launcher (recomp-common/settings.h's kFeatureSlider, the same
     // bit): the first choice (the usual one) at its right end, the last at its left (Volume: 100% down to 0%)
     kFeatureSlider = 1u << 21,
@@ -193,6 +196,11 @@ struct Game {
     // A match of more than two is played in the host's widescreen, whoever comes (a co-operative game's); not given, in
     // 4:3, as it is welcomed before every machine has said whether it has widescreen on.
     bool hostsWidescreen = false;
+    // A game whose play, not only its picture, takes something of a guest's (runtime/guest.h: an ending shown from its
+    // board): whether this machine has the guest's set, and the feature (kFeatureHidden, kFeatureMatch) that plays the
+    // game as without it. Online it is on unless every machine has the set, as they would part there.
+    bool (*guestReady)() = nullptr;
+    const char *withoutGuest = nullptr;
     int onlineBottomInset = 0; // board pixels occupied by native gauges under online notices
     // Owner of the indicated team and fighter (0-based). A local pair can sit together on a split team.
     int (*matchOwner)(int side, int pick) = nullptr;

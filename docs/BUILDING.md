@@ -56,7 +56,11 @@ the build tells you which one is missing or different.
 | [19XX](../games/x19xx/README.md) | `x19xx` | `19xxu` (USA 951207) |
 | [1944: The Loop Master](../games/1944/README.md) | `1944` | `1944u` (USA 000620) |
 | [Armored Warriors](../games/armwar/README.md) | `armwar` | `armwar` (Europe 941024) |
+| [Dungeons & Dragons: Tower of Doom](../games/ddtod/README.md) | `ddtod` | `ddtod` (Europe 940412) |
+| [Dungeons & Dragons: Shadow over Mystara](../games/ddsom/README.md) | `ddsom` | `ddsomu` (USA 960619) |
+| [Battle Circuit](../games/batcir/README.md) | `batcir` | `batcir` (Europe 970319) |
 | [Final Fight Anniversary Edition](../games/ffightae/README.md) | `ffightae` | `ffightae_cps2` (made by its installer) |
+| [Ultra Final Fighter](../games/ffightsf2/README.md) | `ffightsf2` | `ffightsf2`, `ffightst` or `ffights2` (made by the [Super Final Fighter](https://github.com/TimeLincoln/super-final-fighter) ROM builder) |
 | [Cadillacs and Dinosaurs (Japan)](../games/dinoj/README.md) | `dinoj` | `dinoj` (Japan 930201) |
 | [The Punisher (Japan)](../games/punisherj/README.md) | `punisherj` | `punisherj` (Japan 930422) |
 | [Warriors of Fate](../games/wof/README.md) | `wof` | `wof` (World 921031) |

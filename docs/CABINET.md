@@ -66,6 +66,7 @@ the in-game menu.
 | 19XX: The War Against Destiny | `x19xx` |
 | Alien vs. Predator | `avsp` |
 | Armored Warriors | `armwar` |
+| Battle Circuit | `batcir` |
 | Cadillacs and Dinosaurs | `dino` |
 | Cadillacs and Dinosaurs Japan | `dinoj` |
 | Captain Commando | `captcomm` |
@@ -74,7 +75,10 @@ the in-game menu.
 | Darkstalkers | `dstlk` |
 | Darkstalkers Japan | `vampj` |
 | Dimahoo | `dimahoo` |
+| Dungeons & Dragons: Shadow over Mystara | `ddsom` |
+| Dungeons & Dragons: Tower of Doom | `ddtod` |
 | Final Fight | `ffight` |
+| Ultra Final Fighter | `ffightsf2` |
 | Final Fight Anniversary Edition | `ffightae` |
 | Ghouls n Ghosts | `ghouls` |
 | Ghouls n Ghosts Japan | `daimakair` |

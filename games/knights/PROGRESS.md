@@ -34,6 +34,12 @@
   with it in the program, and `check-rollback` and `check-online` pass again.
 - Exploring (`make explore`, then two dozen runs more from each stage, with one, two and three players): 2,594
   entries, the last million frames adding 11.
+- The fourth player: with it off, both movies above in full (60,000 and 51,000 frames) as before it was made; with it on,
+  made-up play of four through every stage from each start, stage 7 to its end and the ending; a game over with one who
+  continues; both chutes' ways of paying; the four pairs of doubles. `check-rollback`'s comparisons with four (6,000 frames, as
+  set and with the cheats and widescreen, drawn or not); `check-online` with four machines (`MACHINES=4
+  HOST_FEATURES=board_player_mode=5,online_match_players=2`, 2,000 frames) and with two people at each of two (`FOUR=1`).
+  No more frames late than with three.
 - **Not checked**: a play from start to end by hand; the sound by ear; the launcher's pages; macOS and Linux; the
   board's speed beside a real board's.
 
@@ -68,13 +74,24 @@
 - **Ranking**: fifty entries of 12 bytes from `FFE53A`, copied from 00113A.
 - **Sound**: the song table is at `1106` of the sound program, `75` entries; a stage's music is the table at 007812.
 
+## The fourth player (`src/four*.cpp`)
+
+- He is the third's understudy: all that is the third's by name, place or bit has a like of his in spare RAM (`FFF2DC` on),
+  and where the program has the third's turn it is run again with the two exchanged, every pointer to one made to point to
+  the other (`four.cpp`). Every hook is where a block of the program starts: in the middle of one it would add a place where
+  interrupts are taken, and three players' game would differ by it.
+- What looks at all the players by name has hooks of its own: the enemies' choice (`four_targets.cpp`), the camera, the tally
+  (`four_tally.cpp`), the select and the panels (`four_screen.cpp`: the text map copied to `914000` and arranged for four, the
+  panels drawn by the program in the map's unseen half).
+- The doubles' palettes (`four_colours.cpp`): a pair of the objects' that a part's enemies leave alone, by stage and part. Every
+  shadow is drawn in palette 1's first colour, so Arthur's pair can be lent to Perceval only.
+
 ## Known faults
 
 - None known. "DIFFENCE" and "PARCEVAL" in the show are the board's own spellings.
 
 ## Next
 
-- A fourth player of the port's own, as The King of Dragons and the other three-player games have.
 - Widescreen.
 - The USA and Japanese sets, as games of their own.
 - The bonus part of stage 3 (`FFA4C5` = 4) in the stage viewer; names for four tunes not met in play; side art.

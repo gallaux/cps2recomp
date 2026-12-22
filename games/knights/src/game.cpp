@@ -4,6 +4,7 @@
 // Knights of the Round: the game's own features (free play, a stage to start at, the cheats, how many play), and what
 // it has of the toolkit's (title.cpp, modes.cpp, music.cpp).
 #include "beat.h"
+#include "four.h"
 #include "game.h"
 #include "knights.h"
 #include "lift.h"
@@ -25,6 +26,7 @@ void RegisterTitle();
 void RegisterMusic(Game &g);
 void ViewerGameBegins();
 void ModelGameBegins();
+void SetFourPlayers(bool four); // four.cpp
 
 namespace {
     using namespace knights;
@@ -52,15 +54,18 @@ namespace {
         return false;
     }
 
-    // How many play, and on how many coin slots: bank B, bit 6 a slot each, bit 7 three players
-    enum { kPlayersAsSet, kTwo, kThreeChutes, kThreeOneChute };
+    // How many play, and on how many coin slots: bank B, bit 6 a slot each, bit 7 three players. Four is the port's own
+    // (four.cpp): three's switches, and a fourth.
+    enum { kPlayersAsSet, kTwo, kThreeChutes, kThreeOneChute, kFourOneChute, kFourChutes };
     int PlayersChosen() {
         return ChoicesLeftOut() ? kPlayersAsSet : FeatureValue("board_player_mode");
     }
 
     void PlayersFrame(Machine &machine) {
-        static constexpr uint8_t kSwitches[] = {0, 0x00, 0xC0, 0x80}; // (by choice: the bits as they are set)
-        if (const int players = PlayersChosen(); players != kPlayersAsSet) {
+        static constexpr uint8_t kSwitches[] = {0, 0x00, 0xC0, 0x80, 0x80, 0xC0}; // (by choice: the bits as they are set)
+        const int players = PlayersChosen();
+        SetFourPlayers(players >= kFourOneChute);
+        if (players != kPlayersAsSet) {
             machine.dip[1] = static_cast<uint8_t>((machine.dip[1] & ~0xC0) | kSwitches[players]);
         }
     }
@@ -78,8 +83,8 @@ namespace {
         if (Ram8(kMode) != kModePlay || Ram16(kStep) != kStepPlay) {
             return;
         }
-        for (int n = 0; n < kPlayers; n++) {
-            const uint32_t player = Player(n);
+        for (int n = 0; n < (four::g_four ? 4 : kPlayers); n++) {
+            const uint32_t player = four::Record(n);
             if (Ram8(player + kInPlay) == 0) {
                 continue;
             }
@@ -116,12 +121,13 @@ void RegisterGame() {
     Game &g = TheGame();
     // Players in the match, on the host's Online page: as many as this game's sources say (Game::coopMost), up to what the
     // Board page's Players seats; two unless chosen. Two at one machine (People at this machine) sit side by side.
-    g.coopMost = 3;
-    g.coopPlayers = [] { return PlayersChosen() == kTwo ? 2 : 3; }; // (as set: game.cfg's dip, three)
+    g.coopMost = 4;
+    g.coopPlayers = [] { return PlayersChosen() >= kFourOneChute ? 4 : PlayersChosen() == kTwo ? 2 : 3; }; // (as set: game.cfg's dip, three)
     g.features.push_back({"board_player_mode", "Board", "Players",
                           "How many can play at once, and whether they share one coin chute or have one each. A new board: three, "
-                          "a chute each. Takes effect after Reset.",
-                          0, {"As the board is set", "Two, one chute", "Three, a chute each", "Three, one chute"}});
+                          "a chute each. Four is the port's own: the game was made for three. Takes effect after Reset.",
+                          0, {"As the board is set", "Two, one chute", "Three, a chute each", "Three, one chute", "Four, one chute",
+                              "Four, a chute each"}});
     g.features.push_back({"free_play", "Game", "Free play", "Start works without a coin (the board's own free play).", kFeatureEnhanced});
     RegisterTitle();
     g.features.push_back({"start_stage", "Game", "Start at stage", "A new game starts at the beginning of the stage chosen.", 0,
@@ -132,6 +138,11 @@ void RegisterGame() {
     g.features.push_back({"one_hit", "Cheats", "Enemies fall in one hit", "Any blow that lands puts an enemy down."});
 
     AddHook(kGameBegins, "OnGameBegins", OnGameBegins);
+    four::RegisterPlay();
+    four::RegisterTargets();
+    four::RegisterColours();
+    four::RegisterScreen();
+    four::RegisterTally();
     RegisterModes();
     RegisterMusic(g);
 

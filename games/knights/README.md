@@ -5,8 +5,8 @@
 > download and play.
 
 An unofficial native PC port of the arcade game *Knights of the Round* (Capcom, 1991, classic CPS-1 board) for macOS,
-Linux (Steam Deck included) and Windows, made by static recompilation: a beat-'em-up for up to three players, with
-online play, a stage to start at, score attack, and stage and model viewers.
+Linux (Steam Deck included) and Windows, made by static recompilation: a beat-'em-up for up to three players, or four with the
+port's own, with online play, a stage to start at, score attack, and stage and model viewers.
 
 > **Early.** Made-up play has gone through all seven stages, the last boss, the ending and the staff, and the code is
 > checked frame by frame against the interpreter, but nobody has played it from start to end by hand yet. Please
@@ -31,6 +31,7 @@ CPS-B-21's multiplier, three players' inputs, the DIP switches, and YM2151 + OKI
 - **Three players at once**, each with a keyboard layout or a gamepad of their own, and online: Lancelot, Arthur and
   Perceval, whose armour and weapons change as they go up in level. The buttons are called what the game calls them:
   **Attack** and **Jump** (both together, the knight's great blow).
+- **Four players**, the port's own ([below](#four-players)).
 - **Play options**: free play, straight to the title, and a start at any of the seven stages (at the least level the
   game gives a knight who joins there).
 - **Alternative modes**: score attack (one credit, no continue, the best score kept), a stage viewer with every part of
@@ -49,13 +50,38 @@ CPS-B-21's multiplier, three players' inputs, the DIP switches, and YM2151 + OKI
 
 ![The model viewer: Arthur at level 10, large](../../docs/screenshots/knights/model-viewer.png)
 
+## Four players
+
+Knights of the Round is a three-player game. The port adds a fourth player of its own, which the board's program does
+not have.
+
+- The Board page's **Players** setting has "Four, a chute each" and "Four, one chute".
+- **The character select** is laid out anew: the three portraits are the knights', with a tab (1P to 4P) for each player
+  over the one they are at, and under them the four players' boxes. With three knights for four, **two players can be the
+  same knight**, and no more: one picked twice goes dark, and the others pass over him.
+- The second of a knight has **colours of his own**: a pink Lancelot, a teal Arthur, a violet Perceval. Only what tells
+  the knight changes, at each of the five looks his armour has, and with it his name over him and in his panel, and his
+  face at the select.
+- The four panels along the top, 12 columns each where the board has three of 16: the name, lives, health, level and
+  points, without the portrait. PUSH START, INSERT COIN, GAME OVER, the count to continue and the choice of a knight for
+  one who joins are there too.
+- The fourth takes and deals blows, rides, goes up in level, continues, and has his place in the stage's tally, in the
+  ranking and in the ending's cast. The ending itself is the three knights', as the game has it.
+- Enemies go for the fourth as for the others, and the four meet the enemies three would.
+- For four players: a gamepad each, or keys chosen for the other players on the Controllers page. Online, as many as the
+  host's Players seats.
+
+![Four players at the select: Lancelot picked twice](../../docs/screenshots/knights/four-players-select.png)
+
+![Four players at stage 4's tournament, one Lancelot in the second colours](../../docs/screenshots/knights/four-players.png)
+
 ## The board's settings
 
 On the Board page, each "As the board is set" unless you choose. A new board has the settings in bold.
 
 | Setting | Choices |
 | --- | --- |
-| Players | Two on one chute, **three with a chute each**, three on one chute |
+| Players | Two on one chute, **three with a chute each**, three on one chute; four on one chute or with a chute each (the port's own) |
 | Enemies' attacks (how often) | 1 to 8, **4** |
 | Enemies' power | 1 to 8, **4** |
 | Lives | 1, **2**, 3, 4 |

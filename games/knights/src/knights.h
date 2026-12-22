@@ -38,6 +38,7 @@ constexpr int kPlayers = 3;
 constexpr uint32_t kPlayerSize = 0x120;
 constexpr uint32_t Player(int n) { return 0xFFAB9C + static_cast<uint32_t>(n) * kPlayerSize; }
 constexpr uint32_t kInPlay = 0x00;         // byte: not 0 = in the game
+constexpr uint32_t kPlace = 0x0F;          // byte: which player, 0-2
 constexpr uint32_t kFullHealth = 0x06;     // word: what health is when full (50: 006870, 006F84)
 constexpr uint32_t kHealth = 0x08;         // word (and the bar's, which follows it, after it)
 constexpr uint32_t kX = 0x10;              // word: across the stage
@@ -49,13 +50,18 @@ constexpr uint32_t kCharacter = 0xB0;      // byte: 0 Lancelot, 1 Arthur, 2 Perc
 constexpr uint32_t kLevel = 0xB2;          // byte: 0-15
 constexpr uint32_t kArmour = 0xB3;         // byte: 0-4, by his level (0056FA), whose frames his actions take
 constexpr uint32_t kWeaponColours = 0xB5;  // byte: his weapon's palette
+constexpr uint32_t kPointsAt = 0xD2;       // word: his list of points to count
 constexpr uint32_t kLives = 0xDA;          // byte: lives left after this one, BCD (006954)
 constexpr uint32_t kScore = 0xF0;          // long: BCD (00B336)
+
+constexpr uint32_t kPanelAt = 0xFA;        // long: his panel in the text screen (006822)
+constexpr uint32_t kJoins = 0xFE;          // word: his panel's step: joining, choosing, continuing (00AD6C)
 
 // --- the enemies ---
 constexpr uint32_t kEnemies = 0xFFB37C;    // sixteen records (00F1CA)
 constexpr uint32_t kEnemySize = 0xC0;
 constexpr int kEnemyCount = 16;            // (+00 in play, +08 health, as a player's)
+constexpr uint32_t kTarget = 0xA0;         // word: the player he goes for
 
 // --- the camera --- (scroll 2's record)
 constexpr uint32_t kCamera = 0xFFA75C;

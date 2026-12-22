@@ -1,0 +1,301 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 cps2recomp contributors. Part of cps2recomp.
+//
+// Knights of the Round's fourth player (four.cpp): the doubles' colours. With four, a knight can be picked by two. The game
+// has a pair of the objects' 32 palettes for each knight, his own (body 1-3 and weapon 4-6: 0072AE puts their numbers in the
+// player's record, +2C and +B5, by who he is), dressed as his armour and weapon get better (00730A, 00759A). A second of the
+// same knight gets another pair, the same but for the cloth that tells him: Lancelot's blue is pink, Arthur's red teal,
+// Perceval's green violet. The pair is one that the part's enemies and things leave alone (kFree); a second double (two
+// knights twice: the third knight is nobody's) takes the pair of the knight nobody is (Another says which of the two).
+#include "four.h"
+
+#include <algorithm>
+
+namespace cps2recomp {
+
+namespace {
+    using namespace knights;
+    using namespace knights::four;
+
+    constexpr uint32_t kPalettes = 0x90C000; // (the objects': 32 of 16 words, a colour's low 12 bits, its brightness above)
+    constexpr uint8_t kOwn[] = {2, 1, 3};    // the knights' own body palettes (0072C2); the weapon's 3 on (0072C6)
+    constexpr uint32_t kBodies[] = {0x00737A, 0x00741A, 0x0074BA}, kWeapons[] = {0x00760A, 0x0076AA, 0x00774A}; // 5 of each
+
+    // A pair no enemy or thing uses, by stage and part (from object lists of made-up play through every part)
+    struct Pair {
+        uint8_t body, weapon;
+    };
+    Pair Free() {
+        static constexpr Pair kFree[][4] = {
+            {{0x19, 0x18}, {0x19, 0x18}, {0x19, 0x18}, {0x19, 0x18}}, {{0x19, 0x13}, {0x19, 0x13}, {0x19, 0x13}, {0x19, 0x13}},
+            {{0x19, 0x17}, {0x11, 0x17}, {0x19, 0x17}, {0x19, 0x17}}, {{0x19, 0x18}, {0x19, 0x18}, {0x19, 0x18}, {0x19, 0x18}},
+            {{0x11, 0x16}, {0x11, 0x16}, {0x11, 0x16}, {0x11, 0x16}}, {{0x19, 0x1A}, {0x19, 0x1A}, {0x19, 0x1A}, {0x19, 0x1A}},
+            {{0x19, 0x18}, {0x19, 0x18}, {0x19, 0x18}, {0x19, 0x18}},
+        };
+        if (Ram8(kStep) == 0x12) { // (the ending)
+            return {0x1A, 0x1B};
+        }
+        const uint8_t stage = Ram8(kStage), part = Ram8(kStage + 1);
+        return kFree[stage < 7 ? stage : 0][std::min<int>(part, 3)];
+    }
+
+    // The cloth's colours turned to another hue, and only those: which of the 16 they are, by knight and by how good his
+    // armour is (the rest is his skin and hair, and the armour, which stay as the game has them; so do the weapons, but for
+    // the hilt that matches the cape). The hues are away from the three knights' own and from what armour, skin and hair are made of.
+    constexpr uint16_t Pens(int from, int to) {
+        return static_cast<uint16_t>((1u << (to + 1)) - (1u << from));
+    }
+    constexpr uint16_t kCloth[3][5] = {{Pens(9, 11), Pens(9, 11), Pens(9, 11), Pens(9, 11), Pens(9, 11)},
+                                       {Pens(7, 9), Pens(7, 9), Pens(7, 9), Pens(6, 9), Pens(6, 9)},
+                                       {Pens(10, 13), Pens(10, 13), Pens(10, 13), Pens(10, 13),
+                                        Pens(14, 14) | Pens(8, 8) | Pens(1, 1)}}; // (his last armour's green; what he has under it is brown)
+    constexpr uint16_t kHilt = Pens(11, 14); // (Arthur's last sword: the red of its hilt, as his cape)
+    constexpr int kHues[] = {325, 185, 280}; // pink, teal, violet
+
+    // (strong: never too pale to tell)
+    uint16_t Recoloured(int knight, uint16_t colour, bool strong = true) {
+        const int r = colour >> 8 & 15, g = colour >> 4 & 15, b = colour & 15;
+        const int high = std::max({r, g, b});
+        const int low = strong ? std::min(std::min({r, g, b}), high * 55 / 100) : std::min({r, g, b}), span = high - low;
+        const int sector = kHues[knight] / 60, part = kHues[knight] % 60;
+        const int up = low + (span * part + 30) / 60, down = high - (span * part + 30) / 60;
+        const int out[6][3] = {{high, up, low}, {down, high, low}, {low, high, up}, {low, down, high}, {up, low, high}, {high, low, down}};
+        return static_cast<uint16_t>(out[sector][0] << 8 | out[sector][1] << 4 | out[sector][2]);
+    }
+
+    bool HasOwn(uint32_t record) {
+        const uint8_t knight = Ram8(record + kCharacter);
+        return knight > 2 || Ram8(record + 0x2C) == kOwn[knight];
+    }
+
+    // A palette of a double's written, where it is not what it should be
+    void Write(uint32_t record, uint32_t table, uint8_t level, uint8_t palette) {
+        if (level > 4 || palette > 31) { // (FF: to be dressed anew)
+            return;
+        }
+        const int knight = Ram8(record + kCharacter);
+        const uint16_t pens = table == kBodies[knight] ? kCloth[knight][level] : knight == 1 && level == 4 ? kHilt : 0;
+        const bool hilt = pens == kHilt && table == kWeapons[1];
+        for (uint32_t n = 0; n < 16; n++) {
+            const uint8_t *colour = Program(table + level * 32u + n * 2);
+            const uint16_t from = static_cast<uint16_t>((colour[0] << 8 | colour[1]) & 0x0FFF);
+            uint16_t to = (pens >> n & 1) != 0 ? Recoloured(knight, from) : from;
+            if (hilt && (pens >> n & 1) != 0) { // (as deep as the cape's: the red it is made from is brighter than the cape's)
+                to = static_cast<uint16_t>((to >> 8 & 15) * 3 / 4 << 8 | (to >> 4 & 15) * 3 / 4 << 4 | (to & 15) * 3 / 4);
+            }
+            const uint32_t at = kPalettes + palette * 32u + n * 2;
+            if (const uint16_t now = Ram16(at); (now & 0x0FFF) != to) {
+                SetRam16(at, static_cast<uint16_t>((now & 0xF000) | to));
+            }
+        }
+    }
+    void WriteBoth(uint32_t record) {
+        const int knight = Ram8(record + kCharacter);
+        Write(record, kBodies[knight], Ram8(record + 0xB3), Ram8(record + 0x2C));
+        Write(record, kWeapons[knight], Ram8(record + 0xB4), Ram8(record + 0xB5));
+    }
+
+    bool Used(uint32_t but, uint8_t body) {
+        for (int n = 0; n < 4; n++) {
+            if (const uint32_t record = Record(n); record != but && Ram8(record + kInPlay) != 0 && Ram8(record + 0x2C) == body) {
+                return true;
+            }
+        }
+        return false;
+    }
+    void Give(uint32_t record, Pair pair) {
+        SetRam8(record + 0x2C, pair.body);
+        SetRam8(record + 0xB5, pair.weapon);
+    }
+    Pair OwnPair(int knight) {
+        return {kOwn[knight], static_cast<uint8_t>(kOwn[knight] + 3)};
+    }
+    // Whether another of those playing is the knight
+    bool Among(uint32_t but, uint8_t knight) {
+        for (int n = 0; n < 4; n++) {
+            if (const uint32_t record = Record(n); record != but && Ram8(record + kInPlay) != 0 && Ram8(record + kCharacter) == knight) {
+                return true;
+            }
+        }
+        return false;
+    }
+    // The pair for one who cannot have his knight's own
+    Pair Another(uint32_t record) {
+        // (Arthur's, where nobody is Arthur, only to Perceval's double: every shadow is drawn in its first colour, black in both
+        // their palettes and not in Lancelot's)
+        const Pair free = Free();
+        const Pair arthurs = OwnPair(1);
+        const bool spare = !Used(record, arthurs.body) && !Among(record, 1);
+        if (spare && Ram8(record + kCharacter) == 2) {
+            return arthurs;
+        }
+        if (!Used(record, free.body)) {
+            return free;
+        }
+        for (int n = 0; n < 4 && spare; n++) { // (Perceval's double has the free one: he takes Arthur's)
+            const uint32_t other = Record(n);
+            if (other != record && Ram8(other + kInPlay) != 0 && Ram8(other + 0x2C) == free.body && Ram8(other + kCharacter) == 2) {
+                Give(other, arthurs);
+                WriteBoth(other);
+                return free;
+            }
+        }
+        for (int knight = 0; knight < 3; knight++) {
+            if (!Used(record, kOwn[knight])) {
+                return OwnPair(knight);
+            }
+        }
+        return free;
+    }
+
+    // The name over a player as he comes in (a thing, +0F 11, +3A whose): tiles of one colour for each knight, all in one palette
+    // of the objects' (15: pen 12 Lancelot's blue, 10 Arthur's red, 14 Perceval's green; 0 its black edge). A double's is drawn
+    // with tiles of the port's, in his own body's palette: the cloth's pen and its black. Perceval's last armour has its own set
+    // (the cloth is brown then).
+    constexpr uint16_t kLabelTiles[3][4] = {{0x17E8, 0x17E9, 0x17EA, 0x173B}, {0x1735, 0x1736, 0x1737, 0}, {0x17F8, 0x17F9, 0x17FA, 0x176B}};
+    constexpr uint16_t kLabelsMade = 0x6A00; // (object tiles: game.cfg's gfx_map, objects D400 on)
+    struct LabelPens {
+        int from, colour, black;
+    };
+    constexpr LabelPens kLabelPens[4] = {{12, 9, 12}, {10, 8, 0}, {14, 12, 0}, {14, 14, 0}};
+    constexpr int kLabelSets[4] = {0, 1, 2, 2};
+    bool g_labelsMade = false;
+
+    // 00EF6A: a record's picture put in the list of objects (A4; D5 how many more fit)
+    bool Drawn(M68K &c) {
+        static bool inner = false; // (within this call only)
+        const uint32_t record = c.a[0] & 0xFFFFFF;
+        if (!g_four || inner || !g_labelsMade || record < 0xFF0000 || Ram8(record + 0x0F) != 0x11 || (Ram8(record + 0x2D) & 0x1F) != 0) {
+            return false;
+        }
+        const uint32_t whose = 0xFF0000 | Ram16(record + 0x3A);
+        bool his = false;
+        for (int n = 0; n < 4; n++) {
+            his = his || Record(n) == whose;
+        }
+        if (!his || !IsDouble(whose)) {
+            return false;
+        }
+        const uint32_t from = c.a[4];
+        inner = true;
+        Bsr(c, 0x00EF6A);
+        inner = false;
+        const int knight = Ram8(whose + kCharacter), set = knight == 2 && Ram8(whose + 0xB3) == 4 ? 3 : knight;
+        for (uint32_t at = from; at < c.a[4]; at += 8) {
+            const uint16_t tile = Ram16(at + 4), colours = Ram16(at + 6);
+            for (int n = 0; n < 4 && (colours & 0x1F) == 0x15; n++) {
+                if (tile == kLabelTiles[knight][n] && tile != 0) {
+                    SetRam16(at + 4, static_cast<uint16_t>(kLabelsMade + set * 4 + n));
+                    SetRam16(at + 6, static_cast<uint16_t>((colours & ~0x1F) | Ram8(whose + 0x2C)));
+                }
+            }
+        }
+        Return(c);
+        return true;
+    }
+
+    // 0072AE: a player's palettes, by his knight
+    bool PairFor(M68K &c) {
+        const uint32_t record = c.a[0] & 0xFFFFFF;
+        const uint8_t knight = Ram8(record + kCharacter);
+        if (!g_four || knight > 2) {
+            return false;
+        }
+        const Pair own = OwnPair(knight);
+        for (int n = 0; n < 4; n++) {
+            const uint32_t other = Record(n);
+            if (other == record || Ram8(other + kInPlay) == 0 || Ram8(other + 0x2C) != own.body) {
+                continue;
+            }
+            if (Ram8(other + kCharacter) == knight) {
+                Give(record, Another(record));
+                Return(c);
+                return true;
+            }
+            Give(record, own); // (a double of another knight has had it: he moves on)
+            Give(other, Another(other));
+            CallKeeping(c, 0x0056EE, [&] { c.a[0] = 0xFF000000 | other; });
+        }
+        Give(record, own);
+        Return(c);
+        return true;
+    }
+
+    // 00730A, 00759A: the body's and the weapon's colours written (A4 the knight's five)
+    bool DressBody(M68K &c) {
+        const uint32_t record = c.a[0] & 0xFFFFFF;
+        if (!g_four || HasOwn(record)) {
+            return false;
+        }
+        Write(record, kBodies[Ram8(record + kCharacter)], Ram8(record + 0xB3), Ram8(record + 0x2C));
+        Return(c);
+        return true;
+    }
+    bool DressWeapon(M68K &c) {
+        const uint32_t record = c.a[0] & 0xFFFFFF;
+        if (!g_four || HasOwn(record)) {
+            return false;
+        }
+        Write(record, kWeapons[Ram8(record + kCharacter)], Ram8(record + 0xB4), Ram8(record + 0xB5));
+        Return(c);
+        return true;
+    }
+} // namespace
+
+namespace knights::four {
+bool IsDouble(uint32_t record) {
+    return g_four && Ram8(record + kInPlay) != 0 && Ram8(record + 0x2C) != 0 && !HasOwn(record);
+}
+uint16_t Turned(int knight, uint16_t colour, bool strong) {
+    return Recoloured(knight, colour, strong);
+}
+void MakeLabels(std::vector<uint8_t> &graphics) {
+    constexpr size_t kTile = 128; // (16 x 16: 16 rows of 8 bytes, the left 8 pixels' four planes and the right's)
+    for (size_t set = 0; set < 4; set++) {
+        for (size_t n = 0; n < 4; n++) {
+            const uint8_t *from = &graphics[kLabelTiles[kLabelSets[set]][n] * kTile];
+            uint8_t *to = &graphics[kBoardUnits * 64 + 0x400 * 64 + (set * 4 + n) * kTile];
+            for (size_t half = 0; half < 32; half++) {
+                for (int x = 0; x < 8; x++) {
+                    int pen = 0;
+                    for (size_t p = 0; p < 4; p++) {
+                        pen |= ((from[half * 4 + p] >> x) & 1) << p;
+                    }
+                    const LabelPens &pens = kLabelPens[set];
+                    pen = pen == pens.from ? pens.colour : pen == 15 ? 15 : pens.black;
+                    for (size_t p = 0; p < 4; p++) {
+                        const uint8_t bit = static_cast<uint8_t>(1 << x);
+                        to[half * 4 + p] = static_cast<uint8_t>((pen >> p & 1) != 0 ? to[half * 4 + p] | bit : to[half * 4 + p] & ~bit);
+                    }
+                }
+            }
+        }
+    }
+    g_labelsMade = true;
+}
+void ColoursFrame() {
+    if (!g_four || Ram8(kMode) != kModePlay) {
+        return;
+    }
+    const Pair free = Free();
+    for (int n = 0; n < 4; n++) {
+        const uint32_t record = Record(n);
+        const uint8_t body = Ram8(record + 0x2C);
+        if (Ram8(record + kInPlay) == 0 || body == 0 || HasOwn(record)) { // (0: he flashes, his own put aside)
+            continue;
+        }
+        if (body > 6 && body != free.body) { // (another part: another pair)
+            Give(record, free);
+        }
+        WriteBoth(record);
+    }
+}
+void RegisterColours() {
+    AddHook(0x0072AE, "PairFor", PairFor);
+    AddHook(0x00EF6A, "Drawn", Drawn);
+    AddHook(0x00730A, "DressBody", DressBody);
+    AddHook(0x00759A, "DressWeapon", DressWeapon);
+}
+} // namespace knights::four
+
+} // namespace cps2recomp

@@ -46,6 +46,12 @@ namespace {
     // 01A99C: the camera's move of this frame, after the players. While viewing, towards the viewer's place, and on to
     // where the game keeps player 1 in the picture.
     bool CameraFollows(M68K &c) {
+        if (beat::ModelShown()) {
+            // (the model viewer's camera stands still: the game's would follow the knight the viewer moves)
+            c.d[1] = Ram16(Player(0) + kX);
+            c.pc = kCameraFollowed;
+            return true;
+        }
         if (g_view.x < 0 || !beat::StageViewer() || beat::Starting()) {
             return false;
         }
@@ -72,6 +78,14 @@ namespace {
         return true;
     }
 
+    // The clock stands still. Only a stage's first part sets it (007852): begun at another it would be at 0, time over.
+    void HoldClock() {
+        if ((Ram32(kClock) & 0xFFFFFF00) == 0) {
+            SetRam32(kClock, 0x00060000);
+        }
+        SetRam8(kClockFrames, 0);
+    }
+
     bool ToStage(Machine &machine, int stage, int32_t &frames) {
         g_view.x = -1;
         const Part &part = kParts[stage];
@@ -85,6 +99,7 @@ namespace {
             machine.players[0] = (frames & 0x10) ? ((frames & 0x20) ? kStart : kPunch1) : 0;
             return false;
         }
+        HoldClock();
         if (Ram16(kStep) != kStepPlay || Ram8(kStage) != part.stage || Ram8(kArea) != part.area) {
             g_view.playing = 0;
             machine.players[0] = (frames & 0x10) ? kPunch1 : 0;
@@ -102,7 +117,7 @@ namespace {
         if (Ram8(Player(0) + kInPlay) != 0) {
             SetRam16(Player(0) + kHealth, Ram16(Player(0) + kFullHealth));
         }
-        SetRam8(kClockFrames, 0);
+        HoldClock();
     }
 } // namespace
 

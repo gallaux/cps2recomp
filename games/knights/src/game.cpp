@@ -24,6 +24,7 @@ void TitleState(Archive &ar);
 void RegisterTitle();
 void RegisterMusic(Game &g);
 void ViewerGameBegins();
+void ModelGameBegins();
 
 namespace {
     using namespace knights;
@@ -34,7 +35,10 @@ namespace {
         if (Ram8(kMode) == kModeShow) {
             return false; // (a demonstration)
         }
-        if (beat::StageViewer()) {
+        if (beat::ModelViewer()) {
+            ModelGameBegins();
+        }
+        if (beat::Viewing()) {
             ViewerGameBegins();
             return false;
         }

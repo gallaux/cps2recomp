@@ -2,7 +2,7 @@
 // Copyright (C) 2026 cps2recomp contributors. Part of cps2recomp.
 //
 // Knights of the Round: the Alternative modes (beat/beat.h): attract mode, all of it or some of its parts, score attack
-// and the stage viewer (viewer.cpp).
+// and the stage and model viewers (viewer.cpp, model.cpp).
 #include "beat.h"
 #include "knights.h"
 #include "lift.h"
@@ -81,17 +81,22 @@ void ModesFrame(Machine &machine) {
 }
 
 void ViewerState(Archive &ar); // viewer.cpp
+void ModelState(Archive &ar);  // model.cpp
 
 void ModesState(Archive &ar) {
     beat::State(ar);
     ViewerState(ar);
+    ModelState(ar);
 }
 
 void DescribeViewer(beat::Description &d); // viewer.cpp
+void DescribeModel(beat::Description &d);  // model.cpp
+void RegisterModelLevel();
 
 void RegisterModes() {
     beat::Description d;
     DescribeViewer(d);
+    DescribeModel(d);
     d.shows = {"The title only", "The story only", "The knights only", "How to play only", "The demonstrations only",
                "The ranking only"};
     d.showsWords = "What attract mode plays: everything the board does, or only the title, only the story, only the three "
@@ -103,6 +108,7 @@ void RegisterModes() {
     d.inGame = [] { return Ram8(kMode) == kModePlay || Ram8(kMode) == kModeSelect; };
     d.score = [] { return FromBcd(Ram32(Player(0) + kScore)); };
     beat::Register(d);
+    RegisterModelLevel();
     AddHook(kShowRuns, "ShowRuns", ShowRuns);
 }
 

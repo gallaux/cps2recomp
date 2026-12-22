@@ -29,6 +29,9 @@
 - Every stage started from (Start at stage), and gone through from there by made-up play; the stage viewer over all
   nineteen parts, to their ends and back; attract mode with each of its choices; score attack's start; each choice of
   Players; the cheats.
+- The model viewer: every action of the three knights on white, at level 16; the level changed while each is shown; moved
+  and attacking with the stick; no knight dies in either viewer over 8,000 frames and more. The movies above play the same
+  with it in the program, and `check-rollback` and `check-online` pass again.
 - Exploring (`make explore`, then two dozen runs more from each stage, with one, two and three players): 2,594
   entries, the last million frames adding 11.
 - **Not checked**: a play from start to end by hand; the sound by ear; the launcher's pages; macOS and Linux; the
@@ -46,10 +49,17 @@
 - **Players**: three `120`-byte records from `FFAB9C`: `+00` in play, `+06` full health (50), `+08` health, `+10`
   across, `+B0` the knight (0 Lancelot, 1 Arthur, 2 Perceval), `+B2` his level (00B3B6 gives one who joins the least
   the stage asks), `+DA` lives left (BCD), `+F0` score (BCD). Who is in: `FFA4A5`, a bit each.
+- **A knight's level and looks** (0056FA): from his level (0-15), his armour `+B3` (0-4, the tables at 00575E, 0057CC and
+  00583A by knight) and his weapon (`+B4`), and their palettes, `+2C` and `+B5`.
+- **Actions** (003904 begins one, 003918 steps it, 003924 puts a frame in the record): a table of five signed words, a frame
+  for each armour. A frame: two longs of boxes, a byte, its count of tiles, its attributes, its time (bit 15: the last,
+  with where to go on to), its tiles. The five armours' frames of an action are as many and of the same times
+  (`src/model.cpp`).
 - **Enemies**: sixteen `C0`-byte records from `FFB37C`, `+08` health.
 - **Credits**: a byte a chute from `FFA450`. The DIP switches are read and worked out in every vertical blank (00104C),
   so a change counts at once, but for the chutes' (000FDC, at the board's start).
-- **Clock**: `FFE7D8`: minutes, seconds (BCD) and frames of a second (`FFE7DB`), counted at 000BAE.
+- **Clock**: `FFE7D8`: minutes, seconds (BCD) and frames of a second (`FFE7DB`), counted at 000BAE. Only a stage's first part sets it (007852): the
+  viewers, which begin at any, give it six minutes, or it would be time over.
 - **Camera** (scroll 2's record, `FFA75C`): across `+10`, up `+14`, the part's right end `+26` (the first word of its
   table at 078480). It follows the players at 01A99C and only ever goes on; 01A944 draws a column.
 - **Show** (00F680): its part `FFA406` (the table at 00F6C0: 2 the sword, 4 the story, 6 the title, 8 a knight, A how to
@@ -65,6 +75,6 @@
 ## Next
 
 - A fourth player of the port's own, as The King of Dragons and the other three-player games have.
-- Widescreen, and a model viewer.
+- Widescreen.
 - The USA and Japanese sets, as games of their own.
 - The bonus part of stage 3 (`FFA4C5` = 4) in the stage viewer; names for four tunes not met in play; side art.

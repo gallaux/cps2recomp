@@ -6,7 +6,7 @@
 
 An unofficial native PC port of the arcade game *Knights of the Round* (Capcom, 1991, classic CPS-1 board) for macOS,
 Linux (Steam Deck included) and Windows, made by static recompilation: a beat-'em-up for up to three players, with
-online play, a stage to start at, score attack and a stage viewer.
+online play, a stage to start at, score attack, and stage and model viewers.
 
 > **Early.** Made-up play has gone through all seven stages, the last boss, the ending and the staff, and the code is
 > checked frame by frame against the interpreter, but nobody has played it from start to end by hand yet. Please
@@ -34,8 +34,11 @@ CPS-B-21's multiplier, three players' inputs, the DIP switches, and YM2151 + OKI
 - **Play options**: free play, straight to the title, and a start at any of the seven stages (at the least level the
   game gives a knight who joins there).
 - **Alternative modes**: score attack (one credit, no continue, the best score kept), a stage viewer with every part of
-  the seven stages, and attract mode, all of it or only the title, the story, the knights, how to play, the
-  demonstrations or the ranking.
+  the seven stages, a model viewer, and attract mode, all of it or only the title, the story, the knights, how to play,
+  the demonstrations or the ranking.
+- **Model viewer**: Lancelot, Arthur or Perceval by himself, at any size, on any part of a stage or on white or black,
+  moved with player 1's controls or going through his actions, at any of his sixteen **levels**: his armour, his weapon
+  and their colours change as you change it.
 - **Custom soundtrack** ([how](../../docs/SOUNDTRACK.md); its songs are in [SONGS.md](../../docs/SONGS.md)), the
   ranking of fifty kept from one play to the next, and the board's own **DIP switches** on the Board page.
 - **Cheats**: infinite health, lives and time, and enemies who fall in one hit.
@@ -43,6 +46,8 @@ CPS-B-21's multiplier, three players' inputs, the DIP switches, and YM2151 + OKI
   speed, pause and frame advance, rapid fire, run-ahead and the display options every game here has.
 
 ![Three knights at stage 4's tournament](../../docs/screenshots/knights/three-players.png)
+
+![The model viewer: Arthur at level 10, large](../../docs/screenshots/knights/model-viewer.png)
 
 ## The board's settings
 

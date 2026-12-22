@@ -22,12 +22,15 @@ constexpr uint16_t kStepPlay = 0xC;        // the stage is played (010472)
 constexpr uint32_t kStage = 0xFFA4C4;      // byte: 0-6 (0063B0 clears it with the area as a game begins, 00C7E4 goes on)
 constexpr uint32_t kArea = 0xFFA4C5;       // byte: the part of the stage (010506)
 constexpr int kStages = 7;
+constexpr uint32_t kChosen = 0xFF8A50;     // byte: the knight player 1 chose (006860 makes it his +B0)
+constexpr int kFloor = 224;                // (the picture's line of depth 0)
 constexpr uint32_t kIn = 0xFFA4A5;         // byte: who is in the game, a bit each
 
 // --- coins ---
 constexpr uint32_t kCredits = 0xFFA450;    // byte: the first chute's (or the only one's) credits, up to 9; 2 and 3 after it
 
 // --- the clock --- (counted in the vertical blank: 000BAE)
+constexpr uint32_t kClock = 0xFFE7D8;       // long: 0, the minutes and the seconds left (BCD), and the byte below; all 0: time over
 constexpr uint32_t kClockFrames = 0xFFE7DB; // byte: the frames of a second gone by, up to 3C
 
 // --- the players ---
@@ -38,7 +41,14 @@ constexpr uint32_t kInPlay = 0x00;         // byte: not 0 = in the game
 constexpr uint32_t kFullHealth = 0x06;     // word: what health is when full (50: 006870, 006F84)
 constexpr uint32_t kHealth = 0x08;         // word (and the bar's, which follows it, after it)
 constexpr uint32_t kX = 0x10;              // word: across the stage
+constexpr uint32_t kAbove = 0x14;          // word: above the ground
+constexpr uint32_t kDepth = 0x18;          // word: up the picture from its nearest line
+constexpr uint32_t kColours = 0x2C;        // byte: his palette (0072AE)
+constexpr uint32_t kFrame = 0x30;          // long: the frame of his action (003924)
 constexpr uint32_t kCharacter = 0xB0;      // byte: 0 Lancelot, 1 Arthur, 2 Perceval
+constexpr uint32_t kLevel = 0xB2;          // byte: 0-15
+constexpr uint32_t kArmour = 0xB3;         // byte: 0-4, by his level (0056FA), whose frames his actions take
+constexpr uint32_t kWeaponColours = 0xB5;  // byte: his weapon's palette
 constexpr uint32_t kLives = 0xDA;          // byte: lives left after this one, BCD (006954)
 constexpr uint32_t kScore = 0xF0;          // long: BCD (00B336)
 
@@ -75,6 +85,15 @@ constexpr uint32_t kShowRuns = 0x00F6B4;    // the show runs its part, every fra
 constexpr uint32_t kNextPart = 0x010506;    // the part is over: on to the next, or the stage's end (asked by the stage's own objects)
 constexpr uint32_t kCameraFollows = 0x01A99C; // the camera's move after the players, every frame of play
 constexpr uint32_t kCameraFollowed = 0x01AA54; // ... its end for player 1 alone: the player kept in the picture
+constexpr uint32_t kActionBegins = 0x003904; // an object's action begins: its table in a4, which of it in d0
+constexpr uint32_t kFrameBegins = 0x003910; // ... at the frame in a4
+constexpr uint32_t kActionSteps = 0x003918; // ... goes on
+constexpr uint32_t kPutFrame = 0x003924;    // the frame in a4 put in the object's record
+constexpr uint32_t kDressKnight = 0x0056FA; // a knight's armour, weapon and colours by his level
+constexpr uint32_t kEnemiesRunFirst = 0x00F19A; // the enemies' turns, every frame of play: some of them
+constexpr uint32_t kEnemiesRun = 0x00F1CA;  // ... and the others
+constexpr uint32_t kBlowsRun = 0x00F262;    // ... what they throw's
+constexpr uint32_t kThingsRun = 0x00F2E2;   // ... the stage's things' (barrels, food, the boss's scripts)
 constexpr uint32_t kDrawColumn = 0x01A944;  // scroll 2's column at kColumn put in video memory
 
 } // namespace cps2recomp::knights

@@ -198,10 +198,39 @@ namespace {
         c.pc = 0x05E738;
         return true;
     }
+    // 0570EC: sixteen things thrown at once (034F78, by number, +0C), the 3rd at the first player, the 6th at the second, the 9th
+    // at the third, from 224 beside him: the 12th, which falls anywhere, at the fourth
+    bool FallsOnFourth(M68K &c) {
+        const uint32_t thing = c.a[0];
+        if (!Playing4() || Ram8(thing + 0x0C) != 12) {
+            return false;
+        }
+        const bool left = Ram8(thing + 0x1F) != 0;
+        SetRam8(thing + 0x2E, 0x0A);
+        SetRam32(thing + 0x44, 0xFFF80000);
+        SetRam16(thing + 0x18, Ram16(kHome + 0x18));
+        SetRam16(thing + kX, static_cast<uint16_t>(Ram16(kHome + kX) + (left ? 0xE0 : -0xE0)));
+        SetRam32(thing + 0x40, left ? 0xFFF80000 : 0x00080000);
+        Return(c);
+        return true;
+    }
+    // 0576E8: twelve things that go after a player, by number one for each of the three in turn (057710; +A0 him, +A7 and +1C his
+    // place): of four, every fourth one's
+    bool GoesAfterFourth(M68K &c) {
+        const uint32_t thing = c.a[0];
+        if (Playing4() && (Ram8(thing + 0x0C) & 3) == 3) {
+            SetRam16(thing + 0xA0, static_cast<uint16_t>(kHome));
+            SetRam8(thing + 0xA7, 2);
+            SetRam8(thing + 0x1C, 2);
+        }
+        return false;
+    }
 } // namespace
 
 namespace knights::four {
 void RegisterTargets() {
+    AddHook(0x0570EC, "FallsOnFourth", FallsOnFourth);
+    AddHook(0x0576E8, "GoesAfterFourth", GoesAfterFourth);
     AddHook(0x00349A, "ChoosesTurn", Chooses);
     AddHook(0x003550, "ChoosesNearest", Chooses);
     AddHook(0x0036C2, "ChoosesFirst", Chooses);

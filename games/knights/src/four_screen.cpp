@@ -13,8 +13,9 @@
 //   it. The enemy being hit is under it. The pictures of a player out (INSERT COIN, PUSH START BUTTON, GAME OVER: 16 columns)
 //   are made again in 12.
 // - The select: the three portraits are the knights', as they are. Under them the four players' boxes, 12 columns each, with the
-//   three faces, the game's cursor on the one he is at and its name (once picked, that face alone, as the game leaves it). Two
-//   can be the same knight; one picked twice is passed over by the others. The game's own
+//   three faces, the game's cursor on the one he is at and its name (once it is his, that face alone, as the game
+//   leaves it). Two can be the same knight; for three or four at one the Lady of the Lake decides, as the game has it for two.
+//   The game's own
 //   select (its task, 00A294, and its settling of two at one knight, 009C66) is not run.
 //
 // The tiles this needs are cut from the game's own lettering as the graphics are read, into a bank of the port's (game.cfg's
@@ -355,30 +356,135 @@ namespace {
 
     // --- The select
     constexpr uint32_t kChooses = kOwn + 0x20; // for each of the four: byte 0 what he does, 1 the knight, 2 till the stick repeats
-    enum { kOut, kAt, kPicked };
+    enum { kOut, kAt, kPicked, kKept }; // (picked: it may be one of too many at him; kept: his)
     uint32_t Choice(int n) {
         return kChooses + static_cast<uint32_t>(n) * 4;
     }
     bool Joined(int n) {
         return n < 3 ? (Ram8(kWhoIn) >> n & 1) != 0 : Ram8(kHomeBits) != 0;
     }
-    bool PickedTwice(int knight) {
-        int picked = 0;
+    int At(int knight, int does) { // how many at a knight do so
+        int count = 0;
         for (int n = 0; n < 4; n++) {
-            picked += Ram8(Choice(n)) == kPicked && Ram8(Choice(n) + 1) == knight;
+            count += Ram8(Choice(n)) == does && Ram8(Choice(n) + 1) == knight;
         }
-        return picked >= 2;
+        return count;
+    }
+    bool Full(int knight) {
+        return At(knight, kKept) >= 2;
     }
     bool Selecting() {
         return Ram8(kMode) != kModeShow && Ram16(kStep) == 2;
     }
 
+    // Three or four at one knight as all have picked: the Lady of the Lake decides, as the game has it for two or three (009DD8 on:
+    // the message, half a second, then a light that goes from box to box, slower and slower), twice: he is kept by two
+    constexpr uint32_t kDraw = kOwn + 0x48;      // byte: 0 none, 1 the message, 2 the first, 3 the second
+    constexpr uint32_t kDrawKnight = kDraw + 1;  // the knight
+    constexpr uint32_t kDrawOf = kDraw + 2;      // how many at him
+    constexpr uint32_t kDrawAt = kDraw + 3;      // whose box has the light
+    constexpr uint32_t kDrawPace = kDraw + 4;    // the pace now (kPaces), then the frames and the steps left at it
+    constexpr uint32_t kDrawFrames = kDraw + 5, kDrawSteps = kDraw + 6;
+    struct Pace {
+        uint8_t frames, steps;
+    };
+    constexpr Pace kPaces[4] = {{0x04, 0x08}, {0x08, 0x02}, {0x10, 0x02}, {0x20, 0x01}}; // (00A0D4; the last, and some more by chance)
+    bool Contends(int n) {
+        return Ram8(Choice(n)) == kPicked && Ram8(Choice(n) + 1) == Ram8(kDrawKnight);
+    }
+    void NextLight() {
+        int n = Ram8(kDrawAt);
+        do {
+            n = (n + 1) & 3;
+        } while (!Contends(n));
+        SetRam8(kDrawAt, static_cast<uint8_t>(n));
+    }
+    void SetPace(M68K &c, int pace) {
+        int steps = kPaces[pace].steps;
+        if (pace == 3) {
+            const Kept kept(c);
+            Bsr(c, 0x0032FE); // (the game's own chance, as 00A0A0: none, one or two more for three at him; for four, up to three)
+            steps += static_cast<int>(c.d[0] & 0xF) % At(Ram8(kDrawKnight), kPicked);
+            kept.Put(c);
+        }
+        SetRam8(kDrawPace, static_cast<uint8_t>(pace));
+        SetRam8(kDrawFrames, kPaces[pace].frames);
+        SetRam8(kDrawSteps, static_cast<uint8_t>(steps));
+    }
+    void DrawBegins(M68K &c, int knight) {
+        SetRam8(kDraw, 1);
+        SetRam8(kDrawKnight, static_cast<uint8_t>(knight));
+        SetRam8(kDrawOf, static_cast<uint8_t>(At(knight, kPicked)));
+        SetRam8(kDrawAt, 3);
+        SetRam8(kDrawFrames, 0x1E);
+        for (int n = 0; n < 4; n++) { // (the others have theirs)
+            if (Ram8(Choice(n)) == kPicked && !Contends(n)) {
+                SetRam8(Choice(n), kKept);
+            }
+        }
+        CallKeeping(c, 0x000E72, [&] { // (the message, a task of its own)
+            c.a[0] = 0x0099FA;
+            SetLow16(c.d[0], 0xC0);
+            c.d[1] = 0;
+            c.d[2] = 1;
+        });
+    }
+    void DrawGoesOn(M68K &c) {
+        const int left = Ram8(kDrawFrames) - 1;
+        SetRam8(kDrawFrames, static_cast<uint8_t>(left));
+        if (left > 0) {
+            return;
+        }
+        if (Ram8(kDraw) == 1) {
+            SetRam8(kDraw, 2);
+            NextLight();
+            SetPace(c, 0);
+            return;
+        }
+        const int pace = Ram8(kDrawPace), steps = Ram8(kDrawSteps) - 1;
+        if (steps > 0) {
+            SetRam8(kDrawSteps, static_cast<uint8_t>(steps));
+            SetRam8(kDrawFrames, kPaces[pace].frames);
+        } else if (pace < 3) {
+            SetPace(c, pace + 1);
+        } else {
+            const int knight = Ram8(kDrawKnight);
+            SetRam8(Choice(Ram8(kDrawAt)), kKept);
+            CallKeeping(c, 0x00259C);
+            if (!Full(knight)) {
+                SetRam8(kDraw, 3);
+                NextLight();
+                SetPace(c, 1);
+                return;
+            }
+            for (int n = 0; n < 4; n++) { // (the rest choose again)
+                if (Contends(n)) {
+                    SetRam8(Choice(n), kAt);
+                    SetRam8(Choice(n) + 2, 0x14);
+                }
+            }
+            SetRam8(kDraw, 0);
+            return;
+        }
+        NextLight();
+        CallKeeping(c, 0x0025A2);
+    }
+
     void Boxes() {
+        // (the message says Three: for four, in the copy, as much of it as is there)
+        static constexpr char kThree[] = "Three players have chosen the same character.", kAll[] = "Four players have chosen the same character. ";
+        const auto letter = [](char of) { return static_cast<uint16_t>(0x8900 + of - (of >= 0x60 ? 1 : 0)); }; // (002EE6)
+        for (int n = 0; Selecting() && Ram8(kDraw) != 0 && Ram8(kDrawOf) == 4 && kThree[n]; n++) {
+            if (const uint32_t cell = Cell(kCopy, 10 + n, 18); Ram16(cell) == letter(kThree[n])) {
+                SetRam16(cell, letter(kAll[n]));
+            }
+        }
         SetRam16(0x90C400 + 0x16 * 32, Ram16(0x90C400 + 0x09 * 32)); // (between the faces, the box's ground: a pen Arthur's has no use for)
         for (int p = 0; p < 4; p++) {
             const int column = 8 + p * 12;
             const int does = Selecting() ? int{Ram8(Choice(p))} : int{kOut}, knight = Ram8(Choice(p) + 1) % 3;
-            const int colours = does == kPicked ? 0x0D : 0x09;
+            const bool light = Ram8(kDraw) >= 2 && Ram8(kDrawAt) == p;
+            const int colours = does == kKept ? 0x0D : does != kOut && light ? 0x0B : 0x09;
             const bool freePlay = Ram8(kFreePlay) != 0;
             const int credits = Ram8(kCredits + (Ram8(0xFFE864) != 0 ? 0u : static_cast<uint32_t>(p))); // (one chute for all: the first's)
             for (int c = 0; c < 12; c++) {
@@ -420,15 +526,15 @@ namespace {
                 for (int c = 0; c < 10; c++) {
                     Put(column + 1 + c, 22 + r, TileOf(kGroundTile), colours);
                 }
-                if (does == kPicked) { // (his face alone, the whole of it)
+                if (does == kKept) { // (his face alone, the whole of it)
                     for (int c = 0; c < 4; c++) {
                         Put(column + 1 + knight * 3 + c, 22 + r, kFaceTiles[knight] + c + r * 16, faceColours);
                     }
                     continue;
                 }
                 static constexpr int kFrom[4] = {0, 3, 7, 10};
-                for (int k = 0; k < 3; k++) { // (one picked twice: nobody, as the game does for one who must choose again)
-                    for (int c = kFrom[k]; c < kFrom[k + 1] && !PickedTwice(k); c++) {
+                for (int k = 0; k < 3; k++) { // (one two have: nobody, as the game does for one who must choose again)
+                    for (int c = kFrom[k]; c < kFrom[k + 1] && !Full(k); c++) {
                         Put(column + 1 + c, 22 + r, TileOf(kFaces) + r * 10 + c, k == knight ? faceColours : kFaceColours[k]);
                     }
                 }
@@ -498,6 +604,7 @@ namespace {
         for (uint32_t n = 0; n < 16; n++) {
             SetRam8(kChooses + n, 0);
         }
+        SetRam8(kDraw, 0);
         SetRam8(kChosen4, 0xFF);
         return false;
     }
@@ -514,14 +621,17 @@ namespace {
         if (!g_four || !Selecting()) {
             return false;
         }
-        if (Ram8(0xFF8A55) == 0) {
+        const bool draw = Ram8(kDraw) != 0;
+        if (draw) {
+            DrawGoesOn(c);
+        } else if (Ram8(0xFF8A55) == 0) {
             CallKeeping(c, 0x00A176);
         }
         const bool over = Ram8(0xFF8A55) != 0;
         int joined = 0, picked = 0;
         for (int n = 0; n < 4; n++) {
             const uint32_t choice = Choice(n);
-            if (!Joined(n)) {
+            if (!Joined(n) || (draw && Ram8(choice) == kOut)) { // (one who comes in meanwhile waits)
                 SetRam8(choice, kOut);
                 SetRam32(0x920000 + static_cast<uint32_t>(n) * 0x40, 0);
                 SetRam32(0x920004 + static_cast<uint32_t>(n) * 0x40, 0);
@@ -532,19 +642,21 @@ namespace {
             const auto turn = [&](int by) {
                 do {
                     knight = (knight + by + 3) % 3;
-                } while (PickedTwice(knight));
+                } while (Full(knight));
             };
             const uint32_t controls = n < 3 ? 0xFFA496 + static_cast<uint32_t>(n) * 2 : kHomeWords + 0x0E;
             const uint8_t held = Ram8(controls), pressed = static_cast<uint8_t>(held & ~Ram8(controls + 1));
-            if (does == kOut) { // (just come in: the button that brought him picks nothing)
+            if (draw) {
+                // (nobody chooses)
+            } else if (does == kOut) { // (just come in: the button that brought him picks nothing)
                 does = kAt;
                 knight = n % 3;
                 SetRam8(choice + 2, 0x14);
-                if (PickedTwice(knight)) {
+                if (Full(knight)) {
                     turn(1);
                 }
             } else if (does == kAt) {
-                if (PickedTwice(knight)) { // (the second of him has just been picked)
+                if (Full(knight)) { // (two others were given him)
                     turn(1);
                 }
                 const int by = (held & 1) != 0 ? 1 : (held & 2) != 0 ? -1 : 0;
@@ -559,20 +671,31 @@ namespace {
                     CallKeeping(c, 0x00259C);
                 }
             }
-            picked += does == kPicked;
+            picked += does >= kPicked;
             SetRam8(choice, static_cast<uint8_t>(does));
             SetRam8(choice + 1, static_cast<uint8_t>(knight));
             // (the game's cursor, 32 x 32, where it has the first three's: 00A402)
             const uint32_t cursor = 0x920000 + static_cast<uint32_t>(n) * 0x40;
-            const bool shown = does == kAt;
+            const bool shown = does == kAt || does == kPicked;
             SetRam16(cursor, static_cast<uint16_t>(shown ? (9 + n * 12) * 8 - 4 + knight * kFaceApart : 0));
             SetRam16(cursor + 2, shown ? 22 * 8 : 0);
             SetRam16(cursor + 4, shown ? 0x1C80 : 0);
-            SetRam16(cursor + 6, !shown ? 0 : (Ram8(0xFFA411) & 4) != 0 ? 0x1101 : 0x111F);
+            SetRam16(cursor + 6, !shown ? 0 : does == kPicked || (Ram8(0xFFA411) & 4) != 0 ? 0x1101 : 0x111F);
         }
-        if (joined != 0 && picked == joined) {
+        int tooMany = -1;
+        for (int k = 0; k < 3; k++) {
+            tooMany = At(k, kPicked) + At(k, kKept) > 2 ? k : tooMany;
+        }
+        if (joined != 0 && picked == joined && !draw && tooMany >= 0) {
+            DrawBegins(c, tooMany);
+        } else if (joined != 0 && picked == joined && !draw) {
             for (int n = 0; n < 4; n++) {
-                const uint8_t knight = Ram8(Choice(n)) == kPicked ? Ram8(Choice(n) + 1) : 0xFF;
+                if (Ram8(Choice(n)) == kPicked) {
+                    SetRam8(Choice(n), kKept);
+                    SetRam32(0x920000 + static_cast<uint32_t>(n) * 0x40, 0);
+                    SetRam32(0x920004 + static_cast<uint32_t>(n) * 0x40, 0);
+                }
+                const uint8_t knight = Ram8(Choice(n)) == kKept ? Ram8(Choice(n) + 1) : 0xFF;
                 SetRam8(n < 3 ? 0xFF8A50 + static_cast<uint32_t>(n) : kChosen4, knight);
                 if (knight != 0xFF) {
                     SetRam8(Record(n) + kCharacter, knight);

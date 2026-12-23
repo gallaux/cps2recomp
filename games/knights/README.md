@@ -58,7 +58,8 @@ not have.
 - The Board page's **Players** setting has "Four, a chute each" and "Four, one chute".
 - **The character select** is laid out anew: the three portraits are the knights', and under them are the four players'
   boxes, each with the three faces and the game's cursor. With three knights for four, **two players can be the same
-  knight**, and no more: one picked twice is gone from the others' boxes.
+  knight**, and no more: when three or four pick the same one, the Lady of the Lake decides which two keep him, by the
+  game's own draw (it holds one for two players at one knight), and the rest choose again.
 - The second of a knight has **colours of his own**: a pink Lancelot, a teal Arthur, a violet Perceval. Only what tells
   the knight changes, at each of the five looks his armour has, and with it his name over him and in his panel, his face at
   the select, his badge in the ranking and his line in the ending's cast.
@@ -71,7 +72,7 @@ not have.
 - For four players: a gamepad each, or keys chosen for the other players on the Controllers page. Online, as many as the
   host's Players seats.
 
-![Four players at the select: Lancelot picked twice](../../docs/screenshots/knights/four-players-select.png)
+![Four players at the select, all at Lancelot: the Lady of the Lake decides](../../docs/screenshots/knights/four-players-select.png)
 
 ![Four players at stage 4's tournament, one Lancelot in the second colours](../../docs/screenshots/knights/four-players.png)
 

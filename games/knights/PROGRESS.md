@@ -85,6 +85,8 @@
   panels drawn by the program in the map's unseen half).
 - The doubles' palettes (`four_colours.cpp`): a pair of the objects' that a part's enemies leave alone, by stage and part. Every
   shadow is drawn in palette 1's first colour, so Arthur's pair can be lent to Perceval only.
+- The select's draw is the program's (009DD8 on: the message is its task, the pace 00A0D4, the chance 0032FE), held twice. That
+  chance only goes on when it is asked: the same start gives the same draw, on the board too.
 - The ranking: a double's entry has bit 7 of its knight set (+7), taken off while the row is written; the fourth entry just
   made has a place of its own to flash from (`four_tally.cpp`).
 - The three mace men in red who come to Scorn after a minute and a half are the board's: three players get them too.

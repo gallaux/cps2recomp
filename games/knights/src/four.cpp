@@ -266,6 +266,21 @@ namespace {
         return false;
     }
 
+    // 006BEE: the points not yet counted let go, the three's (as a stage begins, and a boss goes)
+    bool PointsLetGo(M68K &) {
+        for (uint32_t at = 0; at < 0x84 && g_four; at += 2) {
+            SetRam16(kHomePoints + at, 0);
+        }
+        return false;
+    }
+    // 03D16A (a boss of two parts, only at his last: +0C 4), 0442DE: a boss goes, and his bar: the enemies' under it begin anew
+    // (+CC, 0 none)
+    bool BossGoes(M68K &c) {
+        if (g_four && (c.pc != 0x03D16A || Ram8(c.a[0] + 0x0C) == 4)) {
+            SetRam8(kHome + 0xCC, 0);
+        }
+        return false;
+    }
     // --- The records: 0066C8 clears the three's and puts in what does not change (the third's from 006804 on)
     bool ClearFour(M68K &) {
         if (!g_four) {
@@ -572,6 +587,9 @@ void RegisterPlay() {
     AddHook(0x001E6C, "NobodyInFree", NobodyInFree);
     AddHook(0x0066C8, "ClearFour", ClearFour);
     AddHook(0x006904, "ThirdSet", ThirdSet);
+    AddHook(0x006BEE, "PointsLetGo", PointsLetGo);
+    AddHook(0x03D16A, "BossGoes1", BossGoes);
+    AddHook(0x0442DE, "BossGoes2", BossGoes);
     AddHook(0x006DEE, "ThirdPanel", ThirdsTurn);
     AddHook(0x006F48, "ThirdBegins", ThirdBegins);
     AddHook(0x006FCA, "ThirdEnters", ThirdsTurn);

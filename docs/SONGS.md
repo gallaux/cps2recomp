@@ -26,6 +26,7 @@ no name for yet by number.
 - [Marvel Super Heroes](#marvel-super-heroes) (22)
 - [Marvel Super Heroes vs. Street Fighter](#marvel-super-heroes-vs-street-fighter) (29)
 - [Marvel vs. Capcom](#marvel-vs-capcom) (28)
+- [Mega Man: The Power Battle](#mega-man-the-power-battle) (31)
 - [Night Warriors](#night-warriors) (24)
 - [Progear](#progear) (10)
 - [Progear Japan](#progear-japan) (10)
@@ -568,6 +569,42 @@ no name for yet by number.
 | `staff_roll` | `1D` | Staff roll |
 | `game_over` | `0A` | Game over |
 | `rankings` | `2F` | The rankings |
+
+## Mega Man: The Power Battle
+
+| File name | Number | What it is |
+|---|---|---|
+| `opening` | `01` | Opening |
+| `player_select` | `02` | Player Select |
+| `boss_select_1` | `03` | Boss Select (Course 1) |
+| `boss_select_2` | `04` | Boss Select (Course 2) |
+| `boss_select_3` | `05` | Boss Select (Course 3) |
+| `versus` | `06` | Versus |
+| `guts_man` | `0F` | Guts Man (and Dust Man) |
+| `wood_man` | `0D` | Wood Man (and Plant Man) |
+| `heat_man` | `11` | Heat Man (and Gyro Man) |
+| `cut_man` | `0E` | Cut Man (and Magnet Man) |
+| `ice_man` | `16` | Ice Man |
+| `crash_man` | `0C` | Crash Man (and Napalm Man) |
+| `gemini_man` | `10` | Gemini Man (and Freeze Man) |
+| `turbo_man` | `12` | Turbo Man |
+| `slash_man` | `13` | Slash Man |
+| `cloud_man` | `17` | Cloud Man |
+| `shade_man` | `14` | Shade Man |
+| `junk_man` | `15` | Junk Man |
+| `wily_castle` | `09` | Wily's Castle |
+| `yellow_devil` | `18` | Yellow Devil and VAN Pookin |
+| `van_pookin` | `1F` | VAN Pookin (one time in sixteen) |
+| `dr_wily` | `19` | Dr. Wily |
+| `boss_beaten` | `07` | Boss Beaten |
+| `dr_wily_beaten` | `1A` | Dr. Wily Beaten |
+| `ending_mega_man` | `1B` | Mega Man's Ending |
+| `ending_proto_man` | `1C` | Proto Man's Ending |
+| `ending_bass` | `1D` | Bass's Ending |
+| `staff` | `1E` | Staff |
+| `new_weapon` | `08` | New Weapon (and the Ranking) |
+| `continue` | `0A` | Continue |
+| `game_over` | `0B` | Game Over |
 
 ## Night Warriors
 

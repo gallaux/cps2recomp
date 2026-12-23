@@ -26,6 +26,13 @@
   have one now), hit boxes, free play (the board has none), a start at any stage, cheats (infinite vitality, a full purse,
   enemies who fall in one hit), the custom soundtrack with every song named, the ranking kept from one play to the next and the
   board's switches on the Board page.
+- **Mega Man: The Power Battle** (early; `games/megaman`, set `megaman`, CPS-1, USA 951006, and with it `megamana`, Asia):
+  Capcom's boss fights of 1995, for two players at one machine or online, as Mega Man, Proto Man or Bass. Free play (the
+  board's own), straight to the title, a start at any of the 24 fights of the three courses, cheats (infinite energy, time
+  and weapon energy, every weapon, bosses who fall in one hit), hit boxes, score attack, the stage viewer, the model viewer
+  with every animation of the three and of the 21 bosses, attract mode (all of it, or only the story, the demonstrations or
+  the high scores), the custom soundtrack with every song named, the high scores and best times kept from one play to the
+  next and the board's switches on the Board page.
 - **A loading screen** while the game is run unseen to where something begins (straight to the title, a training session or
   another mode's start, a viewer's stage, a long jump in a replay), in place of the game seen racing there.
 - **A red close button in the launcher**, always at its top right: with a gamepad, Right along the tabs gets to it. It was

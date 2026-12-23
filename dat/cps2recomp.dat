@@ -1520,6 +1520,60 @@
 		<rom name="mb-q7.3m" size="524288" crc="041e49ba" sha1="3220b033a5c0cfbbe75c0c113cf2db39fb093a7e"/>
 		<rom name="mb-q8.4m" size="524288" crc="59fe702a" sha1="807178dfc6d864e49fd7aabb5c4895835cf0e85b"/>
 	</game>
+	<game name="megaman">
+		<description>Mega Man: The Power Battle (CPS1, USA 951006)</description>
+		<year>1995</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="rcmu_23b.8f" size="524288" crc="1cd33c7a" sha1="687fb3b6d660d7350447193f1911c47972e7a020"/>
+		<rom name="rcmu_22b.7f" size="524288" crc="708268c4" sha1="554e011cad285b95dd1b6aa19be61b2413662a3a"/>
+		<rom name="rcmu_21a.6f" size="524288" crc="4376ea95" sha1="7370ceffca513aa9f68a74f6869d561476589200"/>
+		<rom name="rcm_01.3a" size="524288" crc="6ecdf13f" sha1="2a8fe06bf5011e3f990f90d9224f91d8631ec0cc"/>
+		<rom name="rcm_02.4a" size="524288" crc="944d4f0f" sha1="665dc9a537e9c9b565f6136f939ff5c2861f875f"/>
+		<rom name="rcm_03.5a" size="524288" crc="36f3073c" sha1="457d68e63599d06a136e152a9ad60adac1c91edd"/>
+		<rom name="rcm_04.6a" size="524288" crc="54e622ff" sha1="36f6297e3d410f041be5e582919478b0d52520ca"/>
+		<rom name="rcm_05.7a" size="524288" crc="5dd131fd" sha1="1a7fc8cf38901245d40901996e946e7ad9c0e0c5"/>
+		<rom name="rcm_06.8a" size="524288" crc="f0faf813" sha1="adff01c2ecc4c8ce6f8a50cbd07d8f8bb9f48168"/>
+		<rom name="rcm_07.9a" size="524288" crc="826de013" sha1="47f36b1d92a487c43c8dadc8293b8e6f40649286"/>
+		<rom name="rcm_08.10a" size="524288" crc="fbff64cf" sha1="f0cb531ef195dc1dcd224a208906a62fb5d199a1"/>
+		<rom name="rcm_10.3c" size="524288" crc="4dc8ada9" sha1="776c2b3ef24c2b8f390c05a9c6728b14ceec696e"/>
+		<rom name="rcm_11.4c" size="524288" crc="f2b9ee06" sha1="db315b00d1caed1a8c0f6e0ae726e8fa05b011fa"/>
+		<rom name="rcm_12.5c" size="524288" crc="fed5f203" sha1="23db14490519b5e2d0bb92ffe6e14540d1999e4b"/>
+		<rom name="rcm_13.6c" size="524288" crc="5069d4a9" sha1="b832b98be94371af52bd4bb911e18ec57430a7db"/>
+		<rom name="rcm_14.7c" size="524288" crc="303be3bd" sha1="1e5c3fd71966ea9f457840c40582795b501c323e"/>
+		<rom name="rcm_15.8c" size="524288" crc="4f2d372f" sha1="db6a94d1f92c1b96e404b38ebcb1eedbec3ae6cc"/>
+		<rom name="rcm_16.9c" size="524288" crc="93d97fde" sha1="e4be5216f98ad08a9118d629d398be2bd54e2e2a"/>
+		<rom name="rcm_17.10c" size="524288" crc="92371042" sha1="c55833cbaddcc986edd23c009a3e3c7ff09c2708"/>
+		<rom name="rcm_09.11a" size="65536" crc="22ac8f5f" sha1="d1441d880f98034645cb4fcecd7bb746bde638af"/>
+		<rom name="rcm_18.11c" size="131072" crc="80f1f8aa" sha1="4a5b7b2a6941ad68da7472c63362c7bcd353fa54"/>
+		<rom name="rcm_19.12c" size="131072" crc="f257dbe1" sha1="967def6b6f93039dbc46373caabeb3301577be75"/>
+	</game>
+	<game name="megamana" cloneof="megaman" romof="megaman">
+		<description>Mega Man: The Power Battle (CPS1, Asia 951006)</description>
+		<year>1995</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="rcma_23b.8f" size="524288" crc="61e4a397" sha1="a90b1cbef4206a4554398bc458a4b3e2c46d4c4f"/>
+		<rom name="rcma_22b.7f" merge="rcmu_22b.7f" size="524288" crc="708268c4" sha1="554e011cad285b95dd1b6aa19be61b2413662a3a"/>
+		<rom name="rcma_21a.6f" merge="rcmu_21a.6f" size="524288" crc="4376ea95" sha1="7370ceffca513aa9f68a74f6869d561476589200"/>
+		<rom name="rcm_01.3a" merge="rcm_01.3a" size="524288" crc="6ecdf13f" sha1="2a8fe06bf5011e3f990f90d9224f91d8631ec0cc"/>
+		<rom name="rcm_02.4a" merge="rcm_02.4a" size="524288" crc="944d4f0f" sha1="665dc9a537e9c9b565f6136f939ff5c2861f875f"/>
+		<rom name="rcm_03.5a" merge="rcm_03.5a" size="524288" crc="36f3073c" sha1="457d68e63599d06a136e152a9ad60adac1c91edd"/>
+		<rom name="rcm_04.6a" merge="rcm_04.6a" size="524288" crc="54e622ff" sha1="36f6297e3d410f041be5e582919478b0d52520ca"/>
+		<rom name="rcm_05.7a" merge="rcm_05.7a" size="524288" crc="5dd131fd" sha1="1a7fc8cf38901245d40901996e946e7ad9c0e0c5"/>
+		<rom name="rcm_06.8a" merge="rcm_06.8a" size="524288" crc="f0faf813" sha1="adff01c2ecc4c8ce6f8a50cbd07d8f8bb9f48168"/>
+		<rom name="rcm_07.9a" merge="rcm_07.9a" size="524288" crc="826de013" sha1="47f36b1d92a487c43c8dadc8293b8e6f40649286"/>
+		<rom name="rcm_08.10a" merge="rcm_08.10a" size="524288" crc="fbff64cf" sha1="f0cb531ef195dc1dcd224a208906a62fb5d199a1"/>
+		<rom name="rcm_10.3c" merge="rcm_10.3c" size="524288" crc="4dc8ada9" sha1="776c2b3ef24c2b8f390c05a9c6728b14ceec696e"/>
+		<rom name="rcm_11.4c" merge="rcm_11.4c" size="524288" crc="f2b9ee06" sha1="db315b00d1caed1a8c0f6e0ae726e8fa05b011fa"/>
+		<rom name="rcm_12.5c" merge="rcm_12.5c" size="524288" crc="fed5f203" sha1="23db14490519b5e2d0bb92ffe6e14540d1999e4b"/>
+		<rom name="rcm_13.6c" merge="rcm_13.6c" size="524288" crc="5069d4a9" sha1="b832b98be94371af52bd4bb911e18ec57430a7db"/>
+		<rom name="rcm_14.7c" merge="rcm_14.7c" size="524288" crc="303be3bd" sha1="1e5c3fd71966ea9f457840c40582795b501c323e"/>
+		<rom name="rcm_15.8c" merge="rcm_15.8c" size="524288" crc="4f2d372f" sha1="db6a94d1f92c1b96e404b38ebcb1eedbec3ae6cc"/>
+		<rom name="rcm_16.9c" merge="rcm_16.9c" size="524288" crc="93d97fde" sha1="e4be5216f98ad08a9118d629d398be2bd54e2e2a"/>
+		<rom name="rcm_17.10c" merge="rcm_17.10c" size="524288" crc="92371042" sha1="c55833cbaddcc986edd23c009a3e3c7ff09c2708"/>
+		<rom name="rcm_09.11a" merge="rcm_09.11a" size="65536" crc="22ac8f5f" sha1="d1441d880f98034645cb4fcecd7bb746bde638af"/>
+		<rom name="rcm_18.11c" merge="rcm_18.11c" size="131072" crc="80f1f8aa" sha1="4a5b7b2a6941ad68da7472c63362c7bcd353fa54"/>
+		<rom name="rcm_19.12c" merge="rcm_19.12c" size="131072" crc="f257dbe1" sha1="967def6b6f93039dbc46373caabeb3301577be75"/>
+	</game>
 	<game name="mmatrix">
 		<description>Mars Matrix: Hyper Solid Shooting (USA 000412)</description>
 		<year>2000</year>

@@ -67,6 +67,7 @@ the build tells you which one is missing or different.
 | [The Punisher (Japan)](../games/punisherj/README.md) | `punisherj` | `punisherj` (Japan 930422) |
 | [Warriors of Fate](../games/wof/README.md) | `wof` | `wof` (World 921031) |
 | [Forgotten Worlds](../games/forgottn/README.md) | `forgottn` | `forgottn` (World, newer), `forgottna` (World) or `forgottnuaa` (USA) |
+| [Mega Man: The Power Battle](../games/megaman/README.md) | `megaman` | `megaman` (USA 951006) or `megamana` (Asia 951006) |
 | [Ghouls'n Ghosts (Japan)](../games/daimakair/README.md) | `daimakair` | `daimakair` (Japan, the resale version) |
 | [Strider](../games/strider/README.md) | `strider` | `strider` (USA, B-Board 89624B-2) |
 | [Capcom Sports Club](../games/csclub/README.md) | `csclub` | `csclub` (Europe 971017) |

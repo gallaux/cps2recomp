@@ -87,6 +87,9 @@
   shadow is drawn in palette 1's first colour, so Arthur's pair can be lent to Perceval only.
 - The select's draw is the program's (009DD8 on: the message is its task, the pace 00A0D4, the chance 0032FE), held twice. That
   chance only goes on when it is asked: the same start gives the same draw, on the board too.
+- Two players per knight (`g_two`, four always): the select's rules, the drop-in choice (00B09C), the colours, the cast and the
+  ranking go by it; `g_four` is only what a fourth needs. A new pair for the doubles must be looked for in object lists of bosses
+  fought at full strength: one hit hides what they draw later.
 - The ranking: a double's entry has bit 7 of its knight set (+7), taken off while the row is written; the fourth entry just
   made has a place of its own to flash from (`four_tally.cpp`).
 - The three mace men in red who come to Scorn after a minute and a half are the board's: three players get them too.

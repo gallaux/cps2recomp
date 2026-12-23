@@ -150,21 +150,23 @@ namespace {
     constexpr int kWho = 1, kNamed = 2; // (of kHomeBits)
     constexpr uint32_t kDoubles = kOwn + 0x30; // byte: a bit for each of the four: he had his knight's second colours
     bool EndingBegins(M68K &) {
-        if (g_four) {
-            const bool played = Ram8(kHome) != 0;
+        if (g_two) {
             int doubles = 0;
-            for (int n = 0; n < 4; n++) {
+            for (int n = 0; n < Seats(); n++) {
                 doubles |= IsDouble(Record(n)) ? 1 << n : 0;
             }
             SetRam8(kDoubles, static_cast<uint8_t>(doubles));
+            for (int n = 0; n < 3; n++) { // (their palettes to be given anew, each his own)
+                SetRam8(Player(n) + 0x2C, 0);
+            }
+        }
+        if (g_four) {
+            const bool played = Ram8(kHome) != 0;
             for (const uint32_t record : {kHome, kHomeBlow, kHomeShadow}) {
                 SetRam16(record, 0);
             }
             SetRam8(kHomeBits, 0);
             SetRam16(kHome + kJoins, 0);
-            for (int n = 0; n < 3; n++) { // (their palettes to be given anew, each his own)
-                SetRam8(Player(n) + 0x2C, 0);
-            }
             SetRam8(kHomeBits + kWho, played ? kFourthBit : 0);
             SetRam8(kHomeBits + kNamed, 0);
             if (!played) {
@@ -190,10 +192,10 @@ namespace {
     // the name his player gave, the first it finds at that knight. Here it is he who had the knight's own colours, and under the
     // three, in lines the list has empty, each double has one: his knight's name in the second colours, and the name he gave.
     bool Cast(M68K &c) {
-        if (!g_four) {
+        if (!g_two) {
             return false;
         }
-        const auto played = [](int n) { return n < 3 ? (Ram8(0xFFE85D) >> n & 1) != 0 : Ram8(kHomeBits + kWho) != 0; };
+        const auto played = [](int n) { return n < 3 ? (Ram8(0xFFE85D) >> n & 1) != 0 : g_four && Ram8(kHomeBits + kWho) != 0; };
         const auto first = [&](int knight) { // (the one in the knight's own line)
             int found = -1;
             for (int n = 0; n < 4; n++) {
@@ -243,7 +245,7 @@ namespace {
     constexpr uint32_t kFlashAt = kOwn + 0x40; // two longs: where
     bool EntryMade(M68K &c) {                  // 01E0C6: a name given, the record's entry in (its last byte at A2)
         const uint32_t record = c.a[0] & 0xFFFFFF, knight = (c.a[2] & 0xFFFFFF) - 4;
-        if (!g_four || knight < 0xFFE53A || knight >= 0xFFE792 || Ram32(knight - 7) != Ram32(record + 0xF0) || Ram8(knight) != Ram8(record + kCharacter)) { // (or it was not good enough)
+        if (!g_two || knight < 0xFFE53A || knight >= 0xFFE792 || Ram32(knight - 7) != Ram32(record + 0xF0) || Ram8(knight) != Ram8(record + kCharacter)) { // (or it was not good enough)
             return false;
         }
         int n = g_swapped || record == kHome ? 3 : 0;
@@ -256,7 +258,7 @@ namespace {
         return false;
     }
     bool RankingBegins(M68K &) { // 01E32C
-        if (g_four) {
+        if (g_two) {
             SetRam32(kRow, 0);
             SetRam16(kFlash, 0x8000);
         }
@@ -279,7 +281,7 @@ namespace {
         SetRam32(kRow, 0);
         const int which = Ram8(knight) % 3;
         SetRam8(knight, Ram8(knight) | kSecondBadge);
-        if (g_four) {
+        if (g_two) {
             const uint32_t badge = 0xD00; // (after eight figures and three letters, 2 columns each, and a gap after both)
             const int colours = SecondColours(which, Ram8(row + badge + 3));
             for (uint32_t column = 0; column < 4; column++) {

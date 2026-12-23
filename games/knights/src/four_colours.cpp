@@ -97,7 +97,7 @@ namespace {
     }
 
     bool Used(uint32_t but, uint8_t body) {
-        for (int n = 0; n < 4; n++) {
+        for (int n = 0; n < Seats(); n++) {
             if (const uint32_t record = Record(n); record != but && Ram8(record + kInPlay) != 0 && Ram8(record + 0x2C) == body) {
                 return true;
             }
@@ -113,7 +113,7 @@ namespace {
     }
     // Whether another of those playing is the knight
     bool Among(uint32_t but, uint8_t knight) {
-        for (int n = 0; n < 4; n++) {
+        for (int n = 0; n < Seats(); n++) {
             if (const uint32_t record = Record(n); record != but && Ram8(record + kInPlay) != 0 && Ram8(record + kCharacter) == knight) {
                 return true;
             }
@@ -133,7 +133,7 @@ namespace {
         if (!Used(record, free.body)) {
             return free;
         }
-        for (int n = 0; n < 4 && spare; n++) { // (Perceval's double has the free one: he takes Arthur's)
+        for (int n = 0; n < Seats() && spare; n++) { // (Perceval's double has the free one: he takes Arthur's)
             const uint32_t other = Record(n);
             if (other != record && Ram8(other + kInPlay) != 0 && Ram8(other + 0x2C) == free.body && Ram8(other + kCharacter) == 2) {
                 Give(other, arthurs);
@@ -166,12 +166,12 @@ namespace {
     bool Drawn(M68K &c) {
         static bool inner = false; // (within this call only)
         const uint32_t record = c.a[0] & 0xFFFFFF;
-        if (!g_four || inner || !g_labelsMade || record < 0xFF0000 || Ram8(record + 0x0F) != 0x11 || (Ram8(record + 0x2D) & 0x1F) != 0) {
+        if (!g_two || inner || !g_labelsMade || record < 0xFF0000 || Ram8(record + 0x0F) != 0x11 || (Ram8(record + 0x2D) & 0x1F) != 0) {
             return false;
         }
         const uint32_t whose = 0xFF0000 | Ram16(record + 0x3A);
         bool his = false;
-        for (int n = 0; n < 4; n++) {
+        for (int n = 0; n < Seats(); n++) {
             his = his || Record(n) == whose;
         }
         if (!his || !IsDouble(whose)) {
@@ -199,11 +199,11 @@ namespace {
     bool PairFor(M68K &c) {
         const uint32_t record = c.a[0] & 0xFFFFFF;
         const uint8_t knight = Ram8(record + kCharacter);
-        if (!g_four || knight > 2) {
+        if (!g_two || knight > 2) {
             return false;
         }
         const Pair own = OwnPair(knight);
-        for (int n = 0; n < 4; n++) {
+        for (int n = 0; n < Seats(); n++) {
             const uint32_t other = Record(n);
             if (other == record || Ram8(other + kInPlay) == 0 || Ram8(other + 0x2C) != own.body) {
                 continue;
@@ -225,7 +225,7 @@ namespace {
     // 00730A, 00759A: the body's and the weapon's colours written (A4 the knight's five)
     bool DressBody(M68K &c) {
         const uint32_t record = c.a[0] & 0xFFFFFF;
-        if (!g_four || HasOwn(record)) {
+        if (!g_two || HasOwn(record)) {
             return false;
         }
         Write(record, kBodies[Ram8(record + kCharacter)], Ram8(record + 0xB3), Ram8(record + 0x2C));
@@ -234,7 +234,7 @@ namespace {
     }
     bool DressWeapon(M68K &c) {
         const uint32_t record = c.a[0] & 0xFFFFFF;
-        if (!g_four || HasOwn(record)) {
+        if (!g_two || HasOwn(record)) {
             return false;
         }
         Write(record, kWeapons[Ram8(record + kCharacter)], Ram8(record + 0xB4), Ram8(record + 0xB5));
@@ -245,7 +245,7 @@ namespace {
 
 namespace knights::four {
 bool IsDouble(uint32_t record) {
-    return g_four && Ram8(record + kInPlay) != 0 && Ram8(record + 0x2C) != 0 && !HasOwn(record);
+    return g_two && Ram8(record + kInPlay) != 0 && Ram8(record + 0x2C) != 0 && !HasOwn(record);
 }
 uint16_t Turned(int knight, uint16_t colour, bool strong) {
     return Recoloured(knight, colour, strong);
@@ -275,11 +275,11 @@ void MakeLabels(std::vector<uint8_t> &graphics) {
     g_labelsMade = true;
 }
 void ColoursFrame() {
-    if (!g_four || Ram8(kMode) != kModePlay) {
+    if (!g_two || Ram8(kMode) != kModePlay) {
         return;
     }
     const Pair free = Free();
-    for (int n = 0; n < 4; n++) {
+    for (int n = 0; n < Seats(); n++) {
         const uint32_t record = Record(n);
         const uint8_t body = Ram8(record + 0x2C);
         if (Ram8(record + kInPlay) == 0 || body == 0 || HasOwn(record)) { // (0: he flashes, his own put aside)

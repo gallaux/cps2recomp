@@ -15,6 +15,12 @@ namespace cps2recomp::knights::four {
 
 // Whether four play (the Board page's Players): kFourOn, changed only between games, read into this before every frame
 inline bool g_four = false;
+// Whether two may be the same knight, the second in colours of his own (the Board page's Two players per knight; four always):
+// kTwoOn, changed and read as the other
+inline bool g_two = false;
+inline int Seats() {
+    return g_four ? 4 : 3;
+}
 
 // The fourth's own memory, in work RAM the program names nothing in (the board's test clears it as the rest). The places
 // are of no round number: their low words are looked for in the objects' records (four.cpp, SwapFourth).
@@ -32,6 +38,7 @@ constexpr uint32_t kCoin4 = 0xFFF702;         // his coin slot's last four frame
 constexpr uint32_t kFourOn = 0xFFF703;        // byte: four play on (kept with the state, as all of this)
 constexpr uint32_t kCameraLast4 = 0xFFF704;   // word: where he was across (the three's: the camera's +28)
 constexpr uint32_t kPressed4 = 0xFFF706;      // byte: frames his Start is still taken for
+constexpr uint32_t kTwoOn = 0xFFF707;         // byte: two may be one knight (g_two)
 constexpr uint32_t kOwn = 0xFFF710;           // more of the fourth's own (four_*.cpp)
 
 constexpr uint32_t kThird = Player(2);

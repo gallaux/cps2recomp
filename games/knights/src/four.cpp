@@ -313,15 +313,15 @@ namespace {
         return Ram16(kStep) != 0x12 && ThirdsTurn(c);
     }
 
-    // --- 00B09C: whether the knight a player joining is at is another's (D2 2, and not zero). With four: whether two others
-    // are him already.
+    // --- 00B09C: whether the knight a player joining is at is another's (D2 2, and not zero). Where two may be him: whether
+    // two others are already.
     bool KnightTaken(M68K &c) {
-        if (!g_four) {
+        if (!g_two) {
             return false;
         }
         int others = 0;
         const uint8_t knight = Ram8(c.a[0] + kCharacter);
-        for (int n = 0; n < 4; n++) {
+        for (int n = 0; n < Seats(); n++) {
             const uint32_t record = Record(n);
             others += record != (c.a[0] & 0xFFFFFF) && Ram8(record + kInPlay) != 0 && Ram8(record + kCharacter) == knight;
         }
@@ -329,16 +329,16 @@ namespace {
         Return(c);
         return true;
     }
-    // 00AEA8, 00AEF4: three in, the one joining is the knight left (no choice): not with four
+    // 00AEA8, 00AEF4: three in, the one joining is the knight left (no choice): not where two may be one
     bool ChoosesJoining(M68K &c) {
-        if (!g_four) {
+        if (!g_two) {
             return false;
         }
         c.pc = 0x00AEB8;
         return true;
     }
     bool ChoosesStill(M68K &c) {
-        if (!g_four) {
+        if (!g_two) {
             return false;
         }
         c.pc = 0x00AF00;
@@ -659,11 +659,13 @@ void RegisterPlay() {
 } // namespace knights::four
 
 // The fourth player on or off as the Board page's Players has it, before every frame; changed only when no game is on
-void SetFourPlayers(bool four) {
+void SetFourPlayers(bool four, bool two) {
     if (Ram8(knights::kMode) == knights::kModeShow) {
         SetRam8(knights::four::kFourOn, four ? 1 : 0);
+        SetRam8(knights::four::kTwoOn, four || two ? 1 : 0);
     }
     knights::four::g_four = Ram8(knights::four::kFourOn) != 0;
+    knights::four::g_two = Ram8(knights::four::kTwoOn) != 0;
     knights::four::ColoursFrame();
 }
 

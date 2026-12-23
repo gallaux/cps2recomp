@@ -26,7 +26,7 @@ void RegisterTitle();
 void RegisterMusic(Game &g);
 void ViewerGameBegins();
 void ModelGameBegins();
-void SetFourPlayers(bool four); // four.cpp
+void SetFourPlayers(bool four, bool two); // four.cpp
 
 namespace {
     using namespace knights;
@@ -64,7 +64,7 @@ namespace {
     void PlayersFrame(Machine &machine) {
         static constexpr uint8_t kSwitches[] = {0, 0x00, 0xC0, 0x80, 0x80, 0xC0}; // (by choice: the bits as they are set)
         const int players = PlayersChosen();
-        SetFourPlayers(players >= kFourOneChute);
+        SetFourPlayers(players >= kFourOneChute, !ChoicesLeftOut() && FeatureOn("board_two_per_knight"));
         if (players != kPlayersAsSet) {
             machine.dip[1] = static_cast<uint8_t>((machine.dip[1] & ~0xC0) | kSwitches[players]);
         }
@@ -128,6 +128,10 @@ void RegisterGame() {
                           "a chute each. Four is the port's own: the game was made for three. Takes effect after Reset.",
                           0, {"As the board is set", "Two, one chute", "Three, a chute each", "Three, one chute", "Four, one chute",
                               "Four, a chute each"}});
+    g.features.push_back({"board_two_per_knight", "Board", "Two players per knight",
+                          "Two players can be the same knight, the second in colours of his own; if more pick him, the Lady of the Lake "
+                          "decides which two. The port's own. Always so with four players. Takes effect with the next game.",
+                          0});
     g.features.push_back({"free_play", "Game", "Free play", "Start works without a coin (the board's own free play).", kFeatureEnhanced});
     RegisterTitle();
     g.features.push_back({"start_stage", "Game", "Start at stage", "A new game starts at the beginning of the stage chosen.", 0,

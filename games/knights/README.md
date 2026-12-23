@@ -63,6 +63,8 @@ not have.
 - The second of a knight has **colours of his own**: a pink Lancelot, a teal Arthur, a violet Perceval. Only what tells
   the knight changes, at each of the five looks his armour has, and with it his name over him and in his panel, his face at
   the select, his badge in the ranking and his line in the ending's cast.
+- **Two players per knight** (Board page) gives two or three players the same: two can be one knight, the second in his own
+  colours, by the same draw when all three pick him. Off, their select is the board's. With four it is always so.
 - The four panels along the top, 12 columns each where the board has three of 16: the name, lives, health, level and
   points, without the portrait. PUSH START, INSERT COIN, GAME OVER, the count to continue and the choice of a knight for
   one who joins are there too.

@@ -4,7 +4,7 @@
 
 - **Knights of the Round: four players** (Board page: Players, "Four, one chute" or "Four, a chute each"), the port's own. The
   character select is laid out for four, two players can be the same knight (the Lady of the Lake decides when more pick
-  him), the second in colours of his own (a pink Lancelot, a teal Arthur, a violet Perceval), and the four have their
+  him), the second to pick him in colours of his own (a pink Lancelot, a teal Arthur, a violet Perceval), and the four have their
   panels, credits, points, continues and names in the ranking. At one machine or online. **Two players per knight** (Board
   page) lets two or three players share a knight so too.
 - **Knights of the Round** (early; `games/knights`, set `knights`, World 911127): Capcom's 1991 beat-'em-up on the

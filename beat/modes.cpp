@@ -231,9 +231,12 @@ namespace {
             }
             return;
         }
+        // (left and right go back and on along the way; in a vertical game, whose way goes up its upright picture, down
+        // and up too)
+        const uint16_t back = TheGame().vertical ? (kLeft | kDown) : kLeft, on = TheGame().vertical ? (kRight | kUp) : kRight;
         uint16_t stick = 0;
         for (uint16_t &held : machine.players) {
-            stick |= held & (kLeft | kRight);
+            stick |= (held & on ? kRight : 0) | (held & back ? kLeft : 0);
             held = 0;
         }
         if (g_path.size() < 2) {
@@ -252,7 +255,7 @@ namespace {
         const int scroll = std::clamp(FeatureValue("viewer_scroll"), 0, 3);
         const int32_t length = PathLength();
         if (scroll == 0) {
-            g.along += stick == kRight ? kStick : stick == kLeft ? -kStick : 0;
+            g.along += stick == kRight ? kStick : stick == kLeft && !g_d.oneWay ? -kStick : 0;
         } else {
             g.along += g.direction * kScroll[scroll];
         }
@@ -262,6 +265,10 @@ namespace {
             if (g.infinite && scroll != 0) {
                 StartStage(machine, (g.stage + 1) % Stages());
                 g.infinite = true;
+                return;
+            }
+            if (g_d.oneWay && scroll != 0) {
+                StartStage(machine, g.stage); // (from the stage's start again: the game cannot go back)
                 return;
             }
         } else if (g.along <= 0) {

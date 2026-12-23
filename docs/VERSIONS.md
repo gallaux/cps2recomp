@@ -1,6 +1,6 @@
 # Regions and patches
 
-Every ROM set CPS-2 Recomp plays: 154 of Capcom's, 1 community game, 56 patched ones, and 5 mods. No game files and no patches are
+Every ROM set CPS-2 Recomp plays: 157 of Capcom's, 1 community game, 56 patched ones, and 5 mods. No game files and no patches are
 included.
 
 <!-- Made by tools/versions.py from games/*/game.cfg and games/*/patched/*.cfg: change those, not this. -->
@@ -34,6 +34,12 @@ regions: they run on the same program, and play as the board plays in that regio
 | Game | Made from | Also plays |
 | --- | --- | --- |
 | [19XX: The War Against Destiny](../games/x19xx/README.md) | `19xxu` (USA 951207) | `19xxar1` (Asia 951207), `19xxjr2` (Japan 951207) |
+
+### Commando
+
+| Game | Made from | Also plays |
+| --- | --- | --- |
+| [Mercs](../games/mercs/README.md) | `mercs` (World 900302) | `mercsur1` (USA 900302), `mercsj` (Japan 900302) |
 
 ### Darkstalkers
 

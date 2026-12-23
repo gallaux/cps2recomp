@@ -73,6 +73,7 @@ the build tells you which one is missing or different.
 | [Strider](../games/strider/README.md) | `strider` | `strider` (USA, B-Board 89624B-2) |
 | [Mega Man 2: The Power Fighters](../games/megaman2/README.md) | `megaman2` | `megaman2` (USA 960708), `megaman2a` (Asia 960708) or `rockman2j` (Japan 960708) |
 | [Capcom Sports Club](../games/csclub/README.md) | `csclub` | `csclub` (Europe 971017) |
+| [Mercs](../games/mercs/README.md) | `mercs` | `mercs` (World 900302) |
 
 ## macOS
 

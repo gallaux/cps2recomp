@@ -1645,6 +1645,84 @@
 		<rom name="rcm_18.11c" merge="rcm_18.11c" size="131072" crc="80f1f8aa" sha1="4a5b7b2a6941ad68da7472c63362c7bcd353fa54"/>
 		<rom name="rcm_19.12c" merge="rcm_19.12c" size="131072" crc="f257dbe1" sha1="967def6b6f93039dbc46373caabeb3301577be75"/>
 	</game>
+	<game name="mercs">
+		<description>Mercs (World 900302)</description>
+		<year>1990</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="so2_30e.11f" size="131072" crc="e17f9bf7" sha1="f44bb378de428b429c97a21f74829182d3187ace"/>
+		<rom name="so2_35e.11h" size="131072" crc="78e63575" sha1="5776de0daaaedd0dec2cec8d088a0fd8bb3d4dbe"/>
+		<rom name="so2_31e.12f" size="131072" crc="51204d36" sha1="af288fc369d092f38ea73be967705aacade06f28"/>
+		<rom name="so2_36e.12h" size="131072" crc="9cfba8b4" sha1="df8ee5e3a68f056f68f096c46fdb548f63d29446"/>
+		<rom name="so2-32m.8h" size="524288" crc="2eb5cf0c" sha1="e0d765fb6957d156ffd40cabf51ba6098cbbeb19"/>
+		<rom name="so2-6m.8a" size="524288" crc="aa6102af" sha1="4a45f3547a3640f256e5e20bfd72784f880f03f5"/>
+		<rom name="so2-8m.10a" size="524288" crc="839e6869" sha1="7741141a9f1b1e2956edc1d11f9cc3974390c4ed"/>
+		<rom name="so2-2m.4a" size="524288" crc="597c2875" sha1="440bd04db2c121a6976e5e1027071d28812942d3"/>
+		<rom name="so2-4m.6a" size="524288" crc="912a9ca0" sha1="b226a4a388e57e23d7a7559773ebee434125a2e4"/>
+		<rom name="so2_24.7d" size="131072" crc="3f254efe" sha1="5db36eb98a6d3c7acccb561d92c1988d1330cbbf"/>
+		<rom name="so2_14.7c" size="131072" crc="f5a8905e" sha1="fada8b635d490c06b75711ed505a025bb0aa4454"/>
+		<rom name="so2_26.9d" size="131072" crc="f3aa5a4a" sha1="bcb3396de5524fffd4110bfbeeeca1c936990eb3"/>
+		<rom name="so2_16.9c" size="131072" crc="b43cd1a8" sha1="01c2bb802469848a172968802a674c0045a8b8dc"/>
+		<rom name="so2_20.3d" size="131072" crc="8ca751a3" sha1="e93bbe7311f14e7e3cbfb42b83fd7fee4bb9cefc"/>
+		<rom name="so2_10.3c" size="131072" crc="e9f569fd" sha1="39ae9eacdf1f35ef90d131444c37958d7aaf7238"/>
+		<rom name="so2_22.5d" size="131072" crc="fce9a377" sha1="5de5f696f63326f2cb4c38bcb05e07bcf2246071"/>
+		<rom name="so2_12.5c" size="131072" crc="b7df8a06" sha1="b42cb0d3f55a1e8fe8afbbd9aeae50074cdc5f08"/>
+		<rom name="so2_09.12b" size="65536" crc="d09d7c7a" sha1="8e8532be08818c855d9c3ce45716eb07cfab5767"/>
+		<rom name="so2_18.11c" size="131072" crc="bbea1643" sha1="d43d68a120550067bf0b181f88687ad230cd7908"/>
+		<rom name="so2_19.12c" size="131072" crc="ac58aa71" sha1="93102272e358bc49d3936302efdc5bb68df84d68"/>
+	</game>
+	<game name="mercsj" cloneof="mercs" romof="mercs">
+		<description>Senjou no Ookami II (Japan 900302)</description>
+		<year>1990</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="so2_36.12f" merge="so2_30e.11f" size="131072" crc="e17f9bf7" sha1="f44bb378de428b429c97a21f74829182d3187ace"/>
+		<rom name="so2_42.12h" size="131072" crc="2c3884c6" sha1="98c3e93741d2344fe0a699aacdc5038bdd9007a0"/>
+		<rom name="so2_37.13f" merge="so2_31e.12f" size="131072" crc="51204d36" sha1="af288fc369d092f38ea73be967705aacade06f28"/>
+		<rom name="so2_43.13h" merge="so2_36e.12h" size="131072" crc="9cfba8b4" sha1="df8ee5e3a68f056f68f096c46fdb548f63d29446"/>
+		<rom name="so2_34.10f" size="131072" crc="b8dae95f" sha1="2db4a20afd40b772a16f1bee999a0b82d3379ac7"/>
+		<rom name="so2_40.10h" size="131072" crc="de37771c" sha1="45e1e2ef4e46dbe8881e809d700fdd3d06a03c92"/>
+		<rom name="so2_35.11f" size="131072" crc="7d24394d" sha1="2f4cf51fcfc1b960b68cfe3f1b75914402f2c702"/>
+		<rom name="so2_41.11h" size="131072" crc="914f85e0" sha1="0b32adf2d3c83e187a5f670de18728726fabb731"/>
+		<rom name="so2-6m.8a" merge="so2-6m.8a" size="524288" crc="aa6102af" sha1="4a45f3547a3640f256e5e20bfd72784f880f03f5"/>
+		<rom name="so2-8m.10a" merge="so2-8m.10a" size="524288" crc="839e6869" sha1="7741141a9f1b1e2956edc1d11f9cc3974390c4ed"/>
+		<rom name="so2-2m.4a" merge="so2-2m.4a" size="524288" crc="597c2875" sha1="440bd04db2c121a6976e5e1027071d28812942d3"/>
+		<rom name="so2-4m.6a" merge="so2-4m.6a" size="524288" crc="912a9ca0" sha1="b226a4a388e57e23d7a7559773ebee434125a2e4"/>
+		<rom name="so2_11.7b" merge="so2_24.7d" size="131072" crc="3f254efe" sha1="5db36eb98a6d3c7acccb561d92c1988d1330cbbf"/>
+		<rom name="so2_03.7a" merge="so2_14.7c" size="131072" crc="f5a8905e" sha1="fada8b635d490c06b75711ed505a025bb0aa4454"/>
+		<rom name="so2_15.11b" merge="so2_26.9d" size="131072" crc="f3aa5a4a" sha1="bcb3396de5524fffd4110bfbeeeca1c936990eb3"/>
+		<rom name="so2_07.11a" merge="so2_16.9c" size="131072" crc="b43cd1a8" sha1="01c2bb802469848a172968802a674c0045a8b8dc"/>
+		<rom name="so2_26.8e" merge="so2_20.3d" size="131072" crc="8ca751a3" sha1="e93bbe7311f14e7e3cbfb42b83fd7fee4bb9cefc"/>
+		<rom name="so2_19.8c" merge="so2_10.3c" size="131072" crc="e9f569fd" sha1="39ae9eacdf1f35ef90d131444c37958d7aaf7238"/>
+		<rom name="so2_28.10e" merge="so2_22.5d" size="131072" crc="fce9a377" sha1="5de5f696f63326f2cb4c38bcb05e07bcf2246071"/>
+		<rom name="so2_21.10c" merge="so2_12.5c" size="131072" crc="b7df8a06" sha1="b42cb0d3f55a1e8fe8afbbd9aeae50074cdc5f08"/>
+		<rom name="so2_23.13b" merge="so2_09.12b" size="65536" crc="d09d7c7a" sha1="8e8532be08818c855d9c3ce45716eb07cfab5767"/>
+		<rom name="so2_30.12c" merge="so2_18.11c" size="131072" crc="bbea1643" sha1="d43d68a120550067bf0b181f88687ad230cd7908"/>
+		<rom name="so2_31.13c" merge="so2_19.12c" size="131072" crc="ac58aa71" sha1="93102272e358bc49d3936302efdc5bb68df84d68"/>
+	</game>
+	<game name="mercsur1" cloneof="mercs" romof="mercs">
+		<description>Mercs (USA 900302)</description>
+		<year>1990</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="so2_30.11f" merge="so2_30e.11f" size="131072" crc="e17f9bf7" sha1="f44bb378de428b429c97a21f74829182d3187ace"/>
+		<rom name="so2_35.11h" size="131072" crc="4477df61" sha1="e9b42357c7073c098e8fde7e7d0e4a6e3062fd0d"/>
+		<rom name="so2_31.12f" merge="so2_31e.12f" size="131072" crc="51204d36" sha1="af288fc369d092f38ea73be967705aacade06f28"/>
+		<rom name="so2_36.12h" merge="so2_36e.12h" size="131072" crc="9cfba8b4" sha1="df8ee5e3a68f056f68f096c46fdb548f63d29446"/>
+		<rom name="so2-32m.8h" merge="so2-32m.8h" size="524288" crc="2eb5cf0c" sha1="e0d765fb6957d156ffd40cabf51ba6098cbbeb19"/>
+		<rom name="so2-6m.8a" merge="so2-6m.8a" size="524288" crc="aa6102af" sha1="4a45f3547a3640f256e5e20bfd72784f880f03f5"/>
+		<rom name="so2-8m.10a" merge="so2-8m.10a" size="524288" crc="839e6869" sha1="7741141a9f1b1e2956edc1d11f9cc3974390c4ed"/>
+		<rom name="so2-2m.4a" merge="so2-2m.4a" size="524288" crc="597c2875" sha1="440bd04db2c121a6976e5e1027071d28812942d3"/>
+		<rom name="so2-4m.6a" merge="so2-4m.6a" size="524288" crc="912a9ca0" sha1="b226a4a388e57e23d7a7559773ebee434125a2e4"/>
+		<rom name="so2_24.7d" merge="so2_24.7d" size="131072" crc="3f254efe" sha1="5db36eb98a6d3c7acccb561d92c1988d1330cbbf"/>
+		<rom name="so2_14.7c" merge="so2_14.7c" size="131072" crc="f5a8905e" sha1="fada8b635d490c06b75711ed505a025bb0aa4454"/>
+		<rom name="so2_26.9d" merge="so2_26.9d" size="131072" crc="f3aa5a4a" sha1="bcb3396de5524fffd4110bfbeeeca1c936990eb3"/>
+		<rom name="so2_16.9c" merge="so2_16.9c" size="131072" crc="b43cd1a8" sha1="01c2bb802469848a172968802a674c0045a8b8dc"/>
+		<rom name="so2_20.3d" merge="so2_20.3d" size="131072" crc="8ca751a3" sha1="e93bbe7311f14e7e3cbfb42b83fd7fee4bb9cefc"/>
+		<rom name="so2_10.3c" merge="so2_10.3c" size="131072" crc="e9f569fd" sha1="39ae9eacdf1f35ef90d131444c37958d7aaf7238"/>
+		<rom name="so2_22.5d" merge="so2_22.5d" size="131072" crc="fce9a377" sha1="5de5f696f63326f2cb4c38bcb05e07bcf2246071"/>
+		<rom name="so2_12.5c" merge="so2_12.5c" size="131072" crc="b7df8a06" sha1="b42cb0d3f55a1e8fe8afbbd9aeae50074cdc5f08"/>
+		<rom name="so2_09.12b" merge="so2_09.12b" size="65536" crc="d09d7c7a" sha1="8e8532be08818c855d9c3ce45716eb07cfab5767"/>
+		<rom name="so2_18.11c" merge="so2_18.11c" size="131072" crc="bbea1643" sha1="d43d68a120550067bf0b181f88687ad230cd7908"/>
+		<rom name="so2_19.12c" merge="so2_19.12c" size="131072" crc="ac58aa71" sha1="93102272e358bc49d3936302efdc5bb68df84d68"/>
+	</game>
 	<game name="mmatrix">
 		<description>Mars Matrix: Hyper Solid Shooting (USA 000412)</description>
 		<year>2000</year>

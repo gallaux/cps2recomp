@@ -92,6 +92,7 @@ for how split, merged and non-merged sets work and why files may be missing.
 | [**Mega Man: The Power Battle**](games/megaman/README.md) (1995, CPS-1, early) | `megaman` (USA 951006), `megamana` (Asia) | Boss fights for two: three courses, a boss to start at, hit boxes, score attack, stage and model viewers, free play, cheats |
 | [**The King of Dragons**](games/kod/README.md) (1991, CPS-1, early) | `kod` (World 910805) | Fantasy beat-'em-up: three players, or four with the port's own, five characters who level up, a stage to start at, score attack, stage viewer |
 | [**Knights of the Round**](games/knights/README.md) (1991, CPS-1, early) | `knights` (World 911127) | Beat-'em-up: three players, or four with the port's own, three knights who level up, a stage to start at, score attack, stage and model viewers |
+| [**Mercs**](games/mercs/README.md) (1990, CPS-1) | `mercs` (World 900302), `mercsur1` (USA 900302), `mercsj` (Japan 900302) | Run-and-gun on an upright screen: three players, or four with the port's own, a mission to start at, score attack, stage and model viewers, free play, cheats |
 | [**Saturday Night Slam Masters**](games/slammast/README.md) (1993, CPS-1, early) | `slammastu` (USA 930713) | Wrestling: up to four players, free play, cheats |
 | [**Muscle Bomber Duo**](games/mbombrd/README.md) (1993, CPS-1, early) | `mbombrd` (World 931206) | Wrestling, two against two: up to four players, widescreen, free play, cheats |
 | [**Ring of Destruction**](games/ringdest/README.md) (1994, CPS-2, early) | `ringdest` (Europe 940902) | Fighting: free play, cheats |
@@ -120,6 +121,9 @@ Each game's page has all it does, with pictures.
 Fate](games/wof/README.md#four-players), [The King of Dragons](games/kod/README.md#four-players) and [Knights of the
 Round](games/knights/README.md#four-players) were made for three players; the port adds a fourth. Choose "Four, one chute" or "Four, a chute each" in the Board page's **Players**
 setting: the fourth has its own panel and "4P" cursor, credits and place in the high scores, and the enemies come as for
+Fate](games/wof/README.md#four-players), [The King of Dragons](games/kod/README.md#four-players) and
+[Mercs](games/mercs/README.md#four-players) were made for three players; the port adds a fourth. Choose "Four, one
+chute" or "Four, a chute each" (Mercs says "slot") in the Board page's **Players** setting: the fourth has its own panel and "4P" cursor, credits and place in the high scores, and the enemies come as for
 three.
 
 ## Training mode

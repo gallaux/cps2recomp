@@ -297,7 +297,7 @@ When anyone is watching, **N SPECTATORS** shows at the top right for the players
   names (each of a side's people along the top, on its side).
 - **Three or four players in the beat-'em-ups** (Warriors of Fate, Cadillacs and Dinosaurs, Alien vs. Predator, Armored Warriors, Captain Commando, The King of
   Dragons, Knights of the Round, Dungeons & Dragons: Tower of Doom, Shadow over Mystara, Battle Circuit and Final Fight
-  Anniversary Edition): the same, with **Players in the match** on
+  Anniversary Edition, and the run-and-gun Mercs): the same, with **Players in the match** on
   the host's Online page, 2 unless chosen: 3 or 4, as many as the host's Board page seats (Players, or Captain
   Commando's Cabinet). All play together, each on their own machine or two at one, side by side: 1+1+1+1, 2+1+1, 2+2,
   1+1+1 and 2+1. Widescreen is the host's for all in it.

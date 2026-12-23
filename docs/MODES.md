@@ -129,7 +129,8 @@ The game's own show on a loop: everything, the introduction only, or one demonst
 ### The beat-'em-ups
 
 Alien vs. Predator, Cadillacs and Dinosaurs and Warriors of Fate have their own modes: three players at once, a stage to
-start at, a score attack, and the stage and model viewers.
+start at, a score attack, and the stage and model viewers. So has Mercs, a run-and-gun, whose stage viewer goes one way,
+up each mission to its boss, as the game only ever scrolls on.
 
 ![Cadillacs and Dinosaurs: three players](screenshots/dino/three-players.png)
 

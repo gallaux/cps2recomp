@@ -348,6 +348,13 @@ bool GpuPicture::Drawable(const NativeVideo::FrameData &frame) {
     if (frame.raster->Cps1() && frame.options.fillHoles) {
         return false; // (a CPS-1's holes: not filled on the GPU)
     }
+    // (a CPS-1's stars: not drawn on the GPU)
+    const cps2recomp::native_video::Stars &stars = frame.raster->StarField();
+    for (int line = 0; stars.data && line < 224; line++) {
+        if (stars.On(frame.layers[line].layerControl)) {
+            return false;
+        }
+    }
     const auto &o = frame.options;
     // (the marks, for pictures put together from two, and layers left out are the CPU's; and a line with more tiles given
     // beyond the board's columns than there is room for)

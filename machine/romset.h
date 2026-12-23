@@ -69,6 +69,14 @@ struct Board {
     // register's offset and what it reads; 0: none): two more values after cps_b's nine
     uint8_t idRegister = 0;
     uint16_t idValue = 0;
+    // A classic CPS-1 with stars behind its picture (Forgotten Worlds, Strider): where they are in the graphics, and the bits of
+    // the layer control that switch each of the two fields on (hex: `board = cps1-classic stars=200000,30,30`; no bits: no
+    // stars)
+    uint32_t starsAt = 0;
+    uint8_t starsEnable[2] = {0, 0};
+    // (a classic CPS-1) a dial for each player on the B-board, whose place a uPD4701 counts: game.cfg's
+    // `board = cps1-classic dial` (Forgotten Worlds; Machine::TurnDials)
+    bool dial = false;
     uint32_t gfxBanks[4] = {};
     std::vector<GfxRange> gfxMap;
     // (a CPS-1) its 68000's clock in MHz, 10 or 12 (game.cfg's cpu_clock), and its three banks of DIP switches, A, B
@@ -185,8 +193,10 @@ struct RomFile {
     bool highFirst = false;
     // Files whose bytes are interleaved, written "a:crc+b:crc...": in the program, a pair whose first gives the even
     // bytes and second the odd (anywhere in the list: Board::programPairs is only for those it starts with); in the graphics, eight files that each give one byte of the 64-bit words. Empty: one
-    // file, this one.
+    // file, this one. In the graphics a file can also give two of the eight bytes, written "a:crc/w" (`wide`): the next row
+    // that names it goes on in it (Forgotten Worlds' boards mix both).
     std::vector<RomFile> parts;
+    bool wide = false;
     // The larger file this one's bytes may come in instead, written after the checksum: "name:crc/gfx.N=FILE=CRC", place N
     // (0-7) of eight graphics files woven together two bytes at a time, four to each half of it; or "name:crc/snd=FILE=CRC",
     // samples with each pair of bytes the other way round. HBMAME's layout of strygo's CPS+ sets, whose kits also write

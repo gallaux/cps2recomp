@@ -406,6 +406,10 @@ void Video::RenderLineCps1(int line, uint32_t *out) {
     const uint16_t control = m_src.cpsB[board.layerControl / 2];
     const uint16_t videoControl = m_src.cpsA[kVideoControl];
     const unsigned order[4] = {(control >> 6) & 3u, (control >> 8) & 3u, (control >> 10) & 3u, (control >> 12) & 3u};
+    if (m_src.stars.On(control) && (layerMask & 0xE)) {
+        const uint16_t scroll[2][2] = {{m_src.cpsA[12], m_src.cpsA[13]}, {m_src.cpsA[14], m_src.cpsA[15]}};
+        m_src.stars.Draw(scroll, control, starTime, rasterLine, wide.side, width, pens); // (behind everything)
+    }
     for (int n = 0; n < 4; n++) {
         const unsigned layer = order[n];
         if (layer == 0) {

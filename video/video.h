@@ -34,6 +34,7 @@ public:
         const uint16_t *cpsB = nullptr;      // 32 registers
         const uint16_t *objectRegs = nullptr; // the six words at 0x400000
         Board board;                          // (a CPS-1's: the objects are in video RAM; its CPS-B's registers)
+        native_video::Stars stars;            // (a classic CPS-1's with stars)
     };
     explicit Video(const Sources &sources)
         : m_src(sources) {}
@@ -72,8 +73,9 @@ public:
     void RenderLine(int line, uint32_t *out);
     void Serialize(Archive &ar);
 
-    // (for tools: which layers are drawn; bit 0 objects, bits 1-3 scroll screens 1-3)
+    // (for tools: which layers are drawn; bit 0 objects, bits 1-3 scroll screens 1-3, the stars with any of those)
     unsigned layerMask = 0xF;
+    uint16_t starTime = 0; // (native_video::StarTime of the frame, for a board with stars: set before its lines are drawn)
     // (for tools: what each scroll screen (0-2) drew on each line of the picture, as it is drawn: the line of its map
     // (-1: not drawn), its column at the picture's left edge (not wrapped to the map), and the first and last of the
     // picture's columns where it is seen (-1: none): it is the front one painted there, or none is. None: not looked at.)

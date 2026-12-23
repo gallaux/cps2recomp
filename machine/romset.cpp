@@ -19,6 +19,7 @@
 
 #include <algorithm>
 #include <filesystem>
+#include <map>
 
 #include <cstdio>
 #include <cstdlib>
@@ -54,6 +55,7 @@ namespace {
             char *end;
             file.crc = static_cast<uint32_t>(strtoul(item.c_str() + colon + 1, &end, 16));
             file.highFirst = strcmp(end, "/be") == 0;
+            file.wide = strcmp(end, "/w") == 0;
             const bool graphics = strncmp(end, "/gfx.", 5) == 0 && end[5] >= '0' && end[5] <= '7' && end[6] == '=';
             if (graphics || strncmp(end, "/snd=", 5) == 0) {
                 const std::string from = end + (graphics ? 7 : 5);
@@ -402,6 +404,17 @@ RomList ParseRomList(const char *program, const char *graphics, const char *soun
             }
             if (word == "four_buttons") {
                 list.board.fourButtons = true;
+            }
+            if (word == "dial") {
+                list.board.dial = true;
+            }
+            if (word.rfind("stars=", 0) == 0) { // (Board::starsAt, starsEnable)
+                unsigned at = 0, first = 0, second = 0;
+                if (sscanf(word.c_str() + 6, "%x,%x,%x", &at, &first, &second) == 3) {
+                    list.board.starsAt = at;
+                    list.board.starsEnable[0] = static_cast<uint8_t>(first);
+                    list.board.starsEnable[1] = static_cast<uint8_t>(second);
+                }
             }
             // (hex register offsets, commas between: Board::multiply and players34)
             auto offsets = [&word](const char *key, uint8_t *to, int count) {
@@ -806,6 +819,7 @@ bool ReadRomSet(const std::string &path, const RomList &list, RomSet &set, std::
         error.clear();
         return true;
     };
+    std::map<uint32_t, size_t> wideTaken; // (how far each file that gives two bytes a row has been read, by checksum)
     set.graphics.assign(listOnly ? 0 : list.graphicsBase, 0);
     for (size_t group = 0; group < graphics->size();) {
         if ((*graphics)[group].at > set.graphics.size()) {
@@ -813,25 +827,46 @@ bool ReadRomSet(const std::string &path, const RomList &list, RomSet &set, std::
         }
         if (!(*graphics)[group].parts.empty()) {
             const std::vector<RomFile> &parts = (*graphics)[group].parts;
-            if (parts.size() != 8) {
-                error = "game.cfg: the graphics join files only in eights";
-                return false;
-            }
-            std::vector<uint8_t> files[8];
-            for (int n = 0; n < 8; n++) {
+            // (each of the row's eight bytes: its file, where the row starts in it, and how far apart its bytes are)
+            struct Lane {
+                size_t file, from, step;
+            };
+            std::vector<Lane> lanes;
+            std::vector<std::vector<uint8_t>> files(parts.size());
+            size_t rows = 0;
+            for (size_t n = 0; n < parts.size(); n++) {
                 if (!readInto(parts[n], files[n])) {
                     return false;
                 }
-                if (files[n].size() != files[0].size()) {
-                    error = "graphics files of different sizes";
-                    return false;
+                if (!parts[n].wide) {
+                    if (rows != 0 && files[n].size() != rows) {
+                        error = "graphics files of different sizes";
+                        return false;
+                    }
+                    rows = files[n].size();
                 }
             }
+            for (size_t n = 0; n < parts.size(); n++) {
+                const size_t from = parts[n].wide ? wideTaken[parts[n].crc] : 0;
+                lanes.push_back({n, from, parts[n].wide ? 2u : 1u});
+                if (parts[n].wide) {
+                    lanes.push_back({n, from + 1, 2});
+                    wideTaken[parts[n].crc] = from + rows * 2;
+                    if (from + rows * 2 > files[n].size() && !listOnly) {
+                        error = "graphics files of different sizes";
+                        return false;
+                    }
+                }
+            }
+            if (lanes.size() != 8) {
+                error = "game.cfg: the graphics join files only in eights";
+                return false;
+            }
             const size_t base = set.graphics.size();
-            set.graphics.resize(base + files[0].size() * 8);
-            for (size_t i = 0; i < files[0].size(); i++) {
-                for (int n = 0; n < 8; n++) {
-                    set.graphics[base + i * 8 + n] = files[n][i];
+            set.graphics.resize(base + rows * 8);
+            for (size_t i = 0; i < rows; i++) {
+                for (size_t n = 0; n < 8; n++) {
+                    set.graphics[base + i * 8 + n] = files[lanes[n].file][lanes[n].from + i * lanes[n].step];
                 }
             }
             group++;

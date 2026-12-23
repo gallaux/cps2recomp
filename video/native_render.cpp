@@ -371,8 +371,11 @@ void Raster::LineCps1(int line, const Layers &layers, const uint8_t *videoRam, c
     if (options.markObjects) {
         memset(drawn, 0xFF, sizeof(drawn));
     }
-    // The layer control's four places, back to front, the objects (0) among them
+    // The layer control's four places, back to front, the objects (0) among them; the stars behind them all
     const uint16_t control = layers.layerControl, videoControl = layers.videoControl;
+    if (m_stars.On(control) && (options.layerMask & 0xE)) {
+        m_stars.Draw(layers.stars, control, layers.starTime, rasterLine, options.side, width, pens);
+    }
     const unsigned order[4] = {(control >> 6) & 3u, (control >> 8) & 3u, (control >> 10) & 3u, (control >> 12) & 3u};
     for (int n = 0; n < 4; n++) {
         const unsigned layer = order[n];

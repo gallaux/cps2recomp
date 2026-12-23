@@ -124,6 +124,10 @@ struct Game {
     std::vector<Page> pages;
     void (*beforeFrame)(Machine &machine) = nullptr; // with the players' input set, before the game runs a frame
     void (*frame)(Machine &machine) = nullptr;       // after every frame the game ran
+    // For a game whose sources use a gamepad's right stick: the bits of its player's controls (Machine::players) that say
+    // where it is, from bits the board has no button for, so that movies, rewind and online play carry it as they do a
+    // button. `x`, `y`: -32768 to 32767, right and down. Not given, the right stick does nothing.
+    uint16_t (*rightStick)(int x, int y) = nullptr;
     void (*state)(Archive &ar) = nullptr;            // the game sources' own state, for save states
     // The graphics ROMs as loaded (RomSet::graphics, `size` bytes), once, after RegisterGame and before the first frame
     // is drawn: for game sources that add tiles of their own where the board has none (the space before a set's

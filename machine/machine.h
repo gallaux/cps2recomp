@@ -210,6 +210,10 @@ public:
     // The DIP switches, banks A, B and C (a bit 1: the switch off), as the 68000 reads them: the board's (game.cfg's
     // dip, DipAsSet) unless the port sets them (the Board page's choices, before every frame; not in save states)
     uint8_t dip[3] = {0xFF, 0xFF, 0xFF};
+    // (a board with dials, Board::dial) how many counts a player's turn buttons turn it in a frame, and how many more a game's
+    // own sources turn each player's in the next one: both set before every frame, and not in save states
+    int dialStep = 32;
+    int dialTurn[2] = {0, 0};
     const uint8_t *DipAsSet() const {
         return m_roms.board.dip;
     }
@@ -391,6 +395,10 @@ private:
     void DrawPanelApart(int row, uint32_t *out, const std::function<void(uint32_t *)> &draw);
     int LineCycles() const;
     const bool m_cps1;          // (RomSet::board)
+    bool m_stars = false;       // (a classic CPS-1 with stars: Board::starsAt)
+    // The players' dials (Board::dial): where each is turned to, and where it was when the program last set its counter to 0
+    uint16_t m_dial[2] = {}, m_dialFrom[2] = {};
+    void TurnDials();
     // A CPS-1 whose chip has the raster counters where a program can read them: a CPS-B-21 with no key (Champion Edition's
     // and Hyper Fighting's). The chips before it have none, and the keys of the QSound boards put them out of the way
     // (all three at 3E). The only boards here with that chip are the 12 MHz ones with no QSound.

@@ -107,6 +107,7 @@ public:
     uint8_t paletteControl = 0x30;     // (where the CPS-B's palette control is in its registers: Board::paletteControl)
     uint8_t layerControl = 0x26;       // (... its layer control: Board::layerControl)
     const uint8_t *cps1Masks = nullptr;
+    int starTime = -1;                 // (native_video::StarTime of the frame, for a board with stars)
     // (a game with another set's graphics: which object entries and which tiles are drawn from them, the machine's
     // marks: Machine::objectsFromExtra, scrollFromExtra)
     const uint8_t (*objectsFromExtra)[0x400] = nullptr;
@@ -123,6 +124,9 @@ public:
     }
     void SetPlus() {
         m_raster.SetPlus();
+    }
+    void SetStars(const native_video::Stars &stars) {
+        m_raster.SetStars(stars);
     }
     void SetGfx(const GfxTable *gfx) {
         m_raster.SetGfx(gfx);

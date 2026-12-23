@@ -368,6 +368,13 @@ Classic CPS-1 configuration additionally supports `cpu_clock = 10` or `12`, thre
 files joined with `+` (a group of byte-wide files side by side). A program's byte-wide pairs may be joined with `+` too,
 even bytes + odd bytes, anywhere in the list: for a board whose pairs and files of words are mixed (Captain Commando's:
 `program = cce_23f.8f:… cc_22f.7f:… cc_24f.9e:…+cc_28f.9f:…`). `pairs=N` still says the first N pairs the short way; use one or the other.
+A graphics chip two bytes wide in a row of byte-wide ones has `/w` after its checksum: the row's next two bytes are its, and
+it goes on in the row after, where it is named again (Forgotten Worlds').
+Two more words can come after `cps1-classic`, for what the first boards have: `stars=OFFSET,BIT,BIT`, the two fields of stars
+behind every layer (where their list is in the graphics, and the layer control's bits that switch them on, all in hexadecimal;
+drawn by `video.cpp` and the native picture, and by the CPU while they are on), and `dial`, the counters of a stick that is
+turned (800052 and 80005A, set to 0 by a write to 800041 and 800049). A player's second and third buttons turn his,
+`Machine::dialStep` counts a frame, and a game's sources can turn it too (`Machine::dialTurn`). Forgotten Worlds has both.
 A `gfx_map` whose objects go on past 0x1FFFF (a set made for this port: no board has as many tiles) gives each object entry a
 17th tile bit: bit 13 of its y, when bit 7 of its attributes is set (`MoreObjectTile`, `machine/romset.h`).
 

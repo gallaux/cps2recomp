@@ -1272,6 +1272,10 @@ int RunWindowed(Port &port) {
                 } else if (left && !port.paused && !multi) {
                     pads[i] |= kTag;
                 }
+                // (a game that uses the right stick: Game::rightStick)
+                if (TheGame().rightStick && !port.menu.IsOpen()) {
+                    pads[i] |= TheGame().rightStick(SDL_GetGamepadAxis(gp, SDL_GAMEPAD_AXIS_RIGHTX), SDL_GetGamepadAxis(gp, SDL_GAMEPAD_AXIS_RIGHTY));
+                }
             }
             if (!trigger) {
                 triggerChorded = false;

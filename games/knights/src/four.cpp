@@ -48,7 +48,6 @@ namespace {
     };
     // Bytes with a bit for each player: who is in; the tally's and the ending's; Start, and the frame before's
     constexpr uint32_t kBits[] = {0xFFA4A5, 0xFFE85D, 0xFFE85F, 0xFF8A65, 0xFF8A66, 0xFFA494, 0xFFA495};
-    constexpr uint8_t kThirdsBit = 0x04;
 
     // The objects' memory: every record that may point to a player or to what is his
     constexpr uint32_t kObjectsFrom = 0xFF8A00, kObjectsTo = 0xFFE900;
@@ -308,8 +307,8 @@ namespace {
         return ThirdsTurn(c);
     }
 
-    // 006F48: the third's record made ready as a stage begins; as the ending does, those out too (its three knights: the fourth only
-    // if he plays)
+    // 006F48: the third's record made ready as a stage begins; as the ending does, those out too (its three knights: the fourth
+    // only if he plays)
     bool ThirdBegins(M68K &c) {
         return (Ram16(kStep) != 0x12 || Ram8(kHome + kInPlay) != 0) && ThirdsTurn(c);
     }
@@ -320,24 +319,14 @@ namespace {
         if (!g_two) {
             return false;
         }
-        int others = 0;
-        const uint8_t knight = Ram8(c.a[0] + kCharacter);
-        for (int n = 0; n < Seats(); n++) {
-            const uint32_t record = Record(n);
-            others += record != (c.a[0] & 0xFFFFFF) && Ram8(record + kInPlay) != 0 && Ram8(record + kCharacter) == knight;
-        }
+        const int knight = Ram8(c.a[0] + kCharacter), others = AtKnight(knight, c.a[0]), seat = Seat(c.a[0]);
         bool taken = others >= 2;
-        const int seat = Seat(c.a[0]);
         if (Ending() && seat < 4 && (Ram8(kPlayed) >> seat & 1) != 0) { // (he keeps his)
             taken = false;
-        } else if (Ending()) { // (those who do not play are given one each: the ones fewest are, as the board has it for three)
-            for (int knight2 = 0; knight2 < 3; knight2++) {
-                int are = 0;
-                for (int n = 0; n < Seats(); n++) {
-                    const uint32_t record = Record(n);
-                    are += record != (c.a[0] & 0xFFFFFF) && Ram8(record + kInPlay) != 0 && Ram8(record + kCharacter) == knight2;
-                }
-                taken = taken || are < others || (knight2 == 1 && are == 0 && knight != 1); // (Arthur first: the scene is his)
+        } else if (Ending()) { // (those who do not play are given the knight fewest are, as the board has it; Arthur first: the scene is his)
+            taken = knight != 1 && AtKnight(1, c.a[0]) == 0;
+            for (int k = 0; k < 3; k++) {
+                taken = taken || AtKnight(k, c.a[0]) < others;
             }
         }
         SetByte(c, 2, taken ? 2 : 0);
@@ -388,11 +377,7 @@ namespace {
         if (fourths && whose == 2) {
             SetLow16(c.d[0], what | 1);
         } else if (whose == (killer == 1 ? 0 : 1) && killer != whose && killer < 3) { // (the first of the shares)
-            if (!fourths) {
-                Ask(static_cast<uint16_t>(kFourths | (what & 0xFF)));
-            } else {
-                Ask(static_cast<uint16_t>(0x0900 | (what & 0xFF)));
-            }
+            Ask(static_cast<uint16_t>((fourths ? 0x0900 : kFourths) | (what & 0xFF)));
         }
         return false;
     }
@@ -442,8 +427,7 @@ namespace {
     // and each as far from the next all the way as he is to stand (the first at the picture's edge, where nobody goes past).
     constexpr int kComesDepth[4] = {36, 52, 68, 84}, kComesTo[4] = {112, 140, 168, 196};
     int Comes(const M68K &c) { // which of the four's (-1: as the program has it)
-        const uint32_t record = c.a[0] & 0xFFFFFF;
-        const int n = g_swapped && record == kThird ? 3 : Ram8(record + kPlace);
+        const int n = Seat(c.a[0]);
         return In4() && n < 4 ? n : -1;
     }
     bool HisTurn(const M68K &c) {

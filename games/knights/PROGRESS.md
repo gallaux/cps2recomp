@@ -40,6 +40,9 @@
   set and with the cheats and widescreen, drawn or not); `check-online` with four machines (`MACHINES=4
   HOST_FEATURES=board_player_mode=5,online_match_players=2`, 2,000 frames) and with two people at each of two (`FOUR=1`).
   No more frames late than with three.
+- Two players per knight: every mix of knights, of three and of four, through the scene after Arlon and the ending's, there with
+  each player first to the grail and with nobody; players dropping in at random (never three at a knight, never two in the
+  same colours); the same comparisons, and online.
 - **Not checked**: a play from start to end by hand; the sound by ear; the launcher's pages; macOS and Linux; the
   board's speed beside a real board's.
 
@@ -94,6 +97,8 @@
   where the absent knight would be. Whoever presses first goes to the grail, as the board has it, either Arthur too
   (`ArthurWaits`). The scene cannot end without an Arthur: where all are in and nobody is him, the last double is till it is over
   (`kStandsIn`); his name in the cast is his own knight's.
+- While a player flashes as he goes up a level his record has no palettes (01D04E): whose colours he has is then what was last
+  seen (`kBodySeen`).
 - The ranking: a double's entry has bit 7 of its knight set (+7), taken off while the row is written; the fourth entry just
   made has a place of its own to flash from (`four_tally.cpp`).
 - The three mace men in red who come to Scorn after a minute and a half are the board's: three players get them too.

@@ -31,7 +31,8 @@ constexpr uint32_t kHomePoints = 0xFFF61C;    // his points not yet counted (0x8
 constexpr uint32_t kHomeWords = 0xFFF6C0;     // the rest of what the third has by name or place (four.cpp, kRanges)
 constexpr uint32_t kChosen4 = kHomeWords + 0x0C; // the knight he chose, FF none (the three's: FF8A50)
 constexpr uint32_t kCredits4 = 0xFFA453;       // his credits, beside the three's (the game looks for any in all four bytes)
-constexpr uint32_t kHomeBits = 0xFFF6F0;      // his bit of each byte that has one for each of the three
+constexpr uint32_t kHomeBits = 0xFFF6F0;      // his bit of each byte that has one for each of the three (four.cpp, kBits)
+constexpr uint8_t kThirdsBit = 0x04;          // ... which is the third's
 constexpr uint32_t kIn4 = 0xFFF700;           // the board's byte for player 4, 1 pressed: the stick and buttons, coin 6, Start 7
 constexpr uint32_t kIn4Before = 0xFFF701;     // ... the frame before
 constexpr uint32_t kCoin4 = 0xFFF702;         // his coin slot's last four frames (bits)
@@ -41,15 +42,15 @@ constexpr uint32_t kPressed4 = 0xFFF706;      // byte: frames his Start is still
 constexpr uint32_t kTwoOn = 0xFFF707;         // byte: two may be one knight (g_two)
 constexpr uint32_t kOwn = 0xFFF710;           // more of the fourth's own (four_*.cpp)
 
-constexpr uint32_t kDoubles = kOwn + 0x30;     // byte: a bit for each of the four: he had his knight's second colours, as the ending began
-constexpr uint32_t kPlayed = kOwn + 0x31;      // byte: ... and who was in
-constexpr uint32_t kStandsIn = kOwn + 0x32;    // byte: ... and who is Arthur in its scene, where nobody was (his place and 1; 0 nobody)
-constexpr uint32_t kStandsInFor = kOwn + 0x33; // byte: the knight he is
+// ... as the ending began: a bit for each of the four who had his knight's second colours; who was in; who is Arthur in its
+// scene, where nobody was (his place and 1; 0 nobody), and the knight he is
+constexpr uint32_t kDoubles = kOwn + 0x30, kPlayed = kOwn + 0x31, kStandsIn = kOwn + 0x32, kStandsInFor = kOwn + 0x33;
+constexpr uint32_t kBodySeen = kOwn + 0x50;   // byte for each of the four: his body's palette, kept while he flashes (four_colours.cpp)
 
 constexpr uint32_t kThird = Player(2);
 constexpr uint32_t kBlows = 0xFFAEFC, kShadows = 0xFFB13C, kPoints = 0xFFA590; // the three's (0xC0, 0xC0, 0x84 each)
 constexpr uint32_t kHitMade = 0xFF8A1A;       // byte: a blow has landed this frame, no more looked for (007EE0)
-constexpr uint32_t kWhoIn = 0xFFA4A5;        // byte: a bit for each of the three in the game
+constexpr uint32_t kWhoIn = 0xFFA4A5;         // byte: a bit for each of the three in the game
 constexpr uint32_t kCount = 0xFFA4B2;         // byte: how many are in the game
 
 inline bool IsFourth(uint32_t a) {
@@ -87,6 +88,15 @@ inline int Seat(uint32_t record) {
 inline bool Ending() {
     return Ram8(kMode) != kModeShow && Ram16(kStep) == 0x12;
 }
+// How many in the game are at a knight, but one (whoever is in the third's place: both are looked at)
+inline int AtKnight(int knight, uint32_t but) {
+    int count = 0;
+    for (int n = 0; n < Seats(); n++) {
+        const uint32_t record = Record(n);
+        count += record != (but & 0xFFFFFF) && Ram8(record + kInPlay) != 0 && Ram8(record + kCharacter) == knight;
+    }
+    return count;
+}
 
 void RegisterPlay();
 void RegisterTargets();
@@ -95,7 +105,7 @@ void RegisterScreen();
 void RegisterTally();
 void PlacePanels();   // four_screen.cpp
 void PutPanelsBack(); // ...
-void ColoursFrame(); // before every frame
+void ColoursFrame();  // before every frame
 // The second colours (four_colours.cpp): whether the player has them; a colour turned to his knight's second hue
 bool IsDouble(uint32_t record);
 uint16_t Turned(int knight, uint16_t colour, bool strong);
@@ -104,3 +114,7 @@ void MakeLabels(std::vector<uint8_t> &graphics); // (as the graphics are read, t
 constexpr size_t kBoardUnits = 0x10000, kBankUnits = 0x800; // the graphics in 64-byte units: the board's, the port's bank
 
 } // namespace cps2recomp::knights::four
+
+namespace cps2recomp {
+void SetFourPlayers(bool four, bool two); // before every frame (four.cpp)
+} // namespace cps2recomp

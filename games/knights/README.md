@@ -62,14 +62,17 @@ not have.
   game's own draw (it holds one for two players at one knight), and the rest choose again.
 - The second of a knight has **colours of his own**: a pink Lancelot, a teal Arthur, a violet Perceval. Only what tells
   the knight changes, at each of the five looks his armour has, and with it his name over him and in his panel, his face at
-  the select, his badge in the ranking and his line in the ending's cast.
+  the select, his points as a stage is cleared, his badge in the ranking and his line in the ending's cast.
 - **Two players per knight** (Board page) gives two or three players the same: two can be one knight, the second in his own
   colours, by the same draw when all three pick him. Off, their select is the board's. With four it is always so.
 - The four panels along the top, 12 columns each where the board has three of 16: the name, lives, health, level and
   points, without the portrait. PUSH START, INSERT COIN, GAME OVER, the count to continue and the choice of a knight for
   one who joins are there too.
 - The fourth takes and deals blows, rides, goes up in level, continues, and has his place in the stage's tally, in the
-  ranking and in the ending's cast. All four stand in the ending's scene.
+  ranking and in the ending's cast.
+- **The ending** has all four in its scene. Whoever presses a button first goes to the grail, as on the board; Lancelot and
+  Perceval leave it to Arthur. The scene needs an Arthur: where nobody is him, the last of the second knights is, for that
+  scene only.
 - Enemies go for the fourth as for the others, and the four meet the enemies three would.
 - For four players: a gamepad each, or keys chosen for the other players on the Controllers page. Online, as many as the
   host's Players seats.
@@ -85,6 +88,7 @@ On the Board page, each "As the board is set" unless you choose. A new board has
 | Setting | Choices |
 | --- | --- |
 | Players | Two on one chute, **three with a chute each**, three on one chute; four on one chute or with a chute each (the port's own) |
+| Two players per knight | **Off**, on (the port's own; always on with four players) |
 | Enemies' attacks (how often) | 1 to 8, **4** |
 | Enemies' power | 1 to 8, **4** |
 | Lives | 1, **2**, 3, 4 |

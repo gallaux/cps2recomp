@@ -26,7 +26,6 @@ void RegisterTitle();
 void RegisterMusic(Game &g);
 void ViewerGameBegins();
 void ModelGameBegins();
-void SetFourPlayers(bool four, bool two); // four.cpp
 
 namespace {
     using namespace knights;

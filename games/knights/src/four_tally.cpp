@@ -19,7 +19,6 @@ namespace {
     constexpr uint32_t kTotals = 0xFFE7F0;     // ... the stage's points
     constexpr uint32_t kFourthTotal = kHomeWords + 8;
     constexpr uint32_t kCounted = 0xFF8A65, kMostBits = 0xFF8A66; // a bit for each: in the tally; with the most points
-    constexpr uint8_t kFourthBit = 4;
 
     uint32_t TotalAt(int n) {
         return n < 3 ? kTotals + static_cast<uint32_t>(n) * 4 : kFourthTotal;
@@ -77,7 +76,7 @@ namespace {
         uint8_t bits = 0, fourth = 0;
         for (int n = 0; n < 4 && players > 1; n++) {
             if (in(n) && Ram32(TotalAt(n)) == most) {
-                (n < 3 ? bits : fourth) |= static_cast<uint8_t>(n < 3 ? 1 << n : kFourthBit);
+                (n < 3 ? bits : fourth) |= static_cast<uint8_t>(n < 3 ? 1 << n : kThirdsBit);
             }
         }
         SetRam8(kMostBits, bits);
@@ -118,8 +117,8 @@ namespace {
         return true;
     }
 
-    // 0071C4: where each stands with his points (56, 184, 312 for three: 0071F8); 007202: among the guards after stage 3 (00723C, 124, 188 and
-    // 268 for three): of four, the outer two where they are, the second and the fourth between them
+    // 0071C4: where each stands with his points (56, 184, 312 for three: 0071F8); 007202: among the guards after stage 3 (124, 188
+    // and 268 for three: 00723C): of four, the outer two where they are, the second and the fourth between them
     bool Stands(M68K &c) {
         static bool inner = false; // (within this call only)
         if (!g_four || inner) {
@@ -127,7 +126,7 @@ namespace {
         }
         const bool points = c.pc == 0x0071C4;
         const uint32_t record = c.a[0] & 0xFFFFFF;
-        const int n = g_swapped && record == kThird ? 3 : Ram8(record + kPlace);
+        const int n = Seat(record);
         inner = true;
         CallKeeping(c, c.pc);
         inner = false;
@@ -145,35 +144,31 @@ namespace {
     }
 
     // 00D95C: the ending is set up, for the three knights (each of the records one of them, whoever played), and the fourth if he
-    // has. He gives his name for the ranking with the others (step 8, by its bits: FFE85D who, FFE85F who has),
-    // and then the panels' places are the game's again (the text to come goes through the map's lower half)
+    // has. He gives his name for the ranking with the others (step 8, by its bits: FFE85D who, FFE85F who has), and then the
+    // panels' places are the game's again (the text to come goes through the map's lower half)
     constexpr int kWho = 1, kNamed = 2; // (of kHomeBits)
     bool EndingBegins(M68K &) {
         if (g_two) {
-            int doubles = 0;
+            int doubles = 0, played = 0, last = -1;
             for (int n = 0; n < Seats(); n++) {
-                doubles |= IsDouble(Record(n)) ? 1 << n : 0;
-            }
-            SetRam8(kDoubles, static_cast<uint8_t>(doubles));
-            // The scene is Arthur's: where all are in and nobody is him, the last double is, till it is over
-            int played = 0, last = -1;
-            bool arthur = false;
-            for (int n = 0; n < Seats(); n++) {
-                if (Ram8(Record(n) + kInPlay) != 0) {
-                    played |= 1 << n;
-                    arthur = arthur || Ram8(Record(n) + kCharacter) == 1;
-                    last = (doubles >> n & 1) != 0 ? n : last;
+                played |= Ram8(Record(n) + kInPlay) != 0 ? 1 << n : 0;
+                if (IsDouble(Record(n))) {
+                    doubles |= 1 << n;
+                    last = n;
                 }
             }
+            SetRam8(kDoubles, static_cast<uint8_t>(doubles));
             SetRam8(kPlayed, static_cast<uint8_t>(played));
             SetRam8(kStandsIn, 0);
-            if (!arthur && (played & 7) == 7 && last >= 0) {
+            // (the scene is Arthur's: where all are in and nobody is him, the last double is, till it is over)
+            if (AtKnight(1, 0) == 0 && (played & 7) == 7 && last >= 0) {
                 SetRam8(kStandsIn, static_cast<uint8_t>(last + 1));
                 SetRam8(kStandsInFor, Ram8(Record(last) + kCharacter));
                 SetRam8(Record(last) + kCharacter, 1);
             }
-            for (int n = 0; n < 3; n++) { // (their palettes to be given anew, each his own)
-                SetRam8(Player(n) + 0x2C, 0);
+            for (int n = 0; n < Seats(); n++) { // (their palettes to be given anew)
+                SetRam8(Record(n) + 0x2C, 0);
+                SetRam8(kBodySeen + static_cast<uint32_t>(n), 0);
             }
         }
         if (g_four) {
@@ -181,10 +176,9 @@ namespace {
             for (const uint32_t record : {kHomeBlow, kHomeShadow}) {
                 SetRam16(record, 0);
             }
-            SetRam8(kHome + 0x2C, 0);
             SetRam8(kHomeBits, 0);
             SetRam16(kHome + kJoins, 0);
-            SetRam8(kHomeBits + kWho, played ? kFourthBit : 0);
+            SetRam8(kHomeBits + kWho, played ? kThirdsBit : 0);
             SetRam8(kHomeBits + kNamed, 0);
             if (!played) {
                 PutPanelsBack();
@@ -192,22 +186,18 @@ namespace {
         }
         return false;
     }
-    // 012F20, 015722, 017DC6: where each stands in the ending's scene, by his knight (the table after each: 208, 80; 272, 68; 312,
-    // 49). A double would be in the other: he is at the end of the line, right of the last and a little nearer, and a second
-    // double (one of the three knights is then nobody's), or the one of three players, in the place that is empty
+    // The scene's doubles: those there were, but the one who is Arthur
     int SceneDoubles() {
         return Ram8(kStandsIn) == 0 ? Ram8(kDoubles) : Ram8(kDoubles) & ~(1 << (Ram8(kStandsIn) - 1));
     }
     bool SecondInScene(uint32_t record) { // (a double, and he whose double he is there too)
         const int seat = Seat(record);
-        bool two = false;
-        for (int n = 0; n < Seats(); n++) {
-            // (within the fourth's turn he is in the third's place, and the third in his)
-            const uint32_t other = !g_swapped ? Record(n) : n == 2 ? kHome : n == 3 ? kThird : Record(n);
-            two = two || (n != seat && Ram8(other + kInPlay) != 0 && Ram8(other + kCharacter) == Ram8((record & 0xFFFFFF) + kCharacter));
-        }
-        return g_two && Ending() && seat < 4 && (SceneDoubles() >> seat & 1) != 0 && two;
+        return g_two && Ending() && seat < 4 && (SceneDoubles() >> seat & 1) != 0 &&
+               AtKnight(Ram8((record & 0xFFFFFF) + kCharacter), record) > 0;
     }
+    // 012F20, 015722, 017DC6: where each stands in the ending's scene, by his knight (the table after each: 208, 80; 272, 68; 312,
+    // 49). A double would be in the other: he is at the end of the line, right of the last and a little nearer, and a second
+    // double (one of the three knights is then nobody's), or the one of three players, in the place that is empty
     bool StandsInScene(M68K &c) {
         if (!SecondInScene(c.a[0])) {
             return false;
@@ -216,11 +206,7 @@ namespace {
         const uint32_t record = c.a[0] & 0xFFFFFF;
         uint16_t across = Ram8(record + kCharacter) == 0 ? 340 : 352, depth = 37; // (Lancelot holds his sword out to the right)
         for (int knight = 0; knight < 3 && !first; knight++) {
-            bool there = false;
-            for (const uint32_t other : {Player(0), Player(1), kThird, kHome}) {
-                there = there || (Ram8(other + kInPlay) != 0 && Ram8(other + kCharacter) == knight);
-            }
-            if (!there) {
+            if (AtKnight(knight, 0) == 0) {
                 const uint8_t *place = Program(0x012F36 + static_cast<uint32_t>(knight) * 4);
                 across = static_cast<uint16_t>(place[0] << 8 | place[1]);
                 depth = static_cast<uint16_t>(place[2] << 8 | place[3]);
@@ -231,9 +217,9 @@ namespace {
         Return(c);
         return true;
     }
-    // 012E34: Arthur waits. Whoever presses first goes to the grail (FFE85C 1), and one who is not Arthur sends it on to him (2), as
-    // nobody does (FFE860 80). Of two Arthurs either can be first, and the other then waits for the end where he stands (012ED8);
-    // sent on, it is the first's
+    // 012E34: Arthur waits. Whoever presses first goes to the grail (FFE85C 1); one who is not Arthur leaves it to him (2), and so
+    // it is if nobody presses (FFE860 80). Of two Arthurs either can be first, and the other then waits for the end where he
+    // stands (012ED8); left to him, it is not the double's
     bool ArthurWaits(M68K &c) {
         if (!g_two || !Ending() || Seat(c.a[0]) > 3) {
             return false;
@@ -243,8 +229,10 @@ namespace {
         if (SecondInScene(c.a[0])) {
             leaves = Ram8(kAsked) != 0 || Ram8(kAnswer) == 0x80;
         } else {
-            for (const uint32_t other : {Player(0), Player(1), kThird, kHome}) { // (the other on his way there)
-                leaves = leaves || (other != (c.a[0] & 0xFFFFFF) && Ram8(other + kInPlay) != 0 && Ram8(other + kCharacter) == 1 && Ram8(other + 5) == 8);
+            for (int n = 0; n < Seats(); n++) { // (the other on his way there)
+                const uint32_t other = Record(n);
+                leaves = leaves || (other != (c.a[0] & 0xFFFFFF) && Ram8(other + kInPlay) != 0 && Ram8(other + kCharacter) == 1 &&
+                                    Ram8(other + 5) == 8);
             }
         }
         if (!leaves) {
@@ -254,14 +242,14 @@ namespace {
         c.pc = 0x012E06;
         return true;
     }
-    // 00DCF8: the scene is over: the fourth goes with the three
+    // 00DCF8: the scene is over: the fourth goes with the three, and Arthur's stand-in is his own knight again
     bool SceneOver(M68K &) {
         if (g_two && Ending() && Ram8(kStandsIn) != 0) {
             SetRam8(Record(Ram8(kStandsIn) - 1) + kCharacter, Ram8(kStandsInFor));
             SetRam8(kStandsIn, 0);
         }
-        for (const uint32_t record : {kHome, kHomeBlow, kHomeShadow}) {
-            if (g_four) {
+        if (g_four) {
+            for (const uint32_t record : {kHome, kHomeBlow, kHomeShadow}) {
                 SetRam16(record, 0);
             }
         }
@@ -291,7 +279,8 @@ namespace {
         const auto first = [&](int knight) { // (the one in the knight's own line)
             int found = -1;
             for (int n = 0; n < 4; n++) {
-                if (played(n) && Ram8(Record(n) + kCharacter) == knight && (found < 0 || ((Ram8(kDoubles) >> found & 1) != 0 && (Ram8(kDoubles) >> n & 1) == 0))) {
+                const auto second = [](int who) { return (Ram8(kDoubles) >> who & 1) != 0; };
+                if (played(n) && Ram8(Record(n) + kCharacter) == knight && (found < 0 || (second(found) && !second(n)))) {
                     found = n;
                 }
             }
@@ -337,14 +326,15 @@ namespace {
     constexpr uint32_t kFlashAt = kOwn + 0x40; // two longs: where
     bool EntryMade(M68K &c) {                  // 01E0C6: a name given, the record's entry in (its last byte at A2)
         const uint32_t record = c.a[0] & 0xFFFFFF, knight = (c.a[2] & 0xFFFFFF) - 4;
-        if (!g_two || knight < 0xFFE53A || knight >= 0xFFE792 || Ram32(knight - 7) != Ram32(record + 0xF0) || Ram8(knight) != Ram8(record + kCharacter)) { // (or it was not good enough)
+        if (!g_two || knight < 0xFFE53A || knight >= 0xFFE792 || Ram32(knight - 7) != Ram32(record + kScore) ||
+            Ram8(knight) != Ram8(record + kCharacter)) { // (it was not good enough)
             return false;
         }
         const int n = Seat(record);
         if (Ending() && Ram8(kStandsIn) == n + 1) {
             SetRam8(knight, Ram8(kStandsInFor));
         }
-        if (Ram8(kStep + 1) == 0x12 ? (Ram8(kDoubles) >> n & 1) != 0 : IsDouble(record)) {
+        if (Ending() ? (Ram8(kDoubles) >> n & 1) != 0 : IsDouble(record)) {
             SetRam8(knight, Ram8(knight) | kSecondBadge);
         }
         return false;

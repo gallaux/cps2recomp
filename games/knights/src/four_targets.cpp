@@ -46,7 +46,6 @@ namespace {
             return false;
         }
         g_choosing = true;
-        c.a[6] &= 0xFFFFFFFF;
         SwapRecords();
         Bsr(c, c.pc);
         SwapRecords();

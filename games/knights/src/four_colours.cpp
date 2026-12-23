@@ -64,9 +64,15 @@ namespace {
         return static_cast<uint16_t>(out[sector][0] << 8 | out[sector][1] << 4 | out[sector][2]);
     }
 
+    // His body's palette: while he flashes (a level up: 01D04E, 01D0B8) his record has none, 0, and it is the last it had
+    uint8_t Body(uint32_t record) {
+        const uint8_t now = Ram8(record + 0x2C);
+        const int seat = Seat(record);
+        return now != 0 || seat > 3 ? now : Ram8(kBodySeen + static_cast<uint32_t>(seat));
+    }
     bool HasOwn(uint32_t record) {
         const uint8_t knight = Ram8(record + kCharacter);
-        return knight > 2 || Ram8(record + 0x2C) == kOwn[knight];
+        return knight > 2 || Body(record) == kOwn[knight];
     }
 
     // A palette of a double's written, where it is not what it should be
@@ -98,7 +104,7 @@ namespace {
 
     bool Used(uint32_t but, uint8_t body) {
         for (int n = 0; n < Seats(); n++) {
-            if (const uint32_t record = Record(n); record != but && Ram8(record + kInPlay) != 0 && Ram8(record + 0x2C) == body) {
+            if (const uint32_t record = Record(n); record != but && Ram8(record + kInPlay) != 0 && Body(record) == body) {
                 return true;
             }
         }
@@ -111,22 +117,13 @@ namespace {
     Pair OwnPair(int knight) {
         return {kOwn[knight], static_cast<uint8_t>(kOwn[knight] + 3)};
     }
-    // Whether another of those playing is the knight
-    bool Among(uint32_t but, uint8_t knight) {
-        for (int n = 0; n < Seats(); n++) {
-            if (const uint32_t record = Record(n); record != but && Ram8(record + kInPlay) != 0 && Ram8(record + kCharacter) == knight) {
-                return true;
-            }
-        }
-        return false;
-    }
     // The pair for one who cannot have his knight's own
     Pair Another(uint32_t record) {
         // (Arthur's, where nobody is Arthur, only to Perceval's double: every shadow is drawn in its first colour, black in both
         // their palettes and not in Lancelot's)
         const Pair free = Free();
         const Pair arthurs = OwnPair(1);
-        const bool spare = !Used(record, arthurs.body) && !Among(record, 1);
+        const bool spare = !Used(record, arthurs.body) && AtKnight(1, record) == 0;
         if (spare && Ram8(record + kCharacter) == 2) {
             return arthurs;
         }
@@ -135,14 +132,14 @@ namespace {
         }
         for (int n = 0; n < Seats() && spare; n++) { // (Perceval's double has the free one: he takes Arthur's)
             const uint32_t other = Record(n);
-            if (other != record && Ram8(other + kInPlay) != 0 && Ram8(other + 0x2C) == free.body && Ram8(other + kCharacter) == 2) {
+            if (other != record && Ram8(other + kInPlay) != 0 && Body(other) == free.body && Ram8(other + kCharacter) == 2) {
                 Give(other, arthurs);
                 WriteBoth(other);
                 return free;
             }
         }
         for (int knight = 0; knight < 3; knight++) {
-            if (!Used(record, kOwn[knight]) && !Among(record, static_cast<uint8_t>(knight))) {
+            if (!Used(record, kOwn[knight]) && AtKnight(knight, record) == 0) {
                 return OwnPair(knight);
             }
         }
@@ -202,7 +199,8 @@ namespace {
         if (!g_two || knight > 2) {
             return false;
         }
-        if (const int seat = Seat(record); Ending() && seat < 4 && (Ram8(kDoubles) >> seat & 1) != 0 && Ram8(kStandsIn) != seat + 1) { // (as he was in play)
+        const int seat = Seat(record);
+        if (Ending() && seat < 4 && (Ram8(kDoubles) >> seat & 1) != 0 && Ram8(kStandsIn) != seat + 1) { // (as he was in play)
             Give(record, Another(record));
             Return(c);
             return true;
@@ -210,7 +208,7 @@ namespace {
         const Pair own = OwnPair(knight);
         for (int n = 0; n < Seats(); n++) {
             const uint32_t other = Record(n);
-            if (other == record || Ram8(other + kInPlay) == 0 || Ram8(other + 0x2C) != own.body) {
+            if (other == record || Ram8(other + kInPlay) == 0 || Body(other) != own.body) {
                 continue;
             }
             if (Ram8(other + kCharacter) == knight) {
@@ -250,7 +248,7 @@ namespace {
 
 namespace knights::four {
 bool IsDouble(uint32_t record) {
-    return g_two && Ram8(record + kInPlay) != 0 && Ram8(record + 0x2C) != 0 && !HasOwn(record);
+    return g_two && Ram8(record + kInPlay) != 0 && Body(record) != 0 && !HasOwn(record);
 }
 uint16_t Turned(int knight, uint16_t colour, bool strong) {
     return Recoloured(knight, colour, strong);
@@ -287,12 +285,20 @@ void ColoursFrame() {
     for (int n = 0; n < Seats(); n++) {
         const uint32_t record = Record(n);
         const uint8_t body = Ram8(record + 0x2C);
-        if (Ram8(record + kInPlay) == 0 || body == 0 || HasOwn(record)) { // (0: he flashes, his own put aside)
+        if (Ram8(record + kInPlay) == 0) {
+            SetRam8(kBodySeen + static_cast<uint32_t>(n), 0);
+            continue;
+        }
+        if (body == 0 || HasOwn(record)) { // (0: he flashes)
+            if (body != 0) {
+                SetRam8(kBodySeen + static_cast<uint32_t>(n), body);
+            }
             continue;
         }
         if (body > 6 && body != free.body) { // (another part: another pair)
             Give(record, free);
         }
+        SetRam8(kBodySeen + static_cast<uint32_t>(n), Ram8(record + 0x2C));
         WriteBoth(record);
     }
 }

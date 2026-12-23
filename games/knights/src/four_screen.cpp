@@ -15,8 +15,9 @@
 // - The select: the three portraits are the knights', as they are. Under them the four players' boxes, 12 columns each, with the
 //   three faces, the game's cursor on the one he is at and its name (once it is his, that face alone, as the game
 //   leaves it). Two can be the same knight; for three or four at one the Lady of the Lake decides, as the game has it for two.
-//   The game's own
-//   select (its task, 00A294, and its settling of two at one knight, 009C66) is not run.
+//   The game's own select (its task, 00A294, and its settling of two at one knight, 009C66) is not run.
+// - Two or three players who may be the same knight (Two players per knight) have that select in the board's own boxes, and the
+//   board's panels, a double's in his colours.
 //
 // The tiles this needs are cut from the game's own lettering as the graphics are read, into a bank of the port's (game.cfg's
 // gfx_map, scroll1 A000 on), which no board has.
@@ -259,9 +260,10 @@ namespace {
     constexpr uint16_t kNamePens = 0x7F3E, kWordPens = 0x003E; // (all but black, white and yellow)
 
     // --- The panels
-    int g_double = -1, g_words = 0; // (the knight of the double whose panel is being put, and his words' palette; within a hook only)
-    int g_lends = -1; // (the knight whose own words' palette a second double has; the same)
-    // ... given back when he no longer has it: as the game's list of palettes has it, as bright as the others are
+    // (within a hook only) the knight of the double whose panel is being put, and his words' palette; the knight whose own words'
+    // palette a second double has
+    int g_double = -1, g_words = 0, g_lends = -1;
+    // That palette given back when he no longer has it: as the game's list of palettes has it, as bright as it is now
     void WordsGivenBack() {
         const auto listed = [](int knight, uint32_t n) {
             const uint8_t *colour = Program(0x001754 + static_cast<uint32_t>(knight) * 32 + n * 2);
@@ -288,10 +290,10 @@ namespace {
     void Over(int column, int row, uint32_t from) {
         if (!Blank(from)) {
             SetRam32(Cell(kCopy, column, row), Ram32(from));
-            if (g_double >= 0 && (Ram16(from + 2) & 0x1F) == kNamePalettes[g_double]) { // (his name, and the like)
-                SetRam16(Cell(kCopy, column, row) + 2, static_cast<uint16_t>((Ram16(from + 2) & ~0x1F) | (kSecond + g_double)));
-            } else if (g_double >= 0 && (Ram16(from + 2) & 0x1F) == kWordPalettes[g_double]) {
-                SetRam16(Cell(kCopy, column, row) + 2, static_cast<uint16_t>((Ram16(from + 2) & ~0x1F) | g_words));
+            const int colours = Ram16(from + 2) & 0x1F;
+            if (g_double >= 0 && (colours == kNamePalettes[g_double] || colours == kWordPalettes[g_double])) { // (his name; his words)
+                const int second = colours == kNamePalettes[g_double] ? kSecond + g_double : g_words;
+                SetRam16(Cell(kCopy, column, row) + 2, static_cast<uint16_t>((Ram16(from + 2) & ~0x1F) | second));
             }
         }
     }
@@ -348,7 +350,7 @@ namespace {
         }
         Put(column + 10, row, TileOf(kBarEnds, 5 + std::clamp(full - 76, 0, 4)), colours);
     }
-    int Undoubled() {
+    int Undoubled() { // a knight nobody is a double of
         int doubled = 0;
         for (int n = 0; n < Seats(); n++) {
             doubled |= IsDouble(Record(n)) ? 1 << Ram8(Record(n) + kCharacter) : 0;
@@ -357,25 +359,26 @@ namespace {
     }
     void Panels() {
         const int tally = Ram16(kStep) == 0x10 ? Ram16(kStep + 2) : 0;
-        int wordsMade = 0;
+        bool first = true; // (of the doubles)
         for (int p = 0; p < 4; p++) {
             const int column = 8 + p * 12, from = p * 16;
             g_double = IsDouble(Record(p)) ? Ram8(Record(p) + kCharacter) : -1;
             if (g_double >= 0) {
                 MakeSecond(g_double, kNamePalettes[g_double], kNamePens);
-                // (his words' palette: a knight's nobody is a double of; for a second double the third knight's own words', who is
-                // then nobody's)
-                g_words = wordsMade == 0 ? kSecond + Undoubled() : kWordPalettes[Undoubled()];
-                g_lends = wordsMade == 0 ? g_lends : Undoubled();
-                wordsMade++;
+                // (his words' palette: the made one of a knight nobody is a double of; for a second double that knight's own words',
+                // who is then nobody's)
+                const int spare = Undoubled();
+                g_words = first ? kSecond + spare : kWordPalettes[spare];
+                g_lends = first ? -1 : spare;
+                first = false;
                 MakeSecond(g_double, kWordPalettes[g_double], kWordPens, g_words);
             }
             const auto at = [&](int c, int r) { return Cell(kMap, from + c, 32 + r); };
             // (a player out: the first tiles of the picture say which)
-            const uint16_t first = Ram16(at(0, 2)), second = Ram16(at(1, 2));
-            const Made out = first == 0x9700 || first == 0x9780 ? kOutPush
-                             : first == 0x8C6E && second == 0x8C20 ? kOutInsert
-                             : first == 0x8C6E && second == 0x8C0C ? kOutOver : kMade;
+            const uint16_t corner = Ram16(at(0, 2)), next1 = Ram16(at(1, 2));
+            const Made out = corner == 0x9700 || corner == 0x9780 ? kOutPush
+                             : corner == 0x8C6E && next1 == 0x8C20 ? kOutInsert
+                             : corner == 0x8C6E && next1 == 0x8C0C ? kOutOver : kMade;
             if (out != kMade) {
                 PutMade(column, 2, out, 0, 0x10);
                 continue;
@@ -587,8 +590,7 @@ namespace {
             if (!IsDouble(record) || knight > 2 || panel < kMap || panel >= kMap + 0x4000) {
                 continue;
             }
-            const int face = kSecond + (knight + 1) % 3;
-            const int words = kSecond + (knight + 2) % 3;
+            const int name = kSecond + knight, face = kSecond + (knight + 1) % 3, words = kSecond + (knight + 2) % 3;
             MakeSecond(knight, kNamePalettes[knight], kNamePens);
             MakeSecond(knight, kWordPalettes[knight], kWordPens, words);
             MakeSecond(knight, kFaceColours[knight], kFaceCloth[knight], face);
@@ -596,7 +598,10 @@ namespace {
             for (uint32_t c = 0; c < 16; c++) {
                 for (uint32_t r = 0; r < rows; r++) {
                     const uint32_t at = panel + c * 0x80 + r * 4 + 2;
-                    const int now = Ram16(at) & 0x1F, to = now == kNamePalettes[knight] ? kSecond + knight : now == kWordPalettes[knight] ? words : now == kFaceColours[knight] && c < 4 && r < 4 ? face : now;
+                    const int now = Ram16(at) & 0x1F;
+                    const int to = now == kNamePalettes[knight] ? name
+                                   : now == kWordPalettes[knight] ? words
+                                   : now == kFaceColours[knight] && c < 4 && r < 4 ? face : now;
                     if (to != now) {
                         SetRam16(at, static_cast<uint16_t>((Ram16(at) & ~0x1F) | to));
                     }
@@ -673,12 +678,14 @@ namespace {
     bool Shown(M68K &c) {
         const uint8_t mode = Ram8(kMode);
         const uint16_t step = Ram16(kStep);
-        const bool boxes = g_four && mode != kModeShow && Ram16(Cell(kMap, 24, 28)) == 0x9260; // (the middle credits' strip)
+        const bool strip = Ram16(Cell(kMap, 24, 28)) == 0x9260; // (the middle credits' strip: the select's boxes are there)
+        const bool boxes = g_four && mode != kModeShow && strip;
         // (in the attract show the step stays as the last demonstration left it: only in the two of them, FFA406)
         const bool fight = mode != kModeShow || Ram16(0xFFA406) == 0x0A || Ram16(0xFFA406) == 0x0C;
-        const bool panels = g_four && fight && !boxes && ((step >= 8 && step <= 0x10) || (step == 0x12 && Ram16(kStep + 2) == 8)) && Ram32(kHome + kPanelAt) == PanelPlace(3);
+        const bool named = step == 0x12 && Ram16(kStep + 2) == 8; // (the ending, as the names are given)
+        const bool panels = g_four && fight && !boxes && ((step >= 8 && step <= 0x10) || named) && Ram32(kHome + kPanelAt) == PanelPlace(3);
         const bool threes = g_two && !g_four && mode != kModeShow;
-        const bool theirs = threes && Selecting() && Ram16(Cell(kMap, 24, 28)) == 0x9260 && (Ram8(Choice(0)) | Ram8(Choice(1)) | Ram8(Choice(2))) != kOut;
+        const bool theirs = threes && Selecting() && strip && (Ram8(Choice(0)) | Ram8(Choice(1)) | Ram8(Choice(2))) != kOut;
         if (threes && step >= 6 && step <= 0x10) {
             ThreesPanels();
         }
@@ -753,6 +760,14 @@ namespace {
         Return(c);
         return true;
     }
+    // The game's cursor, 32 x 32, where it has the first three's (00A402)
+    uint32_t CursorAt(int n) {
+        return 0x920000 + static_cast<uint32_t>(n) * 0x40;
+    }
+    void NoCursor(int n) {
+        SetRam32(CursorAt(n), 0);
+        SetRam32(CursorAt(n) + 4, 0);
+    }
     // 009C4A: each frame, until all have picked or the time is up (FF8A55)
     bool SelectFour(M68K &c) {
         if (!g_two || !Selecting()) {
@@ -770,8 +785,7 @@ namespace {
             const uint32_t choice = Choice(n);
             if (!Joined(n) || (draw && Ram8(choice) == kOut)) { // (one who comes in meanwhile waits)
                 SetRam8(choice, kOut);
-                SetRam32(0x920000 + static_cast<uint32_t>(n) * 0x40, 0);
-                SetRam32(0x920004 + static_cast<uint32_t>(n) * 0x40, 0);
+                NoCursor(n);
                 continue;
             }
             joined++;
@@ -811,26 +825,27 @@ namespace {
             picked += does >= kPicked;
             SetRam8(choice, static_cast<uint8_t>(does));
             SetRam8(choice + 1, static_cast<uint8_t>(knight));
-            // (the game's cursor, 32 x 32, where it has the first three's: 00A402)
-            const uint32_t cursor = 0x920000 + static_cast<uint32_t>(n) * 0x40;
-            const bool shown = does == kAt || does == kPicked;
-            SetRam16(cursor, static_cast<uint16_t>(!shown ? 0 : g_four ? (9 + n * 12) * 8 - 4 + knight * kFaceApart : 72 + Slot(n) * 128 + knight * 40));
-            SetRam16(cursor + 2, shown ? 22 * 8 : 0);
-            SetRam16(cursor + 4, shown ? 0x1C80 : 0);
-            SetRam16(cursor + 6, !shown ? 0 : does == kPicked || (Ram8(0xFFA411) & 4) != 0 ? 0x1101 : 0x111F);
+            if (does == kKept) {
+                NoCursor(n);
+                continue;
+            }
+            SetRam16(CursorAt(n), static_cast<uint16_t>(g_four ? (9 + n * 12) * 8 - 4 + knight * kFaceApart : (9 + Slot(n) * 16 + knight * 5) * 8));
+            SetRam16(CursorAt(n) + 2, 22 * 8);
+            SetRam16(CursorAt(n) + 4, 0x1C80);
+            SetRam16(CursorAt(n) + 6, does == kPicked || (Ram8(0xFFA411) & 4) != 0 ? 0x1101 : 0x111F);
         }
         int tooMany = -1;
         for (int k = 0; k < 3; k++) {
             tooMany = At(k, kPicked) + At(k, kKept) > 2 ? k : tooMany;
         }
-        if (joined != 0 && picked == joined && !draw && tooMany >= 0) {
+        const bool all = joined != 0 && picked == joined && !draw;
+        if (all && tooMany >= 0) {
             DrawBegins(c, tooMany);
-        } else if (joined != 0 && picked == joined && !draw) {
+        } else if (all) {
             for (int n = 0; n < Seats(); n++) {
                 if (Ram8(Choice(n)) == kPicked) {
                     SetRam8(Choice(n), kKept);
-                    SetRam32(0x920000 + static_cast<uint32_t>(n) * 0x40, 0);
-                    SetRam32(0x920004 + static_cast<uint32_t>(n) * 0x40, 0);
+                    NoCursor(n);
                 }
                 const uint8_t knight = Ram8(Choice(n)) == kKept ? Ram8(Choice(n) + 1) : 0xFF;
                 SetRam8(n < 3 ? 0xFF8A50 + static_cast<uint32_t>(n) : kChosen4, knight);

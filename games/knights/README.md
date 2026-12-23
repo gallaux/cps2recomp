@@ -46,7 +46,7 @@ CPS-B-21's multiplier, three players' inputs, the DIP switches, and YM2151 + OKI
 - An in-game menu (Esc or `F1`; on a gamepad, the left stick's click or Start and Select together) with save states,
   speed, pause and frame advance, rapid fire, run-ahead and the display options every game here has.
 
-![Three knights at stage 4's tournament](../../docs/screenshots/knights/three-players.png)
+![Three knights in stage 7, in their armour of level 9](../../docs/screenshots/knights/three-players.png)
 
 ![The model viewer: Arthur at level 10, large](../../docs/screenshots/knights/model-viewer.png)
 
@@ -77,9 +77,9 @@ not have.
 - For four players: a gamepad each, or keys chosen for the other players on the Controllers page. Online, as many as the
   host's Players seats.
 
-![Four players at the select, all at Lancelot: the Lady of the Lake decides](../../docs/screenshots/knights/four-players-select.png)
+![Four players at the select: the second Lancelot and the second Arthur in colours of their own](../../docs/screenshots/knights/four-players-select.png)
 
-![Four players at stage 4's tournament, one Lancelot in the second colours](../../docs/screenshots/knights/four-players.png)
+![Four players in stage 6: two Lancelots, blue and pink, and two Arthurs, red and teal](../../docs/screenshots/knights/four-players.png)
 
 ## The board's settings
 

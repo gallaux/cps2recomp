@@ -14,10 +14,26 @@
   play, the demonstrations or the ranking), a stage viewer for every part of every stage, a model viewer (each knight at
   any of his sixteen levels, with its armour and weapon), the custom soundtrack, the ranking kept from one
   play to the next and the board's DIP switches on the Board page.
+- **Strider** (early; `games/strider`, set `strider`, CPS-1, USA, B-Board 89624B-2): Capcom's ninja of 1989, for one player or two
+  who take turns, at one machine or online. A start at any of 35 places in the five stages, score attack, the stage viewer
+  (any of those places, with nobody in it), a model viewer (Strider and 19 of those he meets), attract mode by its parts, hit boxes,
+  free play (the board's own), cheats (infinite health, lives and time, a sharper sword), the custom soundtrack with every song
+  named, the ranking kept from one play to the next and the board's switches on the Board page.
+- **A loading screen** while the game is run unseen to where something begins (straight to the title, a training session or
+  another mode's start, a viewer's stage, a long jump in a replay), in place of the game seen racing there.
+- **A red close button in the launcher**, always at its top right: with a gamepad, Right along the tabs gets to it. It was
+  there only in full screen, and not in Steam's game mode, so a gamepad alone could not close the launcher.
+- **Super Turbo, Cammy's stage**: the lower background no longer jumps sideways for a frame now and then. The port let the
+  game's mid-screen interrupt in late (docs/TIMING.md). Online, both players need this version.
+- **Custom music volume** (Sound): how loud a custom soundtrack plays beside the game's effects and voices, from 100% down to
+  off, changed as you play and kept for each game. It is on top of any `volume` in `soundtrack.ini`.
 - **X-Men: Children of the Atom: Juggernaut, Magneto and Akuma on the character screen** (Hidden characters, Game page:
   **Beside the grid**). They have a row of their own under the grid, with their faces, pictures and names: move down to
   it and press any button, no code. Start held with a punch still works, and is what the choice **Hold Start** (On, before)
   gives alone.
+- **X-Men: Children of the Atom: a computer opponent in the alternative modes no longer goes astray.** In survival, ring out
+  and the others the computer took player 2 over without the game's own preparation, and could stop the fighters being drawn
+  and the clock running.
 - **CPS+ 2.0 soundtracks** (by strygo, arcadepatches.com): put a game's `.cpk` packs in `soundtracks/` beside `settings.ini`, then
   choose the recording and its volume on the Sound page. The board still plays the effects.
 - **The QSound games are quieter, as the board is**: their sound came out about 6 dB too loud. A custom soundtrack is louder
@@ -28,6 +44,11 @@
   (infinite health, and infinite time: the stage's LIMIT TIME stands still), score attack, attract mode (all of it, or only
   the story or the demonstrations), the custom soundtrack, and the board's settings on the Board page (players and chutes,
   difficulty, lives, extra lives, continue, demo sound).
+- **X-Men: Children of the Atom from Japan's last ROM set** (`games/xmcotaj`, `xmcotaj`, 950105, and the USA, Asia, European
+  and Hispanic sets of that date), with everything the European release has, in that game's tile, in the **Version** list.
+  And **its English Restoration**, strygo's patch from [arcadepatches.com](https://arcadepatches.com/xmcota-restoration/):
+  the whole win quotes, story scenes, endings and Continue tips in English (`xmcotare`), or in Japanese with the same fixes
+  (`xmcotarej`). Its kit makes both from your own `xmcotaj` set.
 - **Marvel Super Heroes EX rc3, Marvel Super Heroes vs. Street Fighter EX rc8 and X-Men vs. Street Fighter EX rc3**
   (strygo's 2026-12-14 releases) are the versions supported. The colour editor has X-Men's fifth colour for Storm and Rogue
   (medium kick). Sets made with the earlier kits (rc2, rc7, rc2) still play. The new kits call two of them `mshex.zip` (it

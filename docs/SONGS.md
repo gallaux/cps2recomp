@@ -38,6 +38,7 @@ no name for yet by number.
 - [Street Fighter II Hyper Fighting CSL Remix Edition](#street-fighter-ii-hyper-fighting-csl-remix-edition) (29)
 - [Street Fighter II The World Warrior](#street-fighter-ii-the-world-warrior) (29)
 - [Street Fighter Zero 2 Alpha](#street-fighter-zero-2-alpha) (59)
+- [Strider](#strider) (36)
 - [Super Gem Fighter Mini Mix](#super-gem-fighter-mini-mix) (21)
 - [Super Puzzle Fighter II Turbo](#super-puzzle-fighter-ii-turbo) (24)
 - [Super Street Fighter II](#super-street-fighter-ii) (41)
@@ -802,6 +803,47 @@ The same songs as [Street Fighter II Champion Edition](#street-fighter-ii-champi
 ## Street Fighter Zero 2 Alpha
 
 The same songs as [Street Fighter Alpha 2](#street-fighter-alpha-2).
+
+## Strider
+
+| File name | Number | What it is |
+|---|---|---|
+| `stage_1_1` | `00` | Stage 1: Part 1 |
+| `stage_1_2` | `01` | Stage 1: Part 2 |
+| `stage_1_3` | `02` | Stage 1: Part 3 |
+| `stage_1_4` | `03` | Stage 1: Part 4 |
+| `stage_1_middle_boss` | `04` | Stage 1: Middle Boss |
+| `stage_1_boss` | `05` | Stage 1: Boss |
+| `stage_2_boss` | `06` | Stage 2: Boss |
+| `stage_2_1` | `07` | Stage 2: Part 1 |
+| `stage_2_2` | `08` | Stage 2: Part 2 |
+| `stage_2_3` | `09` | Stage 2: Part 3 |
+| `stage_4_opening` | `0A` | Stage 4: Opening |
+| `stage_4_1` | `0B` | Stage 4: Part 1 |
+| `stage_4_2` | `0C` | Stage 4: Part 2 |
+| `stage_4_boss` | `0D` | Stage 4: Boss |
+| `game_over` | `0E` | Game Over |
+| `grandmaster_beaten` | `0F` | Grandmaster Beaten |
+| `stage_2_boss_2` | `10` | Stage 2: Boss 2 |
+| `stage_1_scene` | `11` | Stage 1: Scene Before It |
+| `stage_2_scene` | `12` | Stage 2: Scene Before It |
+| `stage_4_scene` | `13` | Stage 4: Scene Before It |
+| `credit_in` | `14` | Credit In |
+| `continue` | `15` | Continue |
+| `stage_4_second_part` | `16` | Stage 4: Second Part |
+| `stage_4_third_part` | `17` | Stage 4: Third Part |
+| `stage_3_1` | `18` | Stage 3: Part 1 |
+| `stage_3_2` | `19` | Stage 3: Part 2 |
+| `stage_3_boss` | `1A` | Stage 3: Boss |
+| `stage_5_1` | `1B` | Stage 5: Part 1 |
+| `stage_5_2` | `1C` | Stage 5: Part 2 |
+| `stage_5_boss` | `1D` | Stage 5: Boss |
+| `stage_3_scene` | `1E` | Stage 3: Scene Before It |
+| `stage_5_scene` | `1F` | Stage 5: Scene Before It |
+| `stage_cleared` | `20` | Stage Cleared |
+| `ending` | `21` | Ending |
+| `ranking` | `22` | Ranking |
+| `time_over` | `23` | Time Over |
 
 ## Super Gem Fighter Mini Mix
 

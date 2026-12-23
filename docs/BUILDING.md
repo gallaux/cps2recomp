@@ -37,6 +37,7 @@ the build tells you which one is missing or different.
 | [Vampire Savior (USA)](../games/vsavu/README.md) | `vsavu` | `vsavu` (USA 970519) |
 | [Super Gem Fighter Mini Mix](../games/pocket_fighter/README.md) | `pocket_fighter` | `sgemf` (USA 970904) |
 | [X-Men: Children of the Atom](../games/xmcota/README.md) | `xmcota` | `xmcota` (Euro 950331) |
+| [X-Men: Children of the Atom (Japan)](../games/xmcotaj/README.md) | `xmcotaj` | `xmcotaj` (Japan 950105) |
 | [Marvel Super Heroes](../games/msh/README.md) | `msh` | `msh` (Europe 951024) |
 | [Marvel Super Heroes (Japan)](../games/mshj/README.md) | `mshj` | `mshj` (Japan 951117) |
 | [X-Men vs. Street Fighter](../games/xmvsf/README.md) | `xmvsf` | `xmvsf` (Europe 961004) |
@@ -66,6 +67,7 @@ the build tells you which one is missing or different.
 | [The Punisher (Japan)](../games/punisherj/README.md) | `punisherj` | `punisherj` (Japan 930422) |
 | [Warriors of Fate](../games/wof/README.md) | `wof` | `wof` (World 921031) |
 | [Ghouls'n Ghosts (Japan)](../games/daimakair/README.md) | `daimakair` | `daimakair` (Japan, the resale version) |
+| [Strider](../games/strider/README.md) | `strider` | `strider` (USA, B-Board 89624B-2) |
 | [Capcom Sports Club](../games/csclub/README.md) | `csclub` | `csclub` (Europe 971017) |
 
 ## macOS

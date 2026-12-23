@@ -112,6 +112,7 @@ the in-game menu.
 | Street Fighter II The World Warrior | `sf2` |
 | Street Fighter Zero 2 Alpha | `sfz2al` |
 | Street Fighter Zero 2 Alpha Japan | `sfz2alj` |
+| Strider | `strider` |
 | Super Gem Fighter Mini Mix | `pocket_fighter` |
 | Super Puzzle Fighter II Turbo | `puzzle_fighter` |
 | Super Puzzle Fighter II Turbo USA | `spf2tu` |
@@ -130,3 +131,4 @@ the in-game menu.
 | X-Men vs. Street Fighter Japan | `xmvsfj` |
 | X-Men vs. Street Fighter Japan 960910 | `xmvsfjr3` |
 | X-Men: Children of the Atom | `xmcota` |
+| X-Men: Children of the Atom Japan | `xmcotaj` |

@@ -90,6 +90,10 @@
 - Two players per knight (`g_two`, four always): the select's rules, the drop-in choice (00B09C), the colours, the cast and the
   ranking go by it; `g_four` is only what a fourth needs. A new pair for the doubles must be looked for in object lists of bosses
   fought at full strength: one hit hides what they draw later.
+- The ending's scene (step 12): the fourth is in it if he plays, a double at the end of the line (`StandsInScene`), a second one
+  where the absent knight would be. Whoever presses first goes to the grail, as the board has it, either Arthur too
+  (`ArthurWaits`). The scene cannot end without an Arthur: where all are in and nobody is him, the last double is till it is over
+  (`kStandsIn`); his name in the cast is his own knight's.
 - The ranking: a double's entry has bit 7 of its knight set (+7), taken off while the row is written; the fourth entry just
   made has a place of its own to flash from (`four_tally.cpp`).
 - The three mace men in red who come to Scorn after a minute and a half are the board's: three players get them too.

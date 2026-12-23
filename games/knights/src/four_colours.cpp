@@ -33,8 +33,8 @@ namespace {
             {{0x11, 0x1A}, {0x11, 0x1A}, {0x11, 0x1A}, {0x11, 0x1A}}, {{0x19, 0x1A}, {0x19, 0x1A}, {0x19, 0x1A}, {0x19, 0x1A}},
             {{0x19, 0x11}, {0x19, 0x11}, {0x19, 0x11}, {0x19, 0x11}},
         };
-        if (Ram8(kStep) == 0x12) { // (the ending)
-            return {0x1A, 0x1B};
+        if (Ending()) {
+            return {0x19, 0x14};
         }
         const uint8_t stage = Ram8(kStage), part = Ram8(kStage + 1);
         return kFree[stage < 7 ? stage : 0][std::min<int>(part, 3)];
@@ -142,7 +142,7 @@ namespace {
             }
         }
         for (int knight = 0; knight < 3; knight++) {
-            if (!Used(record, kOwn[knight])) {
+            if (!Used(record, kOwn[knight]) && !Among(record, static_cast<uint8_t>(knight))) {
                 return OwnPair(knight);
             }
         }
@@ -201,6 +201,11 @@ namespace {
         const uint8_t knight = Ram8(record + kCharacter);
         if (!g_two || knight > 2) {
             return false;
+        }
+        if (const int seat = Seat(record); Ending() && seat < 4 && (Ram8(kDoubles) >> seat & 1) != 0 && Ram8(kStandsIn) != seat + 1) { // (as he was in play)
+            Give(record, Another(record));
+            Return(c);
+            return true;
         }
         const Pair own = OwnPair(knight);
         for (int n = 0; n < Seats(); n++) {

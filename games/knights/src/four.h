@@ -41,6 +41,11 @@ constexpr uint32_t kPressed4 = 0xFFF706;      // byte: frames his Start is still
 constexpr uint32_t kTwoOn = 0xFFF707;         // byte: two may be one knight (g_two)
 constexpr uint32_t kOwn = 0xFFF710;           // more of the fourth's own (four_*.cpp)
 
+constexpr uint32_t kDoubles = kOwn + 0x30;     // byte: a bit for each of the four: he had his knight's second colours, as the ending began
+constexpr uint32_t kPlayed = kOwn + 0x31;      // byte: ... and who was in
+constexpr uint32_t kStandsIn = kOwn + 0x32;    // byte: ... and who is Arthur in its scene, where nobody was (his place and 1; 0 nobody)
+constexpr uint32_t kStandsInFor = kOwn + 0x33; // byte: the knight he is
+
 constexpr uint32_t kThird = Player(2);
 constexpr uint32_t kBlows = 0xFFAEFC, kShadows = 0xFFB13C, kPoints = 0xFFA590; // the three's (0xC0, 0xC0, 0x84 each)
 constexpr uint32_t kHitMade = 0xFF8A1A;       // byte: a blow has landed this frame, no more looked for (007EE0)
@@ -66,6 +71,22 @@ inline uint32_t Record(int n) {
 void SwapFourth();
 // The game's code is running for the fourth in the third's place (only within a hook)
 extern bool g_swapped;
+// Which of the four a record is (4: none), whoever is in the third's place
+inline int Seat(uint32_t record) {
+    record &= 0xFFFFFF;
+    if (record == kHome || (g_swapped && record == kThird)) {
+        return 3;
+    }
+    for (int n = 0; n < 3; n++) {
+        if (Player(n) == record) {
+            return n;
+        }
+    }
+    return 4;
+}
+inline bool Ending() {
+    return Ram8(kMode) != kModeShow && Ram16(kStep) == 0x12;
+}
 
 void RegisterPlay();
 void RegisterTargets();

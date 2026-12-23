@@ -260,6 +260,27 @@ namespace {
 
     // --- The panels
     int g_double = -1, g_words = 0; // (the knight of the double whose panel is being put, and his words' palette; within a hook only)
+    int g_lends = -1; // (the knight whose own words' palette a second double has; the same)
+    // ... given back when he no longer has it: as the game's list of palettes has it, as bright as the others are
+    void WordsGivenBack() {
+        const auto listed = [](int knight, uint32_t n) {
+            const uint8_t *colour = Program(0x001754 + static_cast<uint32_t>(knight) * 32 + n * 2);
+            return static_cast<uint16_t>((colour[0] << 8 | colour[1]) & 0x0FFF);
+        };
+        for (int knight = 0; knight < 3; knight++) {
+            const uint32_t palette = 0x90C400 + static_cast<uint32_t>(kWordPalettes[knight]) * 32;
+            for (int other = 0; other < 3 && knight != g_lends; other++) {
+                bool his = other != knight;
+                for (uint32_t n = 0; n < 16 && his; n++) {
+                    const uint16_t made = (kWordPens >> n & 1) != 0 ? Turned(other, listed(other, n), false) : listed(other, n);
+                    his = (Ram16(palette + n * 2) & 0x0FFF) == made;
+                }
+                for (uint32_t n = 0; n < 16 && his; n++) {
+                    SetRam16(palette + n * 2, static_cast<uint16_t>((Ram16(palette + n * 2) & 0xF000) | listed(knight, n)));
+                }
+            }
+        }
+    }
     bool Blank(uint32_t cell) {
         const uint16_t tile = Ram16(cell);
         return tile == 0x8820 || tile == 0x8C6E || tile == 0x046E || tile == 0;
@@ -345,6 +366,7 @@ namespace {
                 // (his words' palette: a knight's nobody is a double of; for a second double the third knight's own words', who is
                 // then nobody's)
                 g_words = wordsMade == 0 ? kSecond + Undoubled() : kWordPalettes[Undoubled()];
+                g_lends = wordsMade == 0 ? g_lends : Undoubled();
                 wordsMade++;
                 MakeSecond(g_double, kWordPalettes[g_double], kWordPens, g_words);
             }
@@ -661,6 +683,7 @@ namespace {
             ThreesPanels();
         }
         const bool show = boxes || panels || theirs;
+        g_lends = -1;
         if (show) {
             for (uint32_t at = 0; at < 0x2000; at += 4) {
                 SetRam32(kCopy + at, Ram32(kMap + at));
@@ -672,6 +695,9 @@ namespace {
             } else {
                 Panels();
             }
+        }
+        if (g_four) {
+            WordsGivenBack();
         }
         if (show || Ram8(kShown) != 0) {
             c.nativeWrites++; // (as the game's own write: the picture drawn from the game's side is told, video/native.h)

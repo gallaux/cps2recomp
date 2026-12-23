@@ -308,9 +308,10 @@ namespace {
         return ThirdsTurn(c);
     }
 
-    // 006F48: the third's record made ready as a stage begins; as the ending does, those out too (its three knights)
+    // 006F48: the third's record made ready as a stage begins; as the ending does, those out too (its three knights: the fourth only
+    // if he plays)
     bool ThirdBegins(M68K &c) {
-        return Ram16(kStep) != 0x12 && ThirdsTurn(c);
+        return (Ram16(kStep) != 0x12 || Ram8(kHome + kInPlay) != 0) && ThirdsTurn(c);
     }
 
     // --- 00B09C: whether the knight a player joining is at is another's (D2 2, and not zero). Where two may be him: whether
@@ -325,7 +326,21 @@ namespace {
             const uint32_t record = Record(n);
             others += record != (c.a[0] & 0xFFFFFF) && Ram8(record + kInPlay) != 0 && Ram8(record + kCharacter) == knight;
         }
-        SetByte(c, 2, others >= 2 ? 2 : 0);
+        bool taken = others >= 2;
+        const int seat = Seat(c.a[0]);
+        if (Ending() && seat < 4 && (Ram8(kPlayed) >> seat & 1) != 0) { // (he keeps his)
+            taken = false;
+        } else if (Ending()) { // (those who do not play are given one each: the ones fewest are, as the board has it for three)
+            for (int knight2 = 0; knight2 < 3; knight2++) {
+                int are = 0;
+                for (int n = 0; n < Seats(); n++) {
+                    const uint32_t record = Record(n);
+                    are += record != (c.a[0] & 0xFFFFFF) && Ram8(record + kInPlay) != 0 && Ram8(record + kCharacter) == knight2;
+                }
+                taken = taken || are < others || (knight2 == 1 && are == 0 && knight != 1); // (Arthur first: the scene is his)
+            }
+        }
+        SetByte(c, 2, taken ? 2 : 0);
         Return(c);
         return true;
     }
@@ -665,7 +680,7 @@ void SetFourPlayers(bool four, bool two) {
         SetRam8(knights::four::kTwoOn, four || two ? 1 : 0);
     }
     knights::four::g_four = Ram8(knights::four::kFourOn) != 0;
-    knights::four::g_two = Ram8(knights::four::kTwoOn) != 0;
+    knights::four::g_two = knights::four::g_four || Ram8(knights::four::kTwoOn) != 0; // (a state from before it was kept)
     knights::four::ColoursFrame();
 }
 

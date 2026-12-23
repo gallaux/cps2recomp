@@ -422,23 +422,35 @@ namespace {
 
     // --- Where he stands, as they come in, are brought back or walk to a part's end: the three have a place each by their +0F,
     // a diagonal most often (each of the three knights' code its own tables, 010BD6, 010BEC, 010CEA..., all alike; and 0130FA by
-    // part). His is behind the first, as deep as the second.
+    // part). His is behind the first, as deep as the second. Coming in is another matter: all start at one place, apart by their
+    // depth alone (36, 60, 84, for 128, 160 and 192 across), so of four each has a place of his own: the four over the same depth,
+    // and each as far from the next all the way as he is to stand (the first at the picture's edge, where nobody goes past).
+    constexpr int kComesDepth[4] = {36, 52, 68, 84}, kComesTo[4] = {112, 140, 168, 196};
+    int Comes(const M68K &c) { // which of the four's (-1: as the program has it)
+        const uint32_t record = c.a[0] & 0xFFFFFF;
+        const int n = g_swapped && record == kThird ? 3 : Ram8(record + kPlace);
+        return In4() && n < 4 ? n : -1;
+    }
     bool HisTurn(const M68K &c) {
         return g_swapped && (c.a[0] & 0xFFFFFF) == kThird;
     }
     bool ComesInDepth(M68K &c) { // 010BC2, 013300, 015838
-        if (!HisTurn(c)) {
+        const int n = Comes(c);
+        if (n < 0) {
             return false;
         }
-        SetRam32(kThird + kDepth, 60u << 16);
+        const uint32_t record = c.a[0] & 0xFFFFFF;
+        SetRam32(record + kDepth, static_cast<uint32_t>(kComesDepth[n]) << 16);
+        SetRam16(record + kX, static_cast<uint16_t>(Ram16(record + kX) + kComesTo[n] - kComesTo[0]));
         Return(c);
         return true;
     }
     bool ComesInTo(M68K &c) { // 010BDC, 01331A, 015852
-        if (!HisTurn(c)) {
+        const int n = Comes(c);
+        if (n < 0) {
             return false;
         }
-        SetRam16(kThird + 0x40, 96);
+        SetRam16((c.a[0] & 0xFFFFFF) + 0x40, static_cast<uint16_t>(kComesTo[n]));
         Return(c);
         return true;
     }

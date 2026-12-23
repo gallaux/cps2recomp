@@ -9,8 +9,8 @@
 //   the copy put in four, and the board given the copy's place.
 // - The panels: the four's places (+FA) are in the map's lower half, which the picture never shows, 16 columns each, and the
 //   game draws them there as it always does. The copy has of each its last 12 columns: the name and the lives, the health bar,
-//   the points and the level where NEXT/ was; not the portrait. The last of the 12 is left empty, and the bar a tile shorter for
-//   it. The enemy being hit is under it. The pictures of a player out (INSERT COIN, PUSH START BUTTON, GAME OVER: 16 columns)
+//   the points and the level where NEXT/ was; not the portrait. The last of the 12 is left empty, and the bar has ends of its
+//   own for it. The enemy being hit is under it. The pictures of a player out (INSERT COIN, PUSH START BUTTON, GAME OVER: 16 columns)
 //   are made again in 12.
 // - The select: the three portraits are the knights', as they are. Under them the four players' boxes, 12 columns each, with the
 //   three faces, the game's cursor on the one he is at and its name (once it is his, that face alone, as the game
@@ -51,11 +51,11 @@ namespace {
     }
 
     // --- The tiles made
-    enum Made { kPush, kInsert, kAdditional, kNames, kFaces, kGroundTile, kOutPush, kOutInsert, kOutOver, kMade };
+    enum Made { kPush, kInsert, kAdditional, kNames, kFaces, kGroundTile, kBarEnds, kOutPush, kOutInsert, kOutOver, kMade };
     struct Size {
         int columns, rows, count;
     };
-    constexpr Size kSizes[kMade] = {{10, 5, 1}, {10, 5, 1}, {10, 5, 1}, {10, 2, 3}, {10, 4, 1}, {1, 1, 1}, {12, 4, 1}, {12, 4, 1}, {12, 4, 1}};
+    constexpr Size kSizes[kMade] = {{10, 5, 1}, {10, 5, 1}, {10, 5, 1}, {10, 2, 3}, {10, 4, 1}, {1, 1, 1}, {1, 1, 10}, {12, 4, 1}, {12, 4, 1}, {12, 4, 1}};
     constexpr int kFirstMade = 0xA000;
     constexpr int TileOf(Made what, int which = 0) {
         int at = kFirstMade;
@@ -218,6 +218,19 @@ namespace {
         Store(g, faces, TileOf(kFaces));
         Picture ground(8, 8, kGround);
         Store(g, ground, TileOf(kGroundTile));
+        // (the ends of a player's bar: the game's, 4 pixels further out, and with as much of the bar in them, 0 to 4 of it full)
+        for (int n = 0; n < 5; n++) {
+            Picture left(8, 8, kClear), right(8, 8, kClear);
+            for (int y = 0; y < 8; y++) {
+                for (int x = 0; x < 8; x++) {
+                    const bool edge = y == 0 || y == 7;
+                    left.At(x, y) = static_cast<uint8_t>(x < 4 ? Pen(g, 0x8880, 0, x + 4, y) : edge ? 0xB : x - 4 < n ? 0xC : 0xD);
+                    right.At(x, y) = static_cast<uint8_t>(x >= 4 ? Pen(g, 0x888B, 0, x - 4, y) : edge ? 0xB : x < n ? 0xC : 0xD);
+                }
+            }
+            Store(g, left, TileOf(kBarEnds, n));
+            Store(g, right, TileOf(kBarEnds, 5 + n));
+        }
         Picture outPush(96, 32, kClear), outInsert(96, 32, kClear), outOver(96, 32, kClear);
         BigWord(g, outPush, "PUSH", 48, 0);
         BigWord(g, outPush, "START", 48, 16);
@@ -297,6 +310,19 @@ namespace {
         }
         Put(column + 1 + length, row, kBarRight, colours);
     }
+    // A player's: 11 tiles, 80 pixels between its ends as the game's 12, so as full to the pixel
+    void PlayersBar(int column, int row, uint32_t from) {
+        int full = 0;
+        for (uint32_t n = 0; n < 10; n++) {
+            full += std::clamp(Ram16(from + 0x80 + n * 0x80) - kBarEmpty, 0, 8);
+        }
+        const int colours = Ram16(from + 2);
+        Put(column, row, TileOf(kBarEnds, std::min(full, 4)), colours);
+        for (int n = 0; n < 9; n++) {
+            Put(column + 1 + n, row, kBarEmpty + std::clamp(full - 4 - n * 8, 0, 8), colours);
+        }
+        Put(column + 10, row, TileOf(kBarEnds, 5 + std::clamp(full - 76, 0, 4)), colours);
+    }
     void Panels() {
         const int tally = Ram16(kStep) == 0x10 ? Ram16(kStep + 2) : 0;
         for (int p = 0; p < 4; p++) {
@@ -332,7 +358,7 @@ namespace {
                 Over(column + c, 7, at(c, 7));
             }
             if (bar) {
-                Bar(column, 4, at(4, 4), 9, 10);
+                PlayersBar(column, 4, at(4, 4));
             }
             if (tally == 0) { // (the enemy he hits: the face, 2 x 2, then the name over the bar)
                 for (int r = 27; r <= 29; r++) {

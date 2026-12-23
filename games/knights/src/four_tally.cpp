@@ -118,7 +118,8 @@ namespace {
         return true;
     }
 
-    // 0071C4: where each stands with his points (56, 184, 312 for three: 0071F8); 007202: the second stage's end
+    // 0071C4: where each stands with his points (56, 184, 312 for three: 0071F8); 007202: among the guards after stage 3 (00723C, 124, 188 and
+    // 268 for three): of four, the outer two where they are, the second and the fourth between them
     bool Stands(M68K &c) {
         static bool inner = false; // (within this call only)
         if (!g_four || inner) {
@@ -133,9 +134,11 @@ namespace {
         if (points) {
             SetRam16(record + kX, static_cast<uint16_t>(40 + n * 96));
         } else if (n == 3) {
-            SetRam16(record + kX, 60);
+            SetRam16(record + kX, 222);
             SetRam16(record + kDepth, 60);
-            SetRam8(record + 0x1F, 0);
+            SetRam8(record + 0x1F, Program(0x00723C + 2 * 8 + 4)[0]); // (turned as the third)
+        } else if (n == 1 && Playing4()) {
+            SetRam16(record + kX, 170);
         }
         Return(c);
         return true;

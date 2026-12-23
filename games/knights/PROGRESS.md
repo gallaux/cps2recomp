@@ -88,6 +88,9 @@
   panels drawn by the program in the map's unseen half).
 - The doubles' palettes (`four_colours.cpp`): a pair of the objects' that a part's enemies leave alone, by stage and part. Every
   shadow is drawn in palette 1's first colour, so Arthur's pair can be lent to Perceval only.
+  The pair changes with the stage before anything is written in it: a player down as a stage begins is not dressed anew by the
+  game, and would write over an enemy's palette (stage 2's riders: 14). Who picked first at the select has the knight's own
+  colours (`Choice` +3), whatever the players' order.
 - The select's draw is the program's (009DD8 on: the message is its task, the pace 00A0D4, the chance 0032FE), held twice. That
   chance only goes on when it is asked: the same start gives the same draw, on the board too.
 - Two players per knight (`g_two`, four always): the select's rules, the drop-in choice (00B09C), the colours, the cast and the

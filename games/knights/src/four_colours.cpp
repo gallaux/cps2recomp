@@ -192,6 +192,23 @@ namespace {
         return true;
     }
 
+    // Whether his knight's own colours are another's, who picked him first at the select and has not been given them yet (he comes
+    // after in the players' order); once he has them that is all there is to see
+    bool PickedSecond(uint32_t record, int seat, int knight) {
+        if (seat > 3 || Ram8(Choice(seat)) != kKept || Ram8(Choice(seat) + 1) != knight || Ram8(Choice(seat) + 3) == 0) {
+            return false;
+        }
+        for (int n = 0; n < Seats(); n++) {
+            const uint32_t other = Record(n);
+            const int who = Seat(other);
+            if (other != record && who < 4 && Ram8(other + kInPlay) != 0 && Ram8(other + kCharacter) == knight &&
+                Ram8(Choice(who)) == kKept && Ram8(Choice(who) + 1) == knight && Ram8(Choice(who) + 3) == 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     // 0072AE: a player's palettes, by his knight
     bool PairFor(M68K &c) {
         const uint32_t record = c.a[0] & 0xFFFFFF;
@@ -204,6 +221,14 @@ namespace {
             Give(record, Another(record));
             Return(c);
             return true;
+        }
+        if (PickedSecond(record, seat, knight)) {
+            Give(record, Another(record));
+            Return(c);
+            return true;
+        }
+        if (seat < 4 && Ram16(kStep) != 2) {
+            SetRam8(Choice(seat), kOut); // (his own from here on: the select's order is no more looked at)
         }
         const Pair own = OwnPair(knight);
         for (int n = 0; n < Seats(); n++) {
@@ -295,7 +320,7 @@ void ColoursFrame() {
             }
             continue;
         }
-        if (body > 6 && body != free.body) { // (another part: another pair)
+        if (body > 6 && (body != free.body || Ram8(record + 0xB5) != free.weapon)) { // (another part: another pair, or half of one)
             Give(record, free);
         }
         SetRam8(kBodySeen + static_cast<uint32_t>(n), Ram8(record + 0x2C));

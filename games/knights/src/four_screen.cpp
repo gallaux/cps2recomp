@@ -245,9 +245,10 @@ namespace {
     }
     const bool kTilesMade = SetGraphicsAdjust(MakeTiles);
 
-    // --- The doubles' colours in the text: three of its 32 palettes (90C400) no screen with the four's has a use for, made as
+    // --- The doubles' colours in the text: four of its 32 palettes (90C400) no screen with the four's has a use for, made as
     // another with some of its colours turned to the knight's second hue; loaded with the others at each of the game's screens
-    constexpr int kSecond = 0x1D; // (and the two after it: by knight)
+    constexpr int kSecond = 0x1D;      // (and the two after it: by knight)
+    constexpr int kSecondWords = 0x05; // (one more, in play: a second double's words)
     void MakeSecond(int knight, int from, uint16_t pens, int to = -1) {
         for (uint32_t n = 0; n < 16; n++) {
             const uint16_t colour = Ram16(0x90C400 + static_cast<uint32_t>(from) * 32 + n * 2);
@@ -260,29 +261,8 @@ namespace {
     constexpr uint16_t kNamePens = 0x7F3E, kWordPens = 0x003E; // (all but black, white and yellow)
 
     // --- The panels
-    // (within a hook only) the knight of the double whose panel is being put, and his words' palette; the knight whose own words'
-    // palette a second double has
-    int g_double = -1, g_words = 0, g_lends = -1;
-    // That palette given back when he no longer has it: as the game's list of palettes has it, as bright as it is now
-    void WordsGivenBack() {
-        const auto listed = [](int knight, uint32_t n) {
-            const uint8_t *colour = Program(0x001754 + static_cast<uint32_t>(knight) * 32 + n * 2);
-            return static_cast<uint16_t>((colour[0] << 8 | colour[1]) & 0x0FFF);
-        };
-        for (int knight = 0; knight < 3; knight++) {
-            const uint32_t palette = 0x90C400 + static_cast<uint32_t>(kWordPalettes[knight]) * 32;
-            for (int other = 0; other < 3 && knight != g_lends; other++) {
-                bool his = other != knight;
-                for (uint32_t n = 0; n < 16 && his; n++) {
-                    const uint16_t made = (kWordPens >> n & 1) != 0 ? Turned(other, listed(other, n), false) : listed(other, n);
-                    his = (Ram16(palette + n * 2) & 0x0FFF) == made;
-                }
-                for (uint32_t n = 0; n < 16 && his; n++) {
-                    SetRam16(palette + n * 2, static_cast<uint16_t>((Ram16(palette + n * 2) & 0xF000) | listed(knight, n)));
-                }
-            }
-        }
-    }
+    // (within a hook only) the knight of the double whose panel is being put, and his words' palette
+    int g_double = -1, g_words = 0;
     bool Blank(uint32_t cell) {
         const uint16_t tile = Ram16(cell);
         return tile == 0x8820 || tile == 0x8C6E || tile == 0x046E || tile == 0;
@@ -365,11 +345,9 @@ namespace {
             g_double = IsDouble(Record(p)) ? Ram8(Record(p) + kCharacter) : -1;
             if (g_double >= 0) {
                 MakeSecond(g_double, kNamePalettes[g_double], kNamePens);
-                // (his words' palette: the made one of a knight nobody is a double of; for a second double that knight's own words',
-                // who is then nobody's)
-                const int spare = Undoubled();
-                g_words = first ? kSecond + spare : kWordPalettes[spare];
-                g_lends = first ? -1 : spare;
+                // (his words' palette: the made one of a knight nobody is a double of; for a second double, one more. Not the words' of
+                // the knight nobody is, which are some enemies' names' too)
+                g_words = first ? kSecond + Undoubled() : kSecondWords;
                 first = false;
                 MakeSecond(g_double, kWordPalettes[g_double], kWordPens, g_words);
             }
@@ -402,7 +380,8 @@ namespace {
             if (bar) {
                 PlayersBar(column, 4, at(4, 4));
             }
-            if (tally == 0) { // (the enemy he hits: the face, 2 x 2, then the name over the bar)
+            if (tally == 0) { // (the enemy he hits: the face, 2 x 2, then the name over the bar, in colours of their own)
+                g_double = -1;
                 for (int r = 27; r <= 29; r++) {
                     for (int c = 2; c < 16; c++) {
                         if (r == 29 && Ram16(at(c, r)) == kBarLeft) {
@@ -423,11 +402,6 @@ namespace {
     }
 
     // --- The select
-    constexpr uint32_t kChooses = kOwn + 0x20; // for each of the four: byte 0 what he does, 1 the knight, 2 till the stick repeats
-    enum { kOut, kAt, kPicked, kKept }; // (picked: it may be one of too many at him; kept: his)
-    uint32_t Choice(int n) {
-        return kChooses + static_cast<uint32_t>(n) * 4;
-    }
     bool Joined(int n) {
         return n < 3 ? (Ram8(kWhoIn) >> n & 1) != 0 : g_four && Ram8(kHomeBits) != 0;
     }
@@ -437,6 +411,15 @@ namespace {
             count += Ram8(Choice(n)) == does && Ram8(Choice(n) + 1) == knight;
         }
         return count;
+    }
+    // Whether another has picked the knight: the next to pick him has the second colours
+    bool Taken(int knight, int but) {
+        for (int n = 0; n < 4; n++) {
+            if (n != but && Ram8(Choice(n)) >= kPicked && Ram8(Choice(n) + 1) == knight) {
+                return true;
+            }
+        }
+        return false;
     }
     bool Full(int knight) {
         return At(knight, kKept) >= 2;
@@ -525,11 +508,19 @@ namespace {
                 SetPace(c, 1);
                 return;
             }
+            int first = -1, own = 0;
             for (int n = 0; n < 4; n++) { // (the rest choose again)
                 if (Contends(n)) {
                     SetRam8(Choice(n), kAt);
                     SetRam8(Choice(n) + 2, 0x14);
+                    SetRam8(Choice(n) + 3, 0);
+                } else if (Ram8(Choice(n)) == kKept && Ram8(Choice(n) + 1) == knight) {
+                    first = first < 0 ? n : first;
+                    own += Ram8(Choice(n) + 3) == 0;
                 }
+            }
+            if (own == 0 && first >= 0) { // (who picked him first is not one of the two)
+                SetRam8(Choice(first) + 3, 0);
             }
             SetRam8(kDraw, 0);
             return;
@@ -538,17 +529,26 @@ namespace {
         CallKeeping(c, 0x0025A2);
     }
 
-    // The faces' palettes and their cloth's pens; his face in the second colours, where one before him is at the same knight
+    // The faces' palettes and their cloth's pens; his face in the second colours, where another has picked the same knight before
     constexpr int kFaceColours[3] = {0x17, 0x16, 0x18};
     constexpr uint16_t kFaceCloth[3] = {1 << 13 | 1 << 14, 1 << 13 | 1 << 14, 1 << 12 | 1 << 13};
-    int FaceColours(int player, int knight) {
-        for (int m = 0; m < player; m++) {
-            if (Ram8(Choice(m)) != kOut && Ram8(Choice(m) + 1) % 3 == knight) {
-                MakeSecond(knight, kFaceColours[knight], kFaceCloth[knight]);
-                return kSecond + knight;
+    void MakeSecondFace(int knight, int to) {
+        MakeSecond(knight, kFaceColours[knight], kFaceCloth[knight], to);
+        if (knight == 1) { // (Arthur's headband has a light of orange too, and turned as it is would be brighter than his cape)
+            constexpr uint16_t kBand[3] = {0x05DE, 0x00AB, 0x0078}; // pens 12-14
+            for (uint32_t n = 0; n < 3; n++) {
+                const uint32_t at = 0x90C400 + static_cast<uint32_t>(to) * 32 + (12 + n) * 2;
+                SetRam16(at, static_cast<uint16_t>((Ram16(at) & 0xF000) | kBand[n]));
             }
         }
-        return kFaceColours[knight];
+    }
+    int FaceColours(int player, int knight) {
+        const int does = Ram8(Choice(player));
+        if (does == kAt ? !Taken(knight, player) : Ram8(Choice(player) + 3) == 0) {
+            return kFaceColours[knight];
+        }
+        MakeSecondFace(knight, kSecond + knight);
+        return kSecond + knight;
     }
 
     // Three or two, where two may be one knight: the select is run as four's, in the board's own boxes of 16 columns (two players'
@@ -593,7 +593,7 @@ namespace {
             const int name = kSecond + knight, face = kSecond + (knight + 1) % 3, words = kSecond + (knight + 2) % 3;
             MakeSecond(knight, kNamePalettes[knight], kNamePens);
             MakeSecond(knight, kWordPalettes[knight], kWordPens, words);
-            MakeSecond(knight, kFaceColours[knight], kFaceCloth[knight], face);
+            MakeSecondFace(knight, face);
             const uint32_t rows = Ram16(kStep) == 0x10 ? 28 : 6; // (with his points, a stage cleared)
             for (uint32_t c = 0; c < 16; c++) {
                 for (uint32_t r = 0; r < rows; r++) {
@@ -690,7 +690,6 @@ namespace {
             ThreesPanels();
         }
         const bool show = boxes || panels || theirs;
-        g_lends = -1;
         if (show) {
             for (uint32_t at = 0; at < 0x2000; at += 4) {
                 SetRam32(kCopy + at, Ram32(kMap + at));
@@ -702,9 +701,6 @@ namespace {
             } else {
                 Panels();
             }
-        }
-        if (g_four) {
-            WordsGivenBack();
         }
         if (show || Ram8(kShown) != 0) {
             c.nativeWrites++; // (as the game's own write: the picture drawn from the game's side is told, video/native.h)
@@ -801,6 +797,7 @@ namespace {
                 // (nobody chooses)
             } else if (does == kOut) { // (just come in: the button that brought him picks nothing)
                 does = kAt;
+                SetRam8(choice + 3, 0);
                 knight = g_four ? n % 3 : 0; // (the board starts all at the first)
                 SetRam8(choice + 2, 0x14);
                 if (Full(knight)) {
@@ -819,6 +816,7 @@ namespace {
                 SetRam8(choice + 2, static_cast<uint8_t>(wait <= 0 ? 0x14 : wait));
                 if ((pressed & 0x30) != 0 || over) {
                     does = kPicked;
+                    SetRam8(choice + 3, Taken(knight, n) ? 1 : 0);
                     CallKeeping(c, 0x00259C);
                 }
             }

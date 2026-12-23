@@ -60,7 +60,7 @@ not have.
   boxes, each with the three faces and the game's cursor. With three knights for four, **two players can be the same
   knight**, and no more: when three or four pick the same one, the Lady of the Lake decides which two keep him, by the
   game's own draw (it holds one for two players at one knight), and the rest choose again.
-- The second of a knight has **colours of his own**: a pink Lancelot, a teal Arthur, a violet Perceval. Only what tells
+- The second to pick a knight has **colours of his own**: a pink Lancelot, a teal Arthur, a violet Perceval. Only what tells
   the knight changes, at each of the five looks his armour has, and with it his name over him and in his panel, his face at
   the select, his points as a stage is cleared, his badge in the ranking and his line in the ending's cast.
 - **Two players per knight** (Board page) gives two or three players the same: two can be one knight, the second in his own

@@ -45,6 +45,13 @@ constexpr uint32_t kOwn = 0xFFF710;           // more of the fourth's own (four_
 // ... as the ending began: a bit for each of the four who had his knight's second colours; who was in; who is Arthur in its
 // scene, where nobody was (his place and 1; 0 nobody), and the knight he is
 constexpr uint32_t kDoubles = kOwn + 0x30, kPlayed = kOwn + 0x31, kStandsIn = kOwn + 0x32, kStandsInFor = kOwn + 0x33;
+// The select, for each of the four: byte 0 what he does, 1 the knight, 2 till the stick repeats, 3 whether another had his knight
+// before him (then the second colours are his: kept for four_colours.cpp, PairFor)
+constexpr uint32_t kChooses = kOwn + 0x20;
+enum Choosing { kOut, kAt, kPicked, kKept }; // (picked: it may be one of too many at him; kept: his)
+constexpr uint32_t Choice(int n) {
+    return kChooses + static_cast<uint32_t>(n) * 4;
+}
 constexpr uint32_t kBodySeen = kOwn + 0x50;   // byte for each of the four: his body's palette, kept while he flashes (four_colours.cpp)
 
 constexpr uint32_t kThird = Player(2);

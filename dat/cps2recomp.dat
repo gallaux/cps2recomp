@@ -1584,6 +1584,40 @@
 		<rom name="rcm_18.11c" size="131072" crc="80f1f8aa" sha1="4a5b7b2a6941ad68da7472c63362c7bcd353fa54"/>
 		<rom name="rcm_19.12c" size="131072" crc="f257dbe1" sha1="967def6b6f93039dbc46373caabeb3301577be75"/>
 	</game>
+	<game name="megaman2">
+		<description>Mega Man 2: The Power Fighters (USA 960708)</description>
+		<year>1996</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="rm2u.03" size="524288" crc="8ffc2cd1" sha1="919ef08311008288b31ed42fb13172580d50433a"/>
+		<rom name="rm2u.04" size="524288" crc="bb30083a" sha1="466b818a01ad367a8df6df8661f616f5a0236714"/>
+		<rom name="rm2.05" size="524288" crc="02ee9efc" sha1="1b80c40389b51a03b930051f232630616c12e6c5"/>
+		<rom name="rm2.14m" size="2097152" crc="9b1f00b4" sha1="c1c5c2d9d00121425ae6598444d704f420ef4eef"/>
+		<rom name="rm2.16m" size="2097152" crc="c2bb0c24" sha1="38724c49d9db49765a4ed9bc2dc8f57cec45ec7c"/>
+		<rom name="rm2.18m" size="2097152" crc="12257251" sha1="20cb58afda0e6200991277817485340a6a41ae2b"/>
+		<rom name="rm2.20m" size="2097152" crc="f9b6e786" sha1="aeb4acff7208e66a35198143fd2478039fdaa3a6"/>
+		<rom name="rm2.01a" size="131072" crc="d18e7859" sha1="0939fac70042d0b4db5c2fdcef1f79b95febd45e"/>
+		<rom name="rm2.02" size="131072" crc="c463ece0" sha1="5c3e41eb61610b3f8c431206f6672907e3a0bdb0"/>
+		<rom name="rm2.11m" size="2097152" crc="2106174d" sha1="0a35d9ca8ebcad74904b20648d5320f839d6377e"/>
+		<rom name="rm2.12m" size="2097152" crc="546c1636" sha1="f96b172ab899f2c6ee17a5dd1fb61af9432e3cd2"/>
+		<rom name="megaman2.key" size="20" crc="6828ed6d" sha1="1039ed396ee580dc46d104fa4cd97b6e67930ede"/>
+	</game>
+	<game name="megaman2a" cloneof="megaman2" romof="megaman2">
+		<description>Mega Man 2: The Power Fighters (Asia 960708)</description>
+		<year>1996</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="rm2a.03" size="524288" crc="2b330ca7" sha1="afa86ef73f5660600d18ff221ed135c026042e05"/>
+		<rom name="rm2a.04" size="524288" crc="8b47942b" sha1="160574a38e89d31b975c56264f3f5a7a68ce760c"/>
+		<rom name="rm2.05" merge="rm2.05" size="524288" crc="02ee9efc" sha1="1b80c40389b51a03b930051f232630616c12e6c5"/>
+		<rom name="rm2.14m" merge="rm2.14m" size="2097152" crc="9b1f00b4" sha1="c1c5c2d9d00121425ae6598444d704f420ef4eef"/>
+		<rom name="rm2.16m" merge="rm2.16m" size="2097152" crc="c2bb0c24" sha1="38724c49d9db49765a4ed9bc2dc8f57cec45ec7c"/>
+		<rom name="rm2.18m" merge="rm2.18m" size="2097152" crc="12257251" sha1="20cb58afda0e6200991277817485340a6a41ae2b"/>
+		<rom name="rm2.20m" merge="rm2.20m" size="2097152" crc="f9b6e786" sha1="aeb4acff7208e66a35198143fd2478039fdaa3a6"/>
+		<rom name="rm2.01a" merge="rm2.01a" size="131072" crc="d18e7859" sha1="0939fac70042d0b4db5c2fdcef1f79b95febd45e"/>
+		<rom name="rm2.02" merge="rm2.02" size="131072" crc="c463ece0" sha1="5c3e41eb61610b3f8c431206f6672907e3a0bdb0"/>
+		<rom name="rm2.11m" merge="rm2.11m" size="2097152" crc="2106174d" sha1="0a35d9ca8ebcad74904b20648d5320f839d6377e"/>
+		<rom name="rm2.12m" merge="rm2.12m" size="2097152" crc="546c1636" sha1="f96b172ab899f2c6ee17a5dd1fb61af9432e3cd2"/>
+		<rom name="megaman2a.key" size="20" crc="d6e8dcd7" sha1="8aef786fc619ecc7572f4dc166bae789bf436c6b"/>
+	</game>
 	<game name="megamana" cloneof="megaman" romof="megaman">
 		<description>Mega Man: The Power Battle (CPS1, Asia 951006)</description>
 		<year>1995</year>
@@ -2750,6 +2784,23 @@
 		<rom name="smb.11m" merge="smb.11m" size="2097152" crc="c56935f9" sha1="ca1705e48e31ddc13505e6297bceca2bec1bb209"/>
 		<rom name="smb.12m" merge="smb.12m" size="2097152" crc="955b0782" sha1="ee09500e7b44e923126533613bfe26cdabc7ab5f"/>
 		<rom name="ringdesth.key" size="20" crc="ffb8d049" sha1="c6d111412c3960b24a1be5c49fe4ec4d17324e06"/>
+	</game>
+	<game name="rockman2j" cloneof="megaman2" romof="megaman2">
+		<description>Rockman 2: The Power Fighters (Japan 960708)</description>
+		<year>1996</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="rm2j.03" size="524288" crc="dbaa1437" sha1="849572090bdbde7d9f191959f4b6ad26f46811f4"/>
+		<rom name="rm2j.04" size="524288" crc="cf5ba612" sha1="f0b56db8df7ad676e00325c97cf16791f409e35a"/>
+		<rom name="rm2.05" merge="rm2.05" size="524288" crc="02ee9efc" sha1="1b80c40389b51a03b930051f232630616c12e6c5"/>
+		<rom name="rm2.14m" merge="rm2.14m" size="2097152" crc="9b1f00b4" sha1="c1c5c2d9d00121425ae6598444d704f420ef4eef"/>
+		<rom name="rm2.16m" merge="rm2.16m" size="2097152" crc="c2bb0c24" sha1="38724c49d9db49765a4ed9bc2dc8f57cec45ec7c"/>
+		<rom name="rm2.18m" merge="rm2.18m" size="2097152" crc="12257251" sha1="20cb58afda0e6200991277817485340a6a41ae2b"/>
+		<rom name="rm2.20m" merge="rm2.20m" size="2097152" crc="f9b6e786" sha1="aeb4acff7208e66a35198143fd2478039fdaa3a6"/>
+		<rom name="rm2.01a" merge="rm2.01a" size="131072" crc="d18e7859" sha1="0939fac70042d0b4db5c2fdcef1f79b95febd45e"/>
+		<rom name="rm2.02" merge="rm2.02" size="131072" crc="c463ece0" sha1="5c3e41eb61610b3f8c431206f6672907e3a0bdb0"/>
+		<rom name="rm2.11m" merge="rm2.11m" size="2097152" crc="2106174d" sha1="0a35d9ca8ebcad74904b20648d5320f839d6377e"/>
+		<rom name="rm2.12m" merge="rm2.12m" size="2097152" crc="546c1636" sha1="f96b172ab899f2c6ee17a5dd1fb61af9432e3cd2"/>
+		<rom name="rockman2j.key" size="20" crc="c590187a" sha1="f9140da0849711938c4d8a98fb38bc1504582a43"/>
 	</game>
 	<game name="sf2">
 		<description>Street Fighter II: The World Warrior (World 910522)</description>

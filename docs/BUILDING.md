@@ -71,6 +71,7 @@ the build tells you which one is missing or different.
 | [Mega Man: The Power Battle](../games/megaman/README.md) | `megaman` | `megaman` (USA 951006) or `megamana` (Asia 951006) |
 | [Ghouls'n Ghosts (Japan)](../games/daimakair/README.md) | `daimakair` | `daimakair` (Japan, the resale version) |
 | [Strider](../games/strider/README.md) | `strider` | `strider` (USA, B-Board 89624B-2) |
+| [Mega Man 2: The Power Fighters](../games/megaman2/README.md) | `megaman2` | `megaman2` (USA 960708), `megaman2a` (Asia 960708) or `rockman2j` (Japan 960708) |
 | [Capcom Sports Club](../games/csclub/README.md) | `csclub` | `csclub` (Europe 971017) |
 
 ## macOS

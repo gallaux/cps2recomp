@@ -28,6 +28,7 @@ no name for yet by number.
 - [Marvel Super Heroes vs. Street Fighter](#marvel-super-heroes-vs-street-fighter) (29)
 - [Marvel vs. Capcom](#marvel-vs-capcom) (28)
 - [Mega Man: The Power Battle](#mega-man-the-power-battle) (31)
+- [Mega Man 2: The Power Fighters](#mega-man-2-the-power-fighters) (45)
 - [Night Warriors](#night-warriors) (24)
 - [Progear](#progear) (10)
 - [Progear Japan](#progear-japan) (10)
@@ -637,6 +638,55 @@ no name for yet by number.
 | `new_weapon` | `08` | New Weapon (and the Ranking) |
 | `continue` | `0A` | Continue |
 | `game_over` | `0B` | Game Over |
+## Mega Man 2: The Power Fighters
+
+| File name | Number | What it is |
+|---|---|---|
+| `notice` | `2A` | The show's start, with QSound's notice (played once) |
+| `story` | `01` | The story and the title |
+| `high_scores` | `02` | The high scores |
+| `player_select` | `03` | The choice of character, and of the story |
+| `boss_select` | `04` | The choice of boss |
+| `versus` | `05` | The versus picture (played once) |
+| `shadow_man` | `1A` | Shadow Man |
+| `plant_man` | `0E` | Plant Man |
+| `gyro_man` | `11` | Gyro Man |
+| `centaur_man` | `1D` | Centaur Man |
+| `bubble_man` | `16` | Bubble Man |
+| `heat_man` | `19` | Heat Man |
+| `mad_grinder` | `20` | Mad Grinder |
+| `cut_man` | `14` | Cut Man |
+| `stone_man` | `1E` | Stone Man |
+| `shade_man` | `13` | Shade Man |
+| `elec_man` | `15` | Elec Man |
+| `elec_man_2` | `2F` | Elec Man, now and then in place of his own |
+| `dive_man` | `1B` | Dive Man |
+| `slash_man` | `12` | Slash Man |
+| `yellow_devil` | `1F` | Yellow Devil |
+| `guts_man` | `0F` | Guts Man |
+| `pharaoh_man` | `1C` | Pharaoh Man |
+| `air_man` | `17` | Air Man |
+| `quick_man` | `18` | Quick Man |
+| `gemini_man` | `10` | Gemini Man |
+| `napalm_man` | `0D` | Napalm Man |
+| `mech_dragon` | `21` | Mech Dragon |
+| `castle` | `0A` | On the way to Wily's castle |
+| `wily_machine` | `22` | Wily Machine |
+| `wily_capsule` | `23` | Dr. Wily in his capsule |
+| `boss_beaten` | `06` | A boss beaten (played once) |
+| `visit` | `09` | Somebody comes after a fight |
+| `visit_2` | `08` | Somebody comes after a fight (another tune) |
+| `new_weapon` | `07` | A new weapon (played once) |
+| `continue` | `0B` | The continue |
+| `game_over` | `0C` | The game over, and a name entered |
+| `castle_falls` | `28` | Wily's castle falls (played once) |
+| `ending_mega_man` | `24` | Mega Man's ending |
+| `ending_proto_man` | `25` | Proto Man's ending, and his staff |
+| `ending_bass` | `26` | Bass's ending |
+| `ending_duo` | `27` | Duo's ending |
+| `staff_mega_man` | `29` | The staff, for Mega Man |
+| `staff_bass` | `2D` | The staff, for Bass |
+| `staff_duo` | `2E` | The staff, for Duo |
 
 ## Night Warriors
 

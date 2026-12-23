@@ -51,14 +51,17 @@ This page is for people making or working on ports. To play, see the [main page]
   seconds before it), a stage viewer (its speed chosen, or taken over: faster, back through states it keeps, stopped),
   and in every mode the hit boxes (the ships', the enemies' bodies', the shots' points: shown with the object list
   the board shows, not the game's places of this frame) and the slowdown (the board's timing, or the 68000
-  overclocked) are `shmup/shmup.h`. A game says how it gets from Start to its first stage, where it keeps its stage,
+  overclocked) are `shmup/shmup.h`; and the model viewer, for a game that says what it has to show (Forgotten Worlds). A game says how it gets from Start to its first stage, where it keeps its stage,
   its boss's clock, its scores and its ships, how late its object list is (`listLag`), and draws its own boxes.
 - **The model viewer.** One character alone, on a stage or on plain white or black, at a quarter of its size to 25
   times, moved with player 1's controls or going through any of its animations (one, or all in turn, repeated, in slow
-  motion) is `model/model.h`, for every game's "Model viewer" (the fighting games' and the beat-'em-ups'): the
+  motion) is `model/model.h`, for every game's "Model viewer" (the fighting games', the beat-'em-ups' and the shooters'): the
   menu's page, the animations shown and stepped, and the picture made at the size wanted. A game gets to a character
   alone its own way and says where its animations and frames are, how a frame is put in a character's record, which
   objects are the character's and where it stands.
+- **A gamepad's right stick**, for a game whose board had more than a stick and buttons to aim with: a game says which of the
+  controls' spare bits hold where it is (`Game::rightStick`, `runtime/game.h`), and they go through movies, rewind and online
+  play as a button does. Forgotten Worlds' turned stick is aimed with it.
 - **Players' own colours.** Text files a character, or a ROM file changed with PalMod, recolour the
   characters, and a colour editor in the model viewer makes them; a game only says where its colours
   are (`fight/colours.h`).
@@ -425,9 +428,9 @@ name and choices in each: the collection's launcher then shows it once, for all 
 | `third_party/` | The sound file decoders the custom soundtrack reads with (stb_vorbis, dr_flac, dr_mp3, dr_wav), as their projects publish them |
 | `port/` | The frontend (SDL 3), the custom soundtrack's player (`soundtrack.*`, `decoders.*`), putting the picture on the screen (`present.*`; shaders in `shaders/`, compiled into `shaders.inc` by `tools/gen_shaders.py`), the in-game menu adapter, the HUD, control bindings |
 | `fight/` | What a fighting game's training mode has in common, its fighting modes, and the players' own colours ([docs/FIGHT.md](FIGHT.md)) |
-| `model/` | The model viewer every game can have, the fighting games' and the beat-'em-ups' alike |
+| `model/` | The model viewer every game can have, the fighting games', the beat-'em-ups' and the shooters' alike |
 | `beat/` | A beat-'em-up's alternative modes: attract mode, score attack, the stage viewer (`modes.cpp`) and the model viewer (`model.cpp`, on `model/`) |
-| `shmup/` | A shoot-'em-up's training mode and alternative modes: training mode and its aids, attract mode, score attack, caravan, boss rush, the stage viewer, and the hit boxes and the slowdown in every mode (`modes.cpp`) |
+| `shmup/` | A shoot-'em-up's training mode and alternative modes: training mode and its aids, attract mode, score attack, caravan, boss rush, the stage viewer, and the hit boxes and the slowdown in every mode (`modes.cpp`); and the model viewer (`model.cpp`, on `model/`) |
 | `recomp-common/` | A copy of [recomp-common](https://github.com/tmcleroy/recomp-common) (the in-game menu, the settings rules, the launcher), made by `tools/sync-common.sh`; never changed here |
 | `launcher/` | What this toolkit tells the shared launcher (`recomp-common/launcher`; SDL 3 + Dear ImGui): `src/description.cpp` has the words for a ROM set, the check of the player's, the game's arguments and the buttons that can be chosen, for one game's launcher or the collection's |
 | `games/` | The games ([the main page](../README.md) has the list) |

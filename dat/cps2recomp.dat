@@ -1071,6 +1071,114 @@
 		<rom name="ff_18.11c" merge="ff_18.11c" size="131072" crc="375c66e7" sha1="36189e23209ce4ae5d9cbabd1574540d0591e7b3"/>
 		<rom name="ff_19.12c" merge="ff_19.12c" size="131072" crc="1ef137f9" sha1="974b5e72aa28b87ebfa7438efbdfeda769dedf5e"/>
 	</game>
+	<game name="forgottn">
+		<description>Forgotten Worlds (World, newer)</description>
+		<year>1988</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="lw40.12f" size="131072" crc="73e920b7" sha1="2df12fc1a66f488d06b0927db909da81466d7d07"/>
+		<rom name="lw41.12h" size="131072" crc="58210b9e" sha1="416cb56a81e74fce6f86c2b2519ba620457b785a"/>
+		<rom name="lw42.13f" size="131072" crc="bea45994" sha1="c419f65c5e0c11ae7508ec54412bf6b62fac4f72"/>
+		<rom name="lw43.13h" size="131072" crc="539b2339" sha1="8a9e452ef8ed05e0b956d36990266657d3077470"/>
+		<rom name="lw-07.10g" size="524288" crc="fd252a26" sha1="5cfb097984912a5167a8c7ec4c2e119b642f9970"/>
+		<rom name="lw_2.2b" size="131072" crc="4bd75fee" sha1="c27bfba951a0dc4f493937ceca335c50a1afeddf"/>
+		<rom name="lw_1.2a" size="131072" crc="65f41485" sha1="fb05dffc87ee2f2b1b6646d54b13671f8eee0429"/>
+		<rom name="lw-08.9b" size="524288" crc="25a8e43c" sha1="d57cee1fc508db2677e84882fb814e4d9ad20543"/>
+		<rom name="lw_18.5e" size="131072" crc="b4b6241b" sha1="92b6b530e18ce27ba8739ebba0d8096b1551026c"/>
+		<rom name="lw_17.5c" size="131072" crc="c5eea115" sha1="22fe692eaf9dd00a56a76f46c19fb76bb5e5f0d6"/>
+		<rom name="lw_30.8h" size="131072" crc="b385954e" sha1="d33adb5842e7b85d304836bd92a7a96be4ff3694"/>
+		<rom name="lw_29.8f" size="131072" crc="7bda1ac6" sha1="5b8bd05f52798f98ae16efa2ff61c06e28a4e3a0"/>
+		<rom name="lw_4.3b" size="131072" crc="50cf757f" sha1="c70d7d34ac2d6671d40dd372e241ccb60bf3bf2b"/>
+		<rom name="lw_3.3a" size="131072" crc="c03ef278" sha1="ad33b01bd8194025a2ecf7755894d6d638da457a"/>
+		<rom name="lw_20.7e" size="131072" crc="df1a3665" sha1="7ba9c0edc64d4f9a8563533ce723a0a748352a15"/>
+		<rom name="lw_19.7c" size="131072" crc="15af8440" sha1="5afd0e833593f1a78487af489fe4384ab68f52b1"/>
+		<rom name="lw_32.9h" size="131072" crc="30967a15" sha1="6f6c6ca2f40aa9beec63ed64f0571bebc7c1aa50"/>
+		<rom name="lw_31.9f" size="131072" crc="c49d37fb" sha1="ce400261a0f8d5a9b95d3823f8f52de87b8007f1"/>
+		<rom name="lw-02.6b" size="524288" crc="43e6c5c8" sha1="d3e6c971de0477ec4e178adc82508208dd8b397f"/>
+		<rom name="lw_14.10b" size="131072" crc="82862cce" sha1="727ca4ee55e076185b071a49afc87533fde9ec27"/>
+		<rom name="lw_13.10a" size="131072" crc="b81c0e96" sha1="09f4235786b8ff92a57112669c0385b64477eb01"/>
+		<rom name="lw-06.9d" size="524288" crc="5b9edffc" sha1="6fd8f4a3ab070733b52365ab1945bf86acb2bf62"/>
+		<rom name="lw_26.10e" size="131072" crc="57bcd032" sha1="6db0f96fb909ed02fe4b7ee25fe662ea23f884d2"/>
+		<rom name="lw_25.10c" size="131072" crc="bac91554" sha1="52f5de144193e0f78b9824cc8fd6f934dc19bab0"/>
+		<rom name="lw_16.11b" size="131072" crc="40b26554" sha1="b4b27573d6c329bc2bc4c64fd857475bf2a10877"/>
+		<rom name="lw_15.11a" size="131072" crc="1b7d2e07" sha1="0edf4d4b314fd9c29e7915d5d1adef6f9617f921"/>
+		<rom name="lw_28.11e" size="131072" crc="a805ad30" sha1="baded4ab5fe4e87d53233b5df88edc693c292fc4"/>
+		<rom name="lw_27.11c" size="131072" crc="103c1bd2" sha1="fc7ce74e108c30554139e55651c5348b11e9e3bd"/>
+		<rom name="lw_37.13c" size="65536" crc="59df2a63" sha1="dfe1fffc7a17179a80a2ae623e93b30a7d6df20d"/>
+		<rom name="lw-03u.12e" size="131072" crc="807d051f" sha1="720e4733787b9b11f4d1cdce0892b69475802844"/>
+		<rom name="lw-04u.13e" size="131072" crc="e6cd098e" sha1="667f6e5736f76a1c4c450c4e2035574ea89d7910"/>
+	</game>
+	<game name="forgottna" cloneof="forgottn" romof="forgottn">
+		<description>Forgotten Worlds (World)</description>
+		<year>1988</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="lw11.12f" merge="lw40.12f" size="131072" crc="73e920b7" sha1="2df12fc1a66f488d06b0927db909da81466d7d07"/>
+		<rom name="lw15.12h" size="131072" crc="50d7012d" sha1="f82a28a835f0a83b26c2c8170b824447b1d7409f"/>
+		<rom name="lw10.13f" merge="lw42.13f" size="131072" crc="bea45994" sha1="c419f65c5e0c11ae7508ec54412bf6b62fac4f72"/>
+		<rom name="lw14.13h" merge="lw43.13h" size="131072" crc="539b2339" sha1="8a9e452ef8ed05e0b956d36990266657d3077470"/>
+		<rom name="lw-07.10g" merge="lw-07.10g" size="524288" crc="fd252a26" sha1="5cfb097984912a5167a8c7ec4c2e119b642f9970"/>
+		<rom name="lw_2.2b" merge="lw_2.2b" size="131072" crc="4bd75fee" sha1="c27bfba951a0dc4f493937ceca335c50a1afeddf"/>
+		<rom name="lw_1.2a" merge="lw_1.2a" size="131072" crc="65f41485" sha1="fb05dffc87ee2f2b1b6646d54b13671f8eee0429"/>
+		<rom name="lw-08.9b" merge="lw-08.9b" size="524288" crc="25a8e43c" sha1="d57cee1fc508db2677e84882fb814e4d9ad20543"/>
+		<rom name="lw_18.5e" merge="lw_18.5e" size="131072" crc="b4b6241b" sha1="92b6b530e18ce27ba8739ebba0d8096b1551026c"/>
+		<rom name="lw_17.5c" merge="lw_17.5c" size="131072" crc="c5eea115" sha1="22fe692eaf9dd00a56a76f46c19fb76bb5e5f0d6"/>
+		<rom name="lw_30.8h" merge="lw_30.8h" size="131072" crc="b385954e" sha1="d33adb5842e7b85d304836bd92a7a96be4ff3694"/>
+		<rom name="lw_29.8f" merge="lw_29.8f" size="131072" crc="7bda1ac6" sha1="5b8bd05f52798f98ae16efa2ff61c06e28a4e3a0"/>
+		<rom name="lw_4.3b" merge="lw_4.3b" size="131072" crc="50cf757f" sha1="c70d7d34ac2d6671d40dd372e241ccb60bf3bf2b"/>
+		<rom name="lw_3.3a" merge="lw_3.3a" size="131072" crc="c03ef278" sha1="ad33b01bd8194025a2ecf7755894d6d638da457a"/>
+		<rom name="lw_20.7e" merge="lw_20.7e" size="131072" crc="df1a3665" sha1="7ba9c0edc64d4f9a8563533ce723a0a748352a15"/>
+		<rom name="lw_19.7c" merge="lw_19.7c" size="131072" crc="15af8440" sha1="5afd0e833593f1a78487af489fe4384ab68f52b1"/>
+		<rom name="lw_32.9h" merge="lw_32.9h" size="131072" crc="30967a15" sha1="6f6c6ca2f40aa9beec63ed64f0571bebc7c1aa50"/>
+		<rom name="lw_31.9f" merge="lw_31.9f" size="131072" crc="c49d37fb" sha1="ce400261a0f8d5a9b95d3823f8f52de87b8007f1"/>
+		<rom name="lw-02.6b" merge="lw-02.6b" size="524288" crc="43e6c5c8" sha1="d3e6c971de0477ec4e178adc82508208dd8b397f"/>
+		<rom name="lw_14.10b" merge="lw_14.10b" size="131072" crc="82862cce" sha1="727ca4ee55e076185b071a49afc87533fde9ec27"/>
+		<rom name="lw_13.10a" merge="lw_13.10a" size="131072" crc="b81c0e96" sha1="09f4235786b8ff92a57112669c0385b64477eb01"/>
+		<rom name="lw-06.9d" merge="lw-06.9d" size="524288" crc="5b9edffc" sha1="6fd8f4a3ab070733b52365ab1945bf86acb2bf62"/>
+		<rom name="lw_26.10e" merge="lw_26.10e" size="131072" crc="57bcd032" sha1="6db0f96fb909ed02fe4b7ee25fe662ea23f884d2"/>
+		<rom name="lw_25.10c" merge="lw_25.10c" size="131072" crc="bac91554" sha1="52f5de144193e0f78b9824cc8fd6f934dc19bab0"/>
+		<rom name="lw_16.11b" merge="lw_16.11b" size="131072" crc="40b26554" sha1="b4b27573d6c329bc2bc4c64fd857475bf2a10877"/>
+		<rom name="lw_15.11a" merge="lw_15.11a" size="131072" crc="1b7d2e07" sha1="0edf4d4b314fd9c29e7915d5d1adef6f9617f921"/>
+		<rom name="lw_28.11e" merge="lw_28.11e" size="131072" crc="a805ad30" sha1="baded4ab5fe4e87d53233b5df88edc693c292fc4"/>
+		<rom name="lw_27.11c" merge="lw_27.11c" size="131072" crc="103c1bd2" sha1="fc7ce74e108c30554139e55651c5348b11e9e3bd"/>
+		<rom name="lw_00.13c" merge="lw_37.13c" size="65536" crc="59df2a63" sha1="dfe1fffc7a17179a80a2ae623e93b30a7d6df20d"/>
+		<rom name="lw-03u.12e" merge="lw-03u.12e" size="131072" crc="807d051f" sha1="720e4733787b9b11f4d1cdce0892b69475802844"/>
+		<rom name="lw-04u.13e" merge="lw-04u.13e" size="131072" crc="e6cd098e" sha1="667f6e5736f76a1c4c450c4e2035574ea89d7910"/>
+	</game>
+	<game name="forgottnuaa" cloneof="forgottn" romof="forgottn">
+		<description>Forgotten Worlds (USA, B-Board 88618B-2, Rev. AA)</description>
+		<year>1988</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="lwu_11aa.14f" merge="lw40.12f" size="131072" crc="73e920b7" sha1="2df12fc1a66f488d06b0927db909da81466d7d07"/>
+		<rom name="lwu_15aa.14g" size="131072" crc="e47524b9" sha1="2fad1e59432cb63017caf691bb28eb7cbcecb3c6"/>
+		<rom name="lwu_10aa.13f" merge="lw42.13f" size="131072" crc="bea45994" sha1="c419f65c5e0c11ae7508ec54412bf6b62fac4f72"/>
+		<rom name="lwu_14aa.13g" merge="lw43.13h" size="131072" crc="539b2339" sha1="8a9e452ef8ed05e0b956d36990266657d3077470"/>
+		<rom name="lw-07.13e" merge="lw-07.10g" size="524288" crc="fd252a26" sha1="5cfb097984912a5167a8c7ec4c2e119b642f9970"/>
+		<rom name="lw_2.2b" merge="lw_2.2b" size="131072" crc="4bd75fee" sha1="c27bfba951a0dc4f493937ceca335c50a1afeddf"/>
+		<rom name="lw_1.2a" merge="lw_1.2a" size="131072" crc="65f41485" sha1="fb05dffc87ee2f2b1b6646d54b13671f8eee0429"/>
+		<rom name="lw-08.9f" merge="lw-08.9b" size="524288" crc="25a8e43c" sha1="d57cee1fc508db2677e84882fb814e4d9ad20543"/>
+		<rom name="lw_18.5e" merge="lw_18.5e" size="131072" crc="b4b6241b" sha1="92b6b530e18ce27ba8739ebba0d8096b1551026c"/>
+		<rom name="lw_17.5c" merge="lw_17.5c" size="131072" crc="c5eea115" sha1="22fe692eaf9dd00a56a76f46c19fb76bb5e5f0d6"/>
+		<rom name="lw_30.8h" merge="lw_30.8h" size="131072" crc="b385954e" sha1="d33adb5842e7b85d304836bd92a7a96be4ff3694"/>
+		<rom name="lw_29.8f" merge="lw_29.8f" size="131072" crc="7bda1ac6" sha1="5b8bd05f52798f98ae16efa2ff61c06e28a4e3a0"/>
+		<rom name="lw_4.3b" merge="lw_4.3b" size="131072" crc="50cf757f" sha1="c70d7d34ac2d6671d40dd372e241ccb60bf3bf2b"/>
+		<rom name="lw_3.3a" merge="lw_3.3a" size="131072" crc="c03ef278" sha1="ad33b01bd8194025a2ecf7755894d6d638da457a"/>
+		<rom name="lw_20.7e" merge="lw_20.7e" size="131072" crc="df1a3665" sha1="7ba9c0edc64d4f9a8563533ce723a0a748352a15"/>
+		<rom name="lw_19.7c" merge="lw_19.7c" size="131072" crc="15af8440" sha1="5afd0e833593f1a78487af489fe4384ab68f52b1"/>
+		<rom name="lw_32.9h" merge="lw_32.9h" size="131072" crc="30967a15" sha1="6f6c6ca2f40aa9beec63ed64f0571bebc7c1aa50"/>
+		<rom name="lw_31.9f" merge="lw_31.9f" size="131072" crc="c49d37fb" sha1="ce400261a0f8d5a9b95d3823f8f52de87b8007f1"/>
+		<rom name="lw-02.12d" merge="lw-02.6b" size="524288" crc="43e6c5c8" sha1="d3e6c971de0477ec4e178adc82508208dd8b397f"/>
+		<rom name="lw_14.10b" merge="lw_14.10b" size="131072" crc="82862cce" sha1="727ca4ee55e076185b071a49afc87533fde9ec27"/>
+		<rom name="lw_13.10a" merge="lw_13.10a" size="131072" crc="b81c0e96" sha1="09f4235786b8ff92a57112669c0385b64477eb01"/>
+		<rom name="lw-06.12e" merge="lw-06.9d" size="524288" crc="5b9edffc" sha1="6fd8f4a3ab070733b52365ab1945bf86acb2bf62"/>
+		<rom name="lw_26.10e" merge="lw_26.10e" size="131072" crc="57bcd032" sha1="6db0f96fb909ed02fe4b7ee25fe662ea23f884d2"/>
+		<rom name="lw_25.10c" merge="lw_25.10c" size="131072" crc="bac91554" sha1="52f5de144193e0f78b9824cc8fd6f934dc19bab0"/>
+		<rom name="lw_16.11b" merge="lw_16.11b" size="131072" crc="40b26554" sha1="b4b27573d6c329bc2bc4c64fd857475bf2a10877"/>
+		<rom name="lw_15.11a" merge="lw_15.11a" size="131072" crc="1b7d2e07" sha1="0edf4d4b314fd9c29e7915d5d1adef6f9617f921"/>
+		<rom name="lw_28.11e" merge="lw_28.11e" size="131072" crc="a805ad30" sha1="baded4ab5fe4e87d53233b5df88edc693c292fc4"/>
+		<rom name="lw_27.11c" merge="lw_27.11c" size="131072" crc="103c1bd2" sha1="fc7ce74e108c30554139e55651c5348b11e9e3bd"/>
+		<rom name="lwu_00.14a" merge="lw_37.13c" size="65536" crc="59df2a63" sha1="dfe1fffc7a17179a80a2ae623e93b30a7d6df20d"/>
+		<rom name="lw-03u.14c" merge="lw-03u.12e" size="131072" crc="807d051f" sha1="720e4733787b9b11f4d1cdce0892b69475802844"/>
+		<rom name="lw-04u.13c" merge="lw-04u.13e" size="131072" crc="e6cd098e" sha1="667f6e5736f76a1c4c450c4e2035574ea89d7910"/>
+	</game>
 	<game name="ghouls">
 		<description>Ghouls'n Ghosts (World)</description>
 		<year>1988</year>

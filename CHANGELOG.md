@@ -19,6 +19,13 @@
   (any of those places, with nobody in it), a model viewer (Strider and 19 of those he meets), attract mode by its parts, hit boxes,
   free play (the board's own), cheats (infinite health, lives and time, a sharper sword), the custom soundtrack with every song
   named, the ranking kept from one play to the next and the board's switches on the Board page.
+- **Forgotten Worlds** (early; `games/forgottn`, set `forgottn`, CPS-1, World, and with it `forgottna`, World, and `forgottnuaa`,
+  USA): Capcom's flying soldiers of 1988, the first game on the CPS-1, for two players at one machine or online. The arcade's
+  stick, turned to aim, is two buttons, or a gamepad's right stick. Training mode at any of the nine stages or its boss, score
+  attack, caravan, boss rush, the stage viewer, **a model viewer** (the soldiers and 37 enemies and bosses: any shooting game can
+  have one now), hit boxes, free play (the board has none), a start at any stage, cheats (infinite vitality, a full purse,
+  enemies who fall in one hit), the custom soundtrack with every song named, the ranking kept from one play to the next and the
+  board's switches on the Board page.
 - **A loading screen** while the game is run unseen to where something begins (straight to the title, a training session or
   another mode's start, a viewer's stage, a long jump in a replay), in place of the game seen racing there.
 - **A red close button in the launcher**, always at its top right: with a gamepad, Right along the tabs gets to it. It was

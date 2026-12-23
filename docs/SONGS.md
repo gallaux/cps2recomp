@@ -19,6 +19,7 @@ no name for yet by number.
 - [Dungeons & Dragons: Shadow over Mystara](#dungeons--dragons-shadow-over-mystara) (13)
 - [Dungeons & Dragons: Tower of Doom](#dungeons--dragons-tower-of-doom) (20)
 - [Final Fight](#final-fight) (19)
+- [Forgotten Worlds](#forgotten-worlds) (20)
 - [Giga Wing](#giga-wing) (16)
 - [Hyper Street Fighter II](#hyper-street-fighter-ii) (43)
 - [Knights of the Round](#knights-of-the-round) (31)
@@ -343,6 +344,31 @@ no name for yet by number.
 | `ending` | `58` | Ending |
 | `continue` | `53` | Continue |
 | `game_over` | `54` | Game Over (played once) |
+
+## Forgotten Worlds
+
+| File name | Number | What it is |
+|---|---|---|
+| `credit` | `00` | Credit In |
+| `opening` | `01` | Opening |
+| `stage_1` | `02` | Stage 1 |
+| `stage_2` | `03` | Stage 2 |
+| `stage_3` | `04` | Stage 3 |
+| `stage_4` | `05` | Stage 4 |
+| `stage_5` | `06` | Stage 5 |
+| `stage_6` | `07` | Stage 6 (and Tutankhamen) |
+| `stage_7` | `08` | Stage 7 |
+| `stage_8` | `09` | Stage 8 |
+| `stage_9` | `0A` | Stage 9 |
+| `boss` | `0B` | Boss (Paramecium, Dust Dragon, Iceman) |
+| `boss_2` | `0C` | Boss (God Rah, Centipede, Laidin and Whodin) |
+| `god_of_war` | `0D` | God of War |
+| `bios` | `0E` | Bios |
+| `bonus_zenny` | `0F` | Bonus Zenny |
+| `shop` | `12` | Shop |
+| `ending` | `14` | Ending |
+| `staff` | `10` | Staff |
+| `game_over` | `13` | Game Over |
 
 ## Giga Wing
 

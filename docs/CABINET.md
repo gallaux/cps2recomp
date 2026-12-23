@@ -80,6 +80,7 @@ the in-game menu.
 | Final Fight | `ffight` |
 | Ultra Final Fighter | `ffightsf2` |
 | Final Fight Anniversary Edition | `ffightae` |
+| Forgotten Worlds | `forgottn` |
 | Ghouls n Ghosts | `ghouls` |
 | Ghouls n Ghosts Japan | `daimakair` |
 | Giga Wing | `gigawing` |

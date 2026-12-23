@@ -214,7 +214,7 @@ namespace {
         }
         const bool first = Ram8(kHome + kInPlay) != 0 && (SceneDoubles() & ((1 << Seat(c.a[0])) - 1)) == 0; // (of four)
         const uint32_t record = c.a[0] & 0xFFFFFF;
-        uint16_t across = 352, depth = 37;
+        uint16_t across = Ram8(record + kCharacter) == 0 ? 340 : 352, depth = 37; // (Lancelot holds his sword out to the right)
         for (int knight = 0; knight < 3 && !first; knight++) {
             bool there = false;
             for (const uint32_t other : {Player(0), Player(1), kThird, kHome}) {

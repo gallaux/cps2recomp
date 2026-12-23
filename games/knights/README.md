@@ -69,7 +69,7 @@ not have.
   points, without the portrait. PUSH START, INSERT COIN, GAME OVER, the count to continue and the choice of a knight for
   one who joins are there too.
 - The fourth takes and deals blows, rides, goes up in level, continues, and has his place in the stage's tally, in the
-  ranking and in the ending's cast. The ending itself is the three knights', as the game has it.
+  ranking and in the ending's cast. All four stand in the ending's scene.
 - Enemies go for the fourth as for the others, and the four meet the enemies three would.
 - For four players: a gamepad each, or keys chosen for the other players on the Controllers page. Online, as many as the
   host's Players seats.

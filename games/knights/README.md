@@ -56,12 +56,12 @@ Knights of the Round is a three-player game. The port adds a fourth player of it
 not have.
 
 - The Board page's **Players** setting has "Four, a chute each" and "Four, one chute".
-- **The character select** is laid out anew: the three portraits are the knights', with a tab (1P to 4P) for each player
-  over the one they are at, and under them the four players' boxes. With three knights for four, **two players can be the
-  same knight**, and no more: one picked twice goes dark, and the others pass over him.
+- **The character select** is laid out anew: the three portraits are the knights', and under them are the four players'
+  boxes, each with the three faces and the game's cursor. With three knights for four, **two players can be the same
+  knight**, and no more: one picked twice is gone from the others' boxes.
 - The second of a knight has **colours of his own**: a pink Lancelot, a teal Arthur, a violet Perceval. Only what tells
-  the knight changes, at each of the five looks his armour has, and with it his name over him and in his panel, and his
-  face at the select.
+  the knight changes, at each of the five looks his armour has, and with it his name over him and in his panel, his face at
+  the select, his badge in the ranking and his line in the ending's cast.
 - The four panels along the top, 12 columns each where the board has three of 16: the name, lives, health, level and
   points, without the portrait. PUSH START, INSERT COIN, GAME OVER, the count to continue and the choice of a knight for
   one who joins are there too.

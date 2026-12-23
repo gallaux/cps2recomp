@@ -145,9 +145,15 @@ namespace {
     // more. If he has played he gives his name for the ranking with the others (step 8, by its bits: FFE85D who, FFE85F who has),
     // and then the panels' places are the game's again (the text to come goes through the map's lower half)
     constexpr int kWho = 1, kNamed = 2; // (of kHomeBits)
+    constexpr uint32_t kDoubles = kOwn + 0x30; // byte: a bit for each of the four: he had his knight's second colours
     bool EndingBegins(M68K &) {
         if (g_four) {
             const bool played = Ram8(kHome) != 0;
+            int doubles = 0;
+            for (int n = 0; n < 4; n++) {
+                doubles |= IsDouble(Record(n)) ? 1 << n : 0;
+            }
+            SetRam8(kDoubles, static_cast<uint8_t>(doubles));
             for (const uint32_t record : {kHome, kHomeBlow, kHomeShadow}) {
                 SetRam16(record, 0);
             }
@@ -177,13 +183,125 @@ namespace {
         }
         return false;
     }
-    // 00DE2E: the cast: none of the three was the knight (D2) whose player's name is looked for
-    bool WhoWas(M68K &c) {
-        if (!g_four || Ram8(kHomeBits + kWho) == 0 || Ram8(kHome + kCharacter) != static_cast<uint8_t>(c.d[2])) {
+    // 00DDB8: the credits have gone up a line of 16 (FF8A6A how far): at three of them the game puts beside each knight of the cast
+    // the name his player gave, the first it finds at that knight. Here it is he who had the knight's own colours, and under the
+    // three, in lines the list has empty, each double has one: his knight's name in the second colours, and the name he gave.
+    bool Cast(M68K &c) {
+        if (!g_four) {
             return false;
         }
-        c.a[0] = 0xFF000000 | kHome;
-        c.pc = 0x00DE30;
+        const auto played = [](int n) { return n < 3 ? (Ram8(0xFFE85D) >> n & 1) != 0 : Ram8(kHomeBits + kWho) != 0; };
+        const auto first = [&](int knight) { // (the one in the knight's own line)
+            int found = -1;
+            for (int n = 0; n < 4; n++) {
+                if (played(n) && Ram8(Record(n) + kCharacter) == knight && (found < 0 || ((Ram8(kDoubles) >> found & 1) != 0 && (Ram8(kDoubles) >> n & 1) == 0))) {
+                    found = n;
+                }
+            }
+            return found;
+        };
+        constexpr uint32_t kLines = 0x04F00000, kLine = 0x00200000;    // (the first of the cast's lines, and to the next)
+        constexpr int kKnights[3] = {1, 0, 2};                        // (Arthur, Lancelot, Perceval)
+        constexpr uint32_t kNames[3] = {0x078372, 0x078348, 0x07839C}; // (their lines in the list: a word of colours, 18 letters)
+        const uint32_t gone = Ram32(0xFF8A6A) - kLines;
+        const int line = gone % kLine == 0 && gone / kLine < 5 ? static_cast<int>(gone / kLine) : -1;
+        int whose = line >= 0 && line < 3 ? first(kKnights[line]) : -1;
+        for (int n = 0, doubles = 0; n < 4 && line >= 3; n++) {
+            const int knight = Ram8(Record(n) + kCharacter) % 3;
+            if (!played(n) || first(knight) == n || doubles++ != line - 3) {
+                continue;
+            }
+            whose = n;
+            const uint8_t *list = Program(kNames[knight]);
+            const int colours = SecondColours(knight, list[1]);
+            for (uint32_t letter = 0; letter < 18; letter++) { // (each 2 x 2, down and then across, as 00DEB0)
+                const int tile = 0x8800 + (list[2 + letter * 2] << 8 | list[3 + letter * 2]);
+                for (uint32_t part = 0; part < 4; part++) {
+                    const uint32_t cell = (c.a[1] & 0xFFFFFF) - 0x1200 + letter * 0x100 + (part >> 1) * 0x80 + (part & 1) * 4;
+                    SetRam16(cell, static_cast<uint16_t>(tile + (part & 1) * 0x10 + (part >> 1)));
+                    SetRam16(cell + 2, static_cast<uint16_t>(colours));
+                }
+            }
+        }
+        if (whose >= 0) {
+            c.a[0] = 0xFF000000 | Record(whose);
+        }
+        c.pc = whose >= 0 ? 0x00DE30 : 0x00DE2E;
+        return true;
+    }
+
+    // --- The ranking (01E316): fifty entries of 12 bytes: the points, the name, +7 the knight, +8 his level, +B just made. One a
+    // double made has bit 7 of its knight set, and his badge in the second colours. The entries just made flash as they go by, at
+    // most three (FF8ADE, how far up for each, 8000 none; FF8AB8 on, where each is): a fourth has a place of its own
+    constexpr uint8_t kSecondBadge = 0x80;
+    constexpr uint32_t kRow = kOwn + 0x34;     // long: the row being written for a double, its upper line; 0 none
+    constexpr uint32_t kRowBelow = kOwn + 0x38; // ... its lower one
+    constexpr uint32_t kFlash = kOwn + 0x3C;   // word: the fourth's, as the three's
+    constexpr uint32_t kFlashAt = kOwn + 0x40; // two longs: where
+    bool EntryMade(M68K &c) {                  // 01E0C6: a name given, the record's entry in (its last byte at A2)
+        const uint32_t record = c.a[0] & 0xFFFFFF, knight = (c.a[2] & 0xFFFFFF) - 4;
+        if (!g_four || knight < 0xFFE53A || knight >= 0xFFE792 || Ram32(knight - 7) != Ram32(record + 0xF0) || Ram8(knight) != Ram8(record + kCharacter)) { // (or it was not good enough)
+            return false;
+        }
+        int n = g_swapped || record == kHome ? 3 : 0;
+        while (n < 3 && Player(n) != record) {
+            n++;
+        }
+        if (Ram8(kStep + 1) == 0x12 ? (Ram8(kDoubles) >> n & 1) != 0 : IsDouble(record)) {
+            SetRam8(knight, Ram8(knight) | kSecondBadge);
+        }
+        return false;
+    }
+    bool RankingBegins(M68K &) { // 01E32C
+        if (g_four) {
+            SetRam32(kRow, 0);
+            SetRam16(kFlash, 0x8000);
+        }
+        return false;
+    }
+    bool RowBegins(M68K &c) { // 01E53E: an entry (A4) written, two lines of tiles (A1, A3)
+        const uint32_t knight = (c.a[4] & 0xFFFFFF) + 7;
+        if ((Ram8(knight) & kSecondBadge) != 0) {
+            SetRam8(knight, Ram8(knight) & ~kSecondBadge); // (put back as the row ends)
+            SetRam32(kRow, c.a[1] & 0xFFFFFF);
+            SetRam32(kRowBelow, c.a[3] & 0xFFFFFF);
+        }
+        return false;
+    }
+    bool RowEnds(M68K &c) { // 01E672 (A4 at the entry's last byte)
+        const uint32_t row = Ram32(kRow), knight = (c.a[4] & 0xFFFFFF) - 4;
+        if (row == 0) {
+            return false;
+        }
+        SetRam32(kRow, 0);
+        const int which = Ram8(knight) % 3;
+        SetRam8(knight, Ram8(knight) | kSecondBadge);
+        if (g_four) {
+            const uint32_t badge = 0xD00; // (after eight figures and three letters, 2 columns each, and a gap after both)
+            const int colours = SecondColours(which, Ram8(row + badge + 3));
+            for (uint32_t column = 0; column < 4; column++) {
+                SetRam16(row + badge + column * 0x80 + 2, static_cast<uint16_t>(colours));
+                SetRam16(Ram32(kRowBelow) + badge + column * 0x80 + 2, static_cast<uint16_t>(colours));
+            }
+        }
+        return false;
+    }
+    bool FourthFlashes(M68K &c) { // 01E65E: an entry just made, the first two places taken
+        if (g_four && (Ram16(0xFF8AE2) & 0x8000) == 0 && (Ram16(kFlash) & 0x8000) != 0) {
+            SetRam32(kFlashAt, c.a[1]);
+            SetRam32(kFlashAt + 4, c.a[3]);
+            SetRam16(kFlash, static_cast<uint16_t>(c.d[0]));
+        }
+        return false;
+    }
+    bool FlashFourth(M68K &c) { // 01E474: none of the three flashes now
+        if (!g_four || (Ram16(kFlash) & 0x8000) != 0 || Ram16(kFlash) != Ram16(0xFF8AD8)) {
+            return false;
+        }
+        c.a[1] = Ram32(kFlashAt);
+        c.a[3] = Ram32(kFlashAt + 4);
+        c.a[2] = 0xFF000000 | kFlash;
+        c.pc = 0x01E6CE;
         return true;
     }
 } // namespace
@@ -192,7 +310,13 @@ namespace knights::four {
 void RegisterTally() {
     AddHook(0x00DAA8, "NamesGiven", NamesGiven);
     AddHook(0x00DAB8, "NamesOver", NamesOver);
-    AddHook(0x00DE2E, "WhoWas", WhoWas);
+    AddHook(0x00DDB8, "Cast", Cast);
+    AddHook(0x01E0C6, "EntryMade", EntryMade);
+    AddHook(0x01E32C, "RankingBegins", RankingBegins);
+    AddHook(0x01E53E, "RowBegins", RowBegins);
+    AddHook(0x01E672, "RowEnds", RowEnds);
+    AddHook(0x01E65E, "FourthFlashes", FourthFlashes);
+    AddHook(0x01E474, "FlashFourth", FlashFourth);
     AddHook(0x00D95C, "EndingBegins", EndingBegins);
     AddHook(0x00CC74, "ClearBonus", ClearBonus);
     AddHook(0x00D212, "MostPointsTally", MostPoints);

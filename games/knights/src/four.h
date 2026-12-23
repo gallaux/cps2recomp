@@ -71,6 +71,7 @@ void ColoursFrame(); // before every frame
 // The second colours (four_colours.cpp): whether the player has them; a colour turned to his knight's second hue
 bool IsDouble(uint32_t record);
 uint16_t Turned(int knight, uint16_t colour, bool strong);
+int SecondColours(int knight, int from); // a text palette made another of the text's, turned so: its number (four_screen.cpp)
 void MakeLabels(std::vector<uint8_t> &graphics); // (as the graphics are read, the port's bank made: four_screen.cpp)
 constexpr size_t kBoardUnits = 0x10000, kBankUnits = 0x800; // the graphics in 64-byte units: the board's, the port's bank
 

@@ -9,12 +9,13 @@
 //   the copy put in four, and the board given the copy's place.
 // - The panels: the four's places (+FA) are in the map's lower half, which the picture never shows, 16 columns each, and the
 //   game draws them there as it always does. The copy has of each its last 12 columns: the name and the lives, the health bar,
-//   the points, all as the game has them, and the level where NEXT/ was; not the portrait. The enemy being hit is under it. The
-//   pictures of a player out (INSERT COIN, PUSH START BUTTON, GAME OVER: 16 columns) are made again in 12.
+//   the points and the level where NEXT/ was; not the portrait. The last of the 12 is left empty, and the bar a tile shorter for
+//   it. The enemy being hit is under it. The pictures of a player out (INSERT COIN, PUSH START BUTTON, GAME OVER: 16 columns)
+//   are made again in 12.
 // - The select: the three portraits are the knights', as they are. Under them the four players' boxes, 12 columns each, with the
-//   face and the name of the knight he is at; over the portraits, a tab for each player at his. Two can be the same knight; one
-//   picked twice is shaded, and passed over by the others. The game's own select (its task, 00A294, and its settling of two at
-//   one knight, 009C66) is not run.
+//   three faces, the game's cursor on the one he is at and its name (once picked, that face alone, as the game leaves it). Two
+//   can be the same knight; one picked twice is passed over by the others. The game's own
+//   select (its task, 00A294, and its settling of two at one knight, 009C66) is not run.
 //
 // The tiles this needs are cut from the game's own lettering as the graphics are read, into a bank of the port's (game.cfg's
 // gfx_map, scroll1 A000 on), which no board has.
@@ -49,11 +50,11 @@ namespace {
     }
 
     // --- The tiles made
-    enum Made { kPush, kInsert, kAdditional, kNames, kTags, kTabs, kShade, kOutPush, kOutInsert, kOutOver, kMade };
+    enum Made { kPush, kInsert, kAdditional, kNames, kFaces, kGroundTile, kOutPush, kOutInsert, kOutOver, kMade };
     struct Size {
         int columns, rows, count;
     };
-    constexpr Size kSizes[kMade] = {{10, 5, 1}, {10, 5, 1}, {10, 5, 1}, {10, 1, 3}, {6, 4, 4}, {3, 2, 4}, {1, 1, 1}, {12, 4, 1}, {12, 4, 1}, {12, 4, 1}};
+    constexpr Size kSizes[kMade] = {{10, 5, 1}, {10, 5, 1}, {10, 5, 1}, {10, 2, 3}, {10, 4, 1}, {1, 1, 1}, {12, 4, 1}, {12, 4, 1}, {12, 4, 1}};
     constexpr int kFirstMade = 0xA000;
     constexpr int TileOf(Made what, int which = 0) {
         int at = kFirstMade;
@@ -71,6 +72,13 @@ namespace {
             }
         }
     }
+
+    // The knights' faces (32 x 32, each where its tiles are at an even column or an odd one as the game has it), and how far
+    // apart they are in a box of 12 columns
+    constexpr int kFaceTiles[3] = {0x94E1, 0x94E6, 0x94EB}, kFaceApart = 28;
+
+    // A box's edge in 12 columns: which of the game's 16
+    constexpr int kFrame[12] = {0, 1, 2, 3, 6, 7, 8, 9, 12, 13, 14, 15};
 
     constexpr size_t kUnit = 64; // (bytes: 8 rows, the four planes of an even column's 8 pixels, then an odd one's)
     constexpr int kClear = 15, kGround = 0; // (pens: clear; the boxes' ground, in palettes 09 and 0D)
@@ -161,11 +169,6 @@ namespace {
         }
     }
 
-    // The players' tabs: their own colours among the names' palettes, the tab's pen in each and its letters'
-    struct Tab {
-        int palette, body, letters;
-    };
-    constexpr Tab kTabColours[4] = {{0x01, 8, 5}, {0x03, 9, 5}, {0x05, 1, 0}, {0x02, 8, 5}};
     constexpr const char *kNamed[3] = {"LANCELOT", "ARTHUR", "PERCEVAL"};
 
     void MakeTiles(Tiles &g) {
@@ -184,41 +187,36 @@ namespace {
         Store(g, insert, TileOf(kInsert));
         Store(g, additional, TileOf(kAdditional));
         for (int k = 0; k < 3; k++) {
-            Picture name(80, 8, kGround);
+            // (between the faces and the box's lower edge, its tiles the second row of these)
+            Picture name(80, 16, kGround);
+            for (int x = 0; x < 80; x++) {
+                for (int y = 0; y < 8; y++) {
+                    const int column = 1 + x / 8;
+                    name.At(x, 8 + y) = static_cast<uint8_t>(Pen(g, 0x9250 + kFrame[column], column & 1, x & 7, y));
+                }
+            }
             int length = 0;
             while (kNamed[k][length]) {
                 length++;
             }
             for (int n = 0; n < length; n++) {
-                SmallLetter(g, name, kNamed[k][n], 40 - length * 4 + n * 8, 0, 1, 1);
+                SmallLetter(g, name, kNamed[k][n], 40 - length * 4 + n * 8, 3, 1, 1);
             }
             Store(g, name, TileOf(kNames, k));
         }
-        for (int n = 0; n < 4; n++) {
-            Picture tag(48, 32, kGround);
-            SmallLetter(g, tag, static_cast<char>('1' + n), 8, 8, 2, 2);
-            SmallLetter(g, tag, 'P', 24, 8, 2, 2);
-            Store(g, tag, TileOf(kTags, n));
-            Picture tab(24, 16, kClear);
-            for (int y = 0; y < 15; y++) {
-                for (int x = 0; x < 23; x++) {
-                    const bool corner = (x == 0 || x == 22) && (y == 0 || y == 14), edge = x == 0 || x == 22 || y == 0 || y == 14;
-                    if (!corner) {
-                        tab.At(x, y) = static_cast<uint8_t>(edge ? 0 : kTabColours[n].body);
-                    }
+        // (the three faces in 10 columns: 24 pixels of each one's 32, 4 between them, in the middle one's tiles)
+        Picture faces(80, 32, 0);
+        for (int k = 0; k < 3; k++) {
+            for (int y = 0; y < 32; y++) {
+                for (int x = 0; x < 24; x++) {
+                    const int from = x + (k == 0 ? 5 : 4), code = kFaceTiles[k] + from / 8;
+                    faces.At(k * kFaceApart + x, y) = static_cast<uint8_t>(Pen(g, code + y / 8 * 16, code & 1, from & 7, y & 7));
                 }
             }
-            SmallLetter(g, tab, static_cast<char>('1' + n), 4, 4, 1, 1, kTabColours[n].letters);
-            SmallLetter(g, tab, 'P', 12, 4, 1, 1, kTabColours[n].letters);
-            Store(g, tab, TileOf(kTabs, n));
         }
-        Picture shade(8, 8, kClear);
-        for (int y = 0; y < 8; y++) {
-            for (int x = y & 1; x < 8; x += 2) {
-                shade.At(x, y) = 0;
-            }
-        }
-        Store(g, shade, TileOf(kShade));
+        Store(g, faces, TileOf(kFaces));
+        Picture ground(8, 8, kGround);
+        Store(g, ground, TileOf(kGroundTile));
         Picture outPush(96, 32, kClear), outInsert(96, 32, kClear), outOver(96, 32, kClear);
         BigWord(g, outPush, "PUSH", 48, 0);
         BigWord(g, outPush, "START", 48, 16);
@@ -279,6 +277,25 @@ namespace {
             }
         }
     }
+    // A bar of life as the game draws it (004E94, 004FB0): an end, a tile for each 8 pixels (8889 full, 8881 empty, between them 1
+    // to 7 of it), an end; put `wide` tiles long for each `of` it has, as full as it is
+    constexpr uint16_t kBarLeft = 0x8880, kBarEmpty = 0x8881, kBarFull = 0x8889, kBarRight = 0x888B;
+    void Bar(int column, int row, uint32_t from, int wide, int of) {
+        int tiles = 0, full = 0;
+        for (; tiles < 11 && Ram16(from + 0x80 + static_cast<uint32_t>(tiles) * 0x80) != kBarRight; tiles++) {
+            full += std::clamp(Ram16(from + 0x80 + static_cast<uint32_t>(tiles) * 0x80) - kBarEmpty, 0, 8);
+        }
+        const int colours = Ram16(from + 2), length = (tiles * wide + of - 1) / of;
+        int left = tiles == 0 ? 0 : (full * length + tiles / 2) / tiles;
+        if (full > 0 && full < tiles * 8) { // (neither empty nor full until it is)
+            left = std::clamp(left, 1, length * 8 - 1);
+        }
+        Put(column, row, kBarLeft, colours);
+        for (int n = 0; n < length; n++) {
+            Put(column + 1 + n, row, kBarEmpty + std::clamp(left - n * 8, 0, 8), colours);
+        }
+        Put(column + 1 + length, row, kBarRight, colours);
+    }
     void Panels() {
         const int tally = Ram16(kStep) == 0x10 ? Ram16(kStep + 2) : 0;
         for (int p = 0; p < 4; p++) {
@@ -298,15 +315,36 @@ namespace {
                 continue;
             }
             const bool next = Ram16(at(4, 5)) == 0x887A; // (NEXT/ there; else CONTINUE's lower half or the like)
+            // (playing: the last column left empty, between him and the next: what is at the right a column nearer, the bar shorter)
+            const bool bar = Ram16(at(4, 4)) == kBarLeft;
             for (int c = 0; c < 12; c++) {
-                for (int r = 2; r <= 4; r++) {
-                    Over(column + c, r, at(4 + c, r));
+                const int nearer = bar && c >= 4 ? c - 1 : c;
+                Over(column + nearer, 2, at(4 + c, 2));
+                if (!bar || c != 8) { // (between the name and the lives)
+                    Over(column + (c > 8 ? nearer : c), 3, at(4 + c, 3));
                 }
-                Over(column + c, 5, at(next && c < 4 ? c : 4 + c, 5));
+                if (!bar) {
+                    Over(column + c, 4, at(4 + c, 4));
+                }
+                Over(column + (next && c >= 4 ? nearer : c), 5, at(next && c < 4 ? c : 4 + c, 5));
                 Over(column + c, 6, at(c, 6));
                 Over(column + c, 7, at(c, 7));
-                for (int r = 27; r <= 29 && tally == 0; r++) { // (the enemy he hits)
-                    Over(column + c, r, at(2 + c, r));
+            }
+            if (bar) {
+                Bar(column, 4, at(4, 4), 9, 10);
+            }
+            if (tally == 0) { // (the enemy he hits: the face, 2 x 2, then the name over the bar)
+                for (int r = 27; r <= 29; r++) {
+                    for (int c = 2; c < 16; c++) {
+                        if (r == 29 && Ram16(at(c, r)) == kBarLeft) {
+                            Bar(column + c - 2, r, at(c, r), 7, 10);
+                            break;
+                        }
+                        const int to = r == 28 && c >= 5 ? c - 3 : c - 2;
+                        if (to < 12) {
+                            Over(column + to, r, at(c, r));
+                        }
+                    }
                 }
             }
             if (tally != 0) {
@@ -336,7 +374,7 @@ namespace {
     }
 
     void Boxes() {
-        static constexpr int kFrame[12] = {0, 1, 2, 3, 6, 7, 8, 9, 12, 13, 14, 15};
+        SetRam16(0x90C400 + 0x16 * 32, Ram16(0x90C400 + 0x09 * 32)); // (between the faces, the box's ground: a pen Arthur's has no use for)
         for (int p = 0; p < 4; p++) {
             const int column = 8 + p * 12;
             const int does = Selecting() ? int{Ram8(Choice(p))} : int{kOut}, knight = Ram8(Choice(p) + 1) % 3;
@@ -368,7 +406,7 @@ namespace {
                 PutMade(column + 1, 22, what, 0, colours);
                 continue;
             }
-            static constexpr int kFaces[3] = {0x94E1, 0x94E6, 0x94EB}, kFaceColours[3] = {0x17, 0x16, 0x18};
+            static constexpr int kFaceColours[3] = {0x17, 0x16, 0x18};
             // (his face in the second colours, where one before him is at the same knight)
             static constexpr uint16_t kFaceCloth[3] = {1 << 13 | 1 << 14, 1 << 13 | 1 << 14, 1 << 12 | 1 << 13};
             int faceColours = kFaceColours[knight];
@@ -379,34 +417,23 @@ namespace {
                 }
             }
             for (int r = 0; r < 4; r++) {
-                for (int c = 0; c < 4; c++) {
-                    // (each face's tiles where the game has them: at an even column or an odd one)
-                    Put(column + 1 + c, 22 + r, kFaces[knight] + c + r * 16, faceColours);
+                for (int c = 0; c < 10; c++) {
+                    Put(column + 1 + c, 22 + r, TileOf(kGroundTile), colours);
                 }
-            }
-            PutMade(column + 5, 22, kTags, p, colours);
-            PutMade(column + 1, 26, kNames, knight, colours);
-        }
-        if (!Selecting()) {
-            return;
-        }
-        for (int k = 0; k < 3; k++) {
-            if (PickedTwice(k)) {
-                for (int r = 4; r < 21; r++) {
-                    for (int c = 1; c < 15; c++) {
-                        if (Blank(Cell(kMap, 8 + k * 16 + c, r))) {
-                            Put(8 + k * 16 + c, r, TileOf(kShade), 0x01); // (pen 0 black)
-                        }
+                if (does == kPicked) { // (his face alone, the whole of it)
+                    for (int c = 0; c < 4; c++) {
+                        Put(column + 1 + knight * 3 + c, 22 + r, kFaceTiles[knight] + c + r * 16, faceColours);
+                    }
+                    continue;
+                }
+                static constexpr int kFrom[4] = {0, 3, 7, 10};
+                for (int k = 0; k < 3; k++) { // (one picked twice: nobody, as the game does for one who must choose again)
+                    for (int c = kFrom[k]; c < kFrom[k + 1] && !PickedTwice(k); c++) {
+                        Put(column + 1 + c, 22 + r, TileOf(kFaces) + r * 10 + c, k == knight ? faceColours : kFaceColours[k]);
                     }
                 }
             }
-        }
-        int tabs[3] = {};
-        for (int p = 0; p < 4; p++) {
-            if (Ram8(Choice(p)) != kOut) {
-                const int knight = Ram8(Choice(p) + 1) % 3, place = tabs[knight]++;
-                PutMade(8 + knight * 16 + 2 + place * 3, 16, kTabs, p, kTabColours[p].palette);
-            }
+            PutMade(column + 1, 26, kNames, knight, colours);
         }
     }
 
@@ -415,7 +442,9 @@ namespace {
         const uint8_t mode = Ram8(kMode);
         const uint16_t step = Ram16(kStep);
         const bool boxes = g_four && mode != kModeShow && Ram16(Cell(kMap, 24, 28)) == 0x9260; // (the middle credits' strip)
-        const bool panels = g_four && !boxes && ((step >= 8 && step <= 0x10) || (step == 0x12 && Ram16(kStep + 2) == 8)) && Ram32(kHome + kPanelAt) == PanelPlace(3);
+        // (in the attract show the step stays as the last demonstration left it: only in the two of them, FFA406)
+        const bool fight = mode != kModeShow || Ram16(0xFFA406) == 0x0A || Ram16(0xFFA406) == 0x0C;
+        const bool panels = g_four && fight && !boxes && ((step >= 8 && step <= 0x10) || (step == 0x12 && Ram16(kStep + 2) == 8)) && Ram32(kHome + kPanelAt) == PanelPlace(3);
         const bool show = boxes || panels;
         if (show) {
             for (uint32_t at = 0; at < 0x2000; at += 4) {
@@ -439,12 +468,23 @@ namespace {
     // 0026F8, 00CB44, 00CB64: the picture's part of the map cleared (all of it, or rows 8-29 or 10-23 under the panels), and with
     // it as much of the lower half
     bool Cleared(M68K &c) {
-        if (g_four && Ram16(kStep) != 0x12) { // (the ending has uses of its own for it)
+        if (g_four && (Ram16(kStep) != 0x12 || Ram8(kMode) == kModeShow)) { // (the ending has uses of its own for it)
             const int from = c.pc == 0x0026F8 ? 1 : c.pc == 0x00CB44 ? 8 : 10, to = c.pc == 0x00CB64 ? 23 : 30;
             for (int column = 0; column < 64; column++) {
                 for (int row = from; row <= to; row++) {
                     SetRam32(Cell(kMap, column, 32 + row), 0x88200000);
                 }
+            }
+        }
+        return false;
+    }
+
+    // 005456: a boss's bar comes or goes, across the picture: what is under it cleared, the enemies the players hit (which are
+    // put no more while it is there, FFE828): theirs too
+    bool ClearedForBoss(M68K &) {
+        for (int column = 0; column < 64 && g_four; column++) {
+            for (int row = 27; row <= 30; row++) {
+                SetRam32(Cell(kMap, column, 32 + row), 0x8C6E0000);
             }
         }
         return false;
@@ -483,6 +523,8 @@ namespace {
             const uint32_t choice = Choice(n);
             if (!Joined(n)) {
                 SetRam8(choice, kOut);
+                SetRam32(0x920000 + static_cast<uint32_t>(n) * 0x40, 0);
+                SetRam32(0x920004 + static_cast<uint32_t>(n) * 0x40, 0);
                 continue;
             }
             joined++;
@@ -520,6 +562,13 @@ namespace {
             picked += does == kPicked;
             SetRam8(choice, static_cast<uint8_t>(does));
             SetRam8(choice + 1, static_cast<uint8_t>(knight));
+            // (the game's cursor, 32 x 32, where it has the first three's: 00A402)
+            const uint32_t cursor = 0x920000 + static_cast<uint32_t>(n) * 0x40;
+            const bool shown = does == kAt;
+            SetRam16(cursor, static_cast<uint16_t>(shown ? (9 + n * 12) * 8 - 4 + knight * kFaceApart : 0));
+            SetRam16(cursor + 2, shown ? 22 * 8 : 0);
+            SetRam16(cursor + 4, shown ? 0x1C80 : 0);
+            SetRam16(cursor + 6, !shown ? 0 : (Ram8(0xFFA411) & 4) != 0 ? 0x1101 : 0x111F);
         }
         if (joined != 0 && picked == joined) {
             for (int n = 0; n < 4; n++) {
@@ -537,6 +586,10 @@ namespace {
 } // namespace
 
 namespace knights::four {
+int SecondColours(int knight, int from) {
+    MakeSecond(knight, from, 0x7FFF);
+    return kSecond + knight;
+}
 // The four's panels, put in the map's lower half as the players' records are set (006904)
 void PlacePanels() {
     for (int n = 0; n < 4; n++) {
@@ -554,6 +607,7 @@ void RegisterScreen() {
     AddHook(0x0026F8, "Cleared", Cleared);
     AddHook(0x00CB44, "ClearedUnder", Cleared);
     AddHook(0x00CB64, "ClearedPoints", Cleared);
+    AddHook(0x005456, "ClearedForBoss", ClearedForBoss);
     AddHook(0x009B6C, "SelectBegins", SelectBegins);
     AddHook(0x00A294, "SelectTask", SelectTask);
     AddHook(0x009C4A, "SelectFour", SelectFour);

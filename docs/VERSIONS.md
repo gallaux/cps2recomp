@@ -1,6 +1,6 @@
 # Regions and patches
 
-Every ROM set CPS-2 Recomp plays: 150 of Capcom's, 1 community game, 56 patched ones, and 5 mods. No game files and no patches are
+Every ROM set CPS-2 Recomp plays: 151 of Capcom's, 1 community game, 56 patched ones, and 5 mods. No game files and no patches are
 included.
 
 <!-- Made by tools/versions.py from games/*/game.cfg and games/*/patched/*.cfg: change those, not this. -->
@@ -121,6 +121,7 @@ regions: they run on the same program, and play as the board plays in that regio
 | [Cyberbots: Fullmetal Madness](../games/cybots/README.md) | `cybots` (Europe 950424) | `cybotsu` (USA 950424) |
 | [Cyberbots: Fullmetal Madness Japan](../games/cybotsj/README.md) | `cybotsj` (Japan 950420) | – |
 | [Dimahoo](../games/dimahoo/README.md) | `dimahoou` (USA 000121) | `dimahoo` (Europe 000121), `gmahou` (Japan 000121) |
+| [Eco Fighters](../games/ecofghtr/README.md) | `ecofghtru` (USA 940215) | – |
 | [Final Fight](../games/ffight/README.md) | `ffight` (World, set 1) | `ffightj` (Japan) |
 | [Final Fight Anniversary Edition](../games/ffightae/README.md) | `ffightae_cps2` (CPS-2) | – |
 | [Forgotten Worlds](../games/forgottn/README.md) | `forgottn` (World, newer) | `forgottna` (World), `forgottnuaa` (USA, B-Board 88618B-2, Rev. AA) |

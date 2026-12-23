@@ -18,6 +18,7 @@ no name for yet by number.
 - [Dimahoo](#dimahoo) (16)
 - [Dungeons & Dragons: Shadow over Mystara](#dungeons--dragons-shadow-over-mystara) (13)
 - [Dungeons & Dragons: Tower of Doom](#dungeons--dragons-tower-of-doom) (20)
+- [Eco Fighters](#eco-fighters) (26)
 - [Final Fight](#final-fight) (19)
 - [Forgotten Worlds](#forgotten-worlds) (20)
 - [Giga Wing](#giga-wing) (16)
@@ -321,6 +322,37 @@ no name for yet by number.
 | `continue` | `03` | Continue? |
 | `game_over` | `05` | Game over (played once) |
 | `fanfare_1c` | `1C` | A short piece the board plays once (where is not known yet) (played once) |
+
+## Eco Fighters
+
+| File name | Number | What it is |
+|---|---|---|
+| `logo` | `11` | The Capcom logo (played once) |
+| `story` | `10` | The story |
+| `briefing` | `1B` | Dr. Moly's words as a stage begins |
+| `goyolk` | `1C` | Goyolk's words as stages 6 and 7 begin |
+| `stage_1` | `00` | Stage 1 |
+| `stage_2` | `01` | Stage 2 |
+| `stage_3` | `02` | Stage 3 |
+| `stage_4` | `03` | Stage 4 |
+| `stage_5` | `04` | Stage 5 |
+| `stage_6` | `05` | Stage 6 |
+| `stage_7` | `06` | Stage 7 |
+| `boss_1` | `07` | Stage 1's boss |
+| `boss_2` | `08` | Stage 2's boss |
+| `boss_3` | `09` | Stage 3's boss |
+| `boss_4` | `0A` | Stage 4's boss |
+| `boss_5` | `0B` | Stage 5's boss |
+| `boss_6` | `0C` | Stage 6's boss |
+| `boss_7` | `0D` | Stage 7's boss |
+| `last_boss` | `0E` | The last boss |
+| `last_boss_2` | `0F` | The last boss's last form |
+| `stage_clear` | `17` | A stage cleared (played once) |
+| `continue` | `13` | The continue, and a name entered |
+| `game_over` | `14` | The game over (played once) |
+| `high_scores` | `15` | The high scores |
+| `ending` | `19` | The ending |
+| `staff` | `1A` | The staff |
 
 ## Final Fight
 

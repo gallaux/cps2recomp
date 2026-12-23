@@ -135,7 +135,7 @@ start at, a score attack, and the stage and model viewers.
 
 ### The shoot-'em-ups
 
-Giga Wing, Progear and Dimahoo have a shooter's modes instead:
+Giga Wing, Progear, Dimahoo and Eco Fighters have a shooter's modes instead:
 
 - **Training mode**: any stage, from its start or straight at its boss, with the fighter (in Progear the pilot and gunner, in Dimahoo the character),
   ships, bombs and power you choose. Backspace (a gamepad's left shoulder) puts it back as it began at once; Backslash (the left trigger with the

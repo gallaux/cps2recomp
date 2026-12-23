@@ -77,6 +77,7 @@ the in-game menu.
 | Dimahoo | `dimahoo` |
 | Dungeons & Dragons: Shadow over Mystara | `ddsom` |
 | Dungeons & Dragons: Tower of Doom | `ddtod` |
+| Eco Fighters | `ecofghtr` |
 | Final Fight | `ffight` |
 | Ultra Final Fighter | `ffightsf2` |
 | Final Fight Anniversary Edition | `ffightae` |

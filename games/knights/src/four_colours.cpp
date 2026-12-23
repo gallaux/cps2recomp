@@ -21,23 +21,31 @@ namespace {
     constexpr uint8_t kOwn[] = {2, 1, 3};    // the knights' own body palettes (0072C2); the weapon's 3 on (0072C6)
     constexpr uint32_t kBodies[] = {0x00737A, 0x00741A, 0x0074BA}, kWeapons[] = {0x00760A, 0x0076AA, 0x00774A}; // 5 of each
 
-    // A pair no enemy or thing uses, by stage and part (from three players' object lists, frame by frame: every part gone
-    // through, and each of the nine bosses fought at his full strength until he is down)
+    // A pair no enemy or thing uses, by stage and from which part on (from three players' object lists, frame by frame: every part
+    // gone through some twenty times, and each of the nine bosses fought at his full strength until he is down). 1A is a staff's
+    // blast too, wherever one is found: only stage 5 has no other
     struct Pair {
         uint8_t body, weapon;
     };
+    struct From {
+        uint8_t stage, part;
+        Pair pair;
+    };
+    constexpr From kFree[] = {
+        {0, 0, {0x19, 0x14}}, {1, 0, {0x19, 0x13}}, {2, 0, {0x11, 0x17}}, {2, 2, {0x19, 0x17}}, {2, 3, {0x19, 0x18}}, {3, 0, {0x19, 0x18}},
+        {4, 0, {0x11, 0x1A}}, {5, 0, {0x19, 0x17}}, {5, 1, {0x19, 0x18}}, {6, 0, {0x19, 0x11}}, {6, 5, {0x19, 0x14}},
+    };
     Pair Free() {
-        static constexpr Pair kFree[][4] = {
-            {{0x19, 0x14}, {0x19, 0x14}, {0x19, 0x14}, {0x19, 0x14}}, {{0x19, 0x13}, {0x19, 0x13}, {0x19, 0x13}, {0x19, 0x13}},
-            {{0x19, 0x1A}, {0x11, 0x1A}, {0x19, 0x1A}, {0x19, 0x18}}, {{0x19, 0x18}, {0x19, 0x18}, {0x19, 0x18}, {0x19, 0x18}},
-            {{0x11, 0x1A}, {0x11, 0x1A}, {0x11, 0x1A}, {0x11, 0x1A}}, {{0x19, 0x1A}, {0x19, 0x1A}, {0x19, 0x1A}, {0x19, 0x1A}},
-            {{0x19, 0x11}, {0x19, 0x11}, {0x19, 0x11}, {0x19, 0x11}},
-        };
-        if (Ending()) {
-            return {0x19, 0x14};
+        if (Ending()) { // (its palettes are loaded once, for the scene and for the enemies who pass by in the credits)
+            return {0x1A, 0x1B};
         }
-        const uint8_t stage = Ram8(kStage), part = Ram8(kStage + 1);
-        return kFree[stage < 7 ? stage : 0][std::min<int>(part, 3)];
+        Pair pair = kFree[0].pair;
+        for (const From &from : kFree) {
+            if (from.stage == Ram8(kStage) && from.part <= Ram8(kStage + 1)) {
+                pair = from.pair;
+            }
+        }
+        return pair;
     }
 
     // The cloth's colours turned to another hue, and only those: which of the 16 they are, by knight and by how good his
@@ -75,31 +83,59 @@ namespace {
         return knight > 2 || Body(record) == kOwn[knight];
     }
 
-    // A palette of a double's written, where it is not what it should be
-    void Write(uint32_t record, uint32_t table, uint8_t level, uint8_t palette) {
-        if (level > 4 || palette > 31) { // (FF: to be dressed anew)
-            return;
+    // A colour of a double's body or weapon, by knight and level
+    uint16_t Second(int knight, bool weapon, int level, uint32_t n) {
+        const uint8_t *colour = Program((weapon ? kWeapons : kBodies)[knight] + static_cast<uint32_t>(level) * 32 + n * 2);
+        const uint16_t from = static_cast<uint16_t>((colour[0] << 8 | colour[1]) & 0x0FFF);
+        const uint16_t pens = !weapon ? kCloth[knight][level] : knight == 1 && level == 4 ? kHilt : 0;
+        if ((pens >> n & 1) == 0) {
+            return from;
         }
-        const int knight = Ram8(record + kCharacter);
-        const uint16_t pens = table == kBodies[knight] ? kCloth[knight][level] : knight == 1 && level == 4 ? kHilt : 0;
-        const bool hilt = pens == kHilt && table == kWeapons[1];
+        const uint16_t to = Recoloured(knight, from);
+        // (the hilt as deep as the cape's: the red it is made from is brighter than the cape's)
+        return !weapon ? to : static_cast<uint16_t>((to >> 8 & 15) * 3 / 4 << 8 | (to >> 4 & 15) * 3 / 4 << 4 | (to & 15) * 3 / 4);
+    }
+    // A palette of the objects' made another, as bright as it is; where it is not so already
+    template <typename Colour> void Make(uint8_t palette, Colour colour) {
         for (uint32_t n = 0; n < 16; n++) {
-            const uint8_t *colour = Program(table + level * 32u + n * 2);
-            const uint16_t from = static_cast<uint16_t>((colour[0] << 8 | colour[1]) & 0x0FFF);
-            uint16_t to = (pens >> n & 1) != 0 ? Recoloured(knight, from) : from;
-            if (hilt && (pens >> n & 1) != 0) { // (as deep as the cape's: the red it is made from is brighter than the cape's)
-                to = static_cast<uint16_t>((to >> 8 & 15) * 3 / 4 << 8 | (to >> 4 & 15) * 3 / 4 << 4 | (to & 15) * 3 / 4);
-            }
             const uint32_t at = kPalettes + palette * 32u + n * 2;
-            if (const uint16_t now = Ram16(at); (now & 0x0FFF) != to) {
+            const uint16_t now = Ram16(at), to = colour(n);
+            if ((now & 0x0FFF) != to) {
                 SetRam16(at, static_cast<uint16_t>((now & 0xF000) | to));
             }
         }
     }
-    void WriteBoth(uint32_t record) {
+    void Write(uint32_t record, bool weapon) {
         const int knight = Ram8(record + kCharacter);
-        Write(record, kBodies[knight], Ram8(record + 0xB3), Ram8(record + 0x2C));
-        Write(record, kWeapons[knight], Ram8(record + 0xB4), Ram8(record + 0xB5));
+        const uint8_t level = Ram8(record + (weapon ? 0xB4 : 0xB3)), palette = Ram8(record + (weapon ? 0xB5 : 0x2C));
+        if (level <= 4 && palette <= 31) { // (FF: to be dressed anew)
+            Make(palette, [&](uint32_t n) { return Second(knight, weapon, level, n); });
+        }
+    }
+    // The stage's next part: what the doubles had before is the enemies' again, as the stage's table has it (001524: the objects'
+    // are loaded once for the stage)
+    void GiveBack(uint8_t palette) {
+        for (int which = 0; which < 3 * 2 * 5; which++) {
+            const int knight = which / 10, level = which % 5;
+            const bool weapon = which % 10 >= 5;
+            uint32_t n = 0;
+            while (n < 16 && (Ram16(kPalettes + palette * 32u + n * 2) & 0x0FFF) == Second(knight, weapon, level, n)) {
+                n++;
+            }
+            if (n == 16) {
+                const uint8_t *place = Program(0x001524 + Ram8(kStage) * 4u);
+                const uint32_t table = static_cast<uint32_t>(place[1] << 16 | place[2] << 8 | place[3]) + palette * 32u;
+                Make(palette, [&](uint32_t c) {
+                    const uint8_t *colour = Program(table + c * 2);
+                    return static_cast<uint16_t>((colour[0] << 8 | colour[1]) & 0x0FFF);
+                });
+                return;
+            }
+        }
+    }
+    void WriteBoth(uint32_t record) {
+        Write(record, false);
+        Write(record, true);
     }
 
     bool Used(uint32_t but, uint8_t body) {
@@ -256,7 +292,7 @@ namespace {
         if (!g_two || HasOwn(record)) {
             return false;
         }
-        Write(record, kBodies[Ram8(record + kCharacter)], Ram8(record + 0xB3), Ram8(record + 0x2C));
+        Write(record, false);
         Return(c);
         return true;
     }
@@ -265,7 +301,7 @@ namespace {
         if (!g_two || HasOwn(record)) {
             return false;
         }
-        Write(record, kWeapons[Ram8(record + kCharacter)], Ram8(record + 0xB4), Ram8(record + 0xB5));
+        Write(record, true);
         Return(c);
         return true;
     }
@@ -307,6 +343,7 @@ void ColoursFrame() {
         return;
     }
     const Pair free = Free();
+    const bool map = Ram16(kStep) == 6; // (between stages: it has a use for them)
     for (int n = 0; n < Seats(); n++) {
         const uint32_t record = Record(n);
         const uint8_t body = Ram8(record + 0x2C);
@@ -324,7 +361,18 @@ void ColoursFrame() {
             Give(record, free);
         }
         SetRam8(kBodySeen + static_cast<uint32_t>(n), Ram8(record + 0x2C));
-        WriteBoth(record);
+        if (!map) {
+            WriteBoth(record);
+        }
+    }
+    for (const From &from : kFree) {
+        if (!map && !Ending() && from.stage == Ram8(kStage) && from.part < Ram8(kStage + 1)) {
+            for (const uint8_t palette : {from.pair.body, from.pair.weapon}) {
+                if (palette != free.body && palette != free.weapon) {
+                    GiveBack(palette);
+                }
+            }
+        }
     }
 }
 void RegisterColours() {

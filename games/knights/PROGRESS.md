@@ -91,6 +91,10 @@
   The pair changes with the stage before anything is written in it: a player down as a stage begins is not dressed anew by the
   game, and would write over an enemy's palette (stage 2's riders: 14). Who picked first at the select has the knight's own
   colours (`Choice` +3), whatever the players' order.
+  The objects' palettes are loaded once for a stage (001524), not for its parts: as the pair changes from one part to the next,
+  what it was is written back from that table. The ending's are loaded once for its scene and the credits' enemies. The map
+  between stages has uses for them, and for the text's made palettes: nothing is written there. An enemy's name under a
+  double's panel keeps its own colours (they are Arthur's and Perceval's words' too).
 - The select's draw is the program's (009DD8 on: the message is its task, the pace 00A0D4, the chance 0032FE), held twice. That
   chance only goes on when it is asked: the same start gives the same draw, on the board too.
 - Two players per knight (`g_two`, four always): the select's rules, the drop-in choice (00B09C), the colours, the cast and the

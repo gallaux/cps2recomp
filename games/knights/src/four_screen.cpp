@@ -686,7 +686,7 @@ namespace {
         const bool panels = g_four && fight && !boxes && ((step >= 8 && step <= 0x10) || named) && Ram32(kHome + kPanelAt) == PanelPlace(3);
         const bool threes = g_two && !g_four && mode != kModeShow;
         const bool theirs = threes && Selecting() && strip && (Ram8(Choice(0)) | Ram8(Choice(1)) | Ram8(Choice(2))) != kOut;
-        if (threes && step >= 6 && step <= 0x10) {
+        if (threes && step >= 8 && step <= 0x10) { // (6: the map, which has a use for the made palettes)
             ThreesPanels();
         }
         const bool show = boxes || panels || theirs;

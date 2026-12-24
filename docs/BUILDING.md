@@ -49,6 +49,7 @@ the build tells you which one is missing or different.
 | [Super Puzzle Fighter II Turbo](../games/puzzle_fighter/README.md) | `puzzle_fighter` | `spf2t` (Europe 960529) |
 | [Super Puzzle Fighter II Turbo (USA)](../games/spf2tu/README.md) | `spf2tu` | `spf2tu` (USA 960620) |
 | [Giga Wing](../games/gigawing/README.md) | `gigawing` | `gigawing` (USA 990222) |
+| [Mighty! Pang](../games/mpang/README.md) | `mpang` | `mpang` (Europe 001010) |
 | [Mars Matrix](../games/mmatrix/README.md) | `mmatrix` | `mmatrix` (USA 000412) |
 | [Progear](../games/progear/README.md) | `progear` | `progearu` (USA 010117) |
 | [Progear (Japan)](../games/progearj/README.md) | `progearj` | `progearj` (Japan 010117) |

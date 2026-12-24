@@ -28,9 +28,10 @@ no name for yet by number.
 - [Marvel Super Heroes](#marvel-super-heroes) (22)
 - [Marvel Super Heroes vs. Street Fighter](#marvel-super-heroes-vs-street-fighter) (29)
 - [Marvel vs. Capcom](#marvel-vs-capcom) (28)
-- [Mega Man: The Power Battle](#mega-man-the-power-battle) (31)
 - [Mega Man 2: The Power Fighters](#mega-man-2-the-power-fighters) (45)
+- [Mega Man: The Power Battle](#mega-man-the-power-battle) (31)
 - [Mercs](#mercs) (19)
+- [Mighty! Pang](#mighty-pang) (26)
 - [Night Warriors](#night-warriors) (24)
 - [Progear](#progear) (10)
 - [Progear Japan](#progear-japan) (10)
@@ -635,41 +636,6 @@ no name for yet by number.
 | `game_over` | `0A` | Game over |
 | `rankings` | `2F` | The rankings |
 
-## Mega Man: The Power Battle
-
-| File name | Number | What it is |
-|---|---|---|
-| `opening` | `01` | Opening |
-| `player_select` | `02` | Player Select |
-| `boss_select_1` | `03` | Boss Select (Course 1) |
-| `boss_select_2` | `04` | Boss Select (Course 2) |
-| `boss_select_3` | `05` | Boss Select (Course 3) |
-| `versus` | `06` | Versus |
-| `guts_man` | `0F` | Guts Man (and Dust Man) |
-| `wood_man` | `0D` | Wood Man (and Plant Man) |
-| `heat_man` | `11` | Heat Man (and Gyro Man) |
-| `cut_man` | `0E` | Cut Man (and Magnet Man) |
-| `ice_man` | `16` | Ice Man |
-| `crash_man` | `0C` | Crash Man (and Napalm Man) |
-| `gemini_man` | `10` | Gemini Man (and Freeze Man) |
-| `turbo_man` | `12` | Turbo Man |
-| `slash_man` | `13` | Slash Man |
-| `cloud_man` | `17` | Cloud Man |
-| `shade_man` | `14` | Shade Man |
-| `junk_man` | `15` | Junk Man |
-| `wily_castle` | `09` | Wily's Castle |
-| `yellow_devil` | `18` | Yellow Devil and VAN Pookin |
-| `van_pookin` | `1F` | VAN Pookin (one time in sixteen) |
-| `dr_wily` | `19` | Dr. Wily |
-| `boss_beaten` | `07` | Boss Beaten |
-| `dr_wily_beaten` | `1A` | Dr. Wily Beaten |
-| `ending_mega_man` | `1B` | Mega Man's Ending |
-| `ending_proto_man` | `1C` | Proto Man's Ending |
-| `ending_bass` | `1D` | Bass's Ending |
-| `staff` | `1E` | Staff |
-| `new_weapon` | `08` | New Weapon (and the Ranking) |
-| `continue` | `0A` | Continue |
-| `game_over` | `0B` | Game Over |
 ## Mega Man 2: The Power Fighters
 
 | File name | Number | What it is |
@@ -719,6 +685,43 @@ no name for yet by number.
 | `staff_mega_man` | `29` | The staff, for Mega Man |
 | `staff_bass` | `2D` | The staff, for Bass |
 | `staff_duo` | `2E` | The staff, for Duo |
+
+## Mega Man: The Power Battle
+
+| File name | Number | What it is |
+|---|---|---|
+| `opening` | `01` | Opening |
+| `player_select` | `02` | Player Select |
+| `boss_select_1` | `03` | Boss Select (Course 1) |
+| `boss_select_2` | `04` | Boss Select (Course 2) |
+| `boss_select_3` | `05` | Boss Select (Course 3) |
+| `versus` | `06` | Versus |
+| `guts_man` | `0F` | Guts Man (and Dust Man) |
+| `wood_man` | `0D` | Wood Man (and Plant Man) |
+| `heat_man` | `11` | Heat Man (and Gyro Man) |
+| `cut_man` | `0E` | Cut Man (and Magnet Man) |
+| `ice_man` | `16` | Ice Man |
+| `crash_man` | `0C` | Crash Man (and Napalm Man) |
+| `gemini_man` | `10` | Gemini Man (and Freeze Man) |
+| `turbo_man` | `12` | Turbo Man |
+| `slash_man` | `13` | Slash Man |
+| `cloud_man` | `17` | Cloud Man |
+| `shade_man` | `14` | Shade Man |
+| `junk_man` | `15` | Junk Man |
+| `wily_castle` | `09` | Wily's Castle |
+| `yellow_devil` | `18` | Yellow Devil and VAN Pookin |
+| `van_pookin` | `1F` | VAN Pookin (one time in sixteen) |
+| `dr_wily` | `19` | Dr. Wily |
+| `boss_beaten` | `07` | Boss Beaten |
+| `dr_wily_beaten` | `1A` | Dr. Wily Beaten |
+| `ending_mega_man` | `1B` | Mega Man's Ending |
+| `ending_proto_man` | `1C` | Proto Man's Ending |
+| `ending_bass` | `1D` | Bass's Ending |
+| `staff` | `1E` | Staff |
+| `new_weapon` | `08` | New Weapon (and the Ranking) |
+| `continue` | `0A` | Continue |
+| `game_over` | `0B` | Game Over |
+
 ## Mercs
 
 | File name | Number | What it is |
@@ -742,6 +745,37 @@ no name for yet by number.
 | `theme_10` | `10` | Theme 10 |
 | `theme_11` | `11` | Theme 11 |
 | `theme_12` | `12` | Theme 12 |
+
+## Mighty! Pang
+
+| File name | Number | What it is |
+|---|---|---|
+| `title` | `00` | The Title |
+| `mode_select` | `0E` | Mode Select |
+| `world_map` | `1E` | The World Map (and How to Play) |
+| `himeji_castle` | `16` | Himeji Castle (and Himalaya, Mont-St-Michel and Quebec) |
+| `great_wall` | `0F` | The Great Wall |
+| `ayers_rock` | `17` | Ayers Rock (and Arctic Circle and Big Ben) |
+| `angkor_wat` | `10` | Angkor Wat |
+| `kremlin` | `11` | Kremlin |
+| `kilimanjaro` | `12` | Kilimanjaro (and Sahara) |
+| `abu_simbel` | `13` | Abu Simbel |
+| `santorini` | `14` | Santorini (and Colosseo) |
+| `neuschwanstein` | `15` | Neuschwanstein (and Amsterdam) |
+| `amazon` | `1A` | The Amazon (and Angel Fall and Mayan Ruin) |
+| `monument_valley` | `18` | Monument Valley |
+| `statue_of_liberty` | `19` | The Statue of Liberty |
+| `bonus_stage` | `1B` | Bonus Stage |
+| `hurry_up` | `07` | Hurry Up |
+| `last_seconds` | `02` | The Last Seconds |
+| `stage_clear` | `09` | Stage Clear (played once) |
+| `tour_clear` | `0A` | The Tour Is Over |
+| `ending` | `0B` | Ending (Tour and Expert) |
+| `ending_panic` | `0C` | Ending (Panic) |
+| `continue` | `05` | Continue |
+| `name_entry` | `03` | Enter Your Name |
+| `game_over` | `04` | Game Over (played once) |
+| `ranking` | `0D` | The Rankings |
 
 ## Night Warriors
 

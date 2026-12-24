@@ -1783,6 +1783,25 @@
 		<rom name="mmx.12m" merge="mmx.12m" size="4194304" crc="95e22a59" sha1="b3431d170c0a1a0d826ad0af21300b9180e3f114"/>
 		<rom name="mmatrixj.key" size="20" crc="3b50d889" sha1="fb749a5da0a799322ec131a15a017971e586c5fc"/>
 	</game>
+	<game name="mpang">
+		<description>Mighty! Pang (Europe 001010)</description>
+		<year>2000</year>
+		<manufacturer>Mitchell</manufacturer>
+		<rom name="mpne.03c" size="524288" crc="fe16fc9f" sha1="be22bf8a0abd53d2e7ebc12d3d0020bf799a25e9"/>
+		<rom name="mpne.04c" size="524288" crc="2cc5ec22" sha1="c188349c26a64bad325cfa218849ed1e94303087"/>
+		<rom name="mpn-simm.01c" size="2097152" crc="388db66b" sha1="7416cce3d0dbea71c92ea9f72f5536146f757b45"/>
+		<rom name="mpn-simm.01d" size="2097152" crc="aff1b494" sha1="d376c02ce01e71a7707d3d3fe5b0ae59ce781686"/>
+		<rom name="mpn-simm.01a" size="2097152" crc="a9c4857b" sha1="66f538105c710d1480141e48a15b1a760f5ce985"/>
+		<rom name="mpn-simm.01b" size="2097152" crc="f759df22" sha1="1678e3e819dd808f3a6fdd52b7c933eac4777b5b"/>
+		<rom name="mpn-simm.03c" size="2097152" crc="dec6b720" sha1="331776e1cba3fb82071e7c2195dc4ae27b3613a2"/>
+		<rom name="mpn-simm.03d" size="2097152" crc="f8774c18" sha1="58e0ea4dd62e39bcfaa3a2be4ef08eb2f0bd3c00"/>
+		<rom name="mpn-simm.03a" size="2097152" crc="c2aea4ec" sha1="f5e2a815fa802598611efa48e5de97e929155e77"/>
+		<rom name="mpn-simm.03b" size="2097152" crc="84d6dc33" sha1="f5ababb479facc08c425381570644230c09334e7"/>
+		<rom name="mpn.01" size="131072" crc="90c7adb6" sha1="a2653e977e5e0457b249e098e5ca0abc93dac336"/>
+		<rom name="mpn-simm.05a" size="2097152" crc="318a2e21" sha1="c573cd88f8279a062c73ef1d79cd8421dbdcd93e"/>
+		<rom name="mpn-simm.05b" size="2097152" crc="5462f4e8" sha1="299fbdab700e735e6395c5d9e3f079bb2e3dbd73"/>
+		<rom name="mpang.key" size="20" crc="95354b0f" sha1="6e015eda29ac94aa420d7c70cdebffee52fde032"/>
+	</game>
 	<game name="msh">
 		<description>Marvel Super Heroes (Europe 951024)</description>
 		<year>1995</year>

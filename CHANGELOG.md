@@ -51,6 +51,11 @@
   kept from one play to the next and the board's switches on the Board page.
 - **A model viewer for the shooters** (`shmup/model.cpp`), and a training mode for one whose player has a vitality and no ships.
 - Opening a game executable without arguments uses the launcher’s saved ROM path and settings. If the set is missing, the launcher opens that game’s setup page.
+- **Mighty! Pang** (early; `games/mpang`, set `mpang`, CPS-2, Europe 001010): Mitchell's game of 2000 of balls to split, for one or two
+  players together, at one machine or online, with its three modes (Tour, Panic, Expert). A start at any stage of the Tour, score
+  attack, attract mode, the stage viewer and a model viewer (the two hunters and three animals), hit boxes, free play (the board's own),
+  cheats (invincibility, lives, time, a weapon for good), the custom soundtrack with its songs named, the three rankings kept from one
+  play to the next and the board's settings on the Board page.
 - **The sticks can be given to any action**: each way of the right stick, and of the left one, in the launcher's
   Controllers page and in the game's own Set up buttons. The right stick was not heard at all. A way of the left stick
   given to something does that alone, so a stick can be turned a quarter for a screen held upright.

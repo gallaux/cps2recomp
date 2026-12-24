@@ -24,7 +24,7 @@ for how split, merged and non-merged sets work and why files may be missing.
 > there: [Eco Fighters](games/ecofghtr/README.md), [Forgotten Worlds](games/forgottn/README.md),
 > [Knights of the Round](games/knights/README.md), [Magic Sword](games/msword/README.md), [Mega Man: The Power Battle](games/megaman/README.md),
 > [Mega Man 2: The Power Fighters](games/megaman2/README.md), [Mercs](games/mercs/README.md) and
-> [Strider](games/strider/README.md), [U.N. Squadron](games/unsquad/README.md), [Varth](games/varth/README.md); and a volume slider for every game (Sound page).
+> [Strider](games/strider/README.md), [U.N. Squadron](games/unsquad/README.md), [Varth](games/varth/README.md), [Mighty! Pang](games/mpang/README.md); and a volume slider for every game (Sound page).
 
 ## The games
 
@@ -88,6 +88,7 @@ has all it does, with pictures.
 | <a href="games/mshvsfj/README.md"><img src="docs/screenshots/mshvsfj/title.png" width="160" alt="The title screen: Marvel Super Heroes vs. Street Fighter (Japan)"></a> | [**Marvel Super Heroes vs. Street Fighter (Japan)**](games/mshvsfj/README.md) (1997) | `mshvsfj` (Japan 970707) | Norimaro, and the [EX](games/mshvsfj/README.md#marvel-super-heroes-vs-street-fighter-ex) patch: Cyber-Akuma and Apocalypse to play, a console mode, four colours a fighter |
 | <a href="games/mvsc/README.md"><img src="docs/screenshots/mvsc/title.png" width="160" alt="The title screen: Marvel vs. Capcom"></a> | [**Marvel vs. Capcom**](games/mvsc/README.md) (1998) | `mvsc` (Europe 980123) | Tag-team co-op, and 2 vs 2 for four players |
 | <a href="games/megaman2/README.md"><img src="docs/screenshots/megaman2/title.png" width="160" alt="The title screen: Mega Man 2: The Power Fighters"></a> | [**Mega Man 2: The Power Fighters**](games/megaman2/README.md) (1996, early) | `megaman2` (USA 960708), `megaman2a` (Asia), `rockman2j` (Japan) | Boss fights for two: three stories, a boss to start at, hit boxes, score attack, stage and model viewers, free play, cheats |
+| <a href="games/mpang/README.md"><img src="docs/screenshots/mpang/title.png" width="160" alt="The title screen: Mighty! Pang"></a> | [**Mighty! Pang**](games/mpang/README.md) (2000, early) | `mpang` (Europe 001010) | Mitchell's ball splitting, one or two hunters, in all three of its modes: a start at any stage of the Tour, hit boxes, score attack, stage and model viewers, cheats |
 | <a href="games/nwarr/README.md"><img src="docs/screenshots/nwarr/title.png" width="160" alt="The title screen: Night Warriors: Darkstalkers' Revenge"></a> | [**Night Warriors: Darkstalkers' Revenge**](games/nwarr/README.md) (1995) | `nwarr` (Europe 950316) | Huitzil and Pyron at a switch |
 | <a href="games/progear/README.md"><img src="docs/screenshots/progear/title.png" width="160" alt="The title screen: Progear"></a> | [**Progear**](games/progear/README.md) (2001) | `progearu` (USA 010117) | Cave's horizontal shoot-'em-up: training mode, true hit boxes, score attack, caravan, boss rush |
 | <a href="games/progearj/README.md"><img src="docs/screenshots/progearj/title.png" width="160" alt="The title screen: Progear (Japan)"></a> | [**Progear (Japan)**](games/progearj/README.md) (2001) | `progearj` (Japan 010117) | *Progear no Arashi*: the Japanese board's own program, with everything Progear has |
@@ -378,5 +379,5 @@ This project is not affiliated with, endorsed by, or sponsored by Capcom or Marv
 Fighter*, *Super Gem Fighter*, *Pocket Fighter*, *Vampire Savior*, *Vampire Hunter*, *Night Warriors*, *Darkstalkers*, *Mega Man*,
 *Ghouls'n Ghosts*, *Strider*, *Magic Sword*, *Captain Commando*, *The King of Dragons*, *Knights of the Round*, *Forgotten Worlds*, *Mega Man*, *Mercs*, *Cyberbots*, *Giga Wing*, *Mars Matrix*, *Battle Circuit*, *Progear*, *Dimahoo*, *U.N. Squadron*, *Varth: Operation Thunderstorm*, *1941: Counter Attack*, *Eco Fighters*, *19XX: The War Against Destiny* and *1944: The Loop Master* are trademarks of Capcom Co., Ltd.; *X-Men*, *Marvel Super Heroes*,
 *The Punisher* and their characters are trademarks of Marvel Characters, Inc.; *Alien vs. Predator*, *Cadillacs and Dinosaurs*,
-*Warriors of Fate* and *Dungeons & Dragons* are trademarks of their owners; "CPS-1", "CPS-2" and "QSound" are names and trademarks of their
+*Warriors of Fate*, *Mighty! Pang* and *Dungeons & Dragons* are trademarks of their owners; "CPS-1", "CPS-2" and "QSound" are names and trademarks of their
 owners, used here only to say what the programs work with.

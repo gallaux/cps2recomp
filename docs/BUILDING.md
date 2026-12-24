@@ -84,6 +84,7 @@ the build tells you which one is missing or different.
 | [Mega Twins](../games/mtwins/README.md) | `mtwins` | `mtwins` (World 900619) |
 | [Dynasty Wars](../games/dynwar/README.md) | `dynwar` | `dynwar` (USA, B-Board 89624B-?) |
 | [Nemo](../games/nemo/README.md) | `nemo` | `nemo` (World 901130) |
+| [Willow](../games/willow/README.md) | `willow` | `willow` (World) |
 
 ## macOS
 

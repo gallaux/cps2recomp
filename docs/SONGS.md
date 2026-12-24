@@ -65,6 +65,7 @@ no name for yet by number.
 - [Vampire Savior Definitive](#vampire-savior-definitive) (78)
 - [Varth](#varth) (29)
 - [Warriors of Fate](#warriors-of-fate) (21)
+- [Willow](#willow) (25)
 - [X-Men vs. Street Fighter](#x-men-vs-street-fighter) (27)
 - [X-Men: Children of the Atom](#x-men-children-of-the-atom) (18)
 
@@ -1776,6 +1777,36 @@ The same songs as [Vampire Savior](#vampire-savior).
 | `round_8` | `6A` | Round 8 |
 | `round_9` | `6C` | Round 9 |
 | `last_fight` | `6F` | The last fight: Akkila-Orkhan |
+
+## Willow
+
+| File name | Number | What it is |
+|---|---|---|
+| `map` | `12` | The Map |
+| `stage_1` | `13` | Stage 1: Crossroad |
+| `stage_1_again` | `00` | Stage 1, Gone on With |
+| `stage_1_boss` | `01` | The Beast of the Crossroad |
+| `stage_2` | `02` | Stage 2: Cherlindrea's Forest |
+| `wagon` | `03` | The Wagon Ride (Stage 2) |
+| `stage_3` | `04` | Stage 3: Fin Raziel's Island |
+| `boat` | `05` | The Boat (Stage 3) |
+| `stage_3_boss` | `06` | The Wizard of the Island |
+| `stage_4` | `07` | Stage 4: Sorsha's Camp |
+| `cave` | `09` | The Cave (Stage 4) |
+| `sled` | `08` | The Sled Ride (Stage 4) |
+| `stage_5` | `0A` | Stage 5: Tir Asleen Castle |
+| `stage_5_boss` | `0B` | The Two-Headed Dragon |
+| `stage_6` | `0C` | Stage 6: Nockmaar Castle |
+| `kael` | `0E` | General Kael |
+| `tower` | `0D` | The Tower (Stage 6) |
+| `bavmorda` | `0F` | Queen Bavmorda |
+| `stage_clear` | `10` | Stage Clear (played once) |
+| `shop` | `1B` | The Shop |
+| `ending` | `1D` | Ending |
+| `game_over` | `14` | Game Over (played once) |
+| `continue` | `15` | Continue? |
+| `name` | `18` | A Name for the Ranking |
+| `name_done` | `16` | The Name Given (played once) |
 
 ## X-Men vs. Street Fighter
 

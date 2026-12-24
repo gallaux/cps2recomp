@@ -72,6 +72,11 @@
   viewer (Nemo, Flip and 27 of those they meet), free play (the board's own), cheats (infinite lives, vitality and time, full power,
   one-hit knockouts), the custom soundtrack with its songs named, the ranking kept from one play to the next and the board's DIP switches
   on the Board page.
+- **Willow** (early; `games/willow`, set `willow`, CPS-1, World): Capcom's 1989 game of the film, for one player or two in turn, at one
+  machine or online. A start at any of the six stages, hit boxes, score attack, attract mode by its parts, a stage viewer (with the last
+  castle's rooms) and a model viewer (Willow, Madmartigan and 22 of those they meet), free play (the board's own), cheats (infinite lives,
+  vitality and time, plenty of gold, full power, one-hit knockouts), the custom soundtrack with its songs named, the ranking kept from one
+  play to the next and the board's DIP switches on the Board page.
 - Opening a game executable without arguments uses the launcher’s saved ROM path and settings. If the set is missing, the launcher opens that game’s setup page.
 
 - **Puzz Loop 2** (early; `games/pzloop2`, set `pzloop2`, CPS-2, Europe 010302): Mitchell's puzzle game of 2001 of balls that roll to the

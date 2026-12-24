@@ -24,7 +24,7 @@ for how split, merged and non-merged sets work and why files may be missing.
 > there: [Eco Fighters](games/ecofghtr/README.md), [Forgotten Worlds](games/forgottn/README.md),
 > [Knights of the Round](games/knights/README.md), [Magic Sword](games/msword/README.md), [Mega Man: The Power Battle](games/megaman/README.md),
 > [Mega Man 2: The Power Fighters](games/megaman2/README.md), [Mercs](games/mercs/README.md) and
-> [Strider](games/strider/README.md), [U.N. Squadron](games/unsquad/README.md), [Varth](games/varth/README.md), [Mighty! Pang](games/mpang/README.md), [Puzz Loop 2](games/pzloop2/README.md), [Carrier Air Wing](games/cawing/README.md), [Quiz & Dragons](games/qad/README.md), [Mega Twins](games/mtwins/README.md), [Dynasty Wars](games/dynwar/README.md), [Nemo](games/nemo/README.md); and a volume slider for every game (Sound page).
+> [Strider](games/strider/README.md), [U.N. Squadron](games/unsquad/README.md), [Varth](games/varth/README.md), [Mighty! Pang](games/mpang/README.md), [Puzz Loop 2](games/pzloop2/README.md), [Carrier Air Wing](games/cawing/README.md), [Quiz & Dragons](games/qad/README.md), [Mega Twins](games/mtwins/README.md), [Dynasty Wars](games/dynwar/README.md), [Nemo](games/nemo/README.md), [Willow](games/willow/README.md); and a volume slider for every game (Sound page).
 
 ## The games
 
@@ -65,6 +65,7 @@ has all it does, with pictures.
 | <a href="games/ffightsf2/README.md"><img src="docs/screenshots/ffight/title.png" width="160" alt="The title screen: Final Fight's, which Ultra Final Fighter shows too"></a> | [**Ultra Final Fighter**](games/ffightsf2/README.md) (mod) | `ffightsf2`, made from your `ffight` and `usf2u` by the [Super Final Fighter](https://github.com/TimeLincoln/super-final-fighter) ROM builder | Final Fight with the cast of Ultra Street Fighter II's backport: their moves, supers and endings, a block, a character select. Two more versions, from your `ssf2t` or `ssf2`: **Super Final Fighter Turbo** (`ffightst`) and **Super Final Fighter** (`ffights2`) |
 | <a href="games/varth/README.md"><img src="docs/screenshots/varth/title.png" height="120" alt="The title screen: Varth"></a> | [**Varth**](games/varth/README.md) (1992, early) | `varth` (World 920714) | Vertical shoot-'em-up, two planes together with their pods: training mode, hit boxes, a start at any of thirty areas, score attack, caravan, boss rush, stage and model viewers, cheats |
 | <a href="games/wof/README.md"><img src="docs/screenshots/wof/title.png" width="160" alt="The title screen: Warriors of Fate"></a> | [**Warriors of Fate**](games/wof/README.md) (1992) | `wof` (World 921031) | Beat-'em-up: three players, or four with the port's own, widescreen, a round to start at, score attack, stage viewer |
+| <a href="games/willow/README.md"><img src="docs/screenshots/willow/title.png" width="160" alt="The title screen: Willow"></a> | [**Willow**](games/willow/README.md) (1989, CPS-1, early) | `willow` (World) | Willow's magic and Madmartigan's sword against Bavmorda, for one player or two in turn: any stage to start at, hit boxes, stage viewer, model viewer, score attack |
 
 ### CPS-2 games
 
@@ -385,5 +386,5 @@ This project is not affiliated with, endorsed by, or sponsored by Capcom or Marv
 Fighter*, *Super Gem Fighter*, *Pocket Fighter*, *Vampire Savior*, *Vampire Hunter*, *Night Warriors*, *Darkstalkers*, *Mega Man*,
 *Ghouls'n Ghosts*, *Strider*, *Magic Sword*, *Captain Commando*, *Carrier Air Wing*, *The King of Dragons*, *Knights of the Round*, *Forgotten Worlds*, *Mega Man*, *Mercs*, *Cyberbots*, *Giga Wing*, *Mars Matrix*, *Battle Circuit*, *Progear*, *Dynasty Wars*, *Mega Twins*, *Nemo*, *Quiz & Dragons*, *Dimahoo*, *U.N. Squadron*, *Varth: Operation Thunderstorm*, *1941: Counter Attack*, *Eco Fighters*, *19XX: The War Against Destiny* and *1944: The Loop Master* are trademarks of Capcom Co., Ltd.; *X-Men*, *Marvel Super Heroes*,
 *The Punisher* and their characters are trademarks of Marvel Characters, Inc.; *Alien vs. Predator*, *Cadillacs and Dinosaurs*,
-*Warriors of Fate*, *Mighty! Pang*, *Puzz Loop 2* and *Dungeons & Dragons* are trademarks of their owners; "CPS-1", "CPS-2" and "QSound" are names and trademarks of their
+*Warriors of Fate*, *Willow*, *Mighty! Pang*, *Puzz Loop 2* and *Dungeons & Dragons* are trademarks of their owners; "CPS-1", "CPS-2" and "QSound" are names and trademarks of their
 owners, used here only to say what the programs work with.

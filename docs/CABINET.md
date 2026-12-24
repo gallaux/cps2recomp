@@ -142,6 +142,7 @@ the in-game menu.
 | Vampire Savior 2 | `vsav2` |
 | Vampire Savior Definitive | `vsav_definitive` |
 | Vampire Savior USA | `vsavu` |
+| Willow | `willow` |
 | X-Men vs. Street Fighter | `xmvsf` |
 | X-Men vs. Street Fighter Japan | `xmvsfj` |
 | X-Men vs. Street Fighter Japan 960910 | `xmvsfjr3` |

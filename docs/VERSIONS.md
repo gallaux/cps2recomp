@@ -1,6 +1,6 @@
 # Regions and patches
 
-Every ROM set CPS-2 Recomp plays: 167 of Capcom's, 1 community game, 56 patched ones, and 5 mods. No game files and no patches are
+Every ROM set CPS-2 Recomp plays: 168 of Capcom's, 1 community game, 56 patched ones, and 5 mods. No game files and no patches are
 included.
 
 <!-- Made by tools/versions.py from games/*/game.cfg and games/*/patched/*.cfg: change those, not this. -->
@@ -158,6 +158,7 @@ regions: they run on the same program, and play as the board plays in that regio
 | [U.N. Squadron](../games/unsquad/README.md) | `unsquad` (USA) | – |
 | [Varth](../games/varth/README.md) | `varth` (World 920714) | – |
 | [Warriors of Fate](../games/wof/README.md) | `wof` (World 921031) | – |
+| [Willow](../games/willow/README.md) | `willow` (World) | – |
 
 ## Patches
 

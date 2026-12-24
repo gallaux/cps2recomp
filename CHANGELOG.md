@@ -58,6 +58,11 @@
   play to the next and the board's settings on the Board page.
 - **Mono sound** (Sound): left and right played together, the same in both ears, so that with one earbud in nothing is
   missed. Recordings stay stereo.
+- **Mega Twins** (early; `games/mtwins`, set `mtwins`, CPS-1, World 900619): Capcom's 1990 platform game for one or two players, at one
+  machine or online. A start at any round, hit boxes, score attack, attract mode by its parts, a viewer of the nine rounds and a model
+  viewer (the twins and 41 of those they meet), free play (the board's own), cheats (infinite lives, vitality, time and magic, full
+  power, one-hit knockouts), the custom soundtrack with its songs named, the ranking kept from one play to the next and the
+  board's DIP switches on the Board page.
 - Opening a game executable without arguments uses the launcher’s saved ROM path and settings. If the set is missing, the launcher opens that game’s setup page.
 
 - **Puzz Loop 2** (early; `games/pzloop2`, set `pzloop2`, CPS-2, Europe 010302): Mitchell's puzzle game of 2001 of balls that roll to the

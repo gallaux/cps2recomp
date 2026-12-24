@@ -2401,6 +2401,23 @@
 		<rom name="ms_18.11c" size="131072" crc="fb64e90d" sha1="d1a596ce2f8ac14a80b34335b173369a14b45f55"/>
 		<rom name="ms_19.12c" size="131072" crc="74f892b9" sha1="bf48db5c438154e7b96fd31fde1be4aad5cf25eb"/>
 	</game>
+	<game name="mtwins">
+		<description>Mega Twins (World 900619)</description>
+		<year>1990</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="che_30.11f" size="131072" crc="9a2a2db1" sha1="57524e76311afc8ab5d5affa76c85cb1be5a1faf"/>
+		<rom name="che_35.11h" size="131072" crc="a7f96b02" sha1="b5fda02e5069f9e1cdafbacf98334510e9af8fcd"/>
+		<rom name="che_31.12f" size="131072" crc="bbff8a99" sha1="1f931fad9f43a1494f3b8dbcf910156d5b0bd458"/>
+		<rom name="che_36.12h" size="131072" crc="0fa00c39" sha1="6404d91590c5c521c8fe944a0aa7091e35b664ae"/>
+		<rom name="ck-32m.8h" size="524288" crc="9b70bd41" sha1="28ec37d9d0ace5b9fd212fdc02e0f13dc280c068"/>
+		<rom name="ck-5m.7a" size="524288" crc="4ec75f15" sha1="a4669e3864009b01894406db784116ad5cd2eced"/>
+		<rom name="ck-7m.9a" size="524288" crc="d85d00d6" sha1="ca6ddcbfbb0f9ad98dc19f09e879fdac5b62d168"/>
+		<rom name="ck-1m.3a" size="524288" crc="f33ca9d4" sha1="480d90ff16f27777cc7d7de6925ed6378b35dc27"/>
+		<rom name="ck-3m.5a" size="524288" crc="0ba2047f" sha1="efee13b955c2ded52700025cecbb9fb301098b61"/>
+		<rom name="ch_09.12b" size="65536" crc="4d4255b7" sha1="81a76b58043af7252a854b7efc4109957ef0e679"/>
+		<rom name="ch_18.11c" size="131072" crc="f909e8de" sha1="2dd5bd4076e7d5ded98b72919f868ea700df2e4f"/>
+		<rom name="ch_19.12c" size="131072" crc="fc158cf7" sha1="294b93d0aea60663ffe96364671552e944a1264b"/>
+	</game>
 	<game name="mvsc">
 		<description>Marvel Vs. Capcom: Clash of Super Heroes (Europe 980123)</description>
 		<year>1998</year>

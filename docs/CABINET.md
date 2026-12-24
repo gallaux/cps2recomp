@@ -82,6 +82,7 @@ the in-game menu.
 | Dungeons & Dragons: Tower of Doom | `ddtod` |
 | Eco Fighters | `ecofghtr` |
 | Final Fight | `ffight` |
+| Mega Twins | `mtwins` |
 | Puzz Loop 2 | `pzloop2` |
 | Quiz & Dragons | `qad` |
 | Ultra Final Fighter | `ffightsf2` |

@@ -81,6 +81,7 @@ the build tells you which one is missing or different.
 | [Mercs](../games/mercs/README.md) | `mercs` | `mercs` (World 900302) |
 | [Carrier Air Wing](../games/cawing/README.md) | `cawing` | `cawing` (World 901012) |
 | [Quiz & Dragons](../games/qad/README.md) | `qad` | `qad` (USA 920701) |
+| [Mega Twins](../games/mtwins/README.md) | `mtwins` | `mtwins` (World 900619) |
 
 ## macOS
 

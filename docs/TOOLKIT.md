@@ -51,7 +51,7 @@ This page is for people making or working on ports. To play, see the [main page]
   seconds before it), a stage viewer (its speed chosen, or taken over: faster, back through states it keeps, stopped),
   and in every mode the hit boxes (the ships', the enemies' bodies', the shots' points: shown with the object list
   the board shows, not the game's places of this frame) and the slowdown (the board's timing, or the 68000
-  overclocked) are `shmup/shmup.h`; and the model viewer, for a game that says what it has to show (Forgotten Worlds, U.N. Squadron). A game says how it gets from Start to its first stage, where it keeps its stage,
+  overclocked) are `shmup/shmup.h`; and the model viewer, for a game that says what it has to show (Forgotten Worlds, U.N. Squadron, Varth). A game says how it gets from Start to its first stage, where it keeps its stage,
   its boss's clock, its scores and its ships, how late its object list is (`listLag`), and draws its own boxes.
 - **The model viewer.** One character alone, on a stage or on plain white or black, at a quarter of its size to 25
   times, moved with player 1's controls or going through any of its animations (one, or all in turn, repeated, in slow

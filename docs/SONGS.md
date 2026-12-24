@@ -56,6 +56,7 @@ no name for yet by number.
 - [Vampire Savior](#vampire-savior) (78)
 - [Vampire Savior 2](#vampire-savior-2) (48)
 - [Vampire Savior Definitive](#vampire-savior-definitive) (78)
+- [Varth](#varth) (29)
 - [Warriors of Fate](#warriors-of-fate) (21)
 - [X-Men vs. Street Fighter](#x-men-vs-street-fighter) (27)
 - [X-Men: Children of the Atom](#x-men-children-of-the-atom) (18)
@@ -1488,6 +1489,40 @@ The same songs as [Street Fighter Alpha 2](#street-fighter-alpha-2).
 ## Vampire Savior Definitive
 
 The same songs as [Vampire Savior](#vampire-savior).
+
+## Varth
+
+| File name | Number | What it is |
+|---|---|---|
+| `pods` | `14` | Pod Select |
+| `area_1` | `00` | Areas 1, 16 and 30 |
+| `area_2` | `01` | Area 2 |
+| `area_3` | `02` | Area 3 |
+| `area_4` | `0B` | Areas 4 and 21 |
+| `area_5` | `07` | Areas 5 and 10 |
+| `area_6` | `08` | Areas 6 and 26 |
+| `area_7` | `0D` | Areas 7 and 22 |
+| `area_8` | `06` | Area 8 |
+| `area_9` | `05` | Areas 9 and 13 |
+| `area_11` | `0E` | Areas 11 and 23 |
+| `area_12` | `1F` | Areas 12 and 17 |
+| `area_14` | `09` | Area 14 |
+| `area_15` | `0F` | Areas 15 and 24 |
+| `area_18` | `03` | Areas 18 and 28 |
+| `area_19` | `10` | Areas 19 and 25 |
+| `area_20` | `1E` | Area 20 |
+| `area_27` | `04` | Area 27 |
+| `area_29` | `11` | Area 29 |
+| `spider` | `0A` | Boss: Spider (Area 1) |
+| `satellite` | `0C` | Boss: Satellite (Areas 4 and 21) |
+| `area_clear` | `12` | Area Clear |
+| `last_clear` | `13` | Final Stage Clear |
+| `ending` | `17` | Ending |
+| `staff` | `1A` | Staff |
+| `continue` | `1B` | Continue |
+| `game_over` | `1C` | Game Over |
+| `ranking` | `16` | Ranking |
+| `other_15` | `15` | Another (not heard in play yet) |
 
 ## Warriors of Fate
 

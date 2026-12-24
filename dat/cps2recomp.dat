@@ -4477,6 +4477,26 @@
 		<rom name="vam.12m" merge="vam.12m" size="2097152" crc="1a3e5c03" sha1="c5a556e125d6c3d68da745b4d56cd7a851f2a23d"/>
 		<rom name="vampj.key" merge="vampj.key" size="20" crc="8418cc6f" sha1="e7128ac94fc7c37a64e4640db08f1769215769e5"/>
 	</game>
+	<game name="varth">
+		<description>Varth: Operation Thunderstorm (World 920714)</description>
+		<year>1992</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="vae_30b.11f" size="131072" crc="adb8d391" sha1="5e7160509e0315eb32cc390ddd7e4ef7a4a1a70a"/>
+		<rom name="vae_35b.11h" size="131072" crc="44e5548f" sha1="17b4be1f4159f6b6803d8c2950823ece0bdde8b2"/>
+		<rom name="vae_31b.12f" size="131072" crc="1749a71c" sha1="bd9bfd5bbe2d426c94df755c977faa92a28f16ab"/>
+		<rom name="vae_36b.12h" size="131072" crc="5f2e2450" sha1="676e8d96406d81ceadd4a0a69959cdcb6d5d9ac8"/>
+		<rom name="vae_28b.9f" size="131072" crc="e524ca50" sha1="487d5ddabe852872f331362034c4fa16e0926e3d"/>
+		<rom name="vae_33b.9h" size="131072" crc="c0bbf8c9" sha1="447540b856776770af8022a291d46612c1bb5909"/>
+		<rom name="vae_29b.10f" size="131072" crc="6640996a" sha1="3ed7bd947dc8224435680dedf4955ed6041c6028"/>
+		<rom name="vae_34b.10h" size="131072" crc="fa59be8a" sha1="86a3d3a7126c021e2ca8ac20238695396367e098"/>
+		<rom name="va-5m.7a" size="524288" crc="b1fb726e" sha1="5ac0876b6c49d0a99710dda68653664f4d8c1167"/>
+		<rom name="va-7m.9a" size="524288" crc="4c6588cd" sha1="d14e8cf051ac934ccc989d8c571c6cc9eed34af5"/>
+		<rom name="va-1m.3a" size="524288" crc="0b1ace37" sha1="6f9493c22f667f683db2789972fd16bb94724679"/>
+		<rom name="va-3m.5a" size="524288" crc="44dfe706" sha1="a013a434df3161a91aafbb35dc4e20dfb3f177f4"/>
+		<rom name="va_09.12b" size="65536" crc="7a99446e" sha1="ca027f41e3e58be5abc33ad7380746658cb5380a"/>
+		<rom name="va_18.11c" size="131072" crc="de30510e" sha1="8e878696192606b76a3a0e53553e638d9621cff7"/>
+		<rom name="va_19.12c" size="131072" crc="0610a4ac" sha1="3da02ea6a7a56c85de898806d2a1cf6bc526c1b3"/>
+	</game>
 	<game name="vhunt2">
 		<description>Vampire Hunter 2: Darkstalkers Revenge (Japan 970929)</description>
 		<year>1997</year>

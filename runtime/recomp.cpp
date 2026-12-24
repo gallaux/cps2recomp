@@ -649,6 +649,12 @@ namespace {
         if ((address & 0xFFFFF8) == 0xF1C000) {
             return value; // (a QSound CPS-1's ports: what is read there is not what was written)
         }
+        if (address < 0x400000) {
+            return value; // (the program ROM: a write there, a game's through an empty pointer, changes nothing)
+        }
+        if ((address & 0xFFFFC0) == 0x800140) {
+            return value; // (a CPS-1's CPS-B: its number and its products are read there, never what was written)
+        }
         const uint32_t bytes = M68K::kBytes[size];
         for (const Access &w : g_nativeWrites) {
             const uint32_t wBytes = M68K::kBytes[w.size];

@@ -44,6 +44,11 @@
   a model viewer (the three pilots' planes and 43 of those they fight), a start at any mission, hit boxes, free play (the board's
   own), cheats (vitality, special weapons, full power, a full purse, one-hit knockouts), the custom soundtrack with its songs
   named, the ranking kept from one play to the next and the board's switches on the Board page.
+- **Varth** (early; `games/varth`, set `varth`, CPS-1, World 920714): Capcom's vertical shooter of 1992, for one or two players
+  together, at one machine or online. Training mode, score attack, caravan, boss rush, attract mode, the stage viewer and a model
+  viewer (the two planes and 44 of those they fight), a start at any of the thirty areas, hit boxes, free play (the board's own),
+  cheats (invincibility, planes, bombs, full power, one-hit knockouts), the custom soundtrack with its songs named, the ranking
+  kept from one play to the next and the board's switches on the Board page.
 - **A model viewer for the shooters** (`shmup/model.cpp`), and a training mode for one whose player has a vitality and no ships.
 - Opening a game executable without arguments uses the launcher’s saved ROM path and settings. If the set is missing, the launcher opens that game’s setup page.
 - **The sticks can be given to any action**: each way of the right stick, and of the left one, in the launcher's

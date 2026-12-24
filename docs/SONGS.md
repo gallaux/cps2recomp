@@ -37,6 +37,7 @@ no name for yet by number.
 - [Progear](#progear) (10)
 - [Progear Japan](#progear-japan) (10)
 - [Puzz Loop 2](#puzz-loop-2) (16)
+- [Quiz & Dragons](#quiz--dragons) (43)
 - [Street Fighter Alpha](#street-fighter-alpha) (37)
 - [Street Fighter Alpha 2](#street-fighter-alpha-2) (59)
 - [Street Fighter Alpha 3](#street-fighter-alpha-3) (44)
@@ -876,6 +877,54 @@ The same songs as [Progear](#progear).
 | `name_entry` | `14` | Name Entry |
 | `game_over` | `11` | Game Over (played once) |
 | `ranking` | `02` | The Ranking |
+
+## Quiz & Dragons
+
+| File name | Number | What it is |
+|---|---|---|
+| `story` | `49` | The Story |
+| `title` | `48` | Title |
+| `heroes` | `4A` | Four Brave Adventurers |
+| `select` | `20` | Select Your Character |
+| `map` | `21` | The Map |
+| `woods_of_legend` | `22` | Stage 1: Woods of Legend |
+| `the_flatfield` | `23` | Stage 2: The Flatfield |
+| `beast_mountain` | `24` | Stage 2: Beast Mountain |
+| `chateau_of_avalon` | `25` | Stage 3: Chateau of Avalon |
+| `fairy_lake` | `26` | Stage 4: Fairy Lake |
+| `midnight_forest` | `27` | Stage 5: Midnight Forest |
+| `destroyed_town` | `28` | Stage 5: Destroyed Town |
+| `dungeon` | `29` | Stage 6: Dungeon |
+| `gordians_palace` | `2A` | Stage 7: Gordian's Palace |
+| `prepare` | `3D` | Prepare For an Opponent |
+| `prepare_boss` | `3E` | Prepare For a Stage's Last Opponent |
+| `prepare_gordian` | `3F` | Prepare For Gordian |
+| `prepare_elf` | `40` | Prepare For the Elf (and the Inn) |
+| `battle_1` | `2B` | Weak Opponent |
+| `battle_1_from_6` | `2C` | Weak Opponent (from the Sixth Question) |
+| `battle_1_from_11` | `2D` | Weak Opponent (from the Eleventh) |
+| `battle_2` | `2E` | Opponent |
+| `battle_2_from_6` | `2F` | Opponent (from the Sixth Question) |
+| `battle_2_from_11` | `30` | Opponent (from the Eleventh) |
+| `battle_3` | `31` | Strong Opponent |
+| `battle_3_from_6` | `32` | Strong Opponent (from the Sixth Question) |
+| `battle_3_from_11` | `33` | Strong Opponent (from the Eleventh) |
+| `boss` | `34` | A Stage's Last Opponent |
+| `boss_from_6` | `35` | A Stage's Last Opponent (from the Sixth Question) |
+| `boss_from_11` | `36` | A Stage's Last Opponent (from the Eleventh) |
+| `gordian` | `37` | Gordian |
+| `gordian_from_6` | `38` | Gordian (from the Sixth Question) |
+| `gordian_from_11` | `39` | Gordian (from the Eleventh) |
+| `last_vitality` | `3A` | The Last of the Vitality |
+| `elf` | `3B` | The Elf (and the Inn) |
+| `category` | `45` | Category Select Chance |
+| `point_clear` | `4B` | Point Clear |
+| `stage_clear` | `3C` | Stage Clear (and Treasure) |
+| `continue` | `44` | Continue? |
+| `game_over` | `47` | Game Over |
+| `ending` | `41` | Ending |
+| `name_entry` | `42` | Name Entry |
+| `ranking` | `43` | Ranking |
 
 ## Street Fighter Alpha
 

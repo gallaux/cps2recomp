@@ -1019,7 +1019,9 @@ void Machine::WriteRegister(uint32_t address, uint16_t value, uint16_t mask) {
 // with their coin and Start (in both bytes). F1C006: the settings memory's data out. All 0 while pressed.
 uint16_t Machine::ReadCps1(uint32_t address) {
     const uint16_t p1 = players[0], p2 = players[1];
-    auto stick = [](uint16_t p) { return static_cast<uint16_t>(p & 0x7F); };
+    // (a quiz game's fourth button, the first kick's bit, is on the byte's top line)
+    const uint16_t lines = m_roms.board.fourButtons ? 0xFF : 0x7F;
+    auto stick = [lines](uint16_t p) { return static_cast<uint16_t>(p & lines); };
     if (address >= 0x800000 && address < 0x800008) {
         // (players 3 and 4's third button is in the bit over players 1 and 2's: Slam Masters)
         auto third = [](uint16_t p) { return static_cast<uint16_t>((p & 0x40) << 1); };

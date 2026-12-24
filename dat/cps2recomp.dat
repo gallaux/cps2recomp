@@ -2853,6 +2853,26 @@
 		<rom name="pl2-simm.05b" size="2097152" crc="1ed62584" sha1="28411f610f48cca6424a2d53e2a4ac691e826317"/>
 		<rom name="pzloop2.key" size="20" crc="ae13be78" sha1="5c715f0ef1e0664027faa6c2a7f0f878462cb7ae"/>
 	</game>
+	<game name="qad">
+		<description>Quiz &amp; Dragons (USA 920701)</description>
+		<year>1992</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="qdu_36a.12f" size="131072" crc="de9c24a0" sha1="458962943e8d97d1f4e5a15ac1c8d3bcaa32918b"/>
+		<rom name="qdu_42a.12h" size="131072" crc="cfe36f0c" sha1="370a47461b2dbb7807f547f5b4b33296572c5d78"/>
+		<rom name="qdu_37a.13f" size="131072" crc="10d22320" sha1="73b2876d5447f50a850c466789d9297269f732d6"/>
+		<rom name="qdu_43a.13h" size="131072" crc="15e6beb9" sha1="68d11e9bdd82775060281c5880f249e3515dc235"/>
+		<rom name="qd_09.4b" size="131072" crc="8c3f9f44" sha1="b5ab20515b7f3e7db023be42d4c7ed1941b37d9b"/>
+		<rom name="qd_01.4a" size="131072" crc="f688cf8f" sha1="1b20095e536a24406513715cded249c9be1aa1d2"/>
+		<rom name="qd_13.9b" size="131072" crc="afbd551b" sha1="02e2f12196c542a004325689bda8949213ef0333"/>
+		<rom name="qd_05.9a" size="131072" crc="c3db0910" sha1="cf3aa3d3b64031dea92a80e5650151315cf871bf"/>
+		<rom name="qd_24.5e" size="131072" crc="2f1bd0ec" sha1="017e0dc521bf402c700775ee06cbc124f7ce0e3f"/>
+		<rom name="qd_17.5c" size="131072" crc="a812f9e2" sha1="9b7ceb347fbe00c40338b97ee6e8e4d1db9e7cb3"/>
+		<rom name="qd_38.8h" size="131072" crc="ccdddd1f" sha1="8304c4cdfaa1ae6b37e2733e9a6ddce9252fd43a"/>
+		<rom name="qd_32.8f" size="131072" crc="a8d295d3" sha1="d4d0bdaeb40f652ef33b317cb2b566b4c3550242"/>
+		<rom name="qd_23.13b" size="65536" crc="cfb5264b" sha1="e662ed5555d02ccf4e62cdbcfa0bbfc019734ee1"/>
+		<rom name="qdu_30.12c" size="131072" crc="f190da84" sha1="d5cd4c69b5d135a2f2fea8ca9631251c9da79e70"/>
+		<rom name="qdu_31.13c" size="131072" crc="b7583f73" sha1="3896e0fcf375e9e5d9ba70cc1ed001cd702f9ff7"/>
+	</game>
 	<game name="ringdest">
 		<description>Ring of Destruction: Slammasters II (Europe 940902)</description>
 		<year>1994</year>

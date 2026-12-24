@@ -2348,6 +2348,23 @@
 		<rom name="mvs.12m" merge="mvs.12m" size="4194304" crc="f2fd7f68" sha1="28a30d55d3eaf963006c7cbe7c288099cd3ba536"/>
 		<rom name="mshvsfu.key" size="20" crc="4c04797b" sha1="dc1d59862d07112b75348ae5ad925d3716099e82"/>
 	</game>
+	<game name="msword">
+		<description>Magic Sword: Heroic Fantasy (World 900725)</description>
+		<year>1990</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="mse_30.11f" size="131072" crc="03fc8dbc" sha1="a9e4e8a06e2d170faeae75a8b17fd65e6e5fecd4"/>
+		<rom name="mse_35.11h" size="131072" crc="d5bf66cd" sha1="37c5bc4deafd7037ec5cf09c88bb89f35ea3d95c"/>
+		<rom name="mse_31.12f" size="131072" crc="30332bcf" sha1="1c77c06028b77473276cb5dde5ecf414b43a7b78"/>
+		<rom name="mse_36.12h" size="131072" crc="8f7d6ce9" sha1="7694c940023c12520663593f973ddb4168a6bfa5"/>
+		<rom name="ms-32m.8h" size="524288" crc="2475ddfc" sha1="cc34dfae8124aa781320be6870a1929495eee456"/>
+		<rom name="ms-5m.7a" size="524288" crc="c00fe7e2" sha1="1ce82ea36996908620d3ac8aabd3650118d6c255"/>
+		<rom name="ms-7m.9a" size="524288" crc="4ccacac5" sha1="f2e30edf6ad100da411584bb0b828420256a9d5c"/>
+		<rom name="ms-1m.3a" size="524288" crc="0d2bbe00" sha1="dca13fc7ff63ad7fb175a71ada1ee22d21a8811d"/>
+		<rom name="ms-3m.5a" size="524288" crc="3a1a5bf4" sha1="88a7cc0bf29b3516a97f661691500ff28e91a362"/>
+		<rom name="ms_09.12b" size="65536" crc="57b29519" sha1="a6b4fc2b9595d1a49f2b93581f107b68d484d156"/>
+		<rom name="ms_18.11c" size="131072" crc="fb64e90d" sha1="d1a596ce2f8ac14a80b34335b173369a14b45f55"/>
+		<rom name="ms_19.12c" size="131072" crc="74f892b9" sha1="bf48db5c438154e7b96fd31fde1be4aad5cf25eb"/>
+	</game>
 	<game name="mvsc">
 		<description>Marvel Vs. Capcom: Clash of Super Heroes (Europe 980123)</description>
 		<year>1998</year>

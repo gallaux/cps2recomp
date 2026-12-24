@@ -22,7 +22,7 @@ for how split, merged and non-merged sets work and why files may be missing.
 
 > **This is the `main-play` branch**: upstream's `main`, merged in as it moves on, with the games still on their way
 > there: [Eco Fighters](games/ecofghtr/README.md), [Forgotten Worlds](games/forgottn/README.md),
-> [Knights of the Round](games/knights/README.md), [Mega Man: The Power Battle](games/megaman/README.md),
+> [Knights of the Round](games/knights/README.md), [Magic Sword](games/msword/README.md), [Mega Man: The Power Battle](games/megaman/README.md),
 > [Mega Man 2: The Power Fighters](games/megaman2/README.md), [Mercs](games/mercs/README.md) and
 > [Strider](games/strider/README.md); and a volume slider for every game (Sound page).
 
@@ -43,6 +43,7 @@ has all it does, with pictures.
 | <a href="games/ghouls/README.md"><img src="docs/screenshots/ghouls/title-screen.png" width="160" alt="The title screen: Ghouls'n Ghosts"></a> | [**Ghouls'n Ghosts**](games/ghouls/README.md) (1988) | `ghouls` (World), [`daimakair`](games/daimakair/README.md) (Japan, resale) | Platform game; classic CPS-1 with YM2151 and OKI sound |
 | <a href="games/kod/README.md"><img src="docs/screenshots/kod/title.png" width="160" alt="The title screen: The King of Dragons"></a> | [**The King of Dragons**](games/kod/README.md) (1991, early) | `kod` (World 910805) | Fantasy beat-'em-up: three players, or four with the port's own, five characters who level up, a stage to start at, score attack, stage viewer |
 | <a href="games/knights/README.md"><img src="docs/screenshots/knights/title.png" width="160" alt="The title screen: Knights of the Round"></a> | [**Knights of the Round**](games/knights/README.md) (1991, early) | `knights` (World 911127) | Beat-'em-up: three players, or four with the port's own, three knights who level up, a stage to start at, score attack, stage and model viewers |
+| <a href="games/msword/README.md"><img src="docs/screenshots/msword/title.png" width="160" alt="The title screen: Magic Sword"></a> | [**Magic Sword**](games/msword/README.md) (1990, early) | `msword` (World 900725) | Platform action, two players together: a start at any of the fifty floors, floor and model viewers, hit boxes, score attack, free play, cheats |
 | <a href="games/megaman/README.md"><img src="docs/screenshots/megaman/title.png" width="160" alt="The title screen: Mega Man: The Power Battle"></a> | [**Mega Man: The Power Battle**](games/megaman/README.md) (1995, early) | `megaman` (USA 951006), `megamana` (Asia) | Boss fights for two: three courses, a boss to start at, hit boxes, score attack, stage and model viewers, free play, cheats |
 | <a href="games/mercs/README.md"><img src="docs/screenshots/mercs/title.png" height="120" alt="The title screen: Mercs"></a> | [**Mercs**](games/mercs/README.md) (1990) | `mercs` (World 900302), `mercsur1` (USA 900302), `mercsj` (Japan 900302) | Run-and-gun on an upright screen: three players, or four with the port's own, a mission to start at, score attack, stage and model viewers, free play, cheats |
 | <a href="games/mbombrd/README.md"><img src="docs/screenshots/mbombrd/title.png" width="160" alt="The title screen: Muscle Bomber Duo"></a> | [**Muscle Bomber Duo**](games/mbombrd/README.md) (1993, early) | `mbombrd` (World 931206) | Wrestling, two against two: up to four players, widescreen, free play, cheats |
@@ -373,7 +374,7 @@ The repository holds no game data and nothing derived from it.
 
 This project is not affiliated with, endorsed by, or sponsored by Capcom or Marvel. *Street Fighter*, *Super Puzzle
 Fighter*, *Super Gem Fighter*, *Pocket Fighter*, *Vampire Savior*, *Vampire Hunter*, *Night Warriors*, *Darkstalkers*, *Mega Man*,
-*Ghouls'n Ghosts*, *Strider*, *Captain Commando*, *The King of Dragons*, *Knights of the Round*, *Forgotten Worlds*, *Mega Man*, *Mercs*, *Cyberbots*, *Giga Wing*, *Mars Matrix*, *Battle Circuit*, *Progear*, *Dimahoo*, *1941: Counter Attack*, *Eco Fighters*, *19XX: The War Against Destiny* and *1944: The Loop Master* are trademarks of Capcom Co., Ltd.; *X-Men*, *Marvel Super Heroes*,
+*Ghouls'n Ghosts*, *Strider*, *Magic Sword*, *Captain Commando*, *The King of Dragons*, *Knights of the Round*, *Forgotten Worlds*, *Mega Man*, *Mercs*, *Cyberbots*, *Giga Wing*, *Mars Matrix*, *Battle Circuit*, *Progear*, *Dimahoo*, *1941: Counter Attack*, *Eco Fighters*, *19XX: The War Against Destiny* and *1944: The Loop Master* are trademarks of Capcom Co., Ltd.; *X-Men*, *Marvel Super Heroes*,
 *The Punisher* and their characters are trademarks of Marvel Characters, Inc.; *Alien vs. Predator*, *Cadillacs and Dinosaurs*,
 *Warriors of Fate* and *Dungeons & Dragons* are trademarks of their owners; "CPS-1", "CPS-2" and "QSound" are names and trademarks of their
 owners, used here only to say what the programs work with.

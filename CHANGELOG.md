@@ -33,6 +33,12 @@
   with every animation of the three and of the 21 bosses, attract mode (all of it, or only the story, the demonstrations or
   the high scores), the custom soundtrack with every song named, the high scores and best times kept from one play to the
   next and the board's switches on the Board page.
+- **Magic Sword** (early; `games/msword`, set `msword`, CPS-1, World 900725): Capcom's climb of 1990 up the fifty floors of the
+  Dragon's Tower, for one or two players together, at one machine or online. A start at any floor, on either of the tower's two
+  ways, with a companion to match; score attack, the stage viewer (any floor with nobody on it), a model viewer (the heroes, the
+  eight companions and 24 of those they fight), attract mode by its parts, hit boxes, free play (the board's own), cheats
+  (infinite health, time and keys, a full gauge, one-hit knockouts), the custom soundtrack with its songs named, the ranking
+  kept from one play to the next and the board's switches on the Board page.
 - Opening a game executable without arguments uses the launcher’s saved ROM path and settings. If the set is missing, the launcher opens that game’s setup page.
 - **The sticks can be given to any action**: each way of the right stick, and of the left one, in the launcher's
   Controllers page and in the game's own Set up buttons. The right stick was not heard at all. A way of the left stick

@@ -87,6 +87,7 @@ the in-game menu.
 | Giga Wing | `gigawing` |
 | Hyper Street Fighter II | `hsf2` |
 | Knights of the Round | `knights` |
+| Magic Sword | `msword` |
 | Mars Matrix | `mmatrix` |
 | Marvel Super Heroes | `msh` |
 | Marvel Super Heroes Japan | `mshj` |

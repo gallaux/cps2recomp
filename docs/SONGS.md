@@ -24,6 +24,7 @@ no name for yet by number.
 - [Giga Wing](#giga-wing) (16)
 - [Hyper Street Fighter II](#hyper-street-fighter-ii) (43)
 - [Knights of the Round](#knights-of-the-round) (31)
+- [Magic Sword](#magic-sword) (23)
 - [Marvel Super Heroes](#marvel-super-heroes) (22)
 - [Marvel Super Heroes vs. Street Fighter](#marvel-super-heroes-vs-street-fighter) (29)
 - [Marvel vs. Capcom](#marvel-vs-capcom) (28)
@@ -509,6 +510,34 @@ no name for yet by number.
 | `theme_0f` | `0F` | Theme 0F |
 | `theme_15` | `15` | Theme 15 |
 | `theme_17` | `17` | Theme 17 |
+
+## Magic Sword
+
+| File name | Number | What it is |
+|---|---|---|
+| `ending` | `00` | The Wizard's Words (and the Ending) |
+| `way_to_the_tower` | `02` | The Way to the Tower |
+| `floor_1` | `03` | Floor 1 |
+| `floor_2` | `0F` | Floor 2 (and most of the others) |
+| `floor_3` | `0D` | Floor 3 (and 7, 19, 22, 39, 42, 46 and 48) |
+| `floor_6` | `04` | Floor 6 (and 9 and 20) |
+| `floor_11` | `0E` | Floor 11 (and 28, 31 and 33) |
+| `floor_14` | `05` | Floor 14 (and 17) |
+| `floor_26` | `06` | Floor 26 (and 30, 32 and 34) |
+| `floor_38` | `07` | Floor 38 (and 41, 43 and 45) |
+| `floor_50` | `10` | Floor 50 |
+| `boss_appears` | `16` | A Boss Appears |
+| `boss_chimera` | `09` | Boss: the Chimera (the Tower's Gate, Floors 12 and 49) |
+| `boss_dragon` | `08` | Boss: the Dragon (Floors 4 and 17) |
+| `boss_floor_24` | `0A` | Boss: Floor 24 |
+| `boss_floor_36` | `0B` | Boss: Floor 36 |
+| `boss_drokmar` | `0C` | Boss: Drokmar |
+| `boss_beaten` | `17` | Boss Beaten (played once) |
+| `into_the_tower` | `11` | Into the Tower (and Evil Vanquished) |
+| `orb_broken` | `1B` | The Black Orb Broken |
+| `staff` | `12` | Staff |
+| `game_over` | `14` | Game Over (played once) |
+| `ranking` | `13` | Enter Your Name |
 
 ## Marvel Super Heroes
 

@@ -13,6 +13,7 @@ no name for yet by number.
 - [Battle Circuit](#battle-circuit) (14)
 - [Cadillacs and Dinosaurs](#cadillacs-and-dinosaurs) (28)
 - [Captain Commando](#captain-commando) (31)
+- [Carrier Air Wing](#carrier-air-wing) (24)
 - [Cyberbots: Fullmetal Madness](#cyberbots-fullmetal-madness) (32)
 - [Darkstalkers](#darkstalkers) (22)
 - [Dimahoo](#dimahoo) (16)
@@ -201,6 +202,35 @@ no name for yet by number.
 | `theme_90` | `90` | Theme 90 |
 | `theme_9e` | `9E` | Theme 9E |
 | `theme_9f` | `9F` | Theme 9F |
+
+## Carrier Air Wing
+
+| File name | Number | What it is |
+|---|---|---|
+| `credit` | `00` | Credit In |
+| `planes` | `01` | Choice of Plane |
+| `orders` | `02` | The Orders (and the Hangar) |
+| `take_off` | `03` | Take-off |
+| `mission_1` | `07` | Mission 1 |
+| `mission_2` | `08` | Mission 2 |
+| `mission_3` | `09` | Mission 3 |
+| `mission_4` | `0A` | Mission 4 |
+| `mission_5` | `0B` | Mission 5 |
+| `mission_6` | `0C` | Mission 6 |
+| `mission_7` | `0D` | Mission 7 |
+| `mission_8` | `0E` | Mission 8 |
+| `mission_9` | `0F` | Mission 9 |
+| `mission_10` | `10` | Mission 10 |
+| `boss_1` | `11` | Boss (Missions 1 and 8) |
+| `boss_2` | `12` | Boss (Missions 2 and 7) |
+| `boss_3` | `13` | Boss (Missions 3, 6 and 10) |
+| `boss_4` | `14` | Boss (Mission 4) |
+| `boss_5` | `1E` | Boss (Missions 5 and 9) |
+| `mission_clear` | `05` | Mission Clear |
+| `last_boss_down` | `1D` | The Last Boss Is Down |
+| `all_clear` | `1B` | Mission Accomplished |
+| `epilogue` | `06` | After the War |
+| `ending` | `18` | Ending (and Staff) |
 
 ## Cyberbots: Fullmetal Madness
 

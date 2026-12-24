@@ -65,6 +65,11 @@
   at any of the 45 stages of its map, score attack, attract mode, the stage viewer and a model viewer (the two gunners and the winged
   beast), free play (the board's own), cheats (no game over, slower balls, fewer colours), the custom soundtrack with its songs named, the
   three rankings kept from one play to the next and the board's settings on the Board page.
+- **Carrier Air Wing** (early; `games/cawing`, set `cawing`, CPS-1, World 901012): Capcom's 1990 shoot-'em-up (*U.S. Navy* in Japan), for one or
+  two players at one machine or online. Training mode, hit boxes, score attack, caravan, boss rush, attract mode, a stage viewer and a
+  model viewer (the three planes and 50 of those they fight), a start at any of the ten missions, free play (the board's own), cheats
+  (infinite fuel, special weapons that never run out, full power, a full purse, one-hit knockouts), the custom soundtrack with its songs
+  named, the ranking kept from one play to the next and the board's DIP switches on the Board page.
 - **The sticks can be given to any action**: each way of the right stick, and of the left one, in the launcher's
   Controllers page and in the game's own Set up buttons. The right stick was not heard at all. A way of the left stick
   given to something does that alone, so a stick can be turned a quarter for a screen held upright.

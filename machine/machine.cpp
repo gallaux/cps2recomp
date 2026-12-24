@@ -1114,7 +1114,7 @@ uint16_t Machine::ReadCps1(uint32_t address) {
         }
         // (a chip with an ID gives it at its register, which some games check as they start: romset.h's Board; no
         // multiplier, and nothing else, to read)
-        if (m_roms.board.idRegister && (address & 0x3E) == m_roms.board.idRegister) {
+        if (m_roms.board.idValue && (address & 0x3E) == m_roms.board.idRegister) {
             return m_roms.board.idValue;
         }
         return 0xFFFF;

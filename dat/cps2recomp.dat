@@ -375,6 +375,23 @@
 		<rom name="ccj_18.11c" merge="cc_18.11c" size="131072" crc="6de2c2db" sha1="9a1eaba8d104f59a5e61f89679bb5de0c0c64364"/>
 		<rom name="ccj_19.12c" merge="cc_19.12c" size="131072" crc="b99091ae" sha1="b19197c7ad3aeaf5f41c26bf853b0c9b502ecfca"/>
 	</game>
+	<game name="cawing">
+		<description>Carrier Air Wing (World 901012)</description>
+		<year>1990</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="cae_30a.11f" size="131072" crc="91fceacd" sha1="4845999a96fee829264346ca399fdd64a8408001"/>
+		<rom name="cae_35a.11h" size="131072" crc="3ef03083" sha1="297dfc9ec1e0f07d6083bf5efaa0de8d0fb361fa"/>
+		<rom name="cae_31a.12f" size="131072" crc="e5b75caf" sha1="4d04220c78620867b7598deea5685bbe88298ae6"/>
+		<rom name="cae_36a.12h" size="131072" crc="c73fd713" sha1="fa202c252b2cc5972d42d634c466d89cf8b5d178"/>
+		<rom name="ca-32m.8h" size="524288" crc="0c4837d4" sha1="1c61958b43066b59d86eb4bae0b52c3109be4b07"/>
+		<rom name="ca-5m.7a" size="524288" crc="66d4cc37" sha1="d355ea64ff29d228dcbfeee72bcf11882bf1cd9d"/>
+		<rom name="ca-7m.9a" size="524288" crc="b6f896f2" sha1="bdb6820b81fbce77d7eacb01777af7c380490402"/>
+		<rom name="ca-1m.3a" size="524288" crc="4d0620fd" sha1="5f62cd551b6a230edefd81fa60c10c84186ca804"/>
+		<rom name="ca-3m.5a" size="524288" crc="0b0341c3" sha1="c31f0e78f49d94ea9dea20eb0cbd98a6c613bcbf"/>
+		<rom name="ca_9.12b" size="65536" crc="96fe7485" sha1="10466889dfc6bc8afd3075385e241a16372efbeb"/>
+		<rom name="ca_18.11c" size="131072" crc="4a613a2c" sha1="06e10644fc60925b85d2ca0888c9fa057bfe996a"/>
+		<rom name="ca_19.12c" size="131072" crc="74584493" sha1="5cfb15f1b9729323707972646313aee8ab3ac4eb"/>
+	</game>
 	<game name="csclub">
 		<description>Capcom Sports Club (Europe 971017)</description>
 		<year>1997</year>

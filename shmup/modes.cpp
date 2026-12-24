@@ -17,7 +17,7 @@ namespace cps2recomp::shmup {
 namespace {
     constexpr const char *kModes = "Alternative modes", *kPractice = "Training mode", *kAttract = "Attract mode", *kScore = "Score attack",
                           *kCaravan = "Caravan", *kRush = "Boss rush", *kViewer = "Stage viewer";
-    constexpr int kStartMost = 20000;  // frames after which getting to a game (or to a boss) is given up
+    constexpr int kStartMost = 30000;  // frames after which getting to a game (or to a boss) is given up (the longest: some 24,000)
     constexpr int kShownFor = 6 * 60;  // frames a mode's words stay up
     constexpr int kSnapshotEvery = 60; // frames between the snapshots kept while running unseen to a boss
     constexpr int kSnapshots = 4;      // ... how many (the boss is met from two or three seconds before its clock)

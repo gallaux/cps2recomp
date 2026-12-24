@@ -79,6 +79,7 @@ the build tells you which one is missing or different.
 | [Magic Sword](../games/msword/README.md) | `msword` | `msword` (World 900725) |
 | [Capcom Sports Club](../games/csclub/README.md) | `csclub` | `csclub` (Europe 971017) |
 | [Mercs](../games/mercs/README.md) | `mercs` | `mercs` (World 900302) |
+| [Carrier Air Wing](../games/cawing/README.md) | `cawing` | `cawing` (World 901012) |
 
 ## macOS
 

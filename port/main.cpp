@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Tommy McLeroy. Part of cps2recomp.
 //
 // The port's entry point: reads the ROM set, runs the game, shows and plays what it makes.
+#include "../recomp-common/start_launcher.h"
 #include "game_info.h"
 
 #include "../runtime/game.h"
@@ -1063,6 +1064,13 @@ void RegisterPortFeatures() {
                                   "screen's 59.6). Fewer means this machine is not keeping up (run-ahead's frames, a heavy shader, "
                                   "a slow processor). The game's own slowdown is not counted here (the board's screen goes on at "
                                   "its rate); slow motion and fast forward are said at the bottom."});
+    // (Port::FrameShown, recomp-common/frame_time.h)
+    TheGame().features.push_back({"frame_time_graph", "Display", "Frame time graph",
+                                  "In the top right corner: how long this machine works on each frame, in milliseconds, as bars "
+                                  "against the time the board's screen gives one (the line, 16.8 ms): green with time to spare, "
+                                  "yellow, then red where frames begin to drop. The FPS counter shows a frame once it is late; "
+                                  "this shows how near it is. It is the processor's time: where the graphics chip is what falls "
+                                  "behind, the late frame is marked red over the line."});
     // (speedrun_timer: Port::TimerStartStop, run_timer.h; its own page under Display, off until chosen there)
     TheGame().pages.push_back({"Speedrun timer", "Display", "A stopwatch on the picture, for timing a run."});
     TheGame().features.push_back({"speedrun_timer", "Speedrun timer", "Timer",
@@ -3233,6 +3241,16 @@ void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, b
         }
         fpsY += 10;
     }
+    // The Frame time graph (Display; recomp-common/frame_time.h), under it
+    if (notices && FeatureOn("frame_time_graph")) {
+        using Graph = recomp::FrameTimeGraph;
+        const int x = W - 1 - Graph::kSmallWidth;
+        frameTime.DrawSmall({px, W, H}, static_cast<float>(x), fpsY, onlineOpacity.panel, onlineOpacity.ink);
+        if (panels) {
+            panels->push_back({x, static_cast<int>(fpsY), Graph::kSmallWidth, Graph::kSmallHeight});
+        }
+        fpsY += Graph::kSmallHeight + 3;
+    }
     // The speedrun timer (Display; run_timer.h), under it: white while it counts, yellow stopped with a time to read,
     // grey before it has any. Not one of the notices: a video of a run has its time on it.
     if (TimerOn()) {
@@ -5003,7 +5021,16 @@ void Port::LagPressed(uint64_t ns) {
     }
 }
 
-void Port::FrameShown(uint64_t ns) {
+void Port::FrameShown(uint64_t ns, uint64_t workNs) {
+    if (workNs) {
+        // (Early frame starts a frame up to one before its turn, so the next comes late by the clock and is not: no gaps told)
+        const double gapMs = frameTimeAt && !FeatureOn("early_frame") ? static_cast<double>(ns - frameTimeAt) / 1e6 : 0;
+        frameTime.Frame(static_cast<double>(workNs) / 1e6, 1000.0 / Machine::kFramesPerSecond, gapMs);
+        frameTimeAt = ns;
+    } else {
+        frameTime.Frame(0, 0);
+        frameTimeAt = 0;
+    }
     if (!fps.from || ns < fps.from) {
         fps.from = ns;
         fps.frames = 0;
@@ -7261,53 +7288,6 @@ bool ParseArgs(int argc, char **argv, port::Options &o) {
     return true;
 }
 
-// The game's program opened by itself, with nothing to say what to play (a double click on it rather than on
-// the launcher): the launcher beside it is started instead, straight into the game if the player has chosen
-// their ROM set in it before (its --play), or at its first page to choose one. The launcher is the game's own, or
-// the collection's (cps2recomp-launcher: then at this game's page, or --play ID). True: it was started.
-#ifndef __ANDROID__
-bool StartLauncher() {
-    const char *base = SDL_GetBasePath();
-    if (!base) {
-        return false;
-    }
-    const char *kExe = port::kExeSuffix;
-    std::string launcher = std::string(base) + GAME_ID "-launcher" + kExe;
-    std::error_code missing;
-    bool collection = false;
-    if (!std::filesystem::exists(launcher, missing)) {
-        launcher = std::string(base) + "cps2recomp-launcher" + kExe;
-        collection = true;
-        if (!std::filesystem::exists(launcher, missing)) {
-            return false;
-        }
-    }
-    bool setUp = false;
-    // (the launcher's own folder and file; the collection's keeps each game's file in a section of its own. In
-    // portable mode the folder is in user/ beside the launcher, as the launcher has it: recomp-common/folders.h)
-    const std::string name = recomp::FolderName(collection ? "CPS-2 Recomp" : GAME_NAME);  // (as the launcher names it)
-    std::filesystem::path folder = recomp::PortableFolder(base);
-    if (!folder.empty()) {
-        folder /= std::filesystem::u8path(name);
-    } else if (char *pref = SDL_GetPrefPath("", name.c_str())) {
-        folder = pref;
-        SDL_free(pref);
-    }
-    if (!folder.empty()) {
-        recomp::Ini prefs(folder / "launcher.ini");
-        prefs.load();
-        setUp = !prefs.get(collection ? "game." GAME_ID : "game", "rom").empty();
-    }
-    const char *own[] = {launcher.c_str(), setUp ? "--play" : nullptr, nullptr};
-    const char *theirs[] = {launcher.c_str(), setUp ? "--play" : "--page", GAME_ID, nullptr};
-    SDL_Process *process = SDL_CreateProcess(collection ? theirs : own, false);
-    if (!process) {
-        return false;
-    }
-    SDL_DestroyProcess(process); // (only SDL's record of it: the launcher goes on)
-    return true;
-}
-#endif
 
 // --make-side-art FOLDER (side_art.h): the run is the moments': headless and silent, from the power on with the board
 // as a new one has it and no settings of the player's, widescreen off, the moments' features and controls (a movie
@@ -7536,7 +7516,7 @@ int main(int argc, char **argv) {
 #ifdef __ANDROID__
     port::StartOnAndroid();
 #else
-    if (argc == 1 && StartLauncher()) {
+    if (recomp::StartLauncher(argc, GAME_ID, "cps2recomp-launcher")) {
         return 0;
     }
 #endif
@@ -7688,6 +7668,7 @@ int main(int argc, char **argv) {
             if (static const char *shots = getenv("CPS2RECOMP_TICK_SHOTS"); shots) {
                 static const uint64_t until = getenv("CPS2RECOMP_TICK_SHOTS_TO") ? strtoull(getenv("CPS2RECOMP_TICK_SHOTS_TO"), nullptr, 10) : 0;
                 std::vector<uint32_t> shown;
+                p.FrameShown(port::NowNs(), port::NowNs() - workFrom); // (the FPS counter's and the Frame time graph's)
                 p.Shown(shown);
                 char path[512];
                 snprintf(path, sizeof(path), "%s%06llu.png", shots, static_cast<unsigned long long>(p.tick));

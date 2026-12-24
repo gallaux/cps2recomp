@@ -52,6 +52,13 @@ namespace {
     int16_t S16(uint32_t at) {
         return static_cast<int16_t>(Ram16(at));
     }
+    uint32_t FromBcd(uint32_t bcd) {
+        uint32_t value = 0;
+        for (int shift = 28; shift >= 0; shift -= 4) {
+            value = value * 10 + ((bcd >> shift) & 0xF);
+        }
+        return value;
+    }
     bool Running() {
         return Ram8(kGameOn) != 0 && Ram16(kStep) == kStepPlay;
     }
@@ -211,7 +218,7 @@ void RegisterModes() {
     d.credit = [] { SetRam16(kCredits, 1); };
     d.credits = [] { return static_cast<int>(Ram16(kCredits)); };
     d.inGame = [] { return Ram8(kGameOn) != 0; };
-    d.score = [] { return Ram32(kScore); };
+    d.score = [] { return FromBcd(Ram32(kScore)); };
     d.stages = StageNames();
     d.toStage = ToStage;
     d.stagePath = RouteOf;

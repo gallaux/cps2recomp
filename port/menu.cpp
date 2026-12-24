@@ -61,7 +61,7 @@ namespace {
     int MenuRank(const char *name) {
         static const char *const kOrder[] = {
             "free_play", "run_ahead", "early_frame", "one_frame_less", "rewind", "rewind_countdown", "practice_point", "rapid_fire",                                   // Game
-            "display_shader", "display_shape", "display_scaling", "overlay_opacity", "custom_colours", "widescreen_walls", "input_lag", "fps_counter", "speedrun_timer", // Display
+            "display_shader", "display_shape", "display_scaling", "overlay_opacity", "custom_colours", "widescreen_walls", "input_lag", "fps_counter", "frame_time_graph", "speedrun_timer", // Display
             "volume", "cpsplus_soundtrack", "cpsplus_volume", "custom_soundtrack", "custom_soundtrack_volume", "sound_filter", // Sound
             "hit_boxes", "frame_data", "frame_meter", "input_display", "damage_readout", "health_refill", "gauge_refill",
             "restart_at", "frame_log",                                                                            // Training
@@ -539,6 +539,7 @@ void Menu::StartListening(int player, int action) {
     m_listening = true;
     m_bindPlayer = player;
     m_bindAction = action;
+    controls->Listening();
     m_menu.Note(recomp::i18n::TrFormat("Press a key or gamepad button for player {}'s {}   Esc: unchanged   Backspace: no key",
                                         {std::to_string(player + 1), recomp::Tr(controls->ActionTitle(action))}));
 }

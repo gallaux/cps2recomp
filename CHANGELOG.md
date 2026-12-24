@@ -62,6 +62,10 @@
   machine or online. A start at any round, hit boxes, score attack, attract mode by its parts, a viewer of the nine rounds and a model
   viewer (the twins and 41 of those they meet), free play (the board's own), cheats (infinite lives, vitality, time and magic, full
   power, one-hit knockouts), the custom soundtrack with its songs named, the ranking kept from one play to the next and the
+- **Dynasty Wars** (early; `games/dynwar`, set `dynwar`, CPS-1, USA, B-Board 89624B-?): Capcom's 1989 battles on horseback for one or two
+  players, at one machine or online. A start at any stage, hit boxes, score attack, attract mode by its parts, a viewer of the eight stages
+  and a model viewer (the four heroes and 30 of those they meet), free play (the board's own), cheats (infinite men and time, free
+  tactics, full power, one-hit knockouts), the custom soundtrack with its songs named, the ranking kept from one play to the next and the
   board's DIP switches on the Board page.
 - Opening a game executable without arguments uses the launcher’s saved ROM path and settings. If the set is missing, the launcher opens that game’s setup page.
 

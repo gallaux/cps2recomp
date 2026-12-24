@@ -82,6 +82,7 @@ the build tells you which one is missing or different.
 | [Carrier Air Wing](../games/cawing/README.md) | `cawing` | `cawing` (World 901012) |
 | [Quiz & Dragons](../games/qad/README.md) | `qad` | `qad` (USA 920701) |
 | [Mega Twins](../games/mtwins/README.md) | `mtwins` | `mtwins` (World 900619) |
+| [Dynasty Wars](../games/dynwar/README.md) | `dynwar` | `dynwar` (USA, B-Board 89624B-?) |
 
 ## macOS
 

@@ -19,6 +19,7 @@ no name for yet by number.
 - [Dimahoo](#dimahoo) (16)
 - [Dungeons & Dragons: Shadow over Mystara](#dungeons--dragons-shadow-over-mystara) (13)
 - [Dungeons & Dragons: Tower of Doom](#dungeons--dragons-tower-of-doom) (20)
+- [Dynasty Wars](#dynasty-wars) (26)
 - [Eco Fighters](#eco-fighters) (26)
 - [Final Fight](#final-fight) (19)
 - [Forgotten Worlds](#forgotten-worlds) (20)
@@ -361,6 +362,37 @@ no name for yet by number.
 | `continue` | `03` | Continue? |
 | `game_over` | `05` | Game over (played once) |
 | `fanfare_1c` | `1C` | A short piece the board plays once (where is not known yet) (played once) |
+
+## Dynasty Wars
+
+| File name | Number | What it is |
+|---|---|---|
+| `one_or_two_players` | `01` | One Player or Two |
+| `heroes` | `15` | The Choice of a Hero |
+| `stage_1` | `02` | Stage 1: Da Xing Shan |
+| `stage_2` | `05` | Stage 2: Tie Men Sha |
+| `stage_3` | `03` | Stage 3: Tong Men Gu |
+| `stage_4` | `04` | Stage 4: Fan Shui Guan |
+| `stage_5` | `06` | Stage 5: Hu Shou Guan |
+| `stage_6` | `07` | Stage 6: Luo Yang |
+| `stage_7` | `08` | Stage 7: Nong Gang Chang |
+| `stage_8` | `09` | Stage 8: Tsu Hong Chang |
+| `before_stage_4` | `17` | Before Stage 4 |
+| `general` | `0A` | A General |
+| `ambush` | `0B` | The Last General Appears (Stages 7 and 8) |
+| `castle` | `0C` | In Thung Chok's Castle (Stage 8) |
+| `last_battles` | `0D` | The Last Battles |
+| `level_up` | `16` | A Level Up (played once) |
+| `stage_clear` | `10` | Stage Clear (played once) |
+| `stage_2_clear` | `1C` | Stage 2 Clear (played once) |
+| `stage_3_clear` | `0E` | Stage 3 Clear (played once) |
+| `victory` | `0F` | Victory (played once) |
+| `continue` | `14` | Continue? |
+| `game_over` | `11` | Game Over |
+| `ending` | `12` | Ending |
+| `staff` | `13` | Staff |
+| `name` | `18` | A Name for the Ranking |
+| `ranking` | `19` | The Best Score |
 
 ## Eco Fighters
 

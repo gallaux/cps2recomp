@@ -964,6 +964,27 @@
 		<rom name="vamex.12m" size="2097152" crc="816d255d" sha1="7fe50c315cb879ef9ba71aa8e4cc70e8a24a3617"/>
 		<rom name="vampj.key" merge="vampj.key" size="20" crc="8418cc6f" sha1="e7128ac94fc7c37a64e4640db08f1769215769e5"/>
 	</game>
+	<game name="dynwar">
+		<description>Dynasty Wars (USA, B-Board 89624B-?)</description>
+		<year>1989</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="30.11f" size="131072" crc="f9ec6d68" sha1="02912db2b48f77489b0b841c2a5414bfb49b93f4"/>
+		<rom name="35.11h" size="131072" crc="e41fff2f" sha1="a960c39c69f97b46d5efcbcd3e2bc652888094c4"/>
+		<rom name="31.12f" size="131072" crc="e3de76ff" sha1="fdc552312e10c91dd00bfa72e4e686ac356d2244"/>
+		<rom name="36.12h" size="131072" crc="7a13cfbf" sha1="c6b4d775a2e507fdefbb895cc75bb5bdb442218d"/>
+		<rom name="tkm-9.8h" size="524288" crc="93654bcf" sha1="c72daeb2a98d350568555059a3225343c219a1d2"/>
+		<rom name="tkm-5.7a" size="524288" crc="f64bb6a0" sha1="8c0ae0305704ad876bb1938e46550c68b0de8e8e"/>
+		<rom name="tkm-8.9a" size="524288" crc="21fe6274" sha1="f92e509d88d5e264be9c7812966d64ad9ac518e7"/>
+		<rom name="tkm-6.3a" size="524288" crc="0bf228cb" sha1="e72957155cb459c4dee50df2e53256f271528964"/>
+		<rom name="tkm-7.5a" size="524288" crc="1255dfb1" sha1="c943e3c989d5b20fbe24e38e54ee8ca294b3d182"/>
+		<rom name="tkm-1.8a" size="524288" crc="44f7661e" sha1="f29b5ad0c5dfd91a56a4a1084ce578cfe496dd6f"/>
+		<rom name="tkm-4.10a" size="524288" crc="a54c515d" sha1="bfa457cef7e29ae56ee9b10f60e233d82b4efc61"/>
+		<rom name="tkm-2.4a" size="524288" crc="ca5c687c" sha1="de47cb5a071ffb3ff408f60d45b79345032232a7"/>
+		<rom name="tkm-3.6a" size="524288" crc="f9fe6591" sha1="260da5f9e305cccd621b8b5b2073c79e161ddeb0"/>
+		<rom name="tke_17.12b" size="65536" crc="b3b79d4f" sha1="2b960545741d3b9a53ffbf3ed83030392aa02698"/>
+		<rom name="tke_18.11c" size="131072" crc="ac6e307d" sha1="b490ce625bb7ce0904b0fd121fbfbd5252790f7a"/>
+		<rom name="tke_19.12c" size="131072" crc="068741db" sha1="ab48aff639a7ac218b7d5304145e10e92d61fd9f"/>
+	</game>
 	<game name="ecofghtr">
 		<description>Eco Fighters (World 931203)</description>
 		<year>1993</year>

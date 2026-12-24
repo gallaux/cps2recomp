@@ -24,7 +24,7 @@ for how split, merged and non-merged sets work and why files may be missing.
 > there: [Eco Fighters](games/ecofghtr/README.md), [Forgotten Worlds](games/forgottn/README.md),
 > [Knights of the Round](games/knights/README.md), [Magic Sword](games/msword/README.md), [Mega Man: The Power Battle](games/megaman/README.md),
 > [Mega Man 2: The Power Fighters](games/megaman2/README.md), [Mercs](games/mercs/README.md) and
-> [Strider](games/strider/README.md), [U.N. Squadron](games/unsquad/README.md), [Varth](games/varth/README.md), [Mighty! Pang](games/mpang/README.md); and a volume slider for every game (Sound page).
+> [Strider](games/strider/README.md), [U.N. Squadron](games/unsquad/README.md), [Varth](games/varth/README.md), [Mighty! Pang](games/mpang/README.md), [Puzz Loop 2](games/pzloop2/README.md); and a volume slider for every game (Sound page).
 
 ## The games
 
@@ -92,6 +92,7 @@ has all it does, with pictures.
 | <a href="games/nwarr/README.md"><img src="docs/screenshots/nwarr/title.png" width="160" alt="The title screen: Night Warriors: Darkstalkers' Revenge"></a> | [**Night Warriors: Darkstalkers' Revenge**](games/nwarr/README.md) (1995) | `nwarr` (Europe 950316) | Huitzil and Pyron at a switch |
 | <a href="games/progear/README.md"><img src="docs/screenshots/progear/title.png" width="160" alt="The title screen: Progear"></a> | [**Progear**](games/progear/README.md) (2001) | `progearu` (USA 010117) | Cave's horizontal shoot-'em-up: training mode, true hit boxes, score attack, caravan, boss rush |
 | <a href="games/progearj/README.md"><img src="docs/screenshots/progearj/title.png" width="160" alt="The title screen: Progear (Japan)"></a> | [**Progear (Japan)**](games/progearj/README.md) (2001) | `progearj` (Japan 010117) | *Progear no Arashi*: the Japanese board's own program, with everything Progear has |
+| <a href="games/pzloop2/README.md"><img src="docs/screenshots/pzloop2/title.png" width="160" alt="The title screen: Puzz Loop 2"></a> | [**Puzz Loop 2**](games/pzloop2/README.md) (2001, early) | `pzloop2` (Europe 010302) | Mitchell's marble shooter, for one or two, in all four of its modes: a start at any stage of its map, score attack, stage and model viewers, cheats |
 | <a href="games/ringdest/README.md"><img src="docs/screenshots/ringdest/title.png" width="160" alt="The title screen: Ring of Destruction"></a> | [**Ring of Destruction**](games/ringdest/README.md) (1994, early) | `ringdest` (Europe 940902) | Fighting: free play, cheats |
 | <a href="games/sfa/README.md"><img src="docs/screenshots/sfa/title.png" width="160" alt="The title screen: Street Fighter Alpha"></a> | [**Street Fighter Alpha**](games/sfa/README.md) (1995) | `sfa` (Europe 950727) | [Alpha EX](games/sfa/README.md#street-fighter-alpha-ex) too, with its console mode and Akuma, Dan and M. Bison to choose |
 | <a href="games/sfa2/README.md"><img src="docs/screenshots/sfa2/title.png" width="160" alt="The title screen: Street Fighter Alpha 2"></a> | [**Street Fighter Alpha 2**](games/sfa2/README.md) (1996) | `sfa2u` (USA 960430) | Team battle and Marvel-style tag (2 vs 2 for four players) |
@@ -379,5 +380,5 @@ This project is not affiliated with, endorsed by, or sponsored by Capcom or Marv
 Fighter*, *Super Gem Fighter*, *Pocket Fighter*, *Vampire Savior*, *Vampire Hunter*, *Night Warriors*, *Darkstalkers*, *Mega Man*,
 *Ghouls'n Ghosts*, *Strider*, *Magic Sword*, *Captain Commando*, *The King of Dragons*, *Knights of the Round*, *Forgotten Worlds*, *Mega Man*, *Mercs*, *Cyberbots*, *Giga Wing*, *Mars Matrix*, *Battle Circuit*, *Progear*, *Dimahoo*, *U.N. Squadron*, *Varth: Operation Thunderstorm*, *1941: Counter Attack*, *Eco Fighters*, *19XX: The War Against Destiny* and *1944: The Loop Master* are trademarks of Capcom Co., Ltd.; *X-Men*, *Marvel Super Heroes*,
 *The Punisher* and their characters are trademarks of Marvel Characters, Inc.; *Alien vs. Predator*, *Cadillacs and Dinosaurs*,
-*Warriors of Fate*, *Mighty! Pang* and *Dungeons & Dragons* are trademarks of their owners; "CPS-1", "CPS-2" and "QSound" are names and trademarks of their
+*Warriors of Fate*, *Mighty! Pang*, *Puzz Loop 2* and *Dungeons & Dragons* are trademarks of their owners; "CPS-1", "CPS-2" and "QSound" are names and trademarks of their
 owners, used here only to say what the programs work with.

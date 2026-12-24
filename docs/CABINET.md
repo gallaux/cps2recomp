@@ -81,6 +81,7 @@ the in-game menu.
 | Dungeons & Dragons: Tower of Doom | `ddtod` |
 | Eco Fighters | `ecofghtr` |
 | Final Fight | `ffight` |
+| Puzz Loop 2 | `pzloop2` |
 | Ultra Final Fighter | `ffightsf2` |
 | Final Fight Anniversary Edition | `ffightae` |
 | Forgotten Worlds | `forgottn` |

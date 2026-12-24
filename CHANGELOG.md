@@ -56,6 +56,15 @@
   attack, attract mode, the stage viewer and a model viewer (the two hunters and three animals), hit boxes, free play (the board's own),
   cheats (invincibility, lives, time, a weapon for good), the custom soundtrack with its songs named, the three rankings kept from one
   play to the next and the board's settings on the Board page.
+- **Mono sound** (Sound): left and right played together, the same in both ears, so that with one earbud in nothing is
+  missed. Recordings stay stereo.
+- Opening a game executable without arguments uses the launcher’s saved ROM path and settings. If the set is missing, the launcher opens that game’s setup page.
+
+- **Puzz Loop 2** (early; `games/pzloop2`, set `pzloop2`, CPS-2, Europe 010302): Mitchell's puzzle game of 2001 of balls that roll to the
+  middle, for one player or two against each other, at one machine or online, with its four modes (Stage, Panic, Versus, Power). A start
+  at any of the 45 stages of its map, score attack, attract mode, the stage viewer and a model viewer (the two gunners and the winged
+  beast), free play (the board's own), cheats (no game over, slower balls, fewer colours), the custom soundtrack with its songs named, the
+  three rankings kept from one play to the next and the board's settings on the Board page.
 - **The sticks can be given to any action**: each way of the right stick, and of the left one, in the launcher's
   Controllers page and in the game's own Set up buttons. The right stick was not heard at all. A way of the left stick
   given to something does that alone, so a stick can be turned a quarter for a screen held upright.

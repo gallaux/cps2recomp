@@ -35,6 +35,7 @@ no name for yet by number.
 - [Night Warriors](#night-warriors) (24)
 - [Progear](#progear) (10)
 - [Progear Japan](#progear-japan) (10)
+- [Puzz Loop 2](#puzz-loop-2) (16)
 - [Street Fighter Alpha](#street-fighter-alpha) (37)
 - [Street Fighter Alpha 2](#street-fighter-alpha-2) (59)
 - [Street Fighter Alpha 3](#street-fighter-alpha-3) (44)
@@ -824,6 +825,27 @@ no name for yet by number.
 ## Progear Japan
 
 The same songs as [Progear](#progear).
+
+## Puzz Loop 2
+
+| File name | Number | What it is |
+|---|---|---|
+| `opening` | `1A` | The Opening |
+| `title` | `16` | The Title |
+| `mode_select` | `01` | Mode Select (and the choice of a course) |
+| `ready` | `18` | Ready (played once) |
+| `play_1` | `06` | A Stage, the first of its two tunes (the game draws which) |
+| `play_2` | `0B` | A Stage, the second of its two tunes |
+| `danger` | `0F` | The Balls Are Near the Middle |
+| `stage_clear` | `12` | Stage Clear (and a target reached, and a match won) (played once) |
+| `round_over` | `10` | A Round of Versus Won (played once) |
+| `all_clear` | `17` | The Last Stage Clear (played once) |
+| `ending` | `15` | The Ending |
+| `continue` | `0E` | Continue? |
+| `result` | `13` | The Result |
+| `name_entry` | `14` | Name Entry |
+| `game_over` | `11` | Game Over (played once) |
+| `ranking` | `02` | The Ranking |
 
 ## Street Fighter Alpha
 

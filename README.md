@@ -24,7 +24,7 @@ for how split, merged and non-merged sets work and why files may be missing.
 > there: [Eco Fighters](games/ecofghtr/README.md), [Forgotten Worlds](games/forgottn/README.md),
 > [Knights of the Round](games/knights/README.md), [Magic Sword](games/msword/README.md), [Mega Man: The Power Battle](games/megaman/README.md),
 > [Mega Man 2: The Power Fighters](games/megaman2/README.md), [Mercs](games/mercs/README.md) and
-> [Strider](games/strider/README.md); and a volume slider for every game (Sound page).
+> [Strider](games/strider/README.md), [U.N. Squadron](games/unsquad/README.md); and a volume slider for every game (Sound page).
 
 ## The games
 
@@ -56,6 +56,7 @@ has all it does, with pictures.
 | <a href="games/sf2hf_cslr/README.md"><img src="docs/screenshots/sf2hf_cslr/title.png" width="160" alt="The title screen: Street Fighter II: Hyper Fighting CSL Remix Edition"></a> | [**Street Fighter II: Hyper Fighting CSL Remix Edition**](games/sf2hf_cslr/README.md) (mod) | `sf2hf_cslr` (CSL Remix Edition) | Hyper Fighting balance mod, the first CSL mod: more even characters, Super Turbo dizzy, the CSL extras |
 | <a href="games/sf2/README.md"><img src="docs/screenshots/sf2/title.png" width="160" alt="The title screen: Street Fighter II: The World Warrior"></a> | [**Street Fighter II: The World Warrior**](games/sf2/README.md) (1991) | `sf2` (World 910522) | The first, eight characters to choose; on the classic CPS-1 |
 | <a href="games/strider/README.md"><img src="docs/screenshots/strider/title.png" width="160" alt="The title screen: Strider"></a> | [**Strider**](games/strider/README.md) (1989, early) | `strider` (USA, B-Board 89624B-2) | Platform action: a start at any of 35 places in the five stages, stage and model viewers, hit boxes, score attack, free play, cheats |
+| <a href="games/unsquad/README.md"><img src="docs/screenshots/unsquad/title.png" width="160" alt="The title screen: U.N. Squadron"></a> | [**U.N. Squadron**](games/unsquad/README.md) (1989, early) | `unsquad` (USA) | Horizontal shoot-'em-up, two players together: training mode, hit boxes, a start at any mission, score attack, caravan, boss rush, stage and model viewers, cheats |
 | <a href="games/ffightsf2/README.md"><img src="docs/screenshots/ffight/title.png" width="160" alt="The title screen: Final Fight's, which Ultra Final Fighter shows too"></a> | [**Ultra Final Fighter**](games/ffightsf2/README.md) (mod) | `ffightsf2`, made from your `ffight` and `usf2u` by the [Super Final Fighter](https://github.com/TimeLincoln/super-final-fighter) ROM builder | Final Fight with the cast of Ultra Street Fighter II's backport: their moves, supers and endings, a block, a character select. Two more versions, from your `ssf2t` or `ssf2`: **Super Final Fighter Turbo** (`ffightst`) and **Super Final Fighter** (`ffights2`) |
 | <a href="games/wof/README.md"><img src="docs/screenshots/wof/title.png" width="160" alt="The title screen: Warriors of Fate"></a> | [**Warriors of Fate**](games/wof/README.md) (1992) | `wof` (World 921031) | Beat-'em-up: three players, or four with the port's own, widescreen, a round to start at, score attack, stage viewer |
 
@@ -235,7 +236,7 @@ Linux, the Steam Deck and Windows can play each other.
   and stopped with F4 and set back with Shift+F4, and in the videos you record ([more](docs/FEATURES.md#speedrun-timer)).
 - **Ball battle**, a ball game in the Vampire Savior games, the Street Fighter Alphas, the Street Fighter IIs and Marvel vs. Capcom: each fighter on a half of the stage, hitting a big ball past the other with
   their attacks, first to 3, 5 or 10 ([more](docs/COURT.md)).
-- **Shoot-'em-up training mode** in Giga Wing, Mars Matrix, Progear, Dimahoo, 1941, Eco Fighters, Forgotten Worlds, 19XX and 1944: any stage or straight at its boss, back to the start with one
+- **Shoot-'em-up training mode** in Giga Wing, Mars Matrix, Progear, Dimahoo, 1941, Eco Fighters, Forgotten Worlds, U.N. Squadron, 19XX and 1944: any stage or straight at its boss, back to the start with one
   button, or to a practice point you set anywhere, and rewind through the last half a minute ([more](docs/PRACTICE.md)); the ships' true hit boxes, the enemies' and their shots' in any mode; a score attack,
   a caravan and a boss rush; and the board's slowdown, or none ([more](docs/MODES.md#the-shoot-em-ups)).
 - **The picture your way**: sharp or smooth scaling, 4:3 or square pixels (a vertical game stood upright), and RetroArch shaders (CRT, scanlines,
@@ -374,7 +375,7 @@ The repository holds no game data and nothing derived from it.
 
 This project is not affiliated with, endorsed by, or sponsored by Capcom or Marvel. *Street Fighter*, *Super Puzzle
 Fighter*, *Super Gem Fighter*, *Pocket Fighter*, *Vampire Savior*, *Vampire Hunter*, *Night Warriors*, *Darkstalkers*, *Mega Man*,
-*Ghouls'n Ghosts*, *Strider*, *Magic Sword*, *Captain Commando*, *The King of Dragons*, *Knights of the Round*, *Forgotten Worlds*, *Mega Man*, *Mercs*, *Cyberbots*, *Giga Wing*, *Mars Matrix*, *Battle Circuit*, *Progear*, *Dimahoo*, *1941: Counter Attack*, *Eco Fighters*, *19XX: The War Against Destiny* and *1944: The Loop Master* are trademarks of Capcom Co., Ltd.; *X-Men*, *Marvel Super Heroes*,
+*Ghouls'n Ghosts*, *Strider*, *Magic Sword*, *Captain Commando*, *The King of Dragons*, *Knights of the Round*, *Forgotten Worlds*, *Mega Man*, *Mercs*, *Cyberbots*, *Giga Wing*, *Mars Matrix*, *Battle Circuit*, *Progear*, *Dimahoo*, *U.N. Squadron*, *1941: Counter Attack*, *Eco Fighters*, *19XX: The War Against Destiny* and *1944: The Loop Master* are trademarks of Capcom Co., Ltd.; *X-Men*, *Marvel Super Heroes*,
 *The Punisher* and their characters are trademarks of Marvel Characters, Inc.; *Alien vs. Predator*, *Cadillacs and Dinosaurs*,
 *Warriors of Fate* and *Dungeons & Dragons* are trademarks of their owners; "CPS-1", "CPS-2" and "QSound" are names and trademarks of their
 owners, used here only to say what the programs work with.

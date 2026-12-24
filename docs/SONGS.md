@@ -51,6 +51,7 @@ no name for yet by number.
 - [Super Street Fighter II Turbo](#super-street-fighter-ii-turbo) (42)
 - [The King of Dragons](#the-king-of-dragons) (29)
 - [The Punisher](#the-punisher) (22)
+- [U.N. Squadron](#un-squadron) (25)
 - [Vampire Hunter 2](#vampire-hunter-2) (61)
 - [Vampire Savior](#vampire-savior) (78)
 - [Vampire Savior 2](#vampire-savior-2) (48)
@@ -1251,6 +1252,36 @@ The same songs as [Street Fighter Alpha 2](#street-fighter-alpha-2).
 | `stage_clear` | `10` | A stage cleared (played once) |
 | `continue` | `A2` | Continue? |
 | `game_over` | `13` | Game over (played once) |
+
+## U.N. Squadron
+
+| File name | Number | What it is |
+|---|---|---|
+| `credit` | `00` | Credit In |
+| `pilots` | `01` | Choice of Pilot |
+| `shop` | `02` | The Shop |
+| `game_over` | `03` | Game Over |
+| `mission_1` | `04` | Mission 1 |
+| `mission_2` | `05` | Mission 2 |
+| `mission_3` | `06` | Mission 3 |
+| `mission_4` | `09` | Mission 4 |
+| `mission_5` | `08` | Mission 5 |
+| `mission_6` | `18` | Mission 6 |
+| `mission_7` | `0A` | Mission 7 |
+| `mission_8` | `0B` | Mission 8 |
+| `mission_9` | `0C` | Mission 9 |
+| `mission_10` | `0D` | Mission 10 |
+| `mission_special` | `17` | Special Mission |
+| `boss_1` | `0E` | Boss (Missions 2 and 5) |
+| `boss_2` | `0F` | Boss (Missions 1 and 6) |
+| `boss_3` | `10` | Boss (Mission 8) |
+| `boss_4` | `11` | Boss (Missions 4 and 7) |
+| `boss_5` | `12` | Boss (Missions 3 and 9) |
+| `mission_clear` | `13` | Mission Clear |
+| `last_mission_clear` | `15` | Last Mission Clear |
+| `ending` | `16` | Ending (and Staff) |
+| `after_staff` | `14` | After the Staff |
+| `special_orders` | `19` | Special Mission: the Orders |
 
 ## Vampire Hunter 2
 

@@ -39,6 +39,12 @@
   eight companions and 24 of those they fight), attract mode by its parts, hit boxes, free play (the board's own), cheats
   (infinite health, time and keys, a full gauge, one-hit knockouts), the custom soundtrack with its songs named, the ranking
   kept from one play to the next and the board's switches on the Board page.
+- **U.N. Squadron** (early; `games/unsquad`, set `unsquad`, CPS-1, USA): Capcom's horizontal shooter of 1989, for one or two
+  players together, at one machine or online. Training mode, score attack, caravan, boss rush, attract mode, the stage viewer and
+  a model viewer (the three pilots' planes and 43 of those they fight), a start at any mission, hit boxes, free play (the board's
+  own), cheats (vitality, special weapons, full power, a full purse, one-hit knockouts), the custom soundtrack with its songs
+  named, the ranking kept from one play to the next and the board's switches on the Board page.
+- **A model viewer for the shooters** (`shmup/model.cpp`), and a training mode for one whose player has a vitality and no ships.
 - Opening a game executable without arguments uses the launcher’s saved ROM path and settings. If the set is missing, the launcher opens that game’s setup page.
 - **The sticks can be given to any action**: each way of the right stick, and of the left one, in the launcher's
   Controllers page and in the game's own Set up buttons. The right stick was not heard at all. A way of the left stick

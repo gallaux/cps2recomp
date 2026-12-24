@@ -62,6 +62,7 @@ the in-game menu.
 | Game | Id |
 | --- | --- |
 | 1941 Counter Attack | `1941` |
+| U.N. Squadron | `unsquad` |
 | 1944: The Loop Master | `1944` |
 | 19XX: The War Against Destiny | `x19xx` |
 | Alien vs. Predator | `avsp` |

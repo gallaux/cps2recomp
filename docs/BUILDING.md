@@ -55,6 +55,7 @@ the build tells you which one is missing or different.
 | [Dimahoo](../games/dimahoo/README.md) | `dimahoo` | `dimahoou` (USA 000121) |
 | [1941: Counter Attack](../games/1941/README.md) | `1941` | `1941u` (USA 900227) |
 | [Eco Fighters](../games/ecofghtr/README.md) | `ecofghtr` | `ecofghtru` (USA 940215) |
+| [U.N. Squadron](../games/unsquad/README.md) | `unsquad` | `unsquad` (USA) |
 | [19XX](../games/x19xx/README.md) | `x19xx` | `19xxu` (USA 951207) |
 | [1944: The Loop Master](../games/1944/README.md) | `1944` | `1944u` (USA 000620) |
 | [Armored Warriors](../games/armwar/README.md) | `armwar` | `armwar` (Europe 941024) |

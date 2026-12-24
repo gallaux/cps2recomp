@@ -83,6 +83,7 @@ the build tells you which one is missing or different.
 | [Quiz & Dragons](../games/qad/README.md) | `qad` | `qad` (USA 920701) |
 | [Mega Twins](../games/mtwins/README.md) | `mtwins` | `mtwins` (World 900619) |
 | [Dynasty Wars](../games/dynwar/README.md) | `dynwar` | `dynwar` (USA, B-Board 89624B-?) |
+| [Nemo](../games/nemo/README.md) | `nemo` | `nemo` (World 901130) |
 
 ## macOS
 

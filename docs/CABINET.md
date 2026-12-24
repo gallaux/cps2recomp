@@ -84,6 +84,7 @@ the in-game menu.
 | Eco Fighters | `ecofghtr` |
 | Final Fight | `ffight` |
 | Mega Twins | `mtwins` |
+| Nemo | `nemo` |
 | Puzz Loop 2 | `pzloop2` |
 | Quiz & Dragons | `qad` |
 | Ultra Final Fighter | `ffightsf2` |

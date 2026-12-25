@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **The in-game menu in your own colours**: the cog beside Resume opens eight themes (Standard, Ember, Forest, Violet, Rose,
+  Arcade, Black and white, and Paper, a light one) and every colour of the menu, each set on a colour wheel or typed as
+  red, green and blue or hex. **Export theme** writes your colours to a JSON file to share; to import one, put it in the
+  `menu_themes` folder (**Open themes folder**) or drop it on the open menu. All the games share the choice.
 - **Your own shaders, from the launcher**: Settings has Shader again, with **Open shaders folder**, one folder for every
   game, and **Your own preset**, which chooses among the `.slangp` presets in it (the Display page has it too while
   playing). RetroArch packs can go in whole. Presets already in a game's own `shaders` folder still work and come first.

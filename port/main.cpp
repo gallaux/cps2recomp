@@ -23,6 +23,8 @@
 #include "../shmup/shmup.h"
 #include "png_write.h"
 #include "../model/image_files.h"
+#include "../model/model.h"
+#include "../model/model_panel.h"
 #include "present.h"
 #include "gpu_picture.h"
 #include "../runtime/spare.h"
@@ -166,7 +168,7 @@ namespace {
 } // namespace
 
 namespace {
-    constexpr uint32_t kStateVersion = 22; // (5: the 68000's wait kept; 6: the custom soundtrack's place; 7: the board timing's palette copy;
+    constexpr uint32_t kStateVersion = 23; // (5: the 68000's wait kept; 6: the custom soundtrack's place; 7: the board timing's palette copy;
                                           // 8: widescreen's camera a frame ago; 9: a guest board's, runtime/guest.h;
                                           // 10: classic CPS-1 sound, machine/cps1_sound.h; 11: live tag swaps (upstream),
                                           // or MVC starting order/Cross Fever clock (the four-player preview);
@@ -179,7 +181,8 @@ namespace {
                                           // 19: the Ball battle's own Widescreen, fight/court.cpp;
                                           // 20: the QSound board's bus on a CPS-1, machine/m68k.h, SoundBusWait;
                                           // 21: a CPS-2's timing as a board's is measured: its QSound bus and its object RAM's walk;
-                                          // 22: a CPS+ soundtrack pack's player, machine/machine.cpp)
+                                          // 22: a CPS+ soundtrack pack's player, machine/machine.cpp;
+                                          // 23: the QSound chip's output stage, sound/qsound.cpp)
 
     // (a path is UTF-8 text: by its wide name on Windows, where a folder with an accent is not in the system's code page)
     FILE *OpenFile(const std::string &path, const wchar_t *wideMode, const char *mode) {
@@ -770,6 +773,9 @@ static void SideArtBlurFeature() {
 #endif
 
 void RegisterPortFeatures() {
+#ifdef GAME_BUTTONS
+    SetButtonNames(GAME_BUTTONS);
+#endif
     // Match replays (match_replay.h), for a game that says when a round is fought: the Replays tab's switch, and the
     // Replay viewer page's switches for the training readouts while one is watched (each the readout's own choices)
     if (TheGame().fighting) {
@@ -1102,6 +1108,15 @@ void RegisterPortFeatures() {
     TheGame().pages.push_back({"Scene export", "Game",
                                "The picture taken apart: each of the board's layers by itself, as pictures with nothing where a "
                                "layer has nothing, for one frame or a few seconds."});
+    TheGame().commands.push_back({"scene_view_3d", "Scene export", "View in 3D",
+                                  "The picture as it is now as flat cut-outs at their own depths, to turn, pull apart and "
+                                  "photograph, here in the game's window. The game waits. Not online.",
+                                  nullptr});
+    TheGame().commands.push_back({"scene_play_3d", "Scene export", "Play in 3D",
+                                  "The game played as flat cut-outs at their own depths, seen a little from one side, the health "
+                                  "bars kept flat where the game tells them apart. To choose the angle, View in 3D, then Start or "
+                                  "P. Only the picture is changed. Not online.",
+                                  nullptr});
     TheGame().commands.push_back({"scene_save", "Scene export", "Save scene",
                                   "Saves the picture as it is now, and each of the board's layers by itself (its three scroll "
                                   "screens and its objects, which hold the fighters, the panel and parts of stages) with nothing "
@@ -1445,6 +1460,10 @@ bool Port::Init(std::string &error) {
     for (const std::string &name : roms.differing) {
         fprintf(stderr, "%s: %s is not the file this port is made from (another checksum): the picture or sound may be wrong\n",
                 GAME_NAME, name.c_str());
+    }
+    if (roms.board.qsound) {
+        fprintf(stderr, "%s: the QSound chip's own program (dl-1425.bin) is %s\n", GAME_NAME,
+                roms.soundChip.empty() ? "not there: plain panning in place of its filters" : "used");
     }
     AdjustGraphics(roms.graphics); // (the game sources' own tiles, if they have some: runtime/game.h)
     if (roms.patched) {
@@ -2194,6 +2213,10 @@ void Port::MenuAct(Menu::Action action) {
             buttonSetupAsked = true; // (over the menu, which stays open: back to it after)
             return;
         }
+        if (menu.Command() < TheGame().commands.size() && !strcmp(TheGame().commands[menu.Command()].name, "scene_view_3d")) {
+            OpenView3D(); // (likewise)
+            return;
+        }
         RunCommand(menu.Command());
         menu.Close();
         return;
@@ -2244,6 +2267,10 @@ void Port::RunCommand(size_t index) {
     }
     if (index < commands.size() && !strcmp(commands[index].name, "scene_save")) {
         SaveScene();
+        return;
+    }
+    if (index < commands.size() && !strcmp(commands[index].name, "scene_play_3d")) {
+        Play3D(!view3d.Playing());
         return;
     }
     if (index < commands.size() && !strcmp(commands[index].name, "scene_clip")) {
@@ -2793,10 +2820,64 @@ void Port::Shown(std::vector<uint32_t> &pixels, std::vector<SDL_Rect> *panels, b
     }
 }
 
+bool Port::PanelOnPicture() const {
+    return (opt.headless && !opt.windowShotEvery) || menu.Compact();
+}
+
+void Port::WindowShot(const std::string &path) const {
+    std::vector<uint32_t> pixels;
+    uint32_t width = 0, height = 0;
+    constexpr int kTall = 1080;
+    MenuPicture(pixels, width, height, port::Turned() ? kTall * 4 / 3 : kTall * 4 / 3 * ShownWidth() / Video::kWidth, kTall);
+    if (!PanelOnPicture()) {
+        DrawModelPanel(pixels.data(), static_cast<int>(width), static_cast<int>(height), false);
+    }
+    WritePng(path.c_str(), pixels.data(), width, height);
+}
+
+void Port::DrawModelPanel(uint32_t *px, int W, int H, bool crt) const {
+    // (its rows' and buttons' words in the player's language; what the rows are at are the game's own names)
+    model::Panel panel = model::ShownPanel();
+    panel.title = recomp::Tr(panel.title);
+    for (model::Panel::Row &row : panel.rows) {
+        row.name = recomp::Tr(row.name);
+    }
+    for (model::Panel::Hint &hint : panel.hints) {
+        hint.what = recomp::Tr(hint.what);
+    }
+    panel.Draw(px, W, H, crt);
+}
+
+void Port::ModelPanelOverlay(std::vector<uint32_t> &pixels, int width, int height, const SDL_FRect &where) const {
+    pixels.assign(static_cast<size_t>(width) * height, 0);
+    const int left = static_cast<int>(std::lround(where.x)), top = static_cast<int>(std::lround(where.y));
+    const int across = static_cast<int>(std::lround(where.w)), down = static_cast<int>(std::lround(where.h));
+    if (across <= 0 || down <= 0) {
+        return;
+    }
+    // (over black and over white, the two telling each pixel's alpha)
+    std::vector<uint32_t> black(static_cast<size_t>(across) * down, 0xFF000000u), white(black.size(), 0xFFFFFFFFu);
+    DrawModelPanel(black.data(), across, down, false);
+    DrawModelPanel(white.data(), across, down, false);
+    for (int y = std::max(0, -top); y < std::min(down, height - top); y++) {
+        for (int x = std::max(0, -left); x < std::min(across, width - left); x++) {
+            const size_t from = static_cast<size_t>(y) * across + x;
+            const uint32_t through = ((white[from] >> 8) & 0xFF) - ((black[from] >> 8) & 0xFF); // (how much of what is under shows)
+            pixels[static_cast<size_t>(top + y) * width + left + x] = (255 - std::min(255u, through)) << 24 | (black[from] & 0xFFFFFFu);
+        }
+    }
+}
+
 void Port::Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, bool notices, unsigned hudParts, bool waiting) const {
     const bool liveOnline = net && !connecting;
     const HudOpacity &onlineOpacity = OverlayOpacity(); // (the name is from when it was online's alone)
     DrawHud(px, W, H, panels, hudParts, &onlineOpacity);
+    if ((hudParts & port::kHudText) && notices && PanelOnPicture() && model::ShownPanel().Any()) {
+        DrawModelPanel(px, W, H, true);
+        if (panels) {
+            panels->push_back({0, 0, W, H});
+        }
+    }
     if (hudParts & port::kHudText) {
         MatchBar(px, W, H); // (a match replay being watched: where it is, and its controls)
         // (... and a replay of an online set: its score as it stood at this frame, as online play drew it)
@@ -3717,6 +3798,44 @@ void Port::SaveScene() {
     shotTicks = kSpeedTicks;
 }
 
+void Port::OpenView3D() {
+    if (net) {
+        menu.Note(recomp::Tr("Not during an online match.")); // (the game goes on there: it cannot wait)
+        return;
+    }
+    EarlySettle();
+    SceneExport::Scene now;
+    if (!SceneExport::Take(*machine, now)) {
+        menu.Note(recomp::Tr("NO SCENE TO SAVE YET"));
+        return;
+    }
+    view3d.photo = [this](const std::vector<uint32_t> &pixels, int width, int height) { return SavePhoto(pixels, width, height); };
+    view3d.Open(std::move(now), Turned());
+}
+
+void Port::Play3D(bool on) {
+    if (on && !net) {
+        view3d.Play();
+    } else {
+        view3d.Stop();
+    }
+    menu.playing3d = view3d.Playing();
+}
+
+std::string Port::SavePhoto(const std::vector<uint32_t> &pixels, int width, int height) {
+    const std::string folder = PlayerFolder() + "screenshots/";
+    SDL_CreateDirectory(folder.c_str());
+    const std::string base = SceneName() + " 3D";
+    std::string name = base;
+    for (int n = 2; std::filesystem::exists(TextPath(folder + name + ".png")); n++) {
+        name = base + " " + std::to_string(n);
+    }
+    if (!WritePng((folder + name + ".png").c_str(), pixels.data(), static_cast<uint32_t>(width), static_cast<uint32_t>(height))) {
+        return recomp::Tr("SCREENSHOT NOT SAVED");
+    }
+    return "screenshots/" + name + ".png";
+}
+
 void Port::SceneClip() {
     if (scene.Recording()) {
         scene.StopClip();
@@ -4591,6 +4710,7 @@ void Port::Step(const uint16_t *players) {
     ApplyBoardOptions(*machine);
     ApplyCheats();
     if (TheGame().beforeFrame) {
+        model::PanelOnPicture(PanelOnPicture());
         TheGame().beforeFrame(*machine);
     }
     // (the zoom by distance leaves the game's panel where it is: the frame drawn with it apart, zoom.h)
@@ -6693,6 +6813,11 @@ void Port::RunFrame() {
         Shown(shown);
         WritePng(shot, shown.data(), ShownWidth(), Video::kHeight);
     }
+    if (opt.windowShotEvery && frame % opt.windowShotEvery == 0 && frame >= opt.shotsFrom) {
+        char shot[512];
+        snprintf(shot, sizeof(shot), "%s%06llu.png", opt.windowShotPrefix.c_str(), static_cast<unsigned long long>(frame));
+        WindowShot(shot);
+    }
     // (--video gpu-check: the frame the GPU kept, drawn with the readouts over it, as the window would show it, against
     // the CPU's picture with the readouts: gpu_picture.h)
     if (g_gpuPicture && g_gpuPicture->CanDrawKept() && !PictureMade()) {
@@ -6921,6 +7046,8 @@ void Usage() {
             "  --headless             no window, no sound, as fast as it goes\n"
             "  --frames N             stop after N frames\n"
             "  --shot-every N:PFX     write PFX<frame>.png every N frames (--shots-from F: from frame F on)\n"
+            "  --window-shots N:PFX   (with --headless) the picture 1080 lines tall in the arcade's shape, the model viewer's\n"
+            "                         panel on it as a window shows it, as PFX<frame>.png every N frames\n"
             "  --hash-log FILE        a line per frame with a hash of the game's state\n"
             "  --hash-picture         ... of the picture only (to compare runs whose timing is not the same)\n"
             "  --hash-no-picture      ... of all but the picture (--rollback-test then draws only the frames shown)\n"
@@ -6930,6 +7057,9 @@ void Usage() {
             "  --hash-no-sound        ... and without the sound side, as online play's (to compare a match's --record)\n"
             "  --hash-game            ... without the Z80 and its own memory (to compare --sound driver and z80)\n"
 "  --renderer sdl|gpu     how the picture gets to the window: SDL's GPU API unless said (or not there)\n"
+            "  --play-3d              (a window) Play in 3D from the start\n"
+            "  --view3d-test PREFIX   (headless) the run's last picture's View in 3D, drawn by the GPU with no window:\n"
+            "                         PREFIX-front.png, -parts.png, -layers.png, -list.png, -play.png (--present-size as below)\n"
             "  --present-test F.png   (headless) the run's last picture drawn by the GPU path, no window, as the\n"
             "                         Display page has it (896x672 at 4:3)\n"
             "  --present-size WxH     ... in a window this big\n"
@@ -7092,6 +7222,11 @@ bool ParseArgs(int argc, char **argv, port::Options &o) {
             const size_t colon = v.find(':');
             o.shotEvery = strtoull(v.c_str(), nullptr, 10);
             o.shotPrefix = colon == std::string::npos ? "shot_" : v.substr(colon + 1);
+        } else if (a == "--window-shots") {
+            const std::string v = next();
+            const size_t colon = v.find(':');
+            o.windowShotEvery = strtoull(v.c_str(), nullptr, 10);
+            o.windowShotPrefix = colon == std::string::npos ? "window_" : v.substr(colon + 1);
         } else if (a == "--hash-log") {
             o.hashLog = next();
         } else if (a == "--hash-no-sound") {
@@ -7108,6 +7243,10 @@ bool ParseArgs(int argc, char **argv, port::Options &o) {
             o.hashPicture = true;
         } else if (a == "--renderer") {
             o.renderer = next();
+        } else if (a == "--play-3d") {
+            o.play3d = true;
+        } else if (a == "--view3d-test") {
+            o.view3dTest = next();
         } else if (a == "--present-test") {
             o.presentTest = next();
         } else if (a == "--present-size") {
@@ -7727,6 +7866,66 @@ int main(int argc, char **argv) {
                 music.insert(music.end(), musicMade.begin(), musicMade.end());
             }
             p.machine->audio.clear();
+        }
+        if (!p.opt.view3dTest.empty()) {
+            // (from the front, which is to be the game's own picture; turned, by parts and by the board's layers; and with
+            // the list; how long each took is on stderr)
+            const bool turned = port::Turned();
+            const int across = turned ? +Video::kHeight : p.ShownWidth(), lines = turned ? p.ShownWidth() : +Video::kHeight;
+            const int h = p.opt.presentHeight > 0 ? p.opt.presentHeight : 672;
+            const int w = p.opt.presentWidth > 0 ? p.opt.presentWidth
+                                                 : static_cast<int>(std::lround(h * port::PictureShape(across, lines, port::DisplayShape(), 4.0f / 3.0f)));
+            const SDL_FRect where = port::FitPicture(w, h, across, lines, port::DisplayShape(), port::DisplayScaling());
+            port::SceneExport::Scene scene;
+            uint64_t from = 0, best = UINT64_MAX;
+            bool good = SDL_Init(SDL_INIT_VIDEO);
+            for (int n = 0; n < 10 && good; n++) { // (the quickest of ten: what one costs, for a view that moves)
+                from = port::NowNs();
+                good = port::SceneExport::Take(*p.machine, scene);
+                best = std::min(best, port::NowNs() - from);
+            }
+            fprintf(stderr, "view3d: scene taken in %.2f ms, %zu layers, %zu parts\n", static_cast<double>(best) / 1e6,
+                    scene.layers.size(), scene.parts.size());
+            if (good) {
+                p.view3d.Open(std::move(scene), turned);
+            }
+            const struct {
+                const char *name;
+                float yaw, pitch, spread;
+                bool parts, list;
+            } kShots[] = {{"front", 0, 0, 1, true, false},
+                          {"parts", 0.6f, -0.25f, 1.5f, true, false},
+                          {"layers", -0.6f, -0.25f, 1.5f, false, false},
+                          {"list", 0.42f, -0.16f, 1, true, true}};
+            for (const auto &shot : kShots) {
+                std::vector<uint32_t> drawn;
+                p.view3d.Place(shot.yaw, shot.pitch, shot.spread, shot.parts);
+                from = port::NowNs();
+                good = good && p.view3d.Picture(nullptr, w, h, where, shot.list, drawn);
+                fprintf(stderr, "view3d: %s drawn in %.2f ms\n", shot.name, static_cast<double>(port::NowNs() - from) / 1e6);
+                good = good && WritePng((p.opt.view3dTest + "-" + shot.name + ".png").c_str(), drawn.data(), static_cast<uint32_t>(w), static_cast<uint32_t>(h));
+            }
+            // (as played: a scene taken and drawn each frame, the quickest of ten)
+            best = UINT64_MAX;
+            std::vector<uint32_t> played;
+            p.view3d.Place(0.28f, -0.12f, 1, true);
+            p.view3d.Play();
+            for (int n = 0; n < 10 && good; n++) {
+                from = port::NowNs();
+                port::SceneExport::Scene next;
+                good = port::SceneExport::Take(*p.machine, next);
+                p.view3d.SetScene(std::move(next));
+                good = good && p.view3d.Picture(nullptr, w, h, where, true, played);
+                best = std::min(best, port::NowNs() - from);
+            }
+            fprintf(stderr, "view3d: playing, a frame in %.2f ms (read back too)\n", static_cast<double>(best) / 1e6);
+            good = good && WritePng((p.opt.view3dTest + "-play.png").c_str(), played.data(), static_cast<uint32_t>(w), static_cast<uint32_t>(h));
+            p.view3d.Stop();
+            if (!good) {
+                fprintf(stderr, "--view3d-test: %s\n", p.view3d.Error().empty() ? "no scene" : p.view3d.Error().c_str());
+                result = 1;
+            }
+            p.view3d.Close();
         }
         if (!p.opt.presentTest.empty()) {
             // (the picture the run ended on, through the GPU path and read back: what a window would show)

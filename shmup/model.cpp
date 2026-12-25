@@ -69,14 +69,13 @@ void RegisterModel(const Description &description) {
         return;
     }
     model::Description m;
-    m.pageWords = "One of the game's characters or enemies by itself, on a stage or on white or black, at any size, going through any of its "
+    m.pageWords = "One of the game's characters or enemies by itself, on a stage or a plain colour, at any size, going through any of its "
                   "animations.";
     m.startWords = "Shows the one chosen below by itself. A player's is moved with player 1's controls while it stands. Reset ends it.";
     m.resetWords = "Puts every choice of this page back: the first model and stage, its own size, standing, full speed, repeating at "
                    "once, one animation only.";
     m.animationWords = "What it does: stands, or goes through one of its animations over and over. They are named by a letter and a number "
-                       "(A3); the ones a model has not got are passed over. While one is showing, left and right go to the one before "
-                       "and the one after, and its name is shown.";
+                       "(A3); the ones a model has not got are passed over.";
     m.characters = d.models;
     m.stages = d.stages;
     m.start = StartModel;

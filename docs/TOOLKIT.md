@@ -53,10 +53,12 @@ This page is for people making or working on ports. To play, see the [main page]
   the board shows, not the game's places of this frame) and the slowdown (the board's timing, or the 68000
   overclocked) are `shmup/shmup.h`; and the model viewer, for a game that says what it has to show (Forgotten Worlds, U.N. Squadron, Varth). A game says how it gets from Start to its first stage, where it keeps its stage,
   its boss's clock, its scores and its ships, how late its object list is (`listLag`), and draws its own boxes.
-- **The model viewer.** One character alone, on a stage or on plain white or black, at a quarter of its size to 25
+- **The model viewer.** One character alone, on a stage or a plain colour, at a quarter of its size to 25
   times, moved with player 1's controls or going through any of its animations (one, or all in turn, repeated, in slow
-  motion) is `model/model.h`, for every game's "Model viewer" (the fighting games', the beat-'em-ups' and the shooters'): the
-  menu's page, the animations shown and stepped, and the picture made at the size wanted. A game gets to a character
+  motion, or a frame at a time) is `model/model.h`, for every game's "Model viewer" (the fighting games', the
+  beat-'em-ups' and the shooters'): the menu's page, the panel (`model/model_panel.h`, which the port draws), the animations shown and
+  stepped, and the picture made at the size wanted. `tools/check_model_viewer.sh` runs every animation of a game's
+  characters. A game gets to a character
   alone its own way and says where its animations and frames are, how a frame is put in a character's record, which
   objects are the character's and where it stands.
 - **A gamepad's right stick**, for a game whose board had more than a stick and buttons to aim with: a game says which of the

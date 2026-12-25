@@ -17,6 +17,7 @@
 #include "rewind.h"
 #include "run_timer.h"
 #include "scene.h"
+#include "view3d.h"
 #include "art_scan.h"
 #include "side_art.h"
 #include "gpu_picture.h"
@@ -69,6 +70,8 @@ struct Options {
     std::string moviePlay;     // input movie to replay
     std::string movieRecord;   // input movie to write
     std::string matchPlay;     // --match-replay FILE: a match replay (match_replay.h) played from the first frame
+    uint64_t windowShotEvery = 0;
+    std::string windowShotPrefix;
     std::string shotPrefix;    // PNG prefix for --shot-every
     std::string hashLog;       // per-frame state hash log
     std::string recordEntries; // entries file to add to (tools/recomp.py reads it)
@@ -114,6 +117,8 @@ struct Options {
     std::string ramLog;       // --ram-log
     std::string renderer;     // --renderer sdl|gpu (gpu unless said)
     std::string shader;       // --shader FILE.slangp: that shader preset, whatever the Display page's Shader says (shading.h)
+    bool play3d = false;      // --play-3d: Play in 3D from the start
+    std::string view3dTest;   // --view3d-test PREFIX: the last picture's View in 3D, from the front and turned (view3d.h)
     std::string presentTest;  // --present-test FILE.png: the last picture drawn by the GPU path with no window
     int presentWidth = 0, presentHeight = 0; // --present-size WxH: the window it is drawn in
     uint64_t presentEvery = 0;  // --present-every N:PREFIX: ... every N frames (the zoom followed every frame)
@@ -230,6 +235,12 @@ struct Port {
     // of a few seconds (again: stopped there)
     SceneExport scene;
     void SaveScene();
+    // View in 3D (view3d.h), the Scene export page's: the picture now as cut-outs in the game's window, over the menu,
+    // which stays open; its photos go where screenshots do (SavePhoto: what to say of one)
+    View3D view3d;
+    void OpenView3D();
+    void Play3D(bool on);
+    std::string SavePhoto(const std::vector<uint32_t> &pixels, int width, int height);
     void SceneClip();
     // Those saved, on the menu's Saved scenes page (SceneMenuRows, before it opens); one chosen is put in a page with the
     // scene viewer on a thread (OpenScene; recomp-common's scene_page.h), and true with the page's path once, when it is
@@ -361,6 +372,13 @@ struct Port {
     void Shown(std::vector<uint32_t> &pixels, std::vector<SDL_Rect> *panels = nullptr, bool over = false, uint32_t base = 0,
                bool boxes = true, bool notices = true) const;
     // Draw the requested game HUD parts, then the notices and online overlays on either the board or the framed court.
+    // The model viewer's panel (model/model_panel.h) over a picture of this size; and as an overlay of `width` x `height` with
+    // the picture at `where` (each colour multiplied by its alpha: Presenter::SetOverlay). It is drawn on the board's own
+    // picture (Overlays) where the menu is, and with no window (its pictures); else over the window, at the screen's size
+    bool PanelOnPicture() const;
+    void WindowShot(const std::string &path) const; // (--window-shots)
+    void DrawModelPanel(uint32_t *px, int W, int H, bool crt) const;
+    void ModelPanelOverlay(std::vector<uint32_t> &pixels, int width, int height, const SDL_FRect &where) const;
     void Overlays(uint32_t *px, int W, int H, std::vector<SDL_Rect> *panels, bool notices, unsigned hudParts, bool waiting) const;
     // The readouts alone (all Shown draws over the game's picture), for the GPU's picture (gpu_picture.h): red, green,
     // blue, alpha bytes, the colours times the alpha; from Shown over black and over white, whose difference is what

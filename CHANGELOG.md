@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+- **A better model viewer**: it is worked from a panel beside the character, with your controller. Step through an animation
+  a frame at a time (each with how long the game shows it), move the view, hide the panel, and save the picture or the
+  whole animation from it. Start hands you the character, and Start again gives the panel back. White, black, grey and green
+  backgrounds. The whole character is always seen (Stage in front is gone), and the viewer starts afresh each time. The
+  character stays in the middle while an animation plays.
+- **Model viewer, the Darkstalkers and the X-Men and Marvel games**: Play all no longer goes on to things that are not
+  animations, which made the character disappear for good or ended the round. Darkstalkers' Demitri had no animations at all.
+  In Darkstalkers and Night Warriors a throw no longer carries the character away. In Vampire Hunter 2 four of Demitri's,
+  which reset the game, are left out.
+- **Armored Warriors, model viewer**: on Stage 1 (1) it opens once the mech has landed, not with some fifteen seconds of empty
+  space first.
+- **QSound as the chip makes it.** On the board every voice goes through the chip's own filters and delays, which is what
+  gives QSound its wide stereo; the port only panned it between left and right. With the chip's program (`dl-1425.bin`, in
+  many ROM sets, or in a `qsound.zip` or `qsound_hle.zip` beside yours) the sound is now the same as that program's, sample
+  for sample. Without it the panning is as before. In every QSound game the echo is one sample longer, as on the chip. Save
+  states from before still load.
+- **View in 3D** (Capture, Scene export; every game, not online): the picture as it is now taken apart into flat cut-outs at
+  their own depths, in the game's own window: turn it, move it, pull it apart, hide a layer, take a photo. In a fight the
+  layers are the stage, each fighter and the panel, or the board's own. No browser, and nothing saved but the photos.
+- **Play in 3D** (same page; Start or P in View in 3D): the game goes on like that, from the angle chosen, with the health
+  bars flat on the screen in the fighting games that tell them apart. Only the picture is changed. Not online.
 - **Knights of the Round: four players** (Board page: Players, "Four, one chute" or "Four, a chute each"), the port's own. The
   character select is laid out for four, two players can be the same knight (the Lady of the Lake decides when more pick
   him), the second to pick him in colours of his own (a pink Lancelot, a teal Arthur, a violet Perceval), and the four have their
@@ -50,7 +71,6 @@
   cheats (invincibility, planes, bombs, full power, one-hit knockouts), the custom soundtrack with its songs named, the ranking
   kept from one play to the next and the board's switches on the Board page.
 - **A model viewer for the shooters** (`shmup/model.cpp`), and a training mode for one whose player has a vitality and no ships.
-- Opening a game executable without arguments uses the launcher’s saved ROM path and settings. If the set is missing, the launcher opens that game’s setup page.
 - **Mighty! Pang** (early; `games/mpang`, set `mpang`, CPS-2, Europe 001010): Mitchell's game of 2000 of balls to split, for one or two
   players together, at one machine or online, with its three modes (Tour, Panic, Expert). A start at any stage of the Tour, score
   attack, attract mode, the stage viewer and a model viewer (the two hunters and three animals), hit boxes, free play (the board's own),
@@ -62,6 +82,7 @@
   machine or online. A start at any round, hit boxes, score attack, attract mode by its parts, a viewer of the nine rounds and a model
   viewer (the twins and 41 of those they meet), free play (the board's own), cheats (infinite lives, vitality, time and magic, full
   power, one-hit knockouts), the custom soundtrack with its songs named, the ranking kept from one play to the next and the
+  board's DIP switches on the Board page.
 - **Dynasty Wars** (early; `games/dynwar`, set `dynwar`, CPS-1, USA, B-Board 89624B-?): Capcom's 1989 battles on horseback for one or two
   players, at one machine or online. A start at any stage, hit boxes, score attack, attract mode by its parts, a viewer of the eight stages
   and a model viewer (the four heroes and 30 of those they meet), free play (the board's own), cheats (infinite men and time, free

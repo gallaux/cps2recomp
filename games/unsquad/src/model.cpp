@@ -184,27 +184,37 @@ namespace {
         return true;
     }
 
+    // The tiles a frame is drawn with, each with its attributes
+    void AddTiles(uint32_t frame, std::vector<uint32_t> &tiles) {
+        if (!InFrames(frame)) {
+            return;
+        }
+        const uint8_t layout = Program(frame)[0] & 0xF;
+        const uint16_t own = Word(frame + kFrameAttributes);
+        const uint32_t apart = layout == kPlaced ? 6 : layout == kEachItsOwn ? 4 : 2, first = layout == kPlaced ? 4 : 0;
+        const uint32_t count = layout == kOne ? 1
+                               : layout == kPlaced ? Word(frame + kFrameObjects)
+                               : layout == kRectangle ? ((own >> 8 & 0xFu) + 1) * ((own >> 12) + 1u)
+                                                      : ((own & 0xFFu) + 1) * ((own >> 8) + 1u);
+        for (uint32_t n = 0; n < std::min<uint32_t>(count, 256); n++) {
+            const uint32_t at = frame + kFrameTiles + first + apart * n;
+            const uint16_t its = layout == kRectangle ? own & 0xFF : layout == kEachItsOwn ? Word(at + 2) & 0xFF : own;
+            tiles.push_back(static_cast<uint32_t>(Word(at)) << 16 | its);
+        }
+    }
+    // (asked of every object on every line of the picture: the tiles are gathered once, as the frames seen change)
     bool ModelObject(uint32_t tile, uint16_t attributes) {
-        return std::any_of(g_seen.begin(), g_seen.end(), [&](uint32_t frame) {
-            if (!InFrames(frame)) {
-                return false;
+        static std::array<uint32_t, 4> of{};
+        static std::vector<uint32_t> tiles;
+        if (of != g_seen) {
+            of = g_seen;
+            tiles.clear();
+            for (uint32_t frame : g_seen) {
+                AddTiles(frame, tiles);
             }
-            const uint8_t layout = Program(frame)[0] & 0xF;
-            const uint16_t own = Word(frame + kFrameAttributes);
-            const uint32_t apart = layout == kPlaced ? 6 : layout == kEachItsOwn ? 4 : 2, first = layout == kPlaced ? 4 : 0;
-            const uint32_t tiles = layout == kOne ? 1
-                                   : layout == kPlaced ? Word(frame + kFrameObjects)
-                                   : layout == kRectangle ? ((own >> 8 & 0xFu) + 1) * ((own >> 12) + 1u)
-                                                          : ((own & 0xFFu) + 1) * ((own >> 8) + 1u);
-            for (uint32_t n = 0; n < std::min<uint32_t>(tiles, 256); n++) {
-                const uint32_t at = frame + kFrameTiles + first + apart * n;
-                const uint16_t its = layout == kRectangle ? own & 0xFF : layout == kEachItsOwn ? Word(at + 2) & 0xFF : own;
-                if (Word(at) == (tile & 0xFFFF) && its == attributes) {
-                    return true;
-                }
-            }
-            return false;
-        });
+            std::sort(tiles.begin(), tiles.end());
+        }
+        return std::binary_search(tiles.begin(), tiles.end(), (tile & 0xFFFF) << 16 | attributes);
     }
 
     void ModelAt(int &x, int &y) {

@@ -77,6 +77,11 @@
   castle's rooms) and a model viewer (Willow, Madmartigan and 22 of those they meet), free play (the board's own), cheats (infinite lives,
   vitality and time, plenty of gold, full power, one-hit knockouts), the custom soundtrack with its songs named, the ranking kept from one
   play to the next and the board's DIP switches on the Board page.
+- **Pang! 3** (early; `games/pang3`, set `pang3`, CPS-1, Europe 950601): Mitchell's game of 1995 of balloons to split, for one or two
+  players, at one machine or online: Beginner, Normal and Panic. A start at any of the fifty stages, hit boxes, score attack, a stage
+  viewer and a model viewer (the four hunters, and the four that get in their way), attract mode by its parts, cheats, the board's
+  settings, the custom soundtrack. The toolkit takes a classic CPS-1 with a settings memory (`eeprom=`), Pang! 3's security chip
+  (`scrambled=`) and graphics in pairs of chips (`halves`): docs/TOOLKIT.md.
 - Opening a game executable without arguments uses the launcher’s saved ROM path and settings. If the set is missing, the launcher opens that game’s setup page.
 
 - **Puzz Loop 2** (early; `games/pzloop2`, set `pzloop2`, CPS-2, Europe 010302): Mitchell's puzzle game of 2001 of balls that roll to the

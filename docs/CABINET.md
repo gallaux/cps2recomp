@@ -85,6 +85,7 @@ the in-game menu.
 | Final Fight | `ffight` |
 | Mega Twins | `mtwins` |
 | Nemo | `nemo` |
+| Pang! 3 | `pang3` |
 | Puzz Loop 2 | `pzloop2` |
 | Quiz & Dragons | `qad` |
 | Ultra Final Fighter | `ffightsf2` |

@@ -274,6 +274,22 @@ namespace {
         return !places.folder.empty() && ReadWhole(places.folder + "/" + file.name, data) && data.size() == known->size;
     }
 
+    // Pang! 3's security chip, which its program's second half is read through (the facts as MAME's init_pang3 publishes
+    // them, BSD-3-Clause): of each word only the low byte is changed, and each of its bits, 0 to 7, turns over these of the
+    // byte read; bits 3 and 7 do when they are 0.
+    void Unscramble(std::vector<uint8_t> &program, uint32_t from) {
+        constexpr uint8_t kTurns[8] = {0x04, 0x21, 0x01, 0x50, 0x40, 0x06, 0x08, 0x88};
+        constexpr uint8_t kWhenZero = 0x88;
+        for (size_t at = from | 1; from != 0 && at < program.size(); at += 2) {
+            const unsigned read = program[at] ^ kWhenZero;
+            uint8_t byte = 0;
+            for (int bit = 0; bit < 8; bit++) {
+                byte ^= (read >> bit) & 1 ? kTurns[bit] : 0;
+            }
+            program[at] = byte;
+        }
+    }
+
     // The graphics ROMs' address lines are wired in a shuffled order; this undoes it for one bank
     // (the same recursive swap as MAME's cps2 driver)
     void Unshuffle(uint64_t *buf, size_t len) {
@@ -435,6 +451,13 @@ RomList ParseRomList(const char *program, const char *graphics, const char *soun
             };
             offsets("mult=", list.board.multiply, 4);
             offsets("in34=", list.board.players34, 2);
+            offsets("eeprom=", &list.board.eepromRegister, 1);
+            if (word == "halves") {
+                list.board.graphicsHalves = true;
+            }
+            if (word.rfind("scrambled=", 0) == 0) {
+                list.board.scrambledFrom = static_cast<uint32_t>(strtoul(word.c_str() + 10, nullptr, 16));
+            }
         }
     }
     if (list.board.cps1) {
@@ -711,6 +734,7 @@ bool ReadRomSet(const std::string &path, const RomList &list, RomSet &set, std::
         }
 
         if (list.board.cps1) {
+            Unscramble(set.program, list.board.scrambledFrom);
             return true;
         }
         if (key.empty() || !readFile(key[0], why, true) || !DecodeKey(data, set)) {
@@ -870,6 +894,29 @@ bool ReadRomSet(const std::string &path, const RomList &list, RomSet &set, std::
                 }
             }
             group++;
+            continue;
+        }
+        if (list.board.graphicsHalves) {
+            // (two files, a word of each: from their first halves, then from their second)
+            std::vector<uint8_t> files[2];
+            if (group + 1 >= graphics->size()) {
+                break;
+            }
+            if (!readInto((*graphics)[group], files[0]) || !readInto((*graphics)[group + 1], files[1])) {
+                return false;
+            }
+            if (files[0].size() != files[1].size()) {
+                error = "graphics files of different sizes";
+                return false;
+            }
+            const size_t base = set.graphics.size(), half = files[0].size() / 2;
+            set.graphics.resize(base + files[0].size() * 2);
+            for (size_t i = 0; i < half; i++) {
+                for (size_t n = 0; n < 4; n++) {
+                    set.graphics[base + i / 2 * 8 + n * 2 + i % 2] = files[n % 2][i + n / 2 * half];
+                }
+            }
+            group += 2;
             continue;
         }
         if (group + 3 >= graphics->size()) {

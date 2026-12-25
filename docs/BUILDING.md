@@ -85,6 +85,7 @@ the build tells you which one is missing or different.
 | [Dynasty Wars](../games/dynwar/README.md) | `dynwar` | `dynwar` (USA, B-Board 89624B-?) |
 | [Nemo](../games/nemo/README.md) | `nemo` | `nemo` (World 901130) |
 | [Willow](../games/willow/README.md) | `willow` | `willow` (World) |
+| [Pang! 3](../games/pang3/README.md) | `pang3` | `pang3` (Europe 950601) |
 
 ## macOS
 

@@ -75,13 +75,17 @@ namespace {
         const size_t slash = settings.find_last_of('/');
         return (slash == std::string::npos ? std::string(".") : settings.substr(0, slash)) + "/score_attack.txt";
     }
+    // (a line's name: "best", or the game's on a board of several)
+    std::string BestName() {
+        return g_d.scoreOf ? g_d.scoreOf() : "best";
+    }
     uint32_t ReadBest() {
         std::ifstream file(BestPath());
+        const std::string name = BestName() + " = ";
         std::string line;
         while (std::getline(file, line)) {
-            unsigned long value = 0;
-            if (std::sscanf(line.c_str(), "best = %lu", &value) == 1) {
-                return static_cast<uint32_t>(value);
+            if (line.compare(0, name.size(), name) == 0) {
+                return static_cast<uint32_t>(std::strtoul(line.c_str() + name.size(), nullptr, 10));
             }
         }
         return 0;
@@ -90,8 +94,15 @@ namespace {
         if (SettingsPath().empty()) {
             return; // (a test run with no settings: nothing kept)
         }
+        const std::string name = BestName() + " = ";
+        std::string others, line;
+        for (std::ifstream before(BestPath()); std::getline(before, line);) {
+            if (line.compare(0, 1, "#") != 0 && line.compare(0, name.size(), name) != 0) {
+                others += line + "\n";
+            }
+        }
         std::ofstream file(BestPath());
-        file << "# The best score of the in-game menu's score attack\nbest = " << best << "\n";
+        file << "# The best score of the in-game menu's score attack\n" << others << name << best << "\n";
     }
 
     std::string Grouped(uint32_t value) {
@@ -118,7 +129,7 @@ namespace {
         End();
         g.mode = Mode::Score;
         g.starting = true;
-        g.best = ReadBest();
+        g.best = g_d.scoreOf ? 0 : ReadBest(); // (of several games: once one is chosen)
         machine.Reset();
     }
 
@@ -303,6 +314,10 @@ namespace {
             return;
         }
         if (g_d.inGame()) {
+            if (g_d.scoreOf && !g.played) {
+                g.best = ReadBest();
+                g.shown = kShownFor;
+            }
             // (the most it showed: a game clears the score before its game over is through)
             g.played = true;
             g.score = std::max(g.score, g_d.score());
@@ -329,7 +344,7 @@ namespace {
             const std::string text = g.newBest ? "A new best: " + Grouped(g.score) + "!"
                                                : "Score " + Grouped(g.score) + ", best " + Grouped(g.best);
             SetHud({{0.5f, 0.74f, 0, "Score attack over"}, {0.5f, 0.82f, 0, text}});
-        } else if (g.shown > 0) {
+        } else if (g.shown > 0 && (g.played || !g_d.scoreOf)) {
             SetHud({{0.5f, 0.88f, 0, "Score attack: best " + Grouped(g.best)}});
         } else {
             SetHud({});

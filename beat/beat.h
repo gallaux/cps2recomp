@@ -56,6 +56,8 @@ struct Description {
     bool (*inGame)() = nullptr;
     // Player 1's score, as the game shows it
     uint32_t (*score)() = nullptr;
+    // A board of several games: the name of the one being played, whose best score is its own (none: one best score)
+    const char *(*scoreOf)() = nullptr;
     // --- stage viewer ---
     // The "Stage" choices (before "Infinite"), and the words of the row
     std::vector<const char *> stages;

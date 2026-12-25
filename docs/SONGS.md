@@ -59,6 +59,7 @@ no name for yet by number.
 - [Super Street Fighter II Turbo](#super-street-fighter-ii-turbo) (42)
 - [The King of Dragons](#the-king-of-dragons) (29)
 - [The Punisher](#the-punisher) (22)
+- [Three Wonders](#three-wonders) (41)
 - [U.N. Squadron](#un-squadron) (25)
 - [Vampire Hunter 2](#vampire-hunter-2) (61)
 - [Vampire Savior](#vampire-savior) (78)
@@ -1501,6 +1502,52 @@ The same songs as [Street Fighter Alpha 2](#street-fighter-alpha-2).
 | `stage_clear` | `10` | A stage cleared (played once) |
 | `continue` | `A2` | Continue? |
 | `game_over` | `13` | Game over (played once) |
+
+## Three Wonders
+
+| File name | Number | What it is |
+|---|---|---|
+| `title` | `2F` | Three Wonders |
+| `select` | `E6` | The Choice of a Game |
+| `wanderers_1` | `20` | Midnight Wanderers: Stage 1 |
+| `wanderers_1_golem` | `22` | Midnight Wanderers: Golem Wood (Stage 1) |
+| `wanderers_1_caves` | `23` | Midnight Wanderers: The Caves (Stage 1) |
+| `wanderers_2` | `25` | Midnight Wanderers: Stage 2 |
+| `wanderers_2_boss` | `26` | Midnight Wanderers: Stage 2's Boss |
+| `wanderers_3` | `27` | Midnight Wanderers: Stage 3 |
+| `wanderers_3_dumpty` | `28` | Midnight Wanderers: Dumpty (Stage 3) |
+| `wanderers_boss` | `29` | Midnight Wanderers: A Boss (Stages 3 and 5) |
+| `wanderers_4` | `2A` | Midnight Wanderers: Stage 4 |
+| `wanderers_5` | `2C` | Midnight Wanderers: Stage 5 |
+| `wanderers_5_boss` | `2D` | Midnight Wanderers: The Last Boss |
+| `wanderers_clear` | `30` | Midnight Wanderers: Stage Clear (played once) |
+| `wanderers_ending` | `32` | Midnight Wanderers: Ending |
+| `wanderers_name` | `2E` | Midnight Wanderers: A Name for the Ranking |
+| `chariot_1` | `35` | Chariot: Stage 1 |
+| `chariot_2` | `36` | Chariot: Stage 2 |
+| `chariot_3` | `37` | Chariot: Stage 3 |
+| `chariot_4` | `38` | Chariot: Stage 4 |
+| `chariot_5` | `39` | Chariot: Stage 5 |
+| `chariot_6` | `E4` | Chariot: Stage 6 |
+| `chariot_7` | `E5` | Chariot: Stage 7 |
+| `chariot_midway` | `34` | Chariot: The Enemy Midway |
+| `chariot_1_boss` | `3A` | Chariot: Stage 1's Boss |
+| `chariot_2_boss` | `3B` | Chariot: Stage 2's Boss |
+| `chariot_3_boss` | `3C` | Chariot: Stage 3's Boss |
+| `chariot_4_boss` | `3D` | Chariot: Stage 4's Boss |
+| `chariot_5_boss` | `C8` | Chariot: Stage 5's Boss |
+| `chariot_6_boss` | `2B` | Chariot: Stage 6's Boss |
+| `chariot_7_boss` | `C4` | Chariot: Stage 7's Boss |
+| `chariot_clear` | `C2` | Chariot: Stage Clear (played once) |
+| `chariot_ending` | `33` | Chariot: Ending |
+| `chariot_name` | `C7` | Chariot: A Name for the Ranking |
+| `dont_pull_1` | `40` | Don't Pull: Rounds 1, 5, 9 and so on |
+| `dont_pull_2` | `41` | Don't Pull: Rounds 2, 6, 10 and so on |
+| `dont_pull_3` | `42` | Don't Pull: Rounds 3, 7, 11 and so on |
+| `dont_pull_4` | `43` | Don't Pull: Rounds 4, 8, 12 and so on |
+| `dont_pull_start` | `7B` | Don't Pull: A Round Begins (played once) |
+| `dont_pull_time` | `5D` | Don't Pull: Time Over (played once) |
+| `dont_pull_ending` | `3E` | Don't Pull: Ending |
 
 ## U.N. Squadron
 

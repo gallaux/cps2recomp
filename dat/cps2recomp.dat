@@ -183,6 +183,30 @@
 		<rom name="19x.12m" merge="19x.12m" size="2097152" crc="d47c96e2" sha1="3c1b5563f8e7ee1c450b3592fcb319e928caec3c"/>
 		<rom name="19xxu.key" size="20" crc="77e67ba1" sha1="8c995bd00941ffe0145cb80e4f105ef8ef0a0001"/>
 	</game>
+	<game name="3wonders">
+		<description>Three Wonders (World 910520)</description>
+		<year>1991</year>
+		<manufacturer>Capcom</manufacturer>
+		<rom name="rte_30a.11f" size="131072" crc="ef5b8b33" sha1="2313168e5f10505ceece5fdaada0d30df3ca146c"/>
+		<rom name="rte_35a.11h" size="131072" crc="7d705529" sha1="b456629b5755b701cca8a438d24957367a260ec5"/>
+		<rom name="rte_31a.12f" size="131072" crc="32835e5e" sha1="9ec530561030a75a1283ff2aacc21e55613b682b"/>
+		<rom name="rte_36a.12h" size="131072" crc="7637975f" sha1="56935032eebd3e1c5059f6842b97001dae0aa55f"/>
+		<rom name="rt_28a.9f" size="131072" crc="054137c8" sha1="e4c406e0a32198323a5931093fbaa6836510b8ad"/>
+		<rom name="rt_33a.9h" size="131072" crc="7264cb1b" sha1="b367acb9f6579569321ecaa98a14e29dd775b9db"/>
+		<rom name="rte_29a.10f" size="131072" crc="cddaa919" sha1="0c98e95ad5033d2c5ade7651243e7ccdb4e35463"/>
+		<rom name="rte_34a.10h" size="131072" crc="ed52e7e5" sha1="352433ae484967d26376141e3a8a0f968b98fde6"/>
+		<rom name="rt-5m.7a" size="524288" crc="86aef804" sha1="723927ef3bf992d12395c52db051ece7bf57d5e5"/>
+		<rom name="rt-7m.9a" size="524288" crc="4f057110" sha1="b7d35c883a74cf4bfb242d9f15a0e40ed1ec111f"/>
+		<rom name="rt-1m.3a" size="524288" crc="902489d0" sha1="748ba416a8b9343059a3e7d8b93f02162feb1d0b"/>
+		<rom name="rt-3m.5a" size="524288" crc="e35ce720" sha1="6c1a87a1f819bdc20408b5a7823cf35a79d34110"/>
+		<rom name="rt-6m.8a" size="524288" crc="13cb0e7c" sha1="e429d594d9a7ff4cc6306e2796a9d6ad0fa25569"/>
+		<rom name="rt-8m.10a" size="524288" crc="1f055014" sha1="d64f5be9bb2ef761ca9b2e797dbc3554cf996a79"/>
+		<rom name="rt-2m.4a" size="524288" crc="e9a034f4" sha1="deb4cb5886705380b57d4fe9b9bf3c032e1d6227"/>
+		<rom name="rt-4m.6a" size="524288" crc="df0eea8b" sha1="5afa05654cccb0504bd44569d42fd68f08fd172f"/>
+		<rom name="rt_9.12b" size="65536" crc="abfca165" sha1="428069d3bdc45775854cd0e8abe447f134fe5492"/>
+		<rom name="rt_18.11c" size="131072" crc="26b211ab" sha1="0ea03fdd9edff41eacfc52aa9e0421c10968356b"/>
+		<rom name="rt_19.12c" size="131072" crc="dbe64ad0" sha1="09f2ad522fe75d7bcca094b8c6696c3733b539d5"/>
+	</game>
 	<game name="armwar">
 		<description>Armored Warriors (Europe 941024)</description>
 		<year>1994</year>

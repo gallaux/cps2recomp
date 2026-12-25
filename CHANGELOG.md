@@ -7,6 +7,10 @@
   whole animation from it. Start hands you the character, and Start again gives the panel back. White, black, grey and green
   backgrounds. The whole character is always seen (Stage in front is gone), and the viewer starts afresh each time. The
   character stays in the middle while an animation plays.
+- **Three Wonders** (early; `games/3wonders`, set `3wonders`, CPS-1, World 910520): the three games of 1991 on one board, for one or two players,
+  at one machine or online: Midnight Wanderers (run and jump), Chariot (a shooter) and Don't Pull (a puzzle). A start at any stage of each,
+  hit boxes, score attack with a best score for each game, a stage viewer and a model viewer, attract mode by its parts, cheats, the
+  board's settings, the three rankings kept, the custom soundtrack.
 - **Model viewer, the Darkstalkers and the X-Men and Marvel games**: Play all no longer goes on to things that are not
   animations, which made the character disappear for good or ended the round. Darkstalkers' Demitri had no animations at all.
   In Darkstalkers and Night Warriors a throw no longer carries the character away. In Vampire Hunter 2 four of Demitri's,

@@ -86,6 +86,7 @@ the build tells you which one is missing or different.
 | [Nemo](../games/nemo/README.md) | `nemo` | `nemo` (World 901130) |
 | [Willow](../games/willow/README.md) | `willow` | `willow` (World) |
 | [Pang! 3](../games/pang3/README.md) | `pang3` | `pang3` (Europe 950601) |
+| [Three Wonders](../games/3wonders/README.md) | `3wonders` | `3wonders` (World 910520) |
 
 ## macOS
 

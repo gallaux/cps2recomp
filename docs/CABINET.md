@@ -62,6 +62,7 @@ the in-game menu.
 | Game | Id |
 | --- | --- |
 | 1941 Counter Attack | `1941` |
+| Three Wonders | `3wonders` |
 | U.N. Squadron | `unsquad` |
 | Varth | `varth` |
 | 1944: The Loop Master | `1944` |

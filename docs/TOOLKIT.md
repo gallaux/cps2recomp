@@ -371,11 +371,15 @@ even bytes + odd bytes, anywhere in the list: for a board whose pairs and files 
 A `gfx_map` whose objects go on past 0x1FFFF (a set made for this port: no board has as many tiles) gives each object entry a
 17th tile bit: bit 13 of its y, when bit 7 of its attributes is set (`MoreObjectTile`, `machine/romset.h`).
 
-Two more things a board may say after its name, as hexadecimal offsets from 800100, commas between:
+More things a board may say after its name, the registers as hexadecimal offsets, commas between:
 
 - `mult=06,04,02,00`: the CPS-B chip's multiplier, where the board has it elsewhere than the chip's own 00,02,04,06: its
   two factors, then the product's low and high words.
 - `in34=36,38`: the registers players 3 and 4 are read at, on a classic board with a four-player cabinet.
+- `eeprom=3A`: the register of a settings memory of the B-board's own, by words (Pang! 3's: no DIP switches). `board_free_play` then
+  counts its bytes as a CPS-2's.
+- `scrambled=080000` (a place in the program, not a register): from there on the program is read through Pang! 3's security chip.
+- `halves`: the graphics files are pairs of chips, each with its second half beside its first on the bus, not groups of four.
 
 The shared loader retains alternate-set selection. CPS-1 QSound boards retain their pre-existing DIP defaults.
 YM2151 and OKI state is saved for rollback; state version 10 follows version 9's guest board.

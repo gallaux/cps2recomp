@@ -67,6 +67,7 @@ the build tells you which one is missing or different.
 | [Warriors of Fate](../games/wof/README.md) | `wof` | `wof` (World 921031) |
 | [Ghouls'n Ghosts (Japan)](../games/daimakair/README.md) | `daimakair` | `daimakair` (Japan, the resale version) |
 | [Capcom Sports Club](../games/csclub/README.md) | `csclub` | `csclub` (Europe 971017) |
+| [Pang! 3](../games/pang3/README.md) | `pang3` | `pang3` (Europe 950601) |
 
 ## macOS
 

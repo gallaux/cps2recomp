@@ -25,6 +25,7 @@ no name for yet by number.
 - [Marvel Super Heroes vs. Street Fighter](#marvel-super-heroes-vs-street-fighter) (29)
 - [Marvel vs. Capcom](#marvel-vs-capcom) (28)
 - [Night Warriors](#night-warriors) (24)
+- [Pang! 3](#pang-3) (14)
 - [Progear](#progear) (10)
 - [Progear Japan](#progear-japan) (10)
 - [Street Fighter Alpha](#street-fighter-alpha) (37)
@@ -533,6 +534,25 @@ no name for yet by number.
 | `ending_start` | `23` | After the last fight, before the ending |
 | `ending` | `3F5` | Ending (Lord Raptor's) |
 | `staff_roll` | `2A` | Staff roll |
+
+## Pang! 3
+
+| File name | Number | What it is |
+|---|---|---|
+| `stage_a` | `11` | The Stages: Rousseau, Monet, Renoir, Ingres |
+| `stage_b` | `13` | The Stages: Munch, the Orient, Modigliani, Mona Lisa |
+| `stage_c` | `12` | The Stages: Hokusai, Tutankhamen, Michelangelo, La Venus du Milo |
+| `stage_d` | `14` | The Stages: Van Gogh, Millet, Lautrec, La Nascita di Venere, Sharaku |
+| `last_stage` | `08` | The Last Stage |
+| `panic` | `03` | Panic |
+| `panic_crowded` | `04` | Panic, Ten Balloons or More |
+| `panic_last` | `05` | Panic, Its Last Level |
+| `hints` | `10` | The Beginner's Hints |
+| `stage_clear` | `0D` | Stage Clear |
+| `continue` | `09` | Continue? |
+| `name` | `0A` | A Name for the Ranking |
+| `ending` | `15` | Ending |
+| `staff` | `0C` | Staff |
 
 ## Progear
 

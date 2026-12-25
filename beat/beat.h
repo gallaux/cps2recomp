@@ -96,6 +96,9 @@ struct Description {
     void (*standing)(int &x, int &y) = nullptr;
     // characterObject can take other things too (told by colour, say): only what touches the character is kept
     bool sharedObjects = false;
+    // How far above its feet (standing's y) the larger sizes centre the character: so that it is not all legs (0: on
+    // the place standing gives, its middle, for a small character or a vertical game's, which lies on its side)
+    int largeLift = 48;
     // --- hit boxes ---
     // The boxes the game tests, as they are now, in the picture's places: kind kHudHurt (where it can be hit) or
     // kHudAttack, and its player (0, 1) when it is a player's; the colours are the toolkit's

@@ -47,6 +47,7 @@ BSD-3-Clause there; the notice above covers the same terms, with these authors):
 | --- | --- | --- |
 | `sound/qsound.cpp`, `qsound.h` | `src/devices/sound/qsoundhle.cpp`, by superctr and Valley Bell | What the QSound chip's program does with its registers: the voices, the echo, the two start-up states. Written again with this project's names; the pan curve is this project's own. |
 | `machine/romset.cpp`: `Unshuffle`, `DecodeKey` | `src/mame/capcom/cps2.cpp` | How the graphics ROMs' address lines are untangled, and the layout of a key file (about thirty lines). |
+| `machine/romset.cpp`: `Unscramble` | `src/mame/capcom/cps1.cpp`: `init_pang3` (the file's copyright holder: Paul Leaman) | Which bits Pang! 3's security chip turns over in its program's second half (a dozen lines). |
 
 The rest of the machine (`machine/`, `video/`, `sound/z80.cpp`) is this project's code. It uses
 facts about the hardware that MAME's CPS-1/CPS-2 drivers record (register layouts, priority rules,

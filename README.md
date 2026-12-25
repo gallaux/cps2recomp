@@ -85,6 +85,7 @@ for how split, merged and non-merged sets work and why files may be missing.
 | [**Muscle Bomber Duo**](games/mbombrd/README.md) (1993, CPS-1, early) | `mbombrd` (World 931206) | Wrestling, two against two: up to four players, widescreen, free play, cheats |
 | [**Ring of Destruction**](games/ringdest/README.md) (1994, CPS-2, early) | `ringdest` (Europe 940902) | Fighting: free play, cheats |
 | [**Capcom Sports Club**](games/csclub/README.md) (1997, CPS-2) | `csclub` (Europe 971017) | Soccer, basketball and tennis, or one alone (Kick Stars, Smash Stars, Dunk Stars); soccer co-op and golden goal, extra and secret teams; widescreen, cheats |
+| [**Pang! 3**](games/pang3/README.md) (1995, CPS-1, early) | `pang3` (Europe 950601) | Mitchell's balloons to split in front of the world's masterpieces, for one or two players: a start at any of the fifty stages, stage and model viewers, hit boxes, cheats |
 | [**Giga Wing**](games/gigawing/README.md) (1999) | `gigawing` (USA 990222) | Shoot-'em-up: training mode, true hit boxes, score attack, caravan, boss rush |
 | [**Mars Matrix**](games/mmatrix/README.md) (2000) | `mmatrix` (USA 000412) | Takumi's vertical shoot-'em-up: training mode, true hit boxes, score attack, caravan, boss rush |
 | [**Progear**](games/progear/README.md) (2001) | `progearu` (USA 010117) | Cave's horizontal shoot-'em-up: training mode, true hit boxes, score attack, caravan, boss rush |
@@ -351,5 +352,5 @@ This project is not affiliated with, endorsed by, or sponsored by Capcom or Marv
 Fighter*, *Super Gem Fighter*, *Pocket Fighter*, *Vampire Savior*, *Vampire Hunter*, *Night Warriors*, *Darkstalkers*, *Mega Man*,
 *Ghouls'n Ghosts*, *Strider*, *Captain Commando*, *The King of Dragons*, *Cyberbots*, *Giga Wing*, *Mars Matrix*, *Battle Circuit*, *Progear*, *Dimahoo*, *1941: Counter Attack*, *19XX: The War Against Destiny* and *1944: The Loop Master* are trademarks of Capcom Co., Ltd.; *X-Men*, *Marvel Super Heroes*,
 *The Punisher* and their characters are trademarks of Marvel Characters, Inc.; *Alien vs. Predator*, *Cadillacs and Dinosaurs*,
-*Warriors of Fate* and *Dungeons & Dragons* are trademarks of their owners; "CPS-1", "CPS-2" and "QSound" are names and trademarks of their
+*Warriors of Fate*, *Pang! 3* and *Dungeons & Dragons* are trademarks of their owners; "CPS-1", "CPS-2" and "QSound" are names and trademarks of their
 owners, used here only to say what the programs work with.

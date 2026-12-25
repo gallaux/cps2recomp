@@ -2276,6 +2276,18 @@
 		<rom name="vph.12m" merge="vph.12m" size="2097152" crc="fbd3cd90" sha1="4813c25802ad71b77ca04fd8f3a86344f99f0d6a"/>
 		<rom name="vhuntj.key" merge="vhuntj.key" size="20" crc="72854f68" sha1="657a4484c40a8b583abd74a8c7f0524ec6199dd2"/>
 	</game>
+	<game name="pang3">
+		<description>Pang! 3 (Europe 950601)</description>
+		<year>1995</year>
+		<manufacturer>Mitchell</manufacturer>
+		<rom name="pa3e_17a.11l" size="524288" crc="a213fa80" sha1="fee6b0b21e2ef573ebfb35eaa1785533101c9170"/>
+		<rom name="pa3e_16a.10l" size="524288" crc="7169ea67" sha1="1076afaff7b05c9009798a0cea13e71fa27f2b7e"/>
+		<rom name="pa3-01m.2c" size="2097152" crc="068a152c" sha1="fa491874068924c39bcc7de93dfda3b27f5d9613"/>
+		<rom name="pa3-07m.2f" size="2097152" crc="3a4a619d" sha1="cfe68e24632b53fb6cd6d03b2166d6b5ba28b778"/>
+		<rom name="pa3_11.11f" size="131072" crc="cb1423a2" sha1="3191bf5d340168647881738cb2aed09b1d86146e"/>
+		<rom name="pa3_05.10d" size="131072" crc="73a10d5d" sha1="999465e4fbc35a34746d2db61ad49f61403d5af7"/>
+		<rom name="pa3_06.11d" size="131072" crc="affa4f82" sha1="27b9292bbc121cf585f53297a79fe8f0d0a729ae"/>
+	</game>
 	<game name="pfghtj" cloneof="sgemf" romof="sgemf">
 		<description>Pocket Fighter (Japan 970904)</description>
 		<year>1997</year>

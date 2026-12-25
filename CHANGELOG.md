@@ -4,6 +4,11 @@
 
 - **Mono sound** (Sound): left and right played together, the same in both ears, so that with one earbud in nothing is
   missed. Recordings stay stereo.
+- **Pang! 3** (early; `games/pang3`, set `pang3`, CPS-1, Europe 950601): Mitchell's game of 1995 of balloons to split, for one or two
+  players, at one machine or online: Beginner, Normal and Panic. A start at any of the fifty stages, hit boxes, score attack, a stage
+  viewer and a model viewer (the four hunters, and the four that get in their way), attract mode by its parts, cheats, the board's
+  settings, the custom soundtrack. The toolkit takes a classic CPS-1 with a settings memory (`eeprom=`), Pang! 3's security chip
+  (`scrambled=`) and graphics in pairs of chips (`halves`): docs/TOOLKIT.md.
 - Opening a game executable without arguments uses the launcher’s saved ROM path and settings. If the set is missing, the launcher opens that game’s setup page.
 
 - **The sticks can be given to any action**: each way of the right stick, and of the left one, in the launcher's

@@ -69,7 +69,7 @@ Machine::Machine(const RomSet &roms)
     sources.objectRegs = objectRegs;
     sources.board = roms.board;
     video = Video(sources);
-    eeprom.eightBit = m_cps1;
+    eeprom.eightBit = m_cps1 && roms.board.qsound; // (the only classic board with one, Pang! 3's, has it by words)
     std::copy(std::begin(roms.board.dip), std::end(roms.board.dip), dip);
     if (m_cps1 && !roms.board.qsound) {
         m_classic = std::make_unique<Cps1Sound>(roms.samples.data(), roms.samples.size());
@@ -1054,6 +1054,9 @@ uint16_t Machine::ReadCps1(uint32_t address) {
         return static_cast<uint16_t>(0xFF00 | (at < m_roms.soundProgram.size() ? m_roms.soundProgram[at] : 0xFF));
     }
     const Board &board = m_roms.board;
+    if (board.eepromRegister && address == 0x800140u + board.eepromRegister) {
+        return static_cast<uint16_t>(0xFFFE | (eeprom.DataOut() ? 1 : 0)); // (a B-board's own settings memory: romset.h)
+    }
     if (board.players34[0] && address >= 0x800140 && address < 0x800180 &&
         ((address & 0x3E) == board.players34[0] || (address & 0x3E) == board.players34[1])) {
         // The classic CPS-1's C-board with players 3 and 4 (Captain Commando), as a QSound board has them at F1C000
@@ -1112,6 +1115,12 @@ void Machine::WriteCps1(uint32_t address, uint16_t value, uint16_t mask) {
         }
         return;
     }
+    if (address == 0xF1C006 || (m_roms.board.eepromRegister && address == 0x800140u + m_roms.board.eepromRegister)) {
+        if (mask & 0x00FF) {
+            eeprom.SetLines(value & 0x80, value & 0x40, value & 0x01); // (select, clock, data in)
+        }
+        return;
+    }
     if (address >= 0x800140 && address < 0x800180) {
         combine(cpsB[(address & 0x3E) / 2]);
         if (HasCps1Counters() && address >= 0x80014E && address <= 0x800152) { // (bit 15 says nothing here)
@@ -1137,12 +1146,6 @@ void Machine::WriteCps1(uint32_t address, uint16_t value, uint16_t mask) {
     if (address >= 0xF1E000 && address < 0xF20000) {
         if (mask & 0x00FF) {
             soundRam2[(address - 0xF1E000) / 2] = static_cast<uint8_t>(value);
-        }
-        return;
-    }
-    if (address == 0xF1C006) {
-        if (mask & 0x00FF) {
-            eeprom.SetLines(value & 0x80, value & 0x40, value & 0x01); // (select, clock, data in)
         }
         return;
     }
@@ -1290,7 +1293,8 @@ void Machine::BeginCheck() {
 void Machine::CheckWrite(uint32_t address, unsigned size, uint32_t value) {
     const unsigned bytes = 1u << size;
     for (unsigned i = 0; i < bytes; ++i) {
-        if (m_cps1 && ((address + i) & 0xFFFFFF) == 0xF1C007) {
+        const uint8_t own = m_roms.board.eepromRegister;
+        if (m_cps1 && (((address + i) & 0xFFFFFF) == 0xF1C007 || (own && ((address + i) & 0xFFFFFF) == 0x800141u + own))) {
             const uint8_t lines = static_cast<uint8_t>(value >> (8 * (bytes - 1 - i)));
             eeprom.SetLines(lines & 0x80, lines & 0x40, lines & 0x01);
         }

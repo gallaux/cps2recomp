@@ -65,6 +65,15 @@ struct Board {
     // A classic CPS-1 with players 3 and 4 on the C-board: the registers their controls are read at (byte offsets in the
     // CPS-B's range: `board = cps1-classic in34=36,38`; 0: none, and 800176 gives Street Fighter II's kicks)
     uint8_t players34[2] = {0, 0};
+    // A classic CPS-1 whose B-board has the settings memory a QSound one has on its own (Pang! 3): the register it is at
+    // (a byte offset in the CPS-B's range: `board = cps1-classic eeprom=3A`; 0: none)
+    uint8_t eepromRegister = 0;
+    // ...and the security chip beside it, which the program is read through from here on (`scrambled=080000`; 0: none):
+    // Unscramble in romset.cpp
+    uint32_t scrambledFrom = 0;
+    // ...whose graphics are in pairs of chips, not fours, each with its second half beside its first on the 64-bit bus
+    // (`halves`)
+    bool graphicsHalves = false;
     // The chip's ID register, which some games check as they start (MAME's first two values for the chip: the
     // register's offset and what it reads; 0: none): two more values after cps_b's nine
     uint8_t idRegister = 0;

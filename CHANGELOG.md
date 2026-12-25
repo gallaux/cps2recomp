@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## 2.8.0
+
+**Twenty-four more arcade games from Capcom's boards, Ultra Final Fighter, 3D views of every game, and a menu in your own colours.**
+Both Dungeons & Dragons games, Battle Circuit, The King of Dragons, Knights of the Round, Eco Fighters, Strider, Mercs, both
+arcade Mega Man games, U.N. Squadron, Carrier Air Wing, Varth, Forgotten Worlds, Three Wonders, Magic Sword, Willow and
+more join the collection, all early: tell us what you find. Mercs and Knights of the Round can be played by four. Any game
+can be looked at, and played, in 3D; the in-game menu has themes; your own shaders have one folder for every game;
+CPS+ 2.0 soundtracks play; and Android takes your own music. **Online, both players need this version.**
 
 - **The in-game menu in your own colours**: the cog beside Resume opens eight themes (Standard, Ember, Forest, Violet, Rose,
   Arcade, Black and white, and Paper, a light one) and every colour of the menu, each set on a colour wheel or typed as
@@ -159,7 +166,6 @@
   a model viewer (the three pilots' planes and 43 of those they fight), a start at any mission, hit boxes, free play (the board's
   own), cheats (vitality, special weapons, full power, a full purse, one-hit knockouts), the custom soundtrack with its songs
   named, the ranking kept from one play to the next and the board's switches on the Board page.
-- **A model viewer for the shooters** (`shmup/model.cpp`), and a training mode for one whose player has a vitality and no ships.
 - Opening a game executable without arguments uses the launcher’s saved ROM path and settings. If the set is missing, the launcher opens that game’s setup page.
 
 - **Quiz & Dragons** (early; `games/qad`, set `qad`, CPS-1, USA 920701): Capcom's 1992 quiz game for one or two players, at one machine or

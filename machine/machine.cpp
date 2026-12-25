@@ -394,10 +394,19 @@ void Machine::RunLine() {
     // a game's raster interrupt can have less than that to spare: Super Turbo's, on Cammy's stage, left its split out for a
     // frame. So from the line before a raster interrupt until it comes, the 68000 is run an instruction at a time.)
     const bool exact = cpuMode != M68K::Mode::Check;
+    // (not counted as instructions without a translation, --stats: they have one)
+    const auto runExact = [this](uint64_t until) {
+        const uint64_t interpreted = cpu.interpreted, inRam = cpu.interpretedRam;
+        cpu.Run(until, M68K::Mode::Interpreter);
+        if (cpuMode != M68K::Mode::Interpreter) {
+            cpu.interpreted = interpreted;
+            cpu.interpretedRam = inRam;
+        }
+    };
     if (raster) {
         const uint64_t due = start + static_cast<uint64_t>(m_rasterCounter[2]) * 4;
         cpu.dueAt = exact ? due : 0;
-        cpu.Run(due, exact ? M68K::Mode::Interpreter : cpuMode);
+        exact ? runExact(due) : cpu.Run(due, cpuMode);
         cpu.dueAt = 0;
         m_rasterInterrupt = true;
         UpdateInterruptLevel();
@@ -407,7 +416,7 @@ void Machine::RunLine() {
                             (m_rasterCounter[0] == 1 || m_rasterCounter[1] == 1);
     if (rasterNext) {
         cpu.dueAt = m_lineStart + static_cast<uint64_t>(m_rasterReload[2]) * 4;
-        cpu.Run(m_lineStart, M68K::Mode::Interpreter);
+        runExact(m_lineStart);
         cpu.dueAt = 0;
     } else {
         cpu.Run(m_lineStart, cpuMode);

@@ -62,9 +62,8 @@ the in-game menu.
 | Game | Id |
 | --- | --- |
 | 1941 Counter Attack | `1941` |
-| Three Wonders | `3wonders` |
-| U.N. Squadron | `unsquad` |
 | Varth | `varth` |
+| U.N. Squadron | `unsquad` |
 | 1944: The Loop Master | `1944` |
 | 19XX: The War Against Destiny | `x19xx` |
 | Alien vs. Predator | `avsp` |
@@ -81,14 +80,13 @@ the in-game menu.
 | Dimahoo | `dimahoo` |
 | Dungeons & Dragons: Shadow over Mystara | `ddsom` |
 | Dungeons & Dragons: Tower of Doom | `ddtod` |
-| Dynasty Wars | `dynwar` |
-| Eco Fighters | `ecofghtr` |
-| Final Fight | `ffight` |
 | Mega Twins | `mtwins` |
+| Eco Fighters | `ecofghtr` |
+| Dynasty Wars | `dynwar` |
+| Final Fight | `ffight` |
 | Nemo | `nemo` |
+| Three Wonders | `3wonders` |
 | Pang! 3 | `pang3` |
-| Puzz Loop 2 | `pzloop2` |
-| Quiz & Dragons | `qad` |
 | Ultra Final Fighter | `ffightsf2` |
 | Final Fight Anniversary Edition | `ffightae` |
 | Forgotten Worlds | `forgottn` |
@@ -105,14 +103,16 @@ the in-game menu.
 | Marvel Super Heroes vs. Street Fighter Japan | `mshvsfj` |
 | Marvel vs. Capcom | `mvsc` |
 | Mega Man: The Power Battle | `megaman` |
-| Mercs | `mercs` |
 | Mighty Pang | `mpang` |
+| Mercs | `mercs` |
 | Muscle Bomber Duo | `mbombrd` |
 | Night Warriors | `nwarr` |
 | Night Warriors Japan | `vhuntj` |
 | Progear | `progear` |
 | Progear Japan | `progearj` |
 | Mega Man 2: The Power Fighters | `megaman2` |
+| Quiz & Dragons | `qad` |
+| Puzz Loop 2 | `pzloop2` |
 | Ring of Destruction | `ringdest` |
 | Saturday Night Slam Masters | `slammast` |
 | Street Fighter Alpha | `sfa` |

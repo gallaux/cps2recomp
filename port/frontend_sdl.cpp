@@ -454,9 +454,25 @@ int RunWindowed(Port &port) {
     std::string presentError;
     const bool wantGpu = port.opt.renderer != "sdl" && strcmp(SDL_GetCurrentVideoDriver(), "dummy") != 0;
     const bool canShade = strcmp(SDL_GetCurrentVideoDriver(), "dummy") != 0;
-    std::string preset = canShade ? port.ShaderPreset() : "";
-    int shaderValue = FeatureValue("display_shader");
     std::string shaderError;
+    // (why a shader is not drawn, or not as chosen: in the log, and in the menu when it is open)
+    auto sayShader = [&](const std::string &what) {
+        fprintf(stderr, "shader: %s\n", what.c_str());
+        if (port.menu.IsOpen()) {
+            port.menu.Note(what);
+        }
+    };
+    auto presetNow = [&]() -> std::string {
+        std::string why;
+        const std::string file = canShade ? port.ShaderPreset(why) : "";
+        if (!why.empty()) {
+            sayShader(recomp::i18n::TrFormat("Your own shader: {}", {why}));
+        }
+        return file;
+    };
+    std::string preset = presetNow();
+    int shaderValue = FeatureValue("display_shader");
+    std::string shaderOwn = port.OwnShader(); // (Your own's preset, by name)
     if (!preset.empty() && !Shading::Available(shaderError)) {
         fprintf(stderr, "shader: %s; the picture is drawn without it\n", shaderError.c_str());
         preset.clear();
@@ -470,7 +486,7 @@ int RunWindowed(Port &port) {
             if (presenter.OpenShaded(window, preset, shaderError)) {
                 return true;
             }
-            fprintf(stderr, "shader %s: %s; the picture is drawn without it\n", preset.c_str(), shaderError.c_str());
+            sayShader(recomp::i18n::TrFormat("No shader: {}", {preset + ": " + shaderError}));
             preset.clear();
             // (an OpenGL window is drawn to by nothing else: one that is not, where this one is)
             Placement at;
@@ -516,7 +532,7 @@ int RunWindowed(Port &port) {
         port.menu.shaderSet = nullptr;
         if (presenter.Shaded()) {
             port.menu.shaderParameters = presenter.Shader()->Parameters();
-            port.menu.shaderKey = port.ShaderKey();
+            port.menu.shaderKey = port.ShaderKey(preset);
             recomp::Ini settings(port.opt.settingsPath);
             if (!port.opt.settingsPath.empty()) {
                 settings.load();
@@ -538,13 +554,20 @@ int RunWindowed(Port &port) {
     applyShaderSettings();
     // The Display page's Shader changed in the menu: another preset in the same window, or the window made again
     // for or without OpenGL, where it is and as large
+    // (or another of the player's presets chosen for Your own: menu.h's ownShaderChanged)
     auto followShader = [&]() {
         const int value = FeatureValue("display_shader");
-        if (value == shaderValue || !port.opt.shader.empty() || !canShade) {
+        const bool ownChanged = std::exchange(port.menu.ownShaderChanged, false);
+        if ((value == shaderValue && !ownChanged) || !port.opt.shader.empty() || !canShade) {
+            return;
+        }
+        const std::string own = port.OwnShader();
+        if (value == shaderValue && own == shaderOwn) {
             return;
         }
         shaderValue = value;
-        std::string next = port.ShaderPreset();
+        shaderOwn = own;
+        std::string next = presetNow();
         if (!next.empty() && !Shading::Available(shaderError)) {
             fprintf(stderr, "shader: %s; the picture is drawn without it\n", shaderError.c_str());
             next.clear();
@@ -558,7 +581,12 @@ int RunWindowed(Port &port) {
                 sayPresenter();
                 applyShaderSettings();
             } else {
-                fprintf(stderr, "shader %s: %s; the one before is kept\n", next.c_str(), shaderError.c_str());
+                std::string why = shaderError;
+                while (!why.empty() && (why.back() == '.' || why.back() == '\n')) {
+                    why.pop_back(); // (librashader's ends with one)
+                }
+                sayShader(recomp::i18n::TrFormat("The shader {} didn't load: {}. The one before is kept.",
+                                                 {recomp::shaders::Utf8(recomp::shaders::PathOf(next).filename()), why}));
             }
             return;
         }
@@ -673,7 +701,7 @@ int RunWindowed(Port &port) {
     auto toggleMenu = [&]() {
         if (port.net) {
             // (online: the game goes on for both players; Esc gives up a wait, and in a match opens the match's own menu
-            // over it, pressed twice, or asks whether to leave when there is nothing to choose: Port::OpenOnlineMenu)
+            // over it, pressed twice (once watching), or asks whether to leave when there is nothing to choose: Port::OpenOnlineMenu)
             if (port.connecting && !port.net->Arcade()) {
                 port.LeaveOnline();
             } else if (port.menu.IsOpen() || port.leaving) {

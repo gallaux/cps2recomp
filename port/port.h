@@ -470,10 +470,18 @@ struct Port {
     int soundtrackValue = 0; // (the feature's choice: 1 on, 2 on with the playlist shuffled)
     std::string SoundtrackFolder() const;
     // The shader preset to draw with (shading.h): --shader's, or the Display page's Shader's; "" for none
-    std::string ShaderPreset() const;
+    // ("" with why it cannot be drawn, for Your own; or a preset, with the file of it that was not found)
+    std::string ShaderPreset(std::string &why) const;
+    // Your own's presets (recomp-common/own_shaders.h): this game's folder of them, beside its settings.ini, and the one
+    // every game shares, in the launcher's folder; and the one chosen, by name (settings.ini's [shader] own, "" for none)
+    struct ShaderFolders {
+        std::filesystem::path game, shared;
+    };
+    ShaderFolders OwnShaderFolders() const;
+    std::string OwnShader() const;
     // What the preset's own settings (the menu's Shader settings page) are kept under in settings.ini: the built-in
-    // shader's name ("crt-lottes"), "own:" and the file's name for Your own, "file:" and the file's for --shader
-    std::string ShaderKey() const;
+    // shader's name ("crt-lottes"), "own:" and the preset's name for Your own, "file:" and the file's for --shader
+    std::string ShaderKey(const std::string &preset) const;
     void SoundtrackFollow(); // (each frame: the feature switched on or off in the menu)
     // CPS+ 2.0 soundtrack packs (third_party/cpsplus2_audio.h): the loose .cpk files in the soundtrack folder and in
     // the soundtracks folder beside settings.ini whose directories name this set. The Sound page's CPS+ soundtrack
@@ -529,7 +537,7 @@ struct Port {
     // Online play (netplay.h): the other side found before the first frame, and each frame run through it
     std::unique_ptr<Netplay> net;
     bool connecting = false; // (the other side not found yet: a window shows the wait)
-    bool leaving = false;    // (online, watching or waiting: Esc asked whether to leave; said on the screen until answered)
+    bool leaving = false;    // (online, waiting: Esc asked whether to leave; said on the screen until answered)
     // (this side's player, and the other side's, have pressed Start in the match: "PRESS START TO JOIN" is said until then)
     bool cameIn = false;
     bool otherIn = false;
@@ -560,6 +568,8 @@ struct Port {
     }
     bool typing = false;
     std::string typed;
+    int spectatorsLast = 0;       // (how many watch, as last told the players, and till when it is said)
+    uint64_t spectatorsUntil = 0;
     uint64_t chatHintUntil = 0; // (how to chat, said under the chat for a while as a match begins)
     void Say();       // (the typed line: sent, and said with the rest)
     void HearChat();  // (the other side's lines that have come)
@@ -627,8 +637,8 @@ struct Port {
     // Esc in a match: the match's own menu (Menu::OpenOnline), drawn over the game: a page for each mode as the
     // Alternative modes pages have it (the host's Start and its options for both, which the other player sees while the
     // mode runs; this player's own fighters, onlinePicks, sent as events), the host's Back to Versus and seats, Network
-    // stats, leaving (OnlineCommand: onlineActions). Watching, or a host waiting, Esc asks only whether to leave
-    // (`leaving`, answered by LeaveQuestion)
+    // stats, leaving (OnlineCommand: onlineActions). Watching, it has only how this screen shows the match (the overlays, the
+    // picture, the sound) and leaving. A host waiting, Esc asks only whether to leave (`leaving`, answered by LeaveQuestion)
     void OpenOnlineMenu();
     // The menu's key or button pressed in a match: whether to open the menu. The first press only says to press again
     // (pressed by mistake, the menu would take the controls, and the host's can pause the game for both); one within two seconds does

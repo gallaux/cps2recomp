@@ -79,6 +79,10 @@ namespace native_video {
         void Describe(const Layers &other, FILE *out) const;
     };
 
+    // The stars of a classic CPS-1 by themselves, in PictureOptions' layerMask and markLayers (the scene export's; with any
+    // scroll screen on they are drawn too)
+    constexpr unsigned kStarsLayer = 0x10;
+
     // What a game's sources set on the picture (Video's members of the same names, video.h: a wider picture, its
     // screens and objects moved, tiles beyond the board's columns, holes filled, objects hidden or changed, marks, the
     // layers drawn), which the picture drawn from the records follows as video.cpp does

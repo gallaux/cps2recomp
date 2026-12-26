@@ -9,7 +9,8 @@
 #   GAME=<id> tools/check_model_viewer.sh [PROGRAM [CHARACTERS]]
 #
 # From the repository's top; ROM=your set (rom/<id>), PROGRAM build/<id>/<id> unless said. CHARACTERS: how many (all).
-# JOBS=n: n at a time (4). EMPTY=n: how many animations may have nothing drawn (1; Cadillacs and Dinosaurs has 7). FIRST=n: from character n on. FRAMES=n: where a run is given up (120000; it ends by itself
+# JOBS=n: n at a time (4). EMPTY=n: how many animations may have nothing drawn (1; Cadillacs and Dinosaurs has 7).
+# LEAST=n: how few animations a character may have (5; 1 for a game whose enemies are there too: many have one). FIRST=n: from character n on. FRAMES=n: where a run is given up (120000; it ends by itself
 # once the list has come round). It does not see another fighter's pictures in a list: look at each character too
 # (--window-shots).
 GAME=${GAME:?which game: GAME=<id>}
@@ -43,7 +44,7 @@ say() {
     elif ! grep -q '^model: round' "$log"; then
         why="; the list did not come round in $FRAMES frames"
     fi
-    [ "$count" -ge 5 ] || why="$why; few animations"
+    [ "$count" -ge "${LEAST:-5}" ] || why="$why; few animations"
     [ "$empty" -le "${EMPTY:-1}" ] || why="$why; nothing drawn in:${rest#"$empty"}"
     { grep -q 'model viewer: SAVED' "$out/$1.err" && [ "$saved" = 1 ]; } || why="$why; not saved"
     if [ -z "$why" ]; then

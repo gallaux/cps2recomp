@@ -32,10 +32,13 @@ The Display page (in the launcher and the in-game menu) says how the picture fit
 ## Shaders
 
 The picture through one of RetroArch's shaders, by
-[librashader](https://github.com/SnowflakePowered/librashader): CRT Geom (a curved monitor), CRT Lottes, CRT Royale, CRT Guest or
-a light CRT; scanlines light, strong, as an OSSC draws them, or dark; or xBRZ and ScaleFX to smooth the pixels'
-edges (the Display page's **Shader**). **Your own** takes any RetroArch slang preset (`.slangp`) you put in a
-`shaders` folder beside the game's settings, with the files it names (a few need a newer OpenGL than macOS has; Linux and Windows have it).
+[librashader](https://github.com/SnowflakePowered/librashader): CRT Geom (a curved monitor), CRT Lottes, CRT Royale, CRT Guest,
+a light CRT or CRT DOS ([Retro Crisis](https://github.com/RetroCrisis/Retro-Crisis-GDV-NTSC)' presets of a sharp computer
+monitor, made for a 4K screen: clean, dirty or with scanlines); scanlines light, strong, as an OSSC draws them, or dark; or xBRZ and ScaleFX to smooth the pixels'
+edges (the Display page's **Shader**). **Your own** takes any RetroArch slang preset (`.slangp`) you put in the
+shaders folder, with the files it names: the launcher's Settings page, under Shader, has **Open shaders folder** (one folder for
+every game) and **Your own preset**, which chooses among them, as the Display page does while playing. A whole RetroArch pack can
+go in, in a folder of its own. A `shaders` folder beside one game's settings still works, for that game alone, and comes first (a few need a newer OpenGL than macOS has; Linux and Windows have it).
 Zoomed in, the camera closes in on the shaded picture, scanlines and all, as on a monitor. The menu is drawn over the picture without the shader. A shader that cannot be made leaves the
 picture as it was.
 

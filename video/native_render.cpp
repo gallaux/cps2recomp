@@ -373,7 +373,7 @@ void Raster::LineCps1(int line, const Layers &layers, const uint8_t *videoRam, c
     }
     // The layer control's four places, back to front, the objects (0) among them; the stars behind them all
     const uint16_t control = layers.layerControl, videoControl = layers.videoControl;
-    if (m_stars.On(control) && (options.layerMask & 0xE)) {
+    if (m_stars.On(control) && (options.layerMask & (0xE | kStarsLayer))) {
         m_stars.Draw(layers.stars, control, layers.starTime, rasterLine, options.side, width, pens);
     }
     const unsigned order[4] = {(control >> 6) & 3u, (control >> 8) & 3u, (control >> 10) & 3u, (control >> 12) & 3u};
@@ -448,7 +448,8 @@ void Raster::LineCps1(int line, const Layers &layers, const uint8_t *videoRam, c
         for (int x = 0; x < width; x++) {
             const unsigned page = pens[x] >> 9;
             const bool layer = drawn[x] != pens[x] && pens[x] != kBackdrop && page >= 1 && page <= 3 && ((options.markLayers >> page) & 1);
-            out[x] |= drawn[x] == pens[x] || layer ? 0x80000000u | (static_cast<uint32_t>(pens[x] >> 4) & 0x1F) << 24 : 0;
+            const bool star = (options.markLayers & kStarsLayer) && pens[x] != kBackdrop && (page == 4 || page == 5); // (Stars::Draw's pens)
+            out[x] |= drawn[x] == pens[x] || layer || star ? 0x80000000u | (static_cast<uint32_t>(pens[x] >> 4) & 0x1F) << 24 : 0;
         }
     }
 }

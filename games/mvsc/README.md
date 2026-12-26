@@ -174,6 +174,7 @@ side's one panel moves both of its characters:
   Duo. This changes both teams' gauges and leaves independent fighter control available with either choice.
 - Start is the taunt of whoever is on point, and holding it keeps taunting. (On the Dreamcast Start alone pauses, so
   its taunt is the taunt button, light punch unless changed, with Start; holding both keeps taunting there.)
+  Once a match is won, the first press only gives the winner back to the player, as on the board.
 - The rest is the board's, which the Dreamcast's game shares: how long the attack lasts (by the gauge's levels, and half
   the bar) and which of the two stays in when it ends (by what each is doing).
 

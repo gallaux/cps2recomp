@@ -19,6 +19,7 @@
 #include <mutex>
 #include <thread>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace cps2recomp::model {
@@ -268,6 +269,8 @@ namespace {
         }
     }
 
+    bool g_wentOn = false; // (the check's, Report below: "Play all" has gone on, to the same one where there is no other)
+
     // The animation chosen, shown: gone through, and its frame put in the character's record (`ahead`: as it is)
     void ShowAnimation(Machine &machine, bool ahead) {
         const bool editing = Editing();
@@ -298,6 +301,7 @@ namespace {
                         SetChoice(AnimationChoice(), choice);
                         Take(machine, choice);
                         g.left *= slowBy;
+                        g_wentOn = true;
                     } else {
                         go(wait ? 0 : g.from);
                     }
@@ -639,7 +643,8 @@ namespace {
         // (the picture just made may be of the frame before: the animation then shown has it still)
         frames++;
         empty += !g.seen;
-        if (g.choice != shown) {
+        if (g.choice != shown || std::exchange(g_wentOn, false)) {
+            g_wentOn = false;
             if (shown) {
                 printf("model: %s %d %d\n", AnimationName(shown).c_str(), frames, empty);
                 if (g_reporting == Reporting::Shown && g.choice == first) {

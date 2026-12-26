@@ -1848,7 +1848,7 @@
 	<game name="mpang">
 		<description>Mighty! Pang (Europe 001010)</description>
 		<year>2000</year>
-		<manufacturer>Mitchell</manufacturer>
+		<manufacturer>Mitchell (Capcom license)</manufacturer>
 		<rom name="mpne.03c" size="524288" crc="fe16fc9f" sha1="be22bf8a0abd53d2e7ebc12d3d0020bf799a25e9"/>
 		<rom name="mpne.04c" size="524288" crc="2cc5ec22" sha1="c188349c26a64bad325cfa218849ed1e94303087"/>
 		<rom name="mpn-simm.01c" size="2097152" crc="388db66b" sha1="7416cce3d0dbea71c92ea9f72f5536146f757b45"/>
@@ -2926,7 +2926,7 @@
 	<game name="pzloop2">
 		<description>Puzz Loop 2 (Europe 010302)</description>
 		<year>2001</year>
-		<manufacturer>Mitchell</manufacturer>
+		<manufacturer>Mitchell (Capcom license)</manufacturer>
 		<rom name="pl2e.03" size="524288" crc="3b1285b2" sha1="f90f98fb15068306a57109ad954845be0a99e8ab"/>
 		<rom name="pl2e.04" size="524288" crc="40a2d647" sha1="d1c5fa87b368efe0d2cc3f614d0165bd95748b81"/>
 		<rom name="pl2e.05" size="524288" crc="0f11d818" sha1="ca2d5ea892aebfa1a2a825fb45c57b7923936917"/>
@@ -2945,7 +2945,7 @@
 		<rom name="pzloop2.key" size="20" crc="ae13be78" sha1="5c715f0ef1e0664027faa6c2a7f0f878462cb7ae"/>
 	</game>
 	<game name="qad">
-		<description>Quiz &amp; Dragons (USA 920701)</description>
+		<description>Quiz &amp; Dragons: Capcom Quiz Game (USA 920701)</description>
 		<year>1992</year>
 		<manufacturer>Capcom</manufacturer>
 		<rom name="qdu_36a.12f" size="131072" crc="de9c24a0" sha1="458962943e8d97d1f4e5a15ac1c8d3bcaa32918b"/>

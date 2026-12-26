@@ -142,6 +142,7 @@ std::string View3D::Title(const std::string &name) {
         const char *name, *title;
     } kTitles[] = {{"part-stage-behind", "Stage behind"}, {"part-other", "Shadows and the rest"}, {"part-player1", "Player 1"},
                    {"part-player2", "Player 2"},          {"part-stage-front", "Stage in front"}, {"part-panel", "Panel"},
+                   {"stars", "Stars"},
                    {"overlay-boxes", "Hit boxes"},        {"overlay-hud", "Readout"}};
     for (const auto &one : kTitles) {
         if (name == one.name) {

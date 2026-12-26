@@ -15,11 +15,14 @@
 #include "../recomp-common/menu.h"
 #include "../recomp-common/menu_sdl.h"
 #include "../recomp-common/hotkey.h"
+#include "../recomp-common/own_shaders.h"
 #include "../recomp-common/shader_params.h"
 
 #include <cstdint>
+#include <filesystem>
 #include <functional>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace cps2recomp {
@@ -60,6 +63,8 @@ public:
         std::function<int(size_t feature)> value;
         std::function<void(size_t feature, int value)> setValue;
         std::string leave, leaveDescription;
+        // (the first tab, kOnlinePage's: a spectator's is named for what it has)
+        std::string tab = "Match", description = "The match's modes and your own picks for them.";
     };
     static constexpr const char *kOnlinePage = "Online match";
     void OpenOnline(Online online);
@@ -143,6 +148,10 @@ public:
     std::vector<float> shaderValues;
     std::string shaderKey;
     std::function<void(const std::string &name, float value)> shaderSet;
+    // Your own preset, the row under the Shader (recomp-common/own_shaders.h): the folders its presets are looked for in,
+    // this game's own and the shared one, each time the menu is opened; and whether another was chosen, for the frontend
+    std::function<std::pair<std::filesystem::path, std::filesystem::path>()> ownShaderFolders;
+    bool ownShaderChanged = false;
     // The shader's settings are another preset's: the menu's rows for them made again (never from a menu callback:
     // recomp::Menu::Configure replaces the one it is running)
     void ShaderChanged() {
@@ -224,6 +233,8 @@ private:
     recomp::Hotkeys m_hotkeys;
     std::vector<std::string> m_ids; // (each menu feature's id, for the hotkeys)
     std::vector<recomp::shaders::Row> m_shaderRows; // (the Shader settings page's, as Configure made them)
+    recomp::shaders::Choices m_ownShaders; // (Your own preset's choices, as Configure found them)
+    std::string m_ownShader;               // (... and the one chosen, by name)
     bool m_configured = false;      // (Configure has given m_menu the game's features)
     bool m_hotkeysLoaded = false;
     bool m_withStates = true;

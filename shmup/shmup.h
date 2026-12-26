@@ -21,7 +21,7 @@
 //                  speed chosen; the directions take it over (forward: faster; back: back the way it came, from the
 //                  states it keeps every half second) and the shot button stops and starts it.
 //   Model viewer   (a game that says what it has to show: Description::models) one of the game's characters or enemies by
-//                  itself, on a stage or on plain white or black, at any size, going through its animations (model.cpp).
+//                  itself, on a stage or a plain colour, at any size, going through its animations (model.cpp).
 //
 // Besides the modes, everywhere a stage is played (the board's own game too): the hit boxes (the Cheats page: the
 // players' ships', the enemies' bodies', the enemies' shots'), and the slowdown (the Game page: as the board has it, or

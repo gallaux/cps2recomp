@@ -60,7 +60,7 @@ stars, its inputs, its stick's counters, its switches and its sound chips.
   - **Boss rush**: every boss in turn, the way between them run unseen; the best score is kept, and the time.
   - **Stage viewer**: a stage scrolling by with nobody on it, at the speed you choose, or as the controls take it.
   - **Model viewer**: either soldier (moved and aimed with your controls), their satellites, or any of 37 enemies and bosses
-    alone, on any of the stages or on white or black, at any size, going through any of their animations.
+    alone, on any of the stages or on a plain colour, at any size, going through any of their animations.
   - **Attract mode**: the game's own show on a loop, with its sound on: all of it, or only the demonstrations.
 - **Custom soundtrack**: your own music files in place of the board's music ([how](../../docs/SOUNDTRACK.md),
   [its songs' names](../../docs/SONGS.md#forgotten-worlds)).

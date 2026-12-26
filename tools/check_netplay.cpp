@@ -12,6 +12,7 @@
 
 #include <atomic>
 #include <iostream>
+#include <map>
 #include <stdexcept>
 
 namespace {
@@ -109,6 +110,38 @@ struct NetplayTest {
         }
         client.machines = 4;
         client.Take(client.links[0], packet.data(), packet.size());
+    }
+
+    // A packet read late (a frame reads what came during the one before) keeps the time it came: the ping is the
+    // network's alone, and never 0
+    static void ArrivalTimes() {
+        using namespace std::chrono;
+        const auto ms = [] { return static_cast<uint64_t>(duration_cast<milliseconds>(steady_clock::now().time_since_epoch()).count()); };
+        UdpSocket from, to;
+        std::string error;
+        NetAddress address, sender;
+        Require(from.Open(0, error) && to.Open(0, error), "arrival sockets: " + error);
+        Require(UdpSocket::Resolve("127.0.0.1", to.LocalPort(), address, error), "arrival address: " + error);
+        const uint8_t one[] = {1}, two[] = {2, 2};
+        uint8_t got[16];
+        const uint64_t sent = ms();
+        from.Send(address, one, sizeof(one));
+        std::this_thread::sleep_for(milliseconds(120));
+        from.Send(address, two, sizeof(two));
+        std::this_thread::sleep_for(milliseconds(120));
+        const uint64_t read = ms();
+        Require(to.Receive(got, sizeof(got), sender) == 1 && to.Arrived() >= sent && to.Arrived() + 180 < read,
+                "a packet read late lost the time it came");
+        Require(to.Receive(got, sizeof(got), sender) == 2 && to.Arrived() >= sent + 119 && to.Arrived() + 60 < read,
+                "the second packet's time or order is wrong");
+        Require(to.Receive(got, sizeof(got), sender) == -1, "a packet came twice");
+        Netplay host(Settings(true));
+        Netplay::Link link;
+        Require(host.LinkPing(link) == 0, "a ping before any was measured");
+        link.ping = 0.2;
+        Require(host.LinkPing(link) == 1, "a measured ping shown as 0");
+        link.ping = 10.4;
+        Require(host.LinkPing(link) == 10, "a ping shown with something taken off");
     }
 
     static void ReopeningPackets() {
@@ -636,9 +669,44 @@ struct NetplayTest {
         Require(host.Ready(boundary), "new real input failed to release the prediction stall");
     }
 
+    // (the overlay's text: nothing drawn outside its line's box but an accent, lines broken to fit, and no two of a match
+    // code's characters alike)
+    static void OverlayText() {
+        using namespace overlay;
+        for (int n = 0; n < kSizes; n++) {
+            const Size size = static_cast<Size>(n);
+            constexpr int kWide = 40, kHigh = 40, kTop = 10;
+            const std::string letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyz";
+            std::map<std::vector<uint32_t>, char> seen;
+            for (char letter : letters) {
+                std::vector<uint32_t> px(kWide * kHigh, 0xFF808080u);
+                Draw({px.data(), kWide, kHigh}, 4, kTop, size, {255, 255, 255, 255}, std::string(1, letter));
+                for (int i = 0; i < kWide * kHigh; i++) {
+                    Require(px[i] == 0xFF808080u || (i / kWide >= kTop && i / kWide < kTop + LineHeight(size) + 1 && i % kWide >= 3 && i % kWide < 4 + CharWidth(size)),
+                            "an overlay letter is drawn outside its cell");
+                }
+                const auto [at, fresh] = seen.insert({px, letter});
+                Require(fresh, (std::string("two overlay letters look the same: ") + letter + " " + at->second).c_str());
+            }
+            const std::string text = "MATCH CODE K7QX2B   ON THIS NETWORK 203.0.113.200:7845";
+            for (int room : {90, 214, 374}) {
+                std::string joined;
+                for (const std::string &line : Lines(text, size, room)) {
+                    Require(!line.empty() && (Width(line, size) <= room), "an overlay line is wider than its room");
+                    joined += line;
+                }
+                std::string bare = text;
+                std::erase(bare, ' ');
+                std::erase(joined, ' ');
+                Require(joined == bare, "breaking an overlay line lost some of it");
+            }
+        }
+    }
+
     static void TopHudNames() {
         using Labels = std::vector<std::pair<std::string, bool>>;
         using namespace recomp::text;
+        constexpr int kCell = overlay::CharWidth(overlay::Size::Small);
         const Labels names{{"P1 ABCDEFGHIJKLMNOP", true}, {"P3 ÉéÇçÑßÉéÇçÑßÉéÇç", false}};
         for (int width : {224, 384, 512}) {
             for (int scorePixels : {0, 24, 36}) { // half-width of the reserved casual / FT5 / FT10 strip
@@ -646,9 +714,9 @@ struct NetplayTest {
                     Labels row = names;
                     if (wins) row.push_back({"STREAK " + std::to_string(wins), true});
                     const int budget = width / 2 - scorePixels - 14;
-                    const int gap = FitHudNames(row, wins, budget);
+                    const int gap = FitHudNames(row, wins, budget, kCell);
                     int drawn = (static_cast<int>(row.size()) - 1) * gap;
-                    for (const auto &part : row) drawn += static_cast<int>(SmallTextWidth(part.first.c_str(), 1));
+                    for (const auto &part : row) drawn += static_cast<int>(Count(part.first.data(), part.first.size())) * kCell;
                     Require(drawn <= budget, "top name panel covers the other team or the first-to score");
                     for (size_t i = 0; i < names.size(); ++i) {
                         const auto &original = names[i].first;
@@ -663,10 +731,11 @@ struct NetplayTest {
         }
         Labels shortNames{{"P1 AB", true}, {"P3 CD", false}, {"STREAK 2", true}};
         const auto original = shortNames;
-        Require(FitHudNames(shortNames, 2, 180) == 2 * kSmallCharWidth && shortNames == original,
+        Require(FitHudNames(shortNames, 2, 180, kCell) == 2 * kCell && shortNames == original,
                 "a short row lost its original labels or spacing");
         Require(SmallHudName("Zoé Ñandú ß 7") == "ZoE NandU S 7",
-                "an accented letter was lost in the small letters");
+                "an accented letter was lost in the names along the top");
+        OverlayText();
     }
 
     static void WindowStallInputs() {
@@ -1527,6 +1596,8 @@ struct NetplayTest {
             for (int player = 0; player < 4; ++player) input.players[player] = InputAt(player, frame - viewer.start);
             input.hash = frame * 7;
         }
+        Require(!host.links.empty(), "the spectated host has no player");
+        host.links[0].jitter = 3.68; // (said to a tenth: 4 ms less 3 tenths)
         host.WatchSend();
         const auto packet = Receive(receiver, 1)[0];
         Require(packet[4] == kWatchControls, "spectator did not receive confirmed inputs");
@@ -1542,7 +1613,8 @@ struct NetplayTest {
         watch.watchToken = viewer.token;
         watch.Take(watch.links[0], packet.data(), packet.size());
         Require(watch.watchUpTo == host.confirmed, "late spectator did not advance to confirmed frame");
-        Require(watch.MatchSaid() && watch.MatchPing() == host.Ping() && watch.DelayOf(0) == 1 && watch.DelayOf(3) == 4 &&
+        Require(watch.MatchSaid() && watch.MatchPing() == host.Ping() && std::abs(watch.MatchJitter() - 3.7) < 0.001 &&
+                    watch.DelayOf(0) == 1 && watch.DelayOf(3) == 4 &&
                     watch.AheadOf(2) == 2 && watch.AheadOf(3) == -1 && watch.EarlyOf(1) == 1 && watch.EarlyOf(2) == 0 &&
                     watch.OneLessOf(2) == 1 && watch.OneLessOf(1) == 0,
                 "spectator did not take the match's readout sent with the controls");
@@ -1706,6 +1778,7 @@ struct NetplayTest {
 
     static void Run() {
         for (const auto &[name, run] : std::initializer_list<std::pair<const char *, void (*)()>>{
+                 {"a packet read late keeps the time it came, and no ping of 0", ArrivalTimes},
                  {"reopening host packets (loopback UDP)", ReopeningPackets},
                  {"intentional leave and reconnect fallback", LeaveKinds},
                  {"reordered/repeated end messages", EndOrdering},

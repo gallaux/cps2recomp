@@ -8,11 +8,15 @@ effects and voices stay the board's.
    `.wav`). With none chosen, the game uses the `soundtrack` folder in its own settings folder
    (`~/Library/Application Support/<Game>/` on macOS, `~/.local/share/<Game>/` on Linux and Steam Deck,
    `%APPDATA%\<Game>\` on Windows, `user/<Game>/` beside the launcher in [portable mode](LAUNCHER.md#portable-mode)), which
-   it makes.
+   it makes. On Android, press **Add music…** there instead: the files you pick are copied into that folder.
 
 That is all it takes: **a folder of music plays as a playlist**, in place of all the game's music, one file after
 another in their names' order (`2 ...` before `10 ...`), and from the first again after the last. Choose **On,
 shuffled** for a random order.
+
+On Android the folder is `Android/data/io.github.tmcleroy.cps2recomp/files/CPS-2 Recomp/Games/<Game>/soundtrack/`. The
+phone's file manager usually can't open it; a computer connected over USB usually can, to take files out again or to edit
+`soundtrack.ini`.
 
 If your music drowns out the voices and effects, turn down **Custom music volume** on the same Sound tab: it changes only
 your own music, at once, and each game keeps its own.

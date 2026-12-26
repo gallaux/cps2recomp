@@ -14,6 +14,7 @@
 
 #include "../machine/machine.h"
 #include "../runtime/game.h"
+#include "../runtime/own_shader.h"
 
 #include <algorithm>
 #include <functional>
@@ -61,8 +62,8 @@ namespace {
     int MenuRank(const char *name) {
         static const char *const kOrder[] = {
             "free_play", "run_ahead", "early_frame", "one_frame_less", "rewind", "rewind_countdown", "practice_point", "rapid_fire",                                   // Game
-            "display_shader", "display_shape", "display_scaling", "overlay_opacity", "custom_colours", "widescreen_walls", "input_lag", "fps_counter", "frame_time_graph", "speedrun_timer", // Display
-            "volume", "cpsplus_soundtrack", "cpsplus_volume", "custom_soundtrack", "custom_soundtrack_volume", "mono_sound", "sound_filter", // Sound
+            "display_shader", "display_shape", "display_scaling", "overlay_opacity", "overlay_text", "custom_colours", "widescreen_walls", "input_lag", "fps_counter", "frame_time_graph", "speedrun_timer", // Display
+            "volume", "cpsplus_soundtrack", "cpsplus_volume", "custom_soundtrack", "custom_soundtrack_volume", "mono_sound", "sound_filter",                                                                  // Sound
             "hit_boxes", "frame_data", "frame_meter", "input_display", "damage_readout", "health_refill", "gauge_refill",
             "restart_at", "frame_log",                                                                            // Training
         };
@@ -94,8 +95,8 @@ void Menu::OpenOnline(Online online) {
     // and one for each of its pages under it (a mode's own page, Network stats)
     config.bar = {{recomp::MenuRow::Mute}, {recomp::MenuRow::Action, kLeave, online.leave, online.leaveDescription}};
     config.groups = {{{recomp::MenuRow::Page, 0, kOnlinePage}}, {{recomp::MenuRow::Resume}}}; // (not shown when tabbed)
-    config.pages.push_back({kOnlinePage, "", "The match's modes and your own picks for them.", false});
-    config.tabs.push_back({"Match", {kOnlinePage}});
+    config.pages.push_back({kOnlinePage, "", online.description, false});
+    config.tabs.push_back({online.tab, {kOnlinePage}});
     for (recomp::MenuPage page : online.pages) {
         if (page.parent == kOnlinePage) {
             config.tabs.push_back({page.name, {page.name}});
@@ -255,7 +256,26 @@ void Menu::Configure(bool withStates) {
         }
     }
     std::stable_sort(of->begin(), of->end(), [&game](size_t a, size_t b) { return MenuRank(game.features[a].name) < MenuRank(game.features[b].name); });
+    // (Your own preset, right after the Shader: none of the game's features, SIZE_MAX in `of`; `ownAt` its row)
+    size_t ownAt = SIZE_MAX;
+    if (ownShaderFolders) {
+        const auto shader = std::find_if(of->begin(), of->end(), [&game](size_t i) { return !strcmp(game.features[i].name, "display_shader"); });
+        if (shader != of->end()) {
+            ownAt = base + static_cast<size_t>(shader - of->begin()) + 1;
+            of->insert(shader + 1, SIZE_MAX);
+        }
+    }
     for (const size_t i : *of) {
+        if (i == SIZE_MAX) {
+            const auto [own, shared] = ownShaderFolders();
+            recomp::Ini settings(cps2recomp::SettingsPath());
+            settings.load();
+            m_ownShader = recomp::shaders::Chosen(settings);
+            m_ownShaders = recomp::shaders::MakeChoices(recomp::shaders::Find(own, shared), m_ownShader);
+            m_ids.push_back("");
+            config.features.push_back({recomp::layout::kDisplay, recomp::shaders::kTitle, recomp::shaders::MenuDescription(shared, own), m_ownShaders.labels});
+            continue;
+        }
         m_ids.push_back(game.features[i].name);
         const cps2recomp::Feature &feature = game.features[i];
         // Translate each part before joining it. The catalog holds the individual hints.
@@ -293,7 +313,7 @@ void Menu::Configure(bool withStates) {
             at = bar + 1;
         }
         auto name = [of, base](size_t row, int choice) -> std::string {
-            if (row < base || row - base >= of->size()) {
+            if (row < base || row - base >= of->size() || (*of)[row - base] == SIZE_MAX) {
                 return "";
             }
             const cps2recomp::Feature &f = cps2recomp::TheGame().features[(*of)[row - base]];
@@ -369,7 +389,10 @@ void Menu::Configure(bool withStates) {
     }
     // (a row's feature, by its place in the game's: SIZE_MAX for a row that is none)
     const auto featureOf = [of, base](size_t row) { return row >= base && row - base < of->size() ? (*of)[row - base] : SIZE_MAX; };
-    config.value = [this, featureOf, shaderAt](size_t row) {
+    config.value = [this, featureOf, shaderAt, ownAt](size_t row) {
+        if (row == ownAt) {
+            return m_ownShaders.IndexOf(m_ownShader);
+        }
         if (row >= shaderAt) {
             const size_t k = row - shaderAt;
             return k < m_shaderRows.size() ? m_shaderRows[k].steps.IndexOf(shaderValues[k]) : 0;
@@ -377,7 +400,18 @@ void Menu::Configure(bool withStates) {
         const size_t feature = featureOf(row);
         return feature == SIZE_MAX ? 0 : cps2recomp::FeatureSetting(cps2recomp::TheGame().features[feature].name);
     };
-    config.setValue = [this, decided, featureOf, shaderAt](size_t row, int value) {
+    config.setValue = [this, decided, featureOf, shaderAt, ownAt](size_t row, int value) {
+        if (row == ownAt) {
+            // (choosing one chooses Your own; the frontend draws with it from the next frame)
+            m_ownShader = m_ownShaders.NameAt(value);
+            recomp::Ini settings(cps2recomp::SettingsPath());
+            settings.load();
+            recomp::shaders::Choose(settings, m_ownShader);
+            settings.save();
+            cps2recomp::SetFeatureValue("display_shader", cps2recomp::kYourOwnShader);
+            ownShaderChanged = true;
+            return;
+        }
         if (row >= shaderAt) {
             // (a Shader settings row: the shader's value at once, and kept for this preset)
             const size_t k = row - shaderAt;

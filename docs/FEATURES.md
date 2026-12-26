@@ -246,7 +246,7 @@ board drew it, and each of the board's layers by itself, with nothing where the 
 screens (`scroll1`, 8-pixel tiles; `scroll2`, 16; `scroll3`, 32) and its objects (which hold the fighters, the panel
 and parts of stages). A CPS-2 puts objects among the scroll screens by their level, so its objects can be split in
 more than one layer (`objects-0` to `objects-3`: how many scroll screens are behind them). `scene.json` lists the
-layers back to front; laid over each other on the backdrop colour in that order they make `picture.png` again. A
+layers back to front (a CPS-1 with stars behind its picture has them first, as `stars`); laid over each other on the backdrop colour in that order they make `picture.png` again. A
 fight on another game's stage has that game's layers too (`stage-...`), behind the game's.
 
 In a round of a fighting game, the scene is also saved by what is in it (issue #367): `part-stage-behind`, `part-player1`,

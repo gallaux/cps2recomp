@@ -13,6 +13,7 @@
 #include "romcheck.h"
 #include "../../games/mvsc/gauge_settings.h"
 #include "../../recomp-common/folders.h"
+#include "../../runtime/own_shader.h"
 
 #include "../../machine/romset.h"
 #include "../../recomp-common/archive.h"
@@ -603,6 +604,13 @@ launcher::Description describe_game(const GameInfo& game) {
                   "soundtrack folder in the game's own folder. CPS+ soundtrack packs (.cpk files) go here too, or in the soundtracks "
                   "folder beside settings.ini, where the kits put them: choose one on the game's Sound page.",
                   "--soundtrack"}};
+    // (Android: the activity has no folder picker, and a game reads no folder outside the app's: files are copied in)
+    d.folders[0].add_button = "Add music…";
+    d.folders[0].add_folder = "soundtrack"; // (Port::SoundtrackFolder)
+    d.folders[0].add_detail =
+        "Your own music (.ogg, .flac, .mp3, .wav), copied into this game's soundtrack folder and played in place of the board's "
+        "music while the Custom soundtrack feature is on: as a playlist, or files named as in docs/SONGS.md replace those songs. "
+        "CPS+ soundtrack packs (.cpk files) go here too: choose one on the game's Sound page.";
     // (online play: port/netplay.h)
     d.online = {"--host", "--join", 7845, true,
                 "Two players, each on their own machine with the game, anywhere: one hosts and gives the other the code their game "
@@ -626,6 +634,10 @@ launcher::Description describe_game(const GameInfo& game) {
     // (every one is global in the collection: one setting on the Games page for every game, and a game that has no
     // Widescreen ignores it; recomp-common's Toggle::global)
     d.display = {{"fullscreen", "Full screen", "F11 switches while playing.", false, nullptr, true}};  // (a window unless asked)
+#ifndef __ANDROID__
+    // (the Shader's Your own: the player's presets, in the shaders folder every game shares, beside launcher.ini)
+    d.own_shaders = {"display_shader", cps2recomp::kYourOwnShader};
+#endif
     for (const FeatureSwitch& one : switches) {
         d.display.push_back({keep(one.name), keep(one.title), keep(one.detail), false, nullptr, true});
     }
@@ -856,10 +868,11 @@ const launcher::Collection& launcher::describe_collection() {
             {"size", "Window size", "How large the first game's window opens, in times the board's 224 lines, or as its own Display page has it. "
              "Each game after it opens where the one before was, as large.",
              {"2x", "3x", "4x", "5x", "6x", "As each game is set"}, 5},
-            // (the Display page's Shader, port/main.cpp display_shader: the same choices, in the same order)
+            // (the Display page's Shader, port/main.cpp display_shader: its choices, given by their ids, kShaders below. Kept by
+            // number here, so one that came later goes at the end)
             {"shader", "Shader", "Every game through the same shader, or each as its own Display page has it. For this run only.",
              {"Off", "CRT Geom", "CRT Lottes", "CRT Royale", "CRT Guest", "CRT Light", "Scanlines: light", "Scanlines: strong", "Scanlines: OSSC",
-              "Scanlines: dark", "xBRZ", "ScaleFX", "Your own", "As each game is set"},
+              "Scanlines: dark", "xBRZ", "ScaleFX", "Your own", "As each game is set", "CRT DOS: clean", "CRT DOS: dirty", "CRT DOS: scanlines"},
              13},
             // (port/zoom.h: --zoom 1:3, the camera on both fighters from the start; 1:4, by their distance)
             {"zoom", "Zoom", "Both fighters: in every game the camera follows the two fighters, as close as they allow (the zoom's L3 and R3 "
@@ -903,7 +916,10 @@ const launcher::Collection& launcher::describe_collection() {
                 give("window_size=" + std::to_string(kSizes[std::clamp(values[8], 0, 4)]));
             }
             if (values[9] != 13) {
-                give("display_shader=" + std::to_string(values[9]));
+                static const char* const kShaders[] = {"off", "crt", "crt-lottes", "crt-royale", "crt-guest", "crt-light", "scanlines-light",
+                    "scanlines-strong", "scanlines-ossc", "scanlines-dark", "xbrz", "scalefx", "your-own", "", "crt-dos-clean",
+                    "crt-dos-dirty", "crt-dos-scanlines"};
+                give(std::string("display_shader=") + kShaders[std::clamp(values[9], 0, 16)]);
             }
             if (!display.empty()) {
                 args.push_back("--features");

@@ -5,7 +5,7 @@ id = "punisher"
 title = "The Punisher"
 released = "1993"
 developer = ["Capcom"]
-board = "cps2"
+board = "cps1.5"
 genre = "beat-em-up"
 players = { max = 2, simultaneous = true, coop = true, versus = false }
 orientation = "horizontal"

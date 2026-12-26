@@ -22,6 +22,8 @@
 # a game with none counts as slowest): started in their folders' order, the three Darkstalkers games' hour-long
 # widescreen checks ran at the end with nothing beside them, an hour more than the checks need.
 #   ALL=1 tools/release/checks.sh       every step, passed before or not
+# DROP_BUILDS=1: each game's build folders are removed as its checks end (about 150 MB a game, 13 GB for all of them, where
+# the disk is small); the steps' output and the passes are kept.
 #
 # Every game's code must have been found first (games/<id>/entries.txt, or work/<id>/'s: make GAME=<id> explore, or
 # tools/seed_entries.sh from a tree where it was): a tree without it translates from guesses, and check and
@@ -63,7 +65,8 @@ if [ "${1:-}" = --game ]; then
     game=$2 failed=0
     started=$(date +%s)
     # (how long the game's steps took, for the next run's order: only when it ran them, not when it skipped them all)
-    trap 'took=$(($(date +%s) - started)); [ "$took" -lt 60 ] || { mkdir -p "$(dirname "$TIMES")" && echo "$game $took" >> "$TIMES"; }' EXIT
+    trap 'took=$(($(date +%s) - started)); [ "$took" -lt 60 ] || { mkdir -p "$(dirname "$TIMES")" && echo "$game $took" >> "$TIMES"; }
+        [ "${DROP_BUILDS:-}" != 1 ] || rm -rf "build/$game" "build/$game-nocode"' EXIT
     if [ ! -d "rom/$game" ]; then
         echo "$game rom: FAILED (no ROM set in rom/$game)"
         exit 1

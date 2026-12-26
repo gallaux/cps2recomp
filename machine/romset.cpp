@@ -455,6 +455,9 @@ RomList ParseRomList(const char *program, const char *graphics, const char *soun
             if (word == "halves") {
                 list.board.graphicsHalves = true;
             }
+            if (word == "no-test") {
+                list.board.testMenu = false;
+            }
             if (word.rfind("scrambled=", 0) == 0) {
                 list.board.scrambledFrom = static_cast<uint32_t>(strtoul(word.c_str() + 10, nullptr, 16));
             }

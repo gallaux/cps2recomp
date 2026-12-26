@@ -5,6 +5,17 @@
 - **Mega Man: The Power Battle (CPS-2)** (early; `games/mmancp2u`, set `mmancp2u`, USA 951006): the game's CPS-2 version, with QSound, beside the
   CPS-1 one under its row in the launcher. It builds the CPS-1 game's sources and has all it has: a start at any of the 24 fights, hit boxes,
   the stage and model viewers, score attack, attract mode by its parts, cheats, the high scores kept, and the board's settings (the test menu's).
+- **Other games' stages, wide and with invisible walls**: at a stage's end another game's stage now moves with the
+  fighters (it stood 64 columns off, with a black strip behind them), and the parts of the wide view no board ever showed
+  are filled right across, in every game with widescreen. Its far planes stop where their art does.
+- **Alpha 3's stages in the other games** have the pieces they were missing, among them the city behind Sodom's window.
+- **Survival keeps your team** in the tag-team games (X-Men vs. Street Fighter, Marvel Super Heroes vs. Street Fighter, Marvel
+  vs. Capcom; issues #335, #336): from the second opponent on the partner was a character the game chose, with full health.
+  Both characters go on now, each with the health it had left and a little back, whoever is on first staying on.
+- **No Test menu row where the board has none** (issue #672): Final Fight, Ultra Final Fighter, Ghouls'n Ghosts and
+  Daimakaimura. It did nothing there; their settings are on the Board page.
+- **Window size 1x** (Display): the board's own 224 lines, for a program that enlarges the window itself.
+- **Android TV** (issue #629): the app is listed among a TV's apps, with a picture of its own.
 
 ## 2.8.0
 

@@ -630,7 +630,10 @@ namespace {
         const int side = wide.side = machine.video.wide.side;
         g_view = wide.view = side ? machine.video.wide.view : 0;
         wide.scroll[0] = wide.scroll[1] = wide.scroll[2] = g_view;
-        wide.object = g_view ? [](uint32_t, uint16_t, int) { return g_view; } : nullptr;
+        wide.object = nullptr;
+        if (g_view) {
+            wide.object = [](uint32_t, uint16_t, int) { return g_view; };
+        }
         wide.fillHoles = side != 0;
         const size_t stage = static_cast<size_t>(g.stage - 1);
         uint32_t atX = 0, atY = 0;

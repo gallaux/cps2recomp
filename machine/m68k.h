@@ -422,6 +422,7 @@ private:
     uint8_t m_interruptLevel = 0;
     uint32_t m_cycles = 0;  // of the instruction being run
     bool m_jumped = false;  // the instruction went somewhere the translator cannot follow
+    bool m_returned = false; // ... an RTE: as m_jumped, but no place to record (it goes back into the middle of a block)
 
     struct Operand {
         enum class Kind : uint8_t { Data, Address, Memory, Program, Immediate } kind; // Program: memory, read as program

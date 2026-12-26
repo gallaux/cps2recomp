@@ -193,6 +193,9 @@ void Menu::Configure(bool withStates) {
          "The game's own operator menu (the board's test switch, F2): its settings, such as difficulty and rounds. "
          "Its Exit row goes back."},
     };
+    if (!game.testMenu) { // (a board with none, issue #672: its settings are on the Board page)
+        rows.actions.pop_back();
+    }
     rows.resetOptionsDescription = "Puts every option back as it first was (the launcher's Enhanced preset), and the speed to full. "
                                    "The game's own settings (its Test menu) and the controls stay as they are.";
     rows.resetDescription = "Starts the board again, as if switched off and on.";

@@ -89,6 +89,7 @@ namespace native_video {
     struct PictureOptions {
         int side = 0;
         int scroll[3] = {0, 0, 0};
+        int view = 0; // (how far the whole view is moved: Video::Wide::view)
         const int16_t *rows = nullptr;
         int (*object)(uint32_t tile, uint16_t attributes, int entry) = nullptr;
         bool (*tile)(int which, int column, int row, int at, uint16_t &code, uint16_t &attributes) = nullptr;
@@ -105,6 +106,15 @@ namespace native_video {
         // (the scene export's, port/scene.h: each pixel's front object, 1 + its entry (0 none), lines of the picture's width)
         uint16_t *objectEntries = nullptr;
     };
+
+    // How wide a hole of a wider picture, the columns `start` to `end` of a line, is filled at most (fillHoles): the added
+    // side; and one past the board's own columns, where the view is moved (near a stage's end, with invisible walls), as
+    // much more as it is moved: that many more of its columns are on that side
+    constexpr int kOwnColumns = 384;
+    constexpr int MostFilled(int start, int end, int side, int view) {
+        const int own = side + view; // (where the board's own columns start)
+        return start < own || end > own + kOwnColumns ? side + (view < 0 ? -view : view) : side;
+    }
 
     // A classic CPS-1's stars (Board::starsAt), behind everything else: two fields of 512 x 256 dots, each scrolled by itself.
     // In every 32 columns of a line there is at most one star, a byte of the graphics (every eighth, the second field's the

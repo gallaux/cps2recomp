@@ -331,9 +331,9 @@ void Raster::DrawObjects(int rasterLine, const Layers &layers, const PictureOpti
     }
 }
 
-// Pixels nothing was drawn at (the backdrop's pen), in runs no wider than the added side, take the line's own picture
+// Pixels nothing was drawn at (the backdrop's pen), in runs no wider than MostFilled, take the line's own picture
 // mirrored at the nearest drawn pixel (or that pixel, where the mirror finds nothing): Video::FillHoles
-static void FillHoles(uint16_t *pens, int width, int side) {
+static void FillHoles(uint16_t *pens, int width, int side, int view) {
     uint16_t drawn[Raster::kMaxWidth];
     memcpy(drawn, pens, static_cast<size_t>(width) * sizeof(uint16_t));
     for (int start = 0; start < width;) {
@@ -346,7 +346,7 @@ static void FillHoles(uint16_t *pens, int width, int side) {
             end++;
         }
         const bool left = start > 0, right = end < width;
-        if (end - start <= side && (left || right)) {
+        if (end - start <= MostFilled(start, end, side, view) && (left || right)) {
             for (int x = start; x < end; x++) {
                 const bool fromLeft = left && (!right || x - (start - 1) <= end - x);
                 const int edge = fromLeft ? start - 1 : end;
@@ -541,7 +541,7 @@ void Raster::Line(int line, const Layers &layers, const uint8_t *videoRam, const
     }
     // (holes filled from the scroll screens alone, before the objects)
     if (options.fillHoles && options.side > 0) {
-        FillHoles(pens, width, options.side);
+        FillHoles(pens, width, options.side, options.view);
     }
     // (the marks of the objects' pixels: the panel's, those in front of the fighters)
     uint8_t marks[kMaxWidth];

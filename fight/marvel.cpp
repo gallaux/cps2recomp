@@ -426,6 +426,7 @@ namespace {
         }
         Video::Wide &wide = machine.video.wide;
         wide.side = g_side;
+        wide.view = g_shift;
         wide.scroll[0] = wide.scroll[1] = wide.scroll[2] = g_shift;
         if (const wide::Stage *facts = g_side ? StageWide() : nullptr) {
             // (the far planes kept inside their painting over the camera's range: its ends in the picture played in, or
@@ -514,6 +515,7 @@ void WideForSpare(Machine &machine) {
         Video::Wide &wide = machine.video.wide;
         g_side = wide.side = g_kept.side;
         g_shift = 0;
+        wide.view = 0;
         wide.scroll[0] = wide.scroll[1] = wide.scroll[2] = 0;
         wide.object = g_side ? MoveObject : nullptr;
     }

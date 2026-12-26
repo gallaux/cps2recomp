@@ -116,6 +116,7 @@ the in-game menu.
 | Mega Man 2: The Power Fighters | `megaman2` |
 | Quiz & Dragons | `qad` |
 | Puzz Loop 2 | `pzloop2` |
+| Quiz Nanairo Dreams | `qndream` |
 | Ring of Destruction | `ringdest` |
 | Saturday Night Slam Masters | `slammast` |
 | Street Fighter Alpha | `sfa` |

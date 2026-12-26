@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Gulun.Pa!** (early; `games/gulunpa`, set `gulunpa`, CPS-1, Japan 931220 L): Capcom's unsold prototype of 1993, critters to line up by
+  fours with a ring that turns them, for one player or two against each other or side by side, at one machine or online. Free play (which its
+  program has and never turns on), a start at any level, any of the board's twenty-one unused songs, cheats, score attack, attract mode by its
+  parts, the pictures in a viewer, the board's settings, the two rankings kept, the custom soundtrack.
+
 ## 2.8.0
 
 **Twenty-four more arcade games from Capcom's boards, Ultra Final Fighter, 3D views of every game, and a menu in your own colours.**

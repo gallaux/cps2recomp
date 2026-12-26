@@ -119,6 +119,7 @@ struct Game {
     void (*migrateOption)(std::string &name, int &value) = nullptr; // the equivalent old --features spellings
     std::vector<Command> commands;
     std::vector<Page> pages;
+    bool testMenu = true; // the board has a test menu (game.cfg's board says `no-test` where it has none)
     void (*beforeFrame)(Machine &machine) = nullptr; // with the players' input set, before the game runs a frame
     void (*frame)(Machine &machine) = nullptr;       // after every frame the game ran
     // For a game whose sources use a gamepad's right stick: the bits of its player's controls (Machine::players) that say

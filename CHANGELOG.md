@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **Survival keeps your team** in the tag-team games (X-Men vs. Street Fighter, Marvel Super Heroes vs. Street Fighter, Marvel
+  vs. Capcom; issues #335, #336): from the second opponent on the partner was a character the game chose, with full health.
+  Both characters go on now, each with the health it had left and a little back, whoever is on first staying on.
+- **No Test menu row where the board has none** (issue #672): Final Fight, Ultra Final Fighter, Ghouls'n Ghosts and
+  Daimakaimura. It did nothing there; their settings are on the Board page.
+- **Window size 1x** (Display): the board's own 224 lines, for a program that enlarges the window itself.
+- **Android TV** (issue #629): the app is listed among a TV's apps, with a picture of its own.
+
 ## 2.8.0
 
 **Twenty-four more arcade games from Capcom's boards, Ultra Final Fighter, 3D views of every game, and a menu in your own colours.**

@@ -643,8 +643,13 @@ namespace {
         // (the picture just made may be of the frame before: the animation then shown has it still)
         frames++;
         empty += !g.seen;
-        if (g.choice != shown || std::exchange(g_wentOn, false)) {
-            g_wentOn = false;
+        // (a character with one animation: round at once, and then left to it. One with none only stands, seen for a while)
+        const bool wentOn = std::exchange(g_wentOn, false) && g_reporting == Reporting::Shown;
+        if (g_reporting == Reporting::Shown && !g.choice && !shown && frames - empty > 600) {
+            printf("model: STANDS0 %d %d\nmodel: round\n", frames, empty);
+            g_reporting = Reporting::Round;
+        }
+        if (g.choice != shown || wentOn) {
             if (shown) {
                 printf("model: %s %d %d\n", AnimationName(shown).c_str(), frames, empty);
                 if (g_reporting == Reporting::Shown && g.choice == first) {

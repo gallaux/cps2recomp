@@ -252,6 +252,8 @@ public:
     // ... of which code the game runs in RAM (Champion Edition calls small routines it writes into video RAM): never
     // the ROM's, so never translated
     uint64_t interpretedRam = 0;
+    // The rest of a block that a run by the instruction (Machine::RunLine) stopped inside: not counted in those either
+    bool finishing = false;
     // For finding out who writes somewhere (--watch): writes by the interpreter to addresses from watchLow to
     // watchHigh are reported with the instruction's address. Translated code is not watched (run with
     // --cpu blocks, which does the same things).

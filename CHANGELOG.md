@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Mega Man: The Power Battle (CPS-2)** (early; `games/mmancp2u`, set `mmancp2u`, USA 951006): the game's CPS-2 version, with QSound, beside the
+  CPS-1 one under its row in the launcher. It builds the CPS-1 game's sources and has all it has: a start at any of the 24 fights, hit boxes,
+  the stage and model viewers, score attack, attract mode by its parts, cheats, the high scores kept, and the board's settings (the test menu's).
+
 ## 2.8.0
 
 **Twenty-four more arcade games from Capcom's boards, Ultra Final Fighter, 3D views of every game, and a menu in your own colours.**

@@ -17,6 +17,10 @@
   April to September, in Japanese, for one or two players, at one machine or online. A start in any month, the right answer marked and five
   other cheats, score attack, attract mode by its parts, the six months' boards in a viewer, the board's settings, the ranking kept, the
   custom soundtrack. The toolkit knows a CPS-2 board with four answer buttons and no stick (`board = cps2 answer_buttons`).
+- **Capcom World 2** (early; `games/cworld2j`, set `cworld2j`, CPS-1, Japan 920611): Capcom's 1992 quiz across a kingdom, by the throw of a
+  die and against its own characters, in Japanese, for one or two players, at one machine or online. A start at any of its sixteen stages,
+  the right answer marked and four other cheats, score attack, attract mode by its parts, the stages in a viewer, the board's settings, the
+  ranking kept, the custom soundtrack.
 
 ## 2.8.0
 

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Other games' stages, wide and with invisible walls**: at a stage's end another game's stage now moves with the
+  fighters (it stood 64 columns off, with a black strip behind them), and the parts of the wide view no board ever showed
+  are filled right across, in every game with widescreen. Its far planes stop where their art does.
+- **Alpha 3's stages in the other games** have the pieces they were missing, among them the city behind Sodom's window.
 - **Survival keeps your team** in the tag-team games (X-Men vs. Street Fighter, Marvel Super Heroes vs. Street Fighter, Marvel
   vs. Capcom; issues #335, #336): from the second opponent on the partner was a character the game chose, with full health.
   Both characters go on now, each with the health it had left and a little back, whoever is on first staying on.

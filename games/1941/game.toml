@@ -6,7 +6,7 @@ title = "1941 Counter Attack"
 series = ["194X"]
 released = "1990-02"
 developer = ["Capcom"]
-board = "cps2"
+board = "cps1"
 genre = "shmup"
 subgenre = ["vertical"]
 players = { max = 2, simultaneous = true, coop = true, versus = false }

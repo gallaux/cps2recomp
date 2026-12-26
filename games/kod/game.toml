@@ -5,7 +5,7 @@ id = "kod"
 title = "The King of Dragons"
 released = "1991"
 developer = ["Capcom"]
-board = "cps2"
+board = "cps1"
 genre = "beat-em-up"
 players = { max = 4, simultaneous = true, coop = true, versus = false }
 orientation = "horizontal"

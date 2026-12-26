@@ -10,6 +10,9 @@
   fours with a ring that turns them, for one player or two against each other or side by side, at one machine or online. Free play (which its
   program has and never turns on), a start at any level, any of the board's twenty-one unused songs, cheats, score attack, attract mode by its
   parts, the pictures in a viewer, the board's settings, the two rankings kept, the custom soundtrack.
+- **Mega Man: The Power Battle (CPS-2)** (early; `games/mmancp2u`, set `mmancp2u`, USA 951006): the game's CPS-2 version, with QSound, beside the
+  CPS-1 one under its row in the launcher. It builds the CPS-1 game's sources and has all it has: a start at any of the 24 fights, hit boxes,
+  the stage and model viewers, score attack, attract mode by its parts, cheats, the high scores kept, and the board's settings (the test menu's).
 
 ## 2.8.0
 

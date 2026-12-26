@@ -6,7 +6,7 @@ title = "Final Fight"
 series = ["Final Fight"]
 released = "1989-12"
 developer = ["Capcom"]
-board = "cps2"
+board = "cps1"
 genre = "beat-em-up"
 players = { max = 2, simultaneous = true, coop = true, versus = false }
 orientation = "horizontal"

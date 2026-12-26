@@ -89,6 +89,7 @@ check-common: example/build/check_i18n
 .PHONY: check-catalog
 check-catalog:
 	@python3 recomp-common/launcher/catalog/check_manifest.py --require .
+	@python3 tools/check_boards.py
 
 example:
 	@$(MAKE) --no-print-directory -C example NO_APP=1

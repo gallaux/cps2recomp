@@ -6,7 +6,7 @@ title = "Street Fighter II The World Warrior"
 series = ["Street Fighter II"]
 released = "1991"
 developer = ["Capcom"]
-board = "cps2"
+board = "cps1"
 genre = "fighting"
 subgenre = ["2d-versus"]
 players = { max = 2, simultaneous = true, coop = false, versus = true }

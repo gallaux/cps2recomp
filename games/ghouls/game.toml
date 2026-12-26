@@ -6,7 +6,7 @@ title = "Ghouls n Ghosts"
 series = ["Ghosts 'n Goblins"]
 released = "1988-12"
 developer = ["Capcom"]
-board = "cps2"
+board = "cps1"
 genre = "platform"
 players = { max = 2, simultaneous = false, coop = false, versus = false }
 orientation = "horizontal"

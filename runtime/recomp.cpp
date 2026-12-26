@@ -607,12 +607,15 @@ void M68K::Run(uint64_t until, Mode mode) {
             const bool inRam = pc >= 0x800000;
             ExecuteOne();
             cycles += m_cycles;
-            interpreted++;
-            interpretedRam += inRam;
+            if (!finishing || mode == Mode::Interpreter) {
+                interpreted++;
+                interpretedRam += inRam;
+            }
             if (m_jumped) {
                 Record(pc); // (a computed jump, a return, an exception: a place the translator should start from)
             }
         } while (mode != Mode::Interpreter && !stopped && tables.Inside(pc));
+        finishing = mode == Mode::Interpreter && tables.Inside(pc);
     }
 }
 

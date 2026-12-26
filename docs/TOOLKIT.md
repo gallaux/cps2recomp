@@ -391,6 +391,7 @@ More things a board may say after its name, the registers as hexadecimal offsets
 - `eeprom=3A`: the register of a settings memory of the B-board's own, by words (Pang! 3's: no DIP switches). `board_free_play` then
   counts its bytes as a CPS-2's.
 - `scrambled=080000` (a place in the program, not a register): from there on the program is read through Pang! 3's security chip.
+- `no-test`: the program has no test menu behind the test switch (Final Fight, Ghouls'n Ghosts): the in-game menu has no Test menu row.
 - `halves`: the graphics files are pairs of chips, each with its second half beside its first on the bus, not groups of four.
 
 The shared loader retains alternate-set selection. CPS-1 QSound boards retain their pre-existing DIP defaults.

@@ -14,7 +14,7 @@
   CPS-1 game, with everything Alpha's port has (training, the battle modes, widescreen, custom colours, the viewers, online play) from the
   same sources, and the cartridge's own extras as switches: a dramatic battle with any two characters or with the computer as the partner,
   Tokoton, the hidden mode, the choice of the route. The toolkit knows the Changer's two pads (`board = cps1-classic changer`) and its
-  two-byte sound requests.
+  two-byte sound requests. Its USA (`sfach`) and Brazil (`sfzbch`) releases play too: a game's `region_at` can now name several places.
 - **Street Fighter Alpha: what its CPS Changer version added**: the dramatic battle with any two characters, or in a one-player game with the
   computer as Ryu's or Ken's partner; Tokoton (no clock, no damage, full gauges); and which opponents a one-player game meets, one of the
   eight lists the board draws from or the same one up to the last fight.

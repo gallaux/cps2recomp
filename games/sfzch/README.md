@@ -15,7 +15,8 @@ It is played with this project's features for Street Fighter Alpha, whose source
 > played it by hand from start to end yet, and its sound has not been listened to. Please
 > [report what you find](https://github.com/tmcleroy/cps2recomp/issues).
 
-**No game files are included.** You need your own copy of the game: the ROM set `sfzch` (CPS Changer, Japan 951020), from a
+**No game files are included.** You need your own copy of the game: the ROM set `sfzch` (CPS Changer, Japan 951020; the USA and Brazil
+releases too, [below](#what-you-need)), from a
 cartridge you own. This project cannot help you get one.
 
 This project is not affiliated with, endorsed by, or sponsored by Capcom. *Street Fighter* is a trademark of
@@ -81,6 +82,8 @@ reset, and the option screen can still change them.
 
 - The ROM set `sfzch` (*Street Fighter Zero*, CPS Changer, Japan 951020): `sfzch.zip`, or a folder with the set's files. The launcher
   checks every file by checksum and tells you which is missing or different.
+  The Changer's two other releases work too, each as it plays in its region: `sfach` (*Street Fighter Alpha: Warriors' Dreams*, USA 950727, in English) and
+  `sfzbch` (*Street Fighter Zero*, Brazil 950727, in Portuguese). With more than one there, the launcher has a Region list of them.
 - One of: macOS 13 or later (Apple silicon or Intel); Linux x86_64 or arm64, or SteamOS; Windows 10 or 11, 64-bit.
 - A gamepad or stick with six buttons is recommended.
 

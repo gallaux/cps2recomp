@@ -1397,12 +1397,12 @@ int WindowSize() {
 #ifdef GAME_REGION_AT
 namespace {
     // Where the region is in the code, not the header (game.cfg's region_at: an instruction `move.w #region,d16(a5)`, or
-    // `move.b`):
+    // `move.b`, or several of them, each its own variable's):
     // the translated code has the game's own set's region in it, so once the instruction is past, its variable is
     // given the one the program as it is now has there (another region's set, or online the host's: Netplay)
-    uint32_t g_regionAt = 0;
+    constexpr uint32_t kRegionInstruction = 6; // bytes
     bool AfterRegion(M68K &c) {
-        const uint8_t *op = ProgramOpcodes(g_regionAt);
+        const uint8_t *op = ProgramOpcodes((c.pc & 0xFFFFFF) - kRegionInstruction);
         const int16_t variable = static_cast<int16_t>((op[4] << 8) | op[5]);
         const uint32_t at = (c.a[5] + variable) & 0xFFFFFF;
         if (op[0] == 0x1B) {
@@ -1418,8 +1418,7 @@ namespace {
             fprintf(stderr, "region_at %06X: not move.w or move.b #region,d16(a5)\n", at);
             return;
         }
-        g_regionAt = at;
-        AddHook(at + 6, "Region", AfterRegion);
+        AddHook(at + kRegionInstruction, "Region", AfterRegion);
     }
 } // namespace
 #endif
@@ -1607,7 +1606,15 @@ bool Port::Init(std::string &error) {
         TheGame().graphics(roms.graphics.data(), roms.graphics.size());
     }
 #ifdef GAME_REGION_AT
-    RegisterRegion(static_cast<uint32_t>(strtoul(GAME_REGION_AT, nullptr, 16)));
+    for (const char *at = GAME_REGION_AT; *at;) {
+        char *end = nullptr;
+        const unsigned long place = strtoul(at, &end, 16);
+        if (end == at) {
+            break;
+        }
+        RegisterRegion(static_cast<uint32_t>(place));
+        at = end;
+    }
 #endif
     machine->cpu.pointerFrom = PointerLoads(machine->cpu.extraLow, machine->cpu.extraHigh);
     machine->cpu.keepHistory = getenv("CPS2RECOMP_PC_HISTORY") != nullptr;

@@ -2,8 +2,9 @@
 
 ## How it is made
 
-- **The ROM set**: `sfzch` (CPS Changer, Japan 951020). The Changer's two other releases (USA and Brazil, 950727) are the same program but
-  for the region, in two instructions (000F3E and 000F44): not supported yet, as `region_at` names one.
+- **The ROM set**: `sfzch` (CPS Changer, Japan 951020). The Changer's two other releases (`sfach` USA and `sfzbch` Brazil, both 950727) are the same
+  program but for the region, the values of two instructions: 000F3E into FF8190 (0 Japan, 2 USA, 0A Brazil: which title, warning and names) and
+  000F44 into FF8192 (0 Japan, 2 USA, 6 Brazil: which language). `other_set`, `region_at` with both, and `online_words`.
 - **The board** (`board = cps1-classic changer`): a CPS-1 of before QSound, its 68000 at 12 MHz, a CPS-B-21 as it comes, YM2151 and MSM6295 sound (the
   sound driver 5.02 of June 1995, translated). It is played with two pads: 800018 has buttons 5 and 6, Select and Start; button 4 is the top line of the
   stick's byte at 800000. No coins, no DIP switches, no test menu.
@@ -49,6 +50,8 @@ Made on Windows, with `movies/ladder.txt` (Chun-Li's eight fights to her ending 
 - Features off as a build with no sources (9,000 frames of the show and of the second movie, on the interpreter); a save state loaded in a program
   started afresh, and the title skipped or not: the same frames.
 - Ryu's and Chun-Li's whole ladders, each to its ending.
+- The USA and Brazil sets: `check.sh` over the ladder (21,500 frames), `check-rollback` (6,000), `check-online` with Japan hosting the USA and
+  Brazil hosting Japan; four ladders on each to the ending, in English and in Portuguese.
 - Looked at: each of the cartridge's extras, training with its hit boxes, survival, endless battle, ring out, the ball battle, the stage and model
   viewers, attract mode, the hidden characters; and each of the six buttons of both pads, by the punch or kick the game reads.
 

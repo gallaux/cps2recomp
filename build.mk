@@ -97,7 +97,7 @@ gen:
 	elif [ -f games/$(GAME)/graft.cfg ] && [ ! -f $(GEN)/graft_data.h ]; then \
 		echo '#define GRAFT_NOT_YET 1 // (the first build: the extra set not read yet; tools/graft.py writes this file)' > $(GEN)/graft_data.h; \
 	fi
-	@region=$$($(CFG) region_at $(GAME)); if [ -n "$$region" ]; then printf '%X\n' $$((0x$$region + 6)); fi > $(GEN)/region_hooks.txt
+	@for region in $$($(CFG) region_at $(GAME)); do printf '%X\n' $$((0x$$region + 6)); done > $(GEN)/region_hooks.txt
 	@# (Capcom's video library, video/lifts.cpp: the routines game.cfg's video_* keys have rewritten, ADDRESS:CRC, are hooks;
 	@# the instructions video_writes names are watches, which the translator does not start a block at)
 	@$(CFG) video_palette_commit $(GAME) | tr ' |' '\n\n' | cut -d: -f1 | grep . > $(GEN)/video_hooks.txt || true

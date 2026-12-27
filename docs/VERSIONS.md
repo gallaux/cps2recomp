@@ -1,6 +1,6 @@
 # Regions and patches
 
-Every ROM set CPS-2 Recomp plays: 178 of Capcom's, 1 community game, 56 patched ones, and 5 mods. No game files and no patches are
+Every ROM set CPS-2 Recomp plays: 180 of Capcom's, 1 community game, 56 patched ones, and 5 mods. No game files and no patches are
 included.
 
 <!-- Made by tools/versions.py from games/*/game.cfg and games/*/patched/*.cfg: change those, not this. -->
@@ -96,7 +96,7 @@ regions: they run on the same program, and play as the board plays in that regio
 | [Street Fighter Alpha 3 Japan](../games/sfz3jr1/README.md) | `sfz3jr1` (Japan 980727) | – |
 | [Street Fighter Zero 2 Alpha](../games/sfz2al/README.md) | `sfz2al` (Asia 960826) | – |
 | [Street Fighter Zero 2 Alpha Japan](../games/sfz2alj/README.md) | `sfz2alj` (Japan 960805) | – |
-| [Street Fighter Zero CPS Changer](../games/sfzch/README.md) | `sfzch` (CPS Changer, Japan 951020) | – |
+| [Street Fighter Zero CPS Changer](../games/sfzch/README.md) | `sfzch` (CPS Changer, Japan 951020) | `sfach` (CPS Changer, Publicity USA 950727), `sfzbch` (CPS Changer, Brazil 950727) |
 
 ### Street Fighter II
 

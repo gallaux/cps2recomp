@@ -479,7 +479,7 @@ struct Port {
     };
     ShaderFolders OwnShaderFolders() const;
     std::string OwnShader() const;
-    // What the preset's own settings (the menu's Shader settings page) are kept under in settings.ini: the built-in
+    // What the preset's own settings (the menu's Shader settings page) are kept under, the same in every game: the built-in
     // shader's name ("crt-lottes"), "own:" and the preset's name for Your own, "file:" and the file's for --shader
     std::string ShaderKey(const std::string &preset) const;
     void SoundtrackFollow(); // (each frame: the feature switched on or off in the menu)

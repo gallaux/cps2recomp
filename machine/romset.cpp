@@ -458,6 +458,9 @@ RomList ParseRomList(const char *program, const char *graphics, const char *soun
             if (word == "halves") {
                 list.board.graphicsHalves = true;
             }
+            if (word == "no-test") {
+                list.board.testMenu = false;
+            }
             if (word.rfind("scrambled=", 0) == 0) {
                 list.board.scrambledFrom = static_cast<uint32_t>(strtoul(word.c_str() + 10, nullptr, 16));
             }
@@ -990,6 +993,27 @@ bool ReadRomSet(const std::string &path, const RomList &list, RomSet &set, std::
     set.samples.clear();
     const size_t differingPictures = set.differing.size();
     for (const RomFile &file : taken && !taken->samples.empty() ? taken->samples : list.samples) {
+        if (!file.parts.empty()) {
+            // (chips a byte wide, joined with '+': a sample from each in turn)
+            std::vector<std::vector<uint8_t>> chips(file.parts.size());
+            for (size_t n = 0; n < chips.size(); n++) {
+                if (!readPicture(file.parts[n], error)) {
+                    return false;
+                }
+                chips[n].swap(data);
+                if (chips[n].size() != chips[0].size()) {
+                    error = file.parts[n].name + " is not as long as " + file.parts[0].name;
+                    return false;
+                }
+            }
+            error.clear();
+            for (size_t i = 0; i < chips[0].size(); i++) {
+                for (const std::vector<uint8_t> &chip : chips) {
+                    set.samples.push_back(chip[i]);
+                }
+            }
+            continue;
+        }
         if (!readPicture(file, error)) {
             return false;
         }

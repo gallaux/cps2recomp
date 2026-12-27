@@ -600,7 +600,7 @@ void M68K::Run(uint64_t until, Mode mode) {
     inside:
         do {
             m_cycles = 0;
-            m_jumped = false;
+            m_jumped = m_returned = false;
             if (keepHistory) {
                 Remember(pc);
             }
@@ -613,6 +613,10 @@ void M68K::Run(uint64_t until, Mode mode) {
             }
             if (m_jumped) {
                 Record(pc); // (a computed jump, a return, an exception: a place the translator should start from)
+            }
+            // (translated code looks at the time after a jump, also one into the middle of a block: an interrupt's RTE)
+            if (mode == Mode::Blocks && !patched && (m_jumped || m_returned)) {
+                break;
             }
         } while (mode != Mode::Interpreter && !stopped && tables.Inside(pc));
         finishing = mode == Mode::Interpreter && tables.Inside(pc);

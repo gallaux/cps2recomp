@@ -97,6 +97,7 @@ the in-game menu.
 | Giga Wing | `gigawing` |
 | Gulun.Pa! | `gulunpa` |
 | Hyper Street Fighter II | `hsf2` |
+| Jyangokushi | `jyangoku` |
 | Knights of the Round | `knights` |
 | Magic Sword | `msword` |
 | Mars Matrix | `mmatrix` |

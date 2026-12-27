@@ -140,6 +140,11 @@ public:
     struct Wide {
         int side = 0;
         int scroll[3] = {0, 0, 0};
+        // (how far the whole view is moved, the fighters' and the stage's objects with it, near a stage's end: what
+        // `scroll` is but for far planes with places of their own. Nothing is moved by it here: it says how much of a hole
+        // is filled (native_video::MostFilled), and how far another game's stage behind this picture is to be moved,
+        // fight/guest_stages.cpp)
+        int view = 0;
         // (the scroll screen of 16-pixel tiles can have a place of its own on every line, from the row
         // scroll table: so can this. If given, 1,024 numbers, one for each row of that table, added to
         // scroll[1] on the line that shows the row; not looked at while the board's row scroll is off.)
@@ -148,7 +153,8 @@ public:
         bool (*tile)(int which, int column, int row, int at, uint16_t &code, uint16_t &attributes) = nullptr;
         // (a stage painted narrower than the wide picture in places leaves holes where nothing is drawn and
         // the backdrop shows, in the added columns or where a scroll screen is drawn moved: with this set, a
-        // run of such pixels no wider than `side` is the line's own picture mirrored at the nearest drawn pixel)
+        // run of such pixels no wider than `side` (native_video::MostFilled) is the line's own picture mirrored at the
+        // nearest drawn pixel)
         bool fillHoles = false;
         bool signedCps1X = false; // keep software sprite positions beyond the edges of the 512-column raster
     } wide;
@@ -162,6 +168,7 @@ public:
         for (int n = 0; n < 3; n++) {
             o.scroll[n] = wide.scroll[n];
         }
+        o.view = wide.view;
         o.rows = wide.rows;
         o.object = wide.object;
         o.tile = wide.tile;

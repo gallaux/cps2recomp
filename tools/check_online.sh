@@ -266,6 +266,15 @@ match=$(printf '%s\n' "$play" | tr ',' '\n' | grep -vxF "$cheats" | paste -sd, -
 if [ "$wide" != 1:1 ] || [ $(( $(printf '%s+' "${counts[@]}") 0 )) -gt 2 ] && ! [ "$side_by_side${wide%%:*}" = 11 ]; then
     match=$(printf '%s\n' "$match" | tr ',' '\n' | grep -vx 'widescreen' | paste -sd, -)
 fi
+# (the settings memory the host starts with, which it sends the joining side and the replay is given too: with the match's
+# features on, a new one has the board's free play put in it before the game's first frame, game.cfg's board_free_play, and a
+# game may show it as it reads it, before it puts its defaults in: Dimahoo's first frame)
+start=$work/online-start
+: > "$start.ini"
+rm -f "$start.eeprom"
+"build/$GAME/$GAME" --rom "$ROM" --headless --frames 1 --settings "$start.ini" --eeprom "$start.eeprom" --net-service off \
+    --features "$play" > /dev/null 2>&1 || { echo "FAILED: the game did not start"; exit 1; }
+[ -f "$start.eeprom" ] && cp "$start.eeprom" "$work/online-host.eeprom"
 port=$((7900 + RANDOM % 1000))
 side() { # host | join..., then the program's arguments
     name=$1; shift
@@ -661,7 +670,10 @@ if [ -n "$training" ]; then
 fi
 # And the match is what the game does with those controls: every player's (--record), replayed without the network
 : > "$work/online-replay.ini"
+rm -f "$work/online-replay.eeprom"
+[ -f "$start.eeprom" ] && cp "$start.eeprom" "$work/online-replay.eeprom"
 "build/$GAME/$GAME" --rom "$ROM" --headless --frames "$lines" --settings "$work/online-replay.ini" --features "$match" \
+    --eeprom "$work/online-replay.eeprom" \
     --movie "$work/online-host.mov" --hash-log "$work/online-replay.txt" --hash-no-picture --hash-no-sound 2> /dev/null
 if cmp -s <(head -n "$lines" "$work/online-host.txt") <(head -n "$lines" "$work/online-replay.txt"); then
     echo "ok: the match the same as every player's controls replayed without the network"

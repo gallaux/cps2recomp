@@ -458,7 +458,7 @@ void Video::RenderLine(int line, uint32_t *out) {
     }
 }
 
-// Pixels that nothing was drawn at (the backdrop's pen), in runs no wider than the added side, take the line's
+// Pixels that nothing was drawn at (the backdrop's pen), in runs no wider than native_video::MostFilled, take the line's
 // own picture mirrored at the nearest drawn pixel (or that pixel where the mirror finds nothing). Wider runs are
 // left: a stage that shows the backdrop on purpose shows more of it than that.
 void Video::FillHoles(uint16_t *pens, int width) const {
@@ -475,7 +475,7 @@ void Video::FillHoles(uint16_t *pens, int width) const {
             end++;
         }
         const bool left = start > 0, right = end < width;
-        if (end - start <= wide.side && (left || right)) {
+        if (end - start <= native_video::MostFilled(start, end, wide.side, wide.view) && (left || right)) {
             for (int x = start; x < end; x++) {
                 // (mirrored at the nearer drawn pixel; at the line's ends, the one there is)
                 const bool fromLeft = left && (!right || x - (start - 1) <= end - x);

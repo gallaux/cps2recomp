@@ -77,7 +77,7 @@ namespace {
             const bool rowScroll = n == 1 && (l.videoControl & 1);
             out[16 + n] = static_cast<uint32_t>(o.side + o.scroll[n] + (rowScroll && o.rows ? o.rows[(line + 16 + l.rowOffset) & 0x3FF] : 0));
         }
-        out[19] = o.fillHoles ? 1 : 0;
+        out[19] = o.fillHoles ? 1 | static_cast<uint32_t>(o.view + 0x400) << 1 : 0; // (and how far the view is moved)
         out[20] = overrides;
         out[23] = o.layerMask;
         // (the objects alone over another picture: GpuPicture::Over)

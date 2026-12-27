@@ -1532,6 +1532,22 @@
 		<rom name="hs2.11m" merge="hs2.11m" size="8388608" crc="0e15c359" sha1="176108b0d76d821a849324680aba0cd04b5016c1"/>
 		<rom name="hsf2j.key" size="20" crc="19455a93" sha1="925cee29b37cb7a4048383ac715ad96f83280d37"/>
 	</game>
+	<game name="jyangoku">
+		<description>Jyangokushi: Haoh no Saihai (Japan 990527)</description>
+		<rom name="majj.03" size="524288" crc="4614a3b2" sha1="f7226006feafaf561046ae7fce18bf62289d41df"/>
+		<rom name="maj1_d.simm1" size="2097152" crc="ba0fe27b" sha1="60a4fdee8da663777af1e126a1aa6308c9d9a5a9"/>
+		<rom name="maj1_c.simm1" size="2097152" crc="2cd141bf" sha1="57ec73ea24d594fc1e4d2d194a3c548a7043666e"/>
+		<rom name="maj1_b.simm1" size="2097152" crc="e29e4c26" sha1="51e99536f40481c4c208695354e90fb3fe9416d5"/>
+		<rom name="maj1_a.simm1" size="2097152" crc="7f68b88a" sha1="944bf34dc998dffe39b25c3e9fcec17ad421ce81"/>
+		<rom name="maj3_d.simm3" size="2097152" crc="3aaeb90b" sha1="d426d5c7ae5ca99321ec1280abdd1fdfe4882829"/>
+		<rom name="maj3_c.simm3" size="2097152" crc="97894cea" sha1="a501cd80e6da75409e3381d66bd0a13e021e89f3"/>
+		<rom name="maj3_b.simm3" size="2097152" crc="ec737d9d" sha1="cfff42cc24ac011fab2670dec42cab16f4e0d84d"/>
+		<rom name="maj3_a.simm3" size="2097152" crc="c23b6f22" sha1="fb3120ea28c67ecb7c4a2b61a64feb62c033ef68"/>
+		<rom name="maj.01" size="131072" crc="1fe8c213" sha1="e0045566337851d8261ed65d5bea483f09ae96b4"/>
+		<rom name="maj5_a.simm5" size="2097152" crc="5ad9ee53" sha1="acfb7ec137209409c1a439ebc62d8fa3f87e7012"/>
+		<rom name="maj5_b.simm5" size="2097152" crc="efb3dbfb" sha1="3b32b9890f79805b6a2e1ec63f2cadaca14cf11a"/>
+		<rom name="jyangoku.key" size="20" crc="95b0a560" sha1="6c0684ab321bd555ec9f8f16e63f6c358318ad7e"/>
+	</game>
 	<game name="knights">
 		<description>Knights of the Round (World 911127)</description>
 		<year>1991</year>

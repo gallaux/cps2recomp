@@ -27,6 +27,7 @@ no name for yet by number.
 - [Giga Wing](#giga-wing) (16)
 - [Gulun.Pa!](#gulunpa) (34)
 - [Hyper Street Fighter II](#hyper-street-fighter-ii) (43)
+- [Jyangokushi](#jyangokushi) (13)
 - [Knights of the Round](#knights-of-the-round) (31)
 - [Magic Sword](#magic-sword) (23)
 - [Marvel Super Heroes](#marvel-super-heroes) (22)
@@ -635,6 +636,24 @@ no name for yet by number.
 | `ranking` | `3A` | Score ranking (played once) |
 | `ryu_ending` | `23` | Ryu's ending |
 | `staff_roll` | `3C` | Staff roll |
+
+## Jyangokushi
+
+| File name | Number | What it is |
+|---|---|---|
+| `capcom` | `0C` | The maker's name |
+| `story` | `01` | The show: the story and the title |
+| `map` | `02` | The map: a ruler, then a province to attack |
+| `match_army` | `07` | A match against another ruler's army |
+| `match_general` | `08` | A match against a general |
+| `match_people` | `09` | A match against a province's people |
+| `great_hand` | `0D` | A great hand won |
+| `match_won` | `0A` | A match won |
+| `continue` | `03` | Continue? |
+| `game_over` | `04` | The end of a game |
+| `ending` | `0B` | The ending, and the staff |
+| `ranking` | `05` | The ranking |
+| `song_06` | `06` | In the sound program, but not heard in play |
 
 ## Knights of the Round
 

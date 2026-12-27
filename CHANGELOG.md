@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Jyangokushi** (early; `games/jyangoku`, set `jyangoku`, CPS-2, Japan 990527): Capcom's 1999 mahjong for the China of the Three Kingdoms, in
+  Japanese, for one player: a ruler of four, a map to take a province at a time, and a general to beat for each. The opponent's tiles shown, a
+  ready hand dealt and seven other cheats, score attack, attract mode by its parts, the board's settings, the ranking kept, the custom
+  soundtrack. The toolkit knows a CPS-2 board whose samples are on chips a byte wide (`samples = a+b`).
 - **Pnickies** (early; `games/pnickies`, set `pnickj`, CPS-1, Japan 940608): Compile's and Capcom's falling jelly of 1994, for one player or
   two against each other or side by side, at one machine or online. The game's words in Japanese or in the English the program has too,
   a start at any level, any of the board's thirty-two unused songs, cheats, score attack, attract mode by its parts, the pictures in a viewer,
@@ -10,17 +14,39 @@
   fours with a ring that turns them, for one player or two against each other or side by side, at one machine or online. Free play (which its
   program has and never turns on), a start at any level, any of the board's twenty-one unused songs, cheats, score attack, attract mode by its
   parts, the pictures in a viewer, the board's settings, the two rankings kept, the custom soundtrack.
-- **Mega Man: The Power Battle (CPS-2)** (early; `games/mmancp2u`, set `mmancp2u`, USA 951006): the game's CPS-2 version, with QSound, beside the
-  CPS-1 one under its row in the launcher. It builds the CPS-1 game's sources and has all it has: a start at any of the 24 fights, hit boxes,
-  the stage and model viewers, score attack, attract mode by its parts, cheats, the high scores kept, and the board's settings (the test menu's).
-- **Quiz Nanairo Dreams** (early; `games/qndream`, set `qndream`, CPS-2, Japan 960826): Capcom's 1996 quiz with a town's girls to win over from
-  April to September, in Japanese, for one or two players, at one machine or online. A start in any month, the right answer marked and five
-  other cheats, score attack, attract mode by its parts, the six months' boards in a viewer, the board's settings, the ranking kept, the
-  custom soundtrack. The toolkit knows a CPS-2 board with four answer buttons and no stick (`board = cps2 answer_buttons`).
 - **Capcom World 2** (early; `games/cworld2j`, set `cworld2j`, CPS-1, Japan 920611): Capcom's 1992 quiz across a kingdom, by the throw of a
   die and against its own characters, in Japanese, for one or two players, at one machine or online. A start at any of its sixteen stages,
   the right answer marked and four other cheats, score attack, attract mode by its parts, the stages in a viewer, the board's settings, the
   ranking kept, the custom soundtrack.
+- **Quiz Nanairo Dreams** (early; `games/qndream`, set `qndream`, CPS-2, Japan 960826): Capcom's 1996 quiz with a town's girls to win over from
+  April to September, in Japanese, for one or two players, at one machine or online. A start in any month, the right answer marked and five
+  other cheats, score attack, attract mode by its parts, the six months' boards in a viewer, the board's settings, the ranking kept, the
+  custom soundtrack. The toolkit knows a CPS-2 board with four answer buttons and no stick (`board = cps2 answer_buttons`).
+- **Mega Man: The Power Battle (CPS-2)** (early; `games/mmancp2u`, set `mmancp2u`, USA 951006): the game's CPS-2 version, with QSound, beside the
+  CPS-1 one under its row in the launcher. It builds the CPS-1 game's sources and has all it has: a start at any of the 24 fights, hit boxes,
+  the stage and model viewers, score attack, attract mode by its parts, cheats, the high scores kept, and the board's settings (the test menu's).
+- **Shader settings are the same in every game**: what you change under Display > Shader settings is kept for that shader in
+  the whole collection, and no longer has to be set again in each game. Settings you had already made are taken from the
+  first game you play with that shader.
+- **Other games' stages, wide and with invisible walls**: at a stage's end another game's stage now moves with the
+  fighters (it stood 64 columns off, with a black strip behind them), and the parts of the wide view no board ever showed
+  are filled right across, in every game with widescreen. Its far planes stop where their art does.
+- **Alpha 3's stages in the other games** have the pieces they were missing, among them the city behind Sodom's window.
+- **Survival keeps your team** in the tag-team games (X-Men vs. Street Fighter, Marvel Super Heroes vs. Street Fighter, Marvel
+  vs. Capcom; issues #335, #336): from the second opponent on the partner was a character the game chose, with full health.
+  Both characters go on now, each with the health it had left and a little back, whoever is on first staying on.
+- **No Test menu row where the board has none** (issue #672): Final Fight, Ultra Final Fighter, Ghouls'n Ghosts and
+  Daimakaimura. It did nothing there; their settings are on the Board page.
+- **All the text over the game in new letters**: names, score, ping, chat, notices, training readouts, the modes' counters, the
+  replay bar, the FPS counter and the timer are at the screen's own size, outlined, with no boxes behind them (High contrast has
+  them; an arcade monitor keeps the pixel letters).
+- **The ping is at the top right**, on the same line as the names and the score, above the health bars, as on Fightcade.
+  Network stats → Detailed adds jitter, rollbacks and each player's delay there, and Corner stacks it all at the top right.
+  Only the numbers move as they change, and a win streak is under the name, out of their way.
+- **Fewer settings for it**: Ping and Input delay are part of Network stats, and Overlay text is Normal, Large or Extra large.
+- **Overlay font** (Display, and the Online menu): Retro, in square dots, or Smooth, the launcher's font.
+- **Window size 1x** (Display): the board's own 224 lines, for a program that enlarges the window itself.
+- **Android TV** (issue #629): the app is listed among a TV's apps, with a picture of its own.
 
 ## 2.8.0
 

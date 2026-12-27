@@ -20,6 +20,7 @@ the build tells you which one is missing or different.
 | [Super Street Fighter II Turbo](../games/ssf2t/README.md) | `ssf2t` | `ssf2xjr1` (Japan 940223) |
 | [Super Street Fighter II Turbo (USA 940223)](../games/ssf2tur1/README.md) | `ssf2tur1` | `ssf2tur1` (USA 940223) |
 | [Hyper Street Fighter II](../games/hsf2/README.md) | `hsf2` | `hsf2` (USA 040202) |
+| [Jyangokushi](../games/jyangoku/README.md) | `jyangoku` | `jyangoku` (Japan 990527) |
 | [Street Fighter Alpha](../games/sfa/README.md) | `sfa` | `sfa` (Europe 950727) |
 | [Street Fighter Alpha 2](../games/sfa2/README.md) | `sfa2` | `sfa2u` (USA 960430) |
 | [Street Fighter Alpha 2 (Japan)](../games/sfz2j/README.md) | `sfz2j` | `sfz2j` (Japan 960430) |

@@ -62,7 +62,7 @@ namespace {
     int MenuRank(const char *name) {
         static const char *const kOrder[] = {
             "free_play", "run_ahead", "early_frame", "one_frame_less", "rewind", "rewind_countdown", "practice_point", "rapid_fire",                                   // Game
-            "display_shader", "display_shape", "display_scaling", "overlay_opacity", "overlay_text", "custom_colours", "widescreen_walls", "input_lag", "fps_counter", "frame_time_graph", "speedrun_timer", // Display
+            "display_shader", "display_shape", "display_scaling", "overlay_opacity", "overlay_text", "overlay_font", "custom_colours", "widescreen_walls", "input_lag", "fps_counter", "frame_time_graph", "speedrun_timer", // Display
             "volume", "cpsplus_soundtrack", "cpsplus_volume", "custom_soundtrack", "custom_soundtrack_volume", "mono_sound", "sound_filter",                                                                  // Sound
             "hit_boxes", "frame_data", "frame_meter", "input_display", "damage_readout", "health_refill", "gauge_refill",
             "restart_at", "frame_log",                                                                            // Training
@@ -165,7 +165,7 @@ void Menu::Configure(bool withStates) {
     }
     config.pages.push_back({"Arcade monitor", "Display", "A CRT at the board's own resolution: set on the launcher."});
     // (the preset drawing now's own settings: with no shader it has no rows, and is not there)
-    config.pages.push_back({recomp::shaders::kParametersPage, recomp::layout::kDisplay, recomp::shaders::kParametersPageDescription, false});
+    config.pages.push_back({recomp::shaders::kParametersPage, recomp::layout::kDisplay, recomp::shaders::kParametersPageSharedDescription, false});
     std::vector<std::string> modes;
     for (const cps2recomp::Page &page : game.pages) {
         if (std::any_of(std::begin(standard), std::end(standard), [&page](const char *name) { return !strcmp(page.name, name); })) {
@@ -193,6 +193,9 @@ void Menu::Configure(bool withStates) {
          "The game's own operator menu (the board's test switch, F2): its settings, such as difficulty and rounds. "
          "Its Exit row goes back."},
     };
+    if (!game.testMenu) { // (a board with none, issue #672: its settings are on the Board page)
+        rows.actions.pop_back();
+    }
     rows.resetOptionsDescription = "Puts every option back as it first was (the launcher's Enhanced preset), and the speed to full. "
                                    "The game's own settings (its Test menu) and the controls stay as they are.";
     rows.resetDescription = "Starts the board again, as if switched off and on.";
@@ -422,10 +425,7 @@ void Menu::Configure(bool withStates) {
             if (shaderSet) {
                 shaderSet(shaderParameters[k].name, shaderValues[k]);
             }
-            recomp::Ini settings(cps2recomp::SettingsPath());
-            settings.load();
-            recomp::shaders::Keep(settings, shaderKey, shaderParameters[k], shaderValues[k]);
-            settings.save();
+            recomp::shaders::KeepValue(cps2recomp::SettingsPath(), shaderKey, shaderParameters[k], shaderValues[k]);
             return;
         }
         const size_t feature = featureOf(row);

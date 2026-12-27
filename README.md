@@ -89,6 +89,7 @@ has all it does, with pictures.
 | <a href="games/ffightae/README.md"><img src="docs/screenshots/ffightae/title.png" width="160" alt="The title screen: Final Fight Anniversary Edition"></a> | [**Final Fight Anniversary Edition**](games/ffightae/README.md) (2022, by [Arcade Atavism](https://www.patreon.com/arcade_atavism)) | `ffightae_cps2`, made from your `ffight` and `sfa3` by [its installer](https://github.com/originalgrego/FinalFightAE-CPS2-Installer) | Arcade Atavism's CPS-2 remake of Final Fight: three players, QSound, a stage to start at, score attack, stage viewer |
 | <a href="games/gigawing/README.md"><img src="docs/screenshots/gigawing/title.png" width="160" alt="The title screen: Giga Wing"></a> | [**Giga Wing**](games/gigawing/README.md) (1999) | `gigawing` (USA 990222) | Shoot-'em-up: training mode, true hit boxes, score attack, caravan, boss rush |
 | <a href="games/hsf2/README.md"><img src="docs/screenshots/hsf2/title.png" width="160" alt="The title screen: Hyper Street Fighter II"></a> | [**Hyper Street Fighter II**](games/hsf2/README.md) (2004) | `hsf2` (USA 040202) | Every character in each game of the series' version, against each other; Akuma without a code |
+| <a href="games/jyangoku/README.md"><img src="docs/screenshots/jyangoku/title.png" width="160" alt="The title screen: Jyangokushi"></a> | [**Jyangokushi**](games/jyangoku/README.md) (1999, early) | `jyangoku` (Japan 990527) | China won a province at a time at mahjong, in Japanese, for one player: score attack, cheats |
 | <a href="games/mmatrix/README.md"><img src="docs/screenshots/mmatrix/title.png" width="160" alt="The title screen: Mars Matrix"></a> | [**Mars Matrix**](games/mmatrix/README.md) (2000) | `mmatrix` (USA 000412) | Takumi's vertical shoot-'em-up: training mode, true hit boxes, score attack, caravan, boss rush |
 | <a href="games/msh/README.md"><img src="docs/screenshots/msh/title.png" width="160" alt="The title screen: Marvel Super Heroes"></a> | [**Marvel Super Heroes**](games/msh/README.md) (1995) | `msh` (Europe 951024) | Dr. Doom and Thanos without codes |
 | <a href="games/mshj/README.md"><img src="docs/screenshots/mshj/title.png" width="160" alt="The title screen: Marvel Super Heroes (Japan)"></a> | [**Marvel Super Heroes (Japan)**](games/mshj/README.md) (1995) | `mshj` (Japan 951117) | The last release, and the [EX](games/mshj/README.md#marvel-super-heroes-ex) patch: Anita to play, a console mode, four colours a fighter |
@@ -204,8 +205,8 @@ Linux, the Steam Deck and Windows can play each other.
   or the game's menu); the match is the same for everyone. The **input lag readout** (Display tab) shows what a
   press takes to show, online too.
 - **On screen:** the players' **names** and the **score** at the top, the **win streak** of a player who keeps winning,
-  and, if you like, **network stats** at the bottom as on Fightcade: ping, jitter, each player's delay and
-  run-ahead, and rollbacks.
+  and, if you like, the **ping**, on one line along the top as on Fightcade. Detailed **network stats** add jitter, rollbacks and
+  each player's delay and run-ahead.
 - **FT3 / FT5 / FT10:** in every fighting game, the host chooses **Set format** under Host on the **Online** page.
   Everyone sees the score, and the first side to reach the target wins the set; after the machines agree on the
   result it is shown for ten seconds, counted down on the screen (time to say good games in the chat), and they
@@ -389,7 +390,7 @@ The repository holds no game data and nothing derived from it.
 
 This project is not affiliated with, endorsed by, or sponsored by Capcom or Marvel. *Street Fighter*, *Super Puzzle
 Fighter*, *Super Gem Fighter*, *Pocket Fighter*, *Vampire Savior*, *Vampire Hunter*, *Night Warriors*, *Darkstalkers*, *Mega Man*,
-*Ghouls'n Ghosts*, *Gulun.Pa!*, *Strider*, *Magic Sword*, *Captain Commando*, *Carrier Air Wing*, *The King of Dragons*, *Knights of the Round*, *Cyberbots*, *Giga Wing*, *Mars Matrix*, *Battle Circuit*, *Progear*, *Pnickies*, *Nemo*, *Mega Twins*, *Three Wonders*, *Quiz & Dragons*, *Capcom World*, *Quiz Nanairo Dreams*, *Dynasty Wars*, *Dimahoo*, *U.N. Squadron*, *1941: Counter Attack*, *Eco Fighters*, *Varth: Operation Thunderstorm*, *19XX: The War Against Destiny* and *1944: The Loop Master* are trademarks of Capcom Co., Ltd.; *X-Men*, *Marvel Super Heroes*,
+*Ghouls'n Ghosts*, *Gulun.Pa!*, *Strider*, *Magic Sword*, *Captain Commando*, *Carrier Air Wing*, *The King of Dragons*, *Knights of the Round*, *Cyberbots*, *Giga Wing*, *Mars Matrix*, *Battle Circuit*, *Progear*, *Pnickies*, *Nemo*, *Mega Twins*, *Three Wonders*, *Quiz & Dragons*, *Jyangokushi*, *Quiz Nanairo Dreams*, *Capcom World 2*, *Dynasty Wars*, *Dimahoo*, *U.N. Squadron*, *1941: Counter Attack*, *Eco Fighters*, *Varth: Operation Thunderstorm*, *19XX: The War Against Destiny* and *1944: The Loop Master* are trademarks of Capcom Co., Ltd.; *X-Men*, *Marvel Super Heroes*,
 *The Punisher* and their characters are trademarks of Marvel Characters, Inc.; *Alien vs. Predator*, *Cadillacs and Dinosaurs*,
 *Willow*, *Warriors of Fate*, *Pang! 3*, *Puzz Loop 2*, *Mighty! Pang* and *Dungeons & Dragons* are trademarks of their owners; "CPS-1", "CPS-2" and "QSound" are names and trademarks of their
 owners, used here only to say what the programs work with.

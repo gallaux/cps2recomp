@@ -20,38 +20,37 @@ no name for yet by number.
 - [Dimahoo](#dimahoo) (16)
 - [Dungeons & Dragons: Shadow over Mystara](#dungeons--dragons-shadow-over-mystara) (13)
 - [Dungeons & Dragons: Tower of Doom](#dungeons--dragons-tower-of-doom) (20)
-- [Eco Fighters](#eco-fighters) (26)
 - [Dynasty Wars](#dynasty-wars) (26)
+- [Eco Fighters](#eco-fighters) (26)
 - [Final Fight](#final-fight) (19)
 - [Forgotten Worlds](#forgotten-worlds) (20)
 - [Giga Wing](#giga-wing) (16)
 - [Gulun.Pa!](#gulunpa) (34)
 - [Hyper Street Fighter II](#hyper-street-fighter-ii) (43)
+- [Janpai Puzzle Choukou](#janpai-puzzle-choukou) (22)
 - [Jyangokushi](#jyangokushi) (13)
 - [Knights of the Round](#knights-of-the-round) (31)
 - [Magic Sword](#magic-sword) (23)
 - [Marvel Super Heroes](#marvel-super-heroes) (22)
 - [Marvel Super Heroes vs. Street Fighter](#marvel-super-heroes-vs-street-fighter) (29)
 - [Marvel vs. Capcom](#marvel-vs-capcom) (28)
-- [Nemo](#nemo) (23)
-- [Mega Twins](#mega-twins) (25)
+- [Mega Man 2: The Power Fighters](#mega-man-2-the-power-fighters) (45)
 - [Mega Man: The Power Battle](#mega-man-the-power-battle) (31)
 - [Mega Man: The Power Battle (CPS-2)](#mega-man-the-power-battle-cps-2) (31)
-- [Mega Man 2: The Power Fighters](#mega-man-2-the-power-fighters) (45)
-- [Mighty! Pang](#mighty-pang) (26)
+- [Mega Twins](#mega-twins) (25)
 - [Mercs](#mercs) (19)
+- [Mighty! Pang](#mighty-pang) (26)
+- [Nemo](#nemo) (23)
 - [Night Warriors](#night-warriors) (24)
 - [Pang! 3](#pang-3) (14)
 - [Pnickies](#pnickies) (44)
 - [Progear](#progear) (10)
 - [Progear Japan](#progear-japan) (10)
+- [Puzz Loop 2](#puzz-loop-2) (16)
 - [Quiz & Dragons](#quiz--dragons) (43)
 - [Quiz Nanairo Dreams](#quiz-nanairo-dreams) (40)
-- [Puzz Loop 2](#puzz-loop-2) (16)
-- [Janpai Puzzle Choukou](#janpai-puzzle-choukou) (22)
 - [Quiz Tonosama no Yabou 2](#quiz-tonosama-no-yabou-2) (27)
 - [Street Fighter Alpha](#street-fighter-alpha) (37)
-- [Street Fighter Zero CPS Changer](#street-fighter-zero-cps-changer) (36)
 - [Street Fighter Alpha 2](#street-fighter-alpha-2) (59)
 - [Street Fighter Alpha 3](#street-fighter-alpha-3) (44)
 - [Street Fighter II Champion Edition](#street-fighter-ii-champion-edition) (29)
@@ -61,6 +60,7 @@ no name for yet by number.
 - [Street Fighter II Hyper Fighting CSL Remix Edition](#street-fighter-ii-hyper-fighting-csl-remix-edition) (29)
 - [Street Fighter II The World Warrior](#street-fighter-ii-the-world-warrior) (29)
 - [Street Fighter Zero 2 Alpha](#street-fighter-zero-2-alpha) (59)
+- [Street Fighter Zero CPS Changer](#street-fighter-zero-cps-changer) (36)
 - [Strider](#strider) (36)
 - [Super Gem Fighter Mini Mix](#super-gem-fighter-mini-mix) (21)
 - [Super Puzzle Fighter II Turbo](#super-puzzle-fighter-ii-turbo) (24)
@@ -421,37 +421,6 @@ no name for yet by number.
 | `game_over` | `05` | Game over (played once) |
 | `fanfare_1c` | `1C` | A short piece the board plays once (where is not known yet) (played once) |
 
-## Eco Fighters
-
-| File name | Number | What it is |
-|---|---|---|
-| `logo` | `11` | The Capcom logo (played once) |
-| `story` | `10` | The story |
-| `briefing` | `1B` | Dr. Moly's words as a stage begins |
-| `goyolk` | `1C` | Goyolk's words as stages 6 and 7 begin |
-| `stage_1` | `00` | Stage 1 |
-| `stage_2` | `01` | Stage 2 |
-| `stage_3` | `02` | Stage 3 |
-| `stage_4` | `03` | Stage 4 |
-| `stage_5` | `04` | Stage 5 |
-| `stage_6` | `05` | Stage 6 |
-| `stage_7` | `06` | Stage 7 |
-| `boss_1` | `07` | Stage 1's boss |
-| `boss_2` | `08` | Stage 2's boss |
-| `boss_3` | `09` | Stage 3's boss |
-| `boss_4` | `0A` | Stage 4's boss |
-| `boss_5` | `0B` | Stage 5's boss |
-| `boss_6` | `0C` | Stage 6's boss |
-| `boss_7` | `0D` | Stage 7's boss |
-| `last_boss` | `0E` | The last boss |
-| `last_boss_2` | `0F` | The last boss's last form |
-| `stage_clear` | `17` | A stage cleared (played once) |
-| `continue` | `13` | The continue, and a name entered |
-| `game_over` | `14` | The game over (played once) |
-| `high_scores` | `15` | The high scores |
-| `ending` | `19` | The ending |
-| `staff` | `1A` | The staff |
-
 ## Dynasty Wars
 
 | File name | Number | What it is |
@@ -482,6 +451,37 @@ no name for yet by number.
 | `staff` | `13` | Staff |
 | `name` | `18` | A Name for the Ranking |
 | `ranking` | `19` | The Best Score |
+
+## Eco Fighters
+
+| File name | Number | What it is |
+|---|---|---|
+| `logo` | `11` | The Capcom logo (played once) |
+| `story` | `10` | The story |
+| `briefing` | `1B` | Dr. Moly's words as a stage begins |
+| `goyolk` | `1C` | Goyolk's words as stages 6 and 7 begin |
+| `stage_1` | `00` | Stage 1 |
+| `stage_2` | `01` | Stage 2 |
+| `stage_3` | `02` | Stage 3 |
+| `stage_4` | `03` | Stage 4 |
+| `stage_5` | `04` | Stage 5 |
+| `stage_6` | `05` | Stage 6 |
+| `stage_7` | `06` | Stage 7 |
+| `boss_1` | `07` | Stage 1's boss |
+| `boss_2` | `08` | Stage 2's boss |
+| `boss_3` | `09` | Stage 3's boss |
+| `boss_4` | `0A` | Stage 4's boss |
+| `boss_5` | `0B` | Stage 5's boss |
+| `boss_6` | `0C` | Stage 6's boss |
+| `boss_7` | `0D` | Stage 7's boss |
+| `last_boss` | `0E` | The last boss |
+| `last_boss_2` | `0F` | The last boss's last form |
+| `stage_clear` | `17` | A stage cleared (played once) |
+| `continue` | `13` | The continue, and a name entered |
+| `game_over` | `14` | The game over (played once) |
+| `high_scores` | `15` | The high scores |
+| `ending` | `19` | The ending |
+| `staff` | `1A` | The staff |
 
 ## Final Fight
 
@@ -639,6 +639,33 @@ no name for yet by number.
 | `ranking` | `3A` | Score ranking (played once) |
 | `ryu_ending` | `23` | Ryu's ending |
 | `staff_roll` | `3C` | Staff roll |
+
+## Janpai Puzzle Choukou
+
+| File name | Number | What it is |
+|---|---|---|
+| `story` | `09` | The show: the story and the title |
+| `chapter_begins` | `01` | A chapter's name, and its tiles dealt |
+| `battle_1` | `0A` | The battle: a companion's first chapter |
+| `battle_2` | `0E` | The battle: a companion's second chapter |
+| `training_1` | `15` | How to play, and the training's even chapters |
+| `training_2` | `0F` | The training's odd chapters |
+| `all_stops` | `0B` | An item that stops the sides and the clock |
+| `chapter_won` | `07` | A chapter won |
+| `picture` | `10` | The picture after a chapter |
+| `choice` | `03` | The choice of a companion or a chapter |
+| `between` | `00` | Between two chapters, and after the name's entry |
+| `sides_met` | `13` | A chapter lost: the two sides meet |
+| `no_pair` | `14` | A chapter lost: no pair can go |
+| `continue` | `04` | Continue? |
+| `game_over` | `02` | The end of a game, and the name's entry |
+| `ranking` | `08` | The staff, and the ranking |
+| `song_05` | `05` | In the sound program, but not heard in play |
+| `song_06` | `06` | In the sound program, but not heard in play |
+| `song_0c` | `0C` | In the sound program, but not heard in play |
+| `song_0d` | `0D` | In the sound program, but not heard in play |
+| `song_11` | `11` | In the sound program, but not heard in play |
+| `song_12` | `12` | In the sound program, but not heard in play |
 
 ## Jyangokushi
 
@@ -816,104 +843,6 @@ no name for yet by number.
 | `game_over` | `0A` | Game over |
 | `rankings` | `2F` | The rankings |
 
-## Nemo
-
-| File name | Number | What it is |
-|---|---|---|
-| `story` | `00` | The Story |
-| `stage_1` | `03` | Stage 1: King Morpheus |
-| `stage_1_boss` | `0A` | Stage 1's Boss |
-| `stage_2` | `01` | Stage 2: Slumber Land |
-| `stage_2_boss` | `1C` | Stage 2's Boss |
-| `stage_3` | `05` | Stage 3: Big Balloon |
-| `stage_3_boss` | `0C` | Stage 3's Boss |
-| `stage_4` | `06` | Stage 4: Police Station |
-| `cells` | `65` | The Cells (Stage 4) |
-| `stage_4_boss` | `0D` | Stage 4's Boss |
-| `nightmare_gate` | `14` | The Gate of Nightmare Land |
-| `stage_5` | `07` | Stage 5: Nightmare Land |
-| `ground_shakes` | `6E` | The Ground Shakes (Stage 5) |
-| `stage_5_boss` | `0E` | Stage 5's Boss |
-| `stage_6` | `08` | Stage 6: Nightmare Castle |
-| `stage_6_boss` | `0F` | Stage 6's Boss |
-| `stage_7` | `09` | Stage 7: Nightmare King |
-| `last_boss` | `10` | The Nightmare King |
-| `stage_clear` | `16` | Stage Clear (played once) |
-| `ending` | `5D` | Ending |
-| `awake` | `5C` | Awake |
-| `name` | `19` | A Name for the Ranking |
-| `name_done` | `18` | The Name Given (played once) |
-
-## Mega Twins
-
-| File name | Number | What it is |
-|---|---|---|
-| `world_map` | `00` | Your Name (and the World Map) |
-| `round_1` | `02` | Round 1: the Earth |
-| `round_2` | `03` | Round 2: the Heavens |
-| `round_3` | `04` | Round 3: the Sea |
-| `monster_castle` | `05` | Monster Castle Appears |
-| `round_4_map` | `19` | Round 4: the Map |
-| `round_4_1` | `06` | Round 4, Stage 1: Discovery of Monster Castle |
-| `round_4_2` | `07` | Round 4, Stage 2: Invasion of Monster Castle |
-| `round_4_3` | `08` | Round 4, Stage 3: Monster Castle's Dungeon |
-| `round_4_4` | `09` | Round 4, Stage 4: into the Sky |
-| `round_4_5` | `0A` | Round 4, Stage 5: Top of Monster Castle |
-| `round_5` | `0B` | Round 5: Escape to Paradise |
-| `boss` | `0D` | Boss |
-| `boss_wind_and_thunder` | `1E` | Boss: Wind and Thunder (Round 2) |
-| `boss_clown` | `0F` | Boss: the Clown |
-| `tower_in_the_sky` | `10` | The Tower in the Heavens (Round 2) |
-| `boss_beaten` | `16` | Boss Beaten (played once) |
-| `sea_palace` | `1C` | The Palace under the Sea (Round 3) (played once) |
-| `round_clear` | `0E` | Round Clear (played once) |
-| `down` | `1A` | A Twin Is Down (played once) |
-| `continue` | `12` | Continue? |
-| `epilogue` | `18` | Epilogue |
-| `staff` | `1F` | Staff |
-| `ending` | `11` | The End |
-| `ranking` | `13` | Your Ranking |
-
-## Mega Man: The Power Battle
-
-| File name | Number | What it is |
-|---|---|---|
-| `opening` | `01` | Opening |
-| `player_select` | `02` | Player Select |
-| `boss_select_1` | `03` | Boss Select (Course 1) |
-| `boss_select_2` | `04` | Boss Select (Course 2) |
-| `boss_select_3` | `05` | Boss Select (Course 3) |
-| `versus` | `06` | Versus |
-| `guts_man` | `0F` | Guts Man (and Dust Man) |
-| `wood_man` | `0D` | Wood Man (and Plant Man) |
-| `heat_man` | `11` | Heat Man (and Gyro Man) |
-| `cut_man` | `0E` | Cut Man (and Magnet Man) |
-| `ice_man` | `16` | Ice Man |
-| `crash_man` | `0C` | Crash Man (and Napalm Man) |
-| `gemini_man` | `10` | Gemini Man (and Freeze Man) |
-| `turbo_man` | `12` | Turbo Man |
-| `slash_man` | `13` | Slash Man |
-| `cloud_man` | `17` | Cloud Man |
-| `shade_man` | `14` | Shade Man |
-| `junk_man` | `15` | Junk Man |
-| `wily_castle` | `09` | Wily's Castle |
-| `yellow_devil` | `18` | Yellow Devil and VAN Pookin |
-| `van_pookin` | `1F` | VAN Pookin (one time in sixteen) |
-| `dr_wily` | `19` | Dr. Wily |
-| `boss_beaten` | `07` | Boss Beaten |
-| `dr_wily_beaten` | `1A` | Dr. Wily Beaten |
-| `ending_mega_man` | `1B` | Mega Man's Ending |
-| `ending_proto_man` | `1C` | Proto Man's Ending |
-| `ending_bass` | `1D` | Bass's Ending |
-| `staff` | `1E` | Staff |
-| `new_weapon` | `08` | New Weapon (and the Ranking) |
-| `continue` | `0A` | Continue |
-| `game_over` | `0B` | Game Over |
-
-## Mega Man: The Power Battle (CPS-2)
-
-The same songs as [Mega Man: The Power Battle](#mega-man-the-power-battle).
-
 ## Mega Man 2: The Power Fighters
 
 | File name | Number | What it is |
@@ -964,6 +893,100 @@ The same songs as [Mega Man: The Power Battle](#mega-man-the-power-battle).
 | `staff_bass` | `2D` | The staff, for Bass |
 | `staff_duo` | `2E` | The staff, for Duo |
 
+## Mega Man: The Power Battle
+
+| File name | Number | What it is |
+|---|---|---|
+| `opening` | `01` | Opening |
+| `player_select` | `02` | Player Select |
+| `boss_select_1` | `03` | Boss Select (Course 1) |
+| `boss_select_2` | `04` | Boss Select (Course 2) |
+| `boss_select_3` | `05` | Boss Select (Course 3) |
+| `versus` | `06` | Versus |
+| `guts_man` | `0F` | Guts Man (and Dust Man) |
+| `wood_man` | `0D` | Wood Man (and Plant Man) |
+| `heat_man` | `11` | Heat Man (and Gyro Man) |
+| `cut_man` | `0E` | Cut Man (and Magnet Man) |
+| `ice_man` | `16` | Ice Man |
+| `crash_man` | `0C` | Crash Man (and Napalm Man) |
+| `gemini_man` | `10` | Gemini Man (and Freeze Man) |
+| `turbo_man` | `12` | Turbo Man |
+| `slash_man` | `13` | Slash Man |
+| `cloud_man` | `17` | Cloud Man |
+| `shade_man` | `14` | Shade Man |
+| `junk_man` | `15` | Junk Man |
+| `wily_castle` | `09` | Wily's Castle |
+| `yellow_devil` | `18` | Yellow Devil and VAN Pookin |
+| `van_pookin` | `1F` | VAN Pookin (one time in sixteen) |
+| `dr_wily` | `19` | Dr. Wily |
+| `boss_beaten` | `07` | Boss Beaten |
+| `dr_wily_beaten` | `1A` | Dr. Wily Beaten |
+| `ending_mega_man` | `1B` | Mega Man's Ending |
+| `ending_proto_man` | `1C` | Proto Man's Ending |
+| `ending_bass` | `1D` | Bass's Ending |
+| `staff` | `1E` | Staff |
+| `new_weapon` | `08` | New Weapon (and the Ranking) |
+| `continue` | `0A` | Continue |
+| `game_over` | `0B` | Game Over |
+
+## Mega Man: The Power Battle (CPS-2)
+
+The same songs as [Mega Man: The Power Battle](#mega-man-the-power-battle).
+
+## Mega Twins
+
+| File name | Number | What it is |
+|---|---|---|
+| `world_map` | `00` | Your Name (and the World Map) |
+| `round_1` | `02` | Round 1: the Earth |
+| `round_2` | `03` | Round 2: the Heavens |
+| `round_3` | `04` | Round 3: the Sea |
+| `monster_castle` | `05` | Monster Castle Appears |
+| `round_4_map` | `19` | Round 4: the Map |
+| `round_4_1` | `06` | Round 4, Stage 1: Discovery of Monster Castle |
+| `round_4_2` | `07` | Round 4, Stage 2: Invasion of Monster Castle |
+| `round_4_3` | `08` | Round 4, Stage 3: Monster Castle's Dungeon |
+| `round_4_4` | `09` | Round 4, Stage 4: into the Sky |
+| `round_4_5` | `0A` | Round 4, Stage 5: Top of Monster Castle |
+| `round_5` | `0B` | Round 5: Escape to Paradise |
+| `boss` | `0D` | Boss |
+| `boss_wind_and_thunder` | `1E` | Boss: Wind and Thunder (Round 2) |
+| `boss_clown` | `0F` | Boss: the Clown |
+| `tower_in_the_sky` | `10` | The Tower in the Heavens (Round 2) |
+| `boss_beaten` | `16` | Boss Beaten (played once) |
+| `sea_palace` | `1C` | The Palace under the Sea (Round 3) (played once) |
+| `round_clear` | `0E` | Round Clear (played once) |
+| `down` | `1A` | A Twin Is Down (played once) |
+| `continue` | `12` | Continue? |
+| `epilogue` | `18` | Epilogue |
+| `staff` | `1F` | Staff |
+| `ending` | `11` | The End |
+| `ranking` | `13` | Your Ranking |
+
+## Mercs
+
+| File name | Number | What it is |
+|---|---|---|
+| `mission_1` | `02` | Mission 1 |
+| `mission_2` | `03` | Mission 2 |
+| `mission_3` | `04` | Mission 3 |
+| `mission_4` | `05` | Mission 4 |
+| `mission_5` | `06` | Mission 5 |
+| `mission_6` | `07` | Mission 6 |
+| `mission_7` | `0F` | Mission 7 (and Mission 3's last part) |
+| `boss` | `08` | Boss |
+| `boss_2` | `09` | Boss 2 |
+| `mission_clear` | `0E` | Mission Clear (played once) |
+| `game_over` | `0D` | Game Over (played once) |
+| `best_fighters` | `0A` | Best Fighters |
+| `theme_00` | `00` | Theme 00 |
+| `theme_01` | `01` | Theme 01 |
+| `theme_0b` | `0B` | Theme 0B |
+| `theme_0c` | `0C` | Theme 0C |
+| `theme_10` | `10` | Theme 10 |
+| `theme_11` | `11` | Theme 11 |
+| `theme_12` | `12` | Theme 12 |
+
 ## Mighty! Pang
 
 | File name | Number | What it is |
@@ -995,29 +1018,33 @@ The same songs as [Mega Man: The Power Battle](#mega-man-the-power-battle).
 | `game_over` | `04` | Game Over (played once) |
 | `ranking` | `0D` | The Rankings |
 
-## Mercs
+## Nemo
 
 | File name | Number | What it is |
 |---|---|---|
-| `mission_1` | `02` | Mission 1 |
-| `mission_2` | `03` | Mission 2 |
-| `mission_3` | `04` | Mission 3 |
-| `mission_4` | `05` | Mission 4 |
-| `mission_5` | `06` | Mission 5 |
-| `mission_6` | `07` | Mission 6 |
-| `mission_7` | `0F` | Mission 7 (and Mission 3's last part) |
-| `boss` | `08` | Boss |
-| `boss_2` | `09` | Boss 2 |
-| `mission_clear` | `0E` | Mission Clear (played once) |
-| `game_over` | `0D` | Game Over (played once) |
-| `best_fighters` | `0A` | Best Fighters |
-| `theme_00` | `00` | Theme 00 |
-| `theme_01` | `01` | Theme 01 |
-| `theme_0b` | `0B` | Theme 0B |
-| `theme_0c` | `0C` | Theme 0C |
-| `theme_10` | `10` | Theme 10 |
-| `theme_11` | `11` | Theme 11 |
-| `theme_12` | `12` | Theme 12 |
+| `story` | `00` | The Story |
+| `stage_1` | `03` | Stage 1: King Morpheus |
+| `stage_1_boss` | `0A` | Stage 1's Boss |
+| `stage_2` | `01` | Stage 2: Slumber Land |
+| `stage_2_boss` | `1C` | Stage 2's Boss |
+| `stage_3` | `05` | Stage 3: Big Balloon |
+| `stage_3_boss` | `0C` | Stage 3's Boss |
+| `stage_4` | `06` | Stage 4: Police Station |
+| `cells` | `65` | The Cells (Stage 4) |
+| `stage_4_boss` | `0D` | Stage 4's Boss |
+| `nightmare_gate` | `14` | The Gate of Nightmare Land |
+| `stage_5` | `07` | Stage 5: Nightmare Land |
+| `ground_shakes` | `6E` | The Ground Shakes (Stage 5) |
+| `stage_5_boss` | `0E` | Stage 5's Boss |
+| `stage_6` | `08` | Stage 6: Nightmare Castle |
+| `stage_6_boss` | `0F` | Stage 6's Boss |
+| `stage_7` | `09` | Stage 7: Nightmare King |
+| `last_boss` | `10` | The Nightmare King |
+| `stage_clear` | `16` | Stage Clear (played once) |
+| `ending` | `5D` | Ending |
+| `awake` | `5C` | Awake |
+| `name` | `19` | A Name for the Ranking |
+| `name_done` | `18` | The Name Given (played once) |
 
 ## Night Warriors
 
@@ -1135,6 +1162,27 @@ The same songs as [Mega Man: The Power Battle](#mega-man-the-power-battle).
 
 The same songs as [Progear](#progear).
 
+## Puzz Loop 2
+
+| File name | Number | What it is |
+|---|---|---|
+| `opening` | `1A` | The Opening |
+| `title` | `16` | The Title |
+| `mode_select` | `01` | Mode Select (and the choice of a course) |
+| `ready` | `18` | Ready (played once) |
+| `play_1` | `06` | A Stage, the first of its two tunes (the game draws which) |
+| `play_2` | `0B` | A Stage, the second of its two tunes |
+| `danger` | `0F` | The Balls Are Near the Middle |
+| `stage_clear` | `12` | Stage Clear (and a target reached, and a match won) (played once) |
+| `round_over` | `10` | A Round of Versus Won (played once) |
+| `all_clear` | `17` | The Last Stage Clear (played once) |
+| `ending` | `15` | The Ending |
+| `continue` | `0E` | Continue? |
+| `result` | `13` | The Result |
+| `name_entry` | `14` | Name Entry |
+| `game_over` | `11` | Game Over (played once) |
+| `ranking` | `02` | The Ranking |
+
 ## Quiz & Dragons
 
 | File name | Number | What it is |
@@ -1228,53 +1276,6 @@ The same songs as [Progear](#progear).
 | `continue` | `0F` | Continue? |
 | `game_over` | `10` | The end of a game |
 
-## Puzz Loop 2
-
-| File name | Number | What it is |
-|---|---|---|
-| `opening` | `1A` | The Opening |
-| `title` | `16` | The Title |
-| `mode_select` | `01` | Mode Select (and the choice of a course) |
-| `ready` | `18` | Ready (played once) |
-| `play_1` | `06` | A Stage, the first of its two tunes (the game draws which) |
-| `play_2` | `0B` | A Stage, the second of its two tunes |
-| `danger` | `0F` | The Balls Are Near the Middle |
-| `stage_clear` | `12` | Stage Clear (and a target reached, and a match won) (played once) |
-| `round_over` | `10` | A Round of Versus Won (played once) |
-| `all_clear` | `17` | The Last Stage Clear (played once) |
-| `ending` | `15` | The Ending |
-| `continue` | `0E` | Continue? |
-| `result` | `13` | The Result |
-| `name_entry` | `14` | Name Entry |
-| `game_over` | `11` | Game Over (played once) |
-| `ranking` | `02` | The Ranking |
-
-## Janpai Puzzle Choukou
-
-| File name | Number | What it is |
-|---|---|---|
-| `story` | `09` | The show: the story and the title |
-| `chapter_begins` | `01` | A chapter's name, and its tiles dealt |
-| `battle_1` | `0A` | The battle: a companion's first chapter |
-| `battle_2` | `0E` | The battle: a companion's second chapter |
-| `training_1` | `15` | How to play, and the training's even chapters |
-| `training_2` | `0F` | The training's odd chapters |
-| `all_stops` | `0B` | An item that stops the sides and the clock |
-| `chapter_won` | `07` | A chapter won |
-| `picture` | `10` | The picture after a chapter |
-| `choice` | `03` | The choice of a companion or a chapter |
-| `between` | `00` | Between two chapters, and after the name's entry |
-| `sides_met` | `13` | A chapter lost: the two sides meet |
-| `no_pair` | `14` | A chapter lost: no pair can go |
-| `continue` | `04` | Continue? |
-| `game_over` | `02` | The end of a game, and the name's entry |
-| `ranking` | `08` | The staff, and the ranking |
-| `song_05` | `05` | In the sound program, but not heard in play |
-| `song_06` | `06` | In the sound program, but not heard in play |
-| `song_0c` | `0C` | In the sound program, but not heard in play |
-| `song_0d` | `0D` | In the sound program, but not heard in play |
-| `song_11` | `11` | In the sound program, but not heard in play |
-| `song_12` | `12` | In the sound program, but not heard in play |
 ## Quiz Tonosama no Yabou 2
 
 | File name | Number | What it is |
@@ -1333,93 +1334,6 @@ The same songs as [Progear](#progear).
 | `continue` | `11` | Continue? |
 | `game_over` | `13` | Game over (played once) |
 | `ranking` | `24` | Score ranking (played once) |
-## Street Fighter Zero CPS Changer
-
-| File name | Number | What it is |
-|---|---|---|
-| `ryu` | `01` | Ryu's theme |
-| `ken` | `02` | Ken's theme |
-| `chunli` | `03` | Chun-Li's theme |
-| `sagat` | `04` | Sagat's theme |
-| `sodom` | `05` | Sodom's theme |
-| `adon` | `06` | Adon's theme |
-| `birdie` | `07` | Birdie's theme |
-| `guy` | `08` | Guy's theme |
-| `charlie` | `09` | Charlie's theme |
-| `rose` | `0A` | Rose's theme |
-| `akuma` | `0B` | Akuma's theme |
-| `bison` | `0C` | M. Bison's theme |
-| `dan` | `32` | Dan's theme |
-| `attract` | `0D` | The introduction (and its demonstration fights) (played once) |
-| `player_select` | `0E` | Player select |
-| `versus` | `0F` | Versus screen (played once) |
-| `winner` | `10` | Winner (the winner's quote) (played once) |
-| `challenger` | `12` | Here comes a new challenger (played once) |
-| `continue` | `11` | Continue? |
-| `game_over` | `13` | Game over (played once) |
-| `ranking` | `24` | Score ranking (played once) |
-| `ryu_ending` | `15` | Ryu's ending |
-| `ken_ending` | `16` | Ken's ending |
-| `chunli_ending` | `17` | Chun-Li's ending (and its staff roll) (played once) |
-| `sagat_ending` | `18` | Sagat's ending |
-| `sodom_ending` | `19` | Sodom's ending |
-| `adon_ending` | `1A` | Adon's ending |
-| `birdie_ending` | `1B` | Birdie's ending |
-| `guy_ending` | `1C` | Guy's ending |
-| `charlie_ending` | `1D` | Charlie's ending |
-| `rose_ending` | `1E` | Rose's ending |
-| `akuma_ending` | `1F` | Akuma's ending |
-| `bison_ending` | `20` | M. Bison's ending |
-| `dan_ending` | `33` | Dan's ending |
-| `staff_roll_a` | `21` | Staff roll (after Ryu's, Akuma's, Charlie's, Guy's, Rose's, M. Bison's and Sagat's endings) |
-| `staff_roll_b` | `31` | Staff roll (after Ken's, Adon's, Sodom's, Birdie's and Dan's endings) |
-
-## Three Wonders
-
-| File name | Number | What it is |
-|---|---|---|
-| `title` | `2F` | Three Wonders |
-| `select` | `E6` | The Choice of a Game |
-| `wanderers_1` | `20` | Midnight Wanderers: Stage 1 |
-| `wanderers_1_golem` | `22` | Midnight Wanderers: Golem Wood (Stage 1) |
-| `wanderers_1_caves` | `23` | Midnight Wanderers: The Caves (Stage 1) |
-| `wanderers_2` | `25` | Midnight Wanderers: Stage 2 |
-| `wanderers_2_boss` | `26` | Midnight Wanderers: Stage 2's Boss |
-| `wanderers_3` | `27` | Midnight Wanderers: Stage 3 |
-| `wanderers_3_dumpty` | `28` | Midnight Wanderers: Dumpty (Stage 3) |
-| `wanderers_boss` | `29` | Midnight Wanderers: A Boss (Stages 3 and 5) |
-| `wanderers_4` | `2A` | Midnight Wanderers: Stage 4 |
-| `wanderers_5` | `2C` | Midnight Wanderers: Stage 5 |
-| `wanderers_5_boss` | `2D` | Midnight Wanderers: The Last Boss |
-| `wanderers_clear` | `30` | Midnight Wanderers: Stage Clear (played once) |
-| `wanderers_ending` | `32` | Midnight Wanderers: Ending |
-| `wanderers_name` | `2E` | Midnight Wanderers: A Name for the Ranking |
-| `chariot_1` | `35` | Chariot: Stage 1 |
-| `chariot_2` | `36` | Chariot: Stage 2 |
-| `chariot_3` | `37` | Chariot: Stage 3 |
-| `chariot_4` | `38` | Chariot: Stage 4 |
-| `chariot_5` | `39` | Chariot: Stage 5 |
-| `chariot_6` | `E4` | Chariot: Stage 6 |
-| `chariot_7` | `E5` | Chariot: Stage 7 |
-| `chariot_midway` | `34` | Chariot: The Enemy Midway |
-| `chariot_1_boss` | `3A` | Chariot: Stage 1's Boss |
-| `chariot_2_boss` | `3B` | Chariot: Stage 2's Boss |
-| `chariot_3_boss` | `3C` | Chariot: Stage 3's Boss |
-| `chariot_4_boss` | `3D` | Chariot: Stage 4's Boss |
-| `chariot_5_boss` | `C8` | Chariot: Stage 5's Boss |
-| `chariot_6_boss` | `2B` | Chariot: Stage 6's Boss |
-| `chariot_7_boss` | `C4` | Chariot: Stage 7's Boss |
-| `chariot_clear` | `C2` | Chariot: Stage Clear (played once) |
-| `chariot_ending` | `33` | Chariot: Ending |
-| `chariot_name` | `C7` | Chariot: A Name for the Ranking |
-| `dont_pull_1` | `40` | Don't Pull: Rounds 1, 5, 9 and so on |
-| `dont_pull_2` | `41` | Don't Pull: Rounds 2, 6, 10 and so on |
-| `dont_pull_3` | `42` | Don't Pull: Rounds 3, 7, 11 and so on |
-| `dont_pull_4` | `43` | Don't Pull: Rounds 4, 8, 12 and so on |
-| `dont_pull_start` | `7B` | Don't Pull: A Round Begins (played once) |
-| `dont_pull_time` | `5D` | Don't Pull: Time Over (played once) |
-| `dont_pull_ending` | `3E` | Don't Pull: Ending |
-
 | `ryu_ending` | `15` | Ryu's ending |
 | `ken_ending` | `16` | Ken's ending |
 | `chunli_ending` | `17` | Chun-Li's ending (and its staff roll) (played once) |
@@ -1606,6 +1520,47 @@ The same songs as [Street Fighter II Champion Edition](#street-fighter-ii-champi
 ## Street Fighter Zero 2 Alpha
 
 The same songs as [Street Fighter Alpha 2](#street-fighter-alpha-2).
+
+## Street Fighter Zero CPS Changer
+
+| File name | Number | What it is |
+|---|---|---|
+| `ryu` | `01` | Ryu's theme |
+| `ken` | `02` | Ken's theme |
+| `chunli` | `03` | Chun-Li's theme |
+| `sagat` | `04` | Sagat's theme |
+| `sodom` | `05` | Sodom's theme |
+| `adon` | `06` | Adon's theme |
+| `birdie` | `07` | Birdie's theme |
+| `guy` | `08` | Guy's theme |
+| `charlie` | `09` | Charlie's theme |
+| `rose` | `0A` | Rose's theme |
+| `akuma` | `0B` | Akuma's theme |
+| `bison` | `0C` | M. Bison's theme |
+| `dan` | `32` | Dan's theme |
+| `attract` | `0D` | The introduction (and its demonstration fights) (played once) |
+| `player_select` | `0E` | Player select |
+| `versus` | `0F` | Versus screen (played once) |
+| `winner` | `10` | Winner (the winner's quote) (played once) |
+| `challenger` | `12` | Here comes a new challenger (played once) |
+| `continue` | `11` | Continue? |
+| `game_over` | `13` | Game over (played once) |
+| `ranking` | `24` | Score ranking (played once) |
+| `ryu_ending` | `15` | Ryu's ending |
+| `ken_ending` | `16` | Ken's ending |
+| `chunli_ending` | `17` | Chun-Li's ending (and its staff roll) (played once) |
+| `sagat_ending` | `18` | Sagat's ending |
+| `sodom_ending` | `19` | Sodom's ending |
+| `adon_ending` | `1A` | Adon's ending |
+| `birdie_ending` | `1B` | Birdie's ending |
+| `guy_ending` | `1C` | Guy's ending |
+| `charlie_ending` | `1D` | Charlie's ending |
+| `rose_ending` | `1E` | Rose's ending |
+| `akuma_ending` | `1F` | Akuma's ending |
+| `bison_ending` | `20` | M. Bison's ending |
+| `dan_ending` | `33` | Dan's ending |
+| `staff_roll_a` | `21` | Staff roll (after Ryu's, Akuma's, Charlie's, Guy's, Rose's, M. Bison's and Sagat's endings) |
+| `staff_roll_b` | `31` | Staff roll (after Ken's, Adon's, Sodom's, Birdie's and Dan's endings) |
 
 ## Strider
 
@@ -1856,6 +1811,52 @@ The same songs as [Street Fighter Alpha 2](#street-fighter-alpha-2).
 | `stage_clear` | `10` | A stage cleared (played once) |
 | `continue` | `A2` | Continue? |
 | `game_over` | `13` | Game over (played once) |
+
+## Three Wonders
+
+| File name | Number | What it is |
+|---|---|---|
+| `title` | `2F` | Three Wonders |
+| `select` | `E6` | The Choice of a Game |
+| `wanderers_1` | `20` | Midnight Wanderers: Stage 1 |
+| `wanderers_1_golem` | `22` | Midnight Wanderers: Golem Wood (Stage 1) |
+| `wanderers_1_caves` | `23` | Midnight Wanderers: The Caves (Stage 1) |
+| `wanderers_2` | `25` | Midnight Wanderers: Stage 2 |
+| `wanderers_2_boss` | `26` | Midnight Wanderers: Stage 2's Boss |
+| `wanderers_3` | `27` | Midnight Wanderers: Stage 3 |
+| `wanderers_3_dumpty` | `28` | Midnight Wanderers: Dumpty (Stage 3) |
+| `wanderers_boss` | `29` | Midnight Wanderers: A Boss (Stages 3 and 5) |
+| `wanderers_4` | `2A` | Midnight Wanderers: Stage 4 |
+| `wanderers_5` | `2C` | Midnight Wanderers: Stage 5 |
+| `wanderers_5_boss` | `2D` | Midnight Wanderers: The Last Boss |
+| `wanderers_clear` | `30` | Midnight Wanderers: Stage Clear (played once) |
+| `wanderers_ending` | `32` | Midnight Wanderers: Ending |
+| `wanderers_name` | `2E` | Midnight Wanderers: A Name for the Ranking |
+| `chariot_1` | `35` | Chariot: Stage 1 |
+| `chariot_2` | `36` | Chariot: Stage 2 |
+| `chariot_3` | `37` | Chariot: Stage 3 |
+| `chariot_4` | `38` | Chariot: Stage 4 |
+| `chariot_5` | `39` | Chariot: Stage 5 |
+| `chariot_6` | `E4` | Chariot: Stage 6 |
+| `chariot_7` | `E5` | Chariot: Stage 7 |
+| `chariot_midway` | `34` | Chariot: The Enemy Midway |
+| `chariot_1_boss` | `3A` | Chariot: Stage 1's Boss |
+| `chariot_2_boss` | `3B` | Chariot: Stage 2's Boss |
+| `chariot_3_boss` | `3C` | Chariot: Stage 3's Boss |
+| `chariot_4_boss` | `3D` | Chariot: Stage 4's Boss |
+| `chariot_5_boss` | `C8` | Chariot: Stage 5's Boss |
+| `chariot_6_boss` | `2B` | Chariot: Stage 6's Boss |
+| `chariot_7_boss` | `C4` | Chariot: Stage 7's Boss |
+| `chariot_clear` | `C2` | Chariot: Stage Clear (played once) |
+| `chariot_ending` | `33` | Chariot: Ending |
+| `chariot_name` | `C7` | Chariot: A Name for the Ranking |
+| `dont_pull_1` | `40` | Don't Pull: Rounds 1, 5, 9 and so on |
+| `dont_pull_2` | `41` | Don't Pull: Rounds 2, 6, 10 and so on |
+| `dont_pull_3` | `42` | Don't Pull: Rounds 3, 7, 11 and so on |
+| `dont_pull_4` | `43` | Don't Pull: Rounds 4, 8, 12 and so on |
+| `dont_pull_start` | `7B` | Don't Pull: A Round Begins (played once) |
+| `dont_pull_time` | `5D` | Don't Pull: Time Over (played once) |
+| `dont_pull_ending` | `3E` | Don't Pull: Ending |
 
 ## U.N. Squadron
 

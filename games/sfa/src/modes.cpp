@@ -110,7 +110,10 @@ void RegisterModes() {
     d.playersIn = kPlayersIn;
     d.soundQueue = kSoundQueue;
     d.soundQueueEnd = kSoundQueueEnd;
+    d.soundQueueMask = family::kSoundQueueMask;
+    d.soundEntry = family::kSoundEntry;
     d.tuneOff = kTuneOff;
+    d.noCoins = !family::kCoins;
     d.player1 = kPlayer1;
     d.playerSize = kPlayerSize;
     d.x = kX;
@@ -144,8 +147,8 @@ void RegisterModes() {
     d.modesWords = "Other ways to run the game: training, attract mode, viewers for the stages and the characters, the colour "
                    "editor, survival, endless battle, ring out.";
     modes::Register(d);
-    AddHook(HookAt(0x006FD0), "MatchMade", MatchMade);
-    AddHook(HookAt(0x0070A0), "NextStageChosen", NextStageChosen);
+    AddHook(HookAt(sfa::At(0x006FD0)), "MatchMade", MatchMade);
+    AddHook(HookAt(sfa::At(0x0070A0)), "NextStageChosen", NextStageChosen);
 }
 
 } // namespace cps2recomp

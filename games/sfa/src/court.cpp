@@ -36,7 +36,7 @@ namespace {
     constexpr int kGaugeLevel = 0x90;
 
     // The throw test's end that says no (the catches hooked: RegisterCourt)
-    constexpr uint32_t kCatchFails = 0x020FBE; // (moveq #0,d0; rts: the test's "no")
+    constexpr uint32_t kCatchFails = sfa::At(0x020FBE); // (moveq #0,d0; rts: the test's "no")
 
     // (for finding the facts: SFA_COURT_LOG=1 writes each attack's entry as it comes out)
     void Log(Machine &machine, uint32_t object, uint32_t entry) {
@@ -254,9 +254,9 @@ void RegisterCourt() {
         ar.Pod(g_thrownFrame);
     };
     court::Register(d);
-    AddHook(HookAt(0x00F2FC), "CourtPushApart", PushApart);
-    AddHook(HookAt(0x020F80), "CourtNoCatch", Catch);
-    AddHook(HookAt(0x021032), "CourtNoCatch2", Catch);
+    AddHook(HookAt(sfa::At(0x00F2FC)), "CourtPushApart", PushApart);
+    AddHook(HookAt(sfa::At(0x020F80)), "CourtNoCatch", Catch);
+    AddHook(HookAt(sfa::At(0x021032)), "CourtNoCatch2", Catch);
 }
 
 } // namespace cps2recomp

@@ -15,9 +15,9 @@ namespace cps2recomp {
 namespace {
     using namespace sfa;
 
-    constexpr uint32_t kSetReelAnimation = 0x01E94A; // D0: the character's animation of that number in its third list (the reelings)
-    constexpr uint32_t kAnimate = 0x01E96E;          // the animation on by a step
-    constexpr uint32_t kFly = 0x01EA5E;              // a step through the air: the speeds by their pulls, the place by the speeds
+    constexpr uint32_t kSetReelAnimation = sfa::At(0x01E94A); // D0: the character's animation of that number in its third list (the reelings)
+    constexpr uint32_t kAnimate = sfa::At(0x01E96E);          // the animation on by a step
+    constexpr uint32_t kFly = sfa::At(0x01EA5E);              // a step through the air: the speeds by their pulls, the place by the speeds
     constexpr uint8_t kReelLaunched = 0x13;          // a knock-down's reeling animation, thrown back into the air (the table
                                                      // 01F41A, by the hit's kind: 01D8AC)
     constexpr int32_t kPull = -0x6800;               // what is taken off the speed up each step

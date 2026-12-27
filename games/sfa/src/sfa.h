@@ -8,6 +8,7 @@
 #include "game.h"
 #include "lift.h"
 #include "machine.h"
+#include "places.h"
 
 #include <cstdint>
 
@@ -72,8 +73,8 @@ constexpr uint16_t kTuneChoose = 0x0E, kTuneVersus = 0x0F;
 
 // The sound queue: a ring of sixteen-byte requests at A5-59C2, the word at A5-49C2 the place of the next (012BEE puts
 // one in; 012B3E sends the oldest to the sound CPU), as Alpha 2's; FF05 asks for the music to stop before another
-constexpr uint32_t kSoundQueue = 0xFF263E, kSoundQueueEnd = 0xFF363E;
-constexpr uint16_t kTuneOff = 0xFF05;
+constexpr uint32_t kSoundQueue = family::kSoundQueue, kSoundQueueEnd = family::kSoundQueueEnd;
+constexpr uint16_t kTuneOff = family::kTuneOff;
 
 // The camera: the picture's left edge in the stage (a word of the stage's own scroll screen's record, FF8280), with
 // every place the game keeps it across, its own among them (all found moving together in RAM dumps as the players
@@ -167,8 +168,8 @@ constexpr uint32_t kControls[2] = {0xFF8050, 0xFF8054};
 
 // A player's fight step goes on by kControl, once a step for each player: a person's (01CE40 on, the fight's step of
 // 01CCF4's state table) and the game's computer player's (021DE6 on, of 021DCA's: 01CCDC goes there for one)
-constexpr uint32_t kPlayerDispatch = 0x01CE48, kComputerDispatch = 0x021DF4;
-constexpr uint32_t kHitTaken = 0x00F638;       // an attack has reached the other (A6 the attacker, A1 the other, A3 the
+constexpr uint32_t kPlayerDispatch = sfa::At(0x01CE48), kComputerDispatch = sfa::At(0x021DF4);
+constexpr uint32_t kHitTaken = sfa::At(0x00F638);       // an attack has reached the other (A6 the attacker, A1 the other, A3 the
                                                // attack), after 00F646 has made it a hit or a guarded one
 
 // The player is free to do anything: in charge of itself, and standing, crouching, walking or in its guarding pose
@@ -188,7 +189,7 @@ inline bool CanAct(uint32_t player) {
 // 1B7A0-1B7AF, on the floor's line) with more of the panel's words. The bars, names and clock at the top are a scroll
 // screen's, not objects.
 inline bool IsShadow(uint32_t tile, uint16_t attributes) {
-    return (attributes & 0x1F) == 0x1F && tile >= 0x1B7A0 && tile < 0x1B7B0;
+    return (attributes & 0x1F) == 0x1F && tile >= family::kShadows && tile < family::kShadowsEnd;
 }
 inline bool IsStagePiece(uint16_t attributes) {
     return (attributes & 0x1F) == 0x18 || (attributes & 0x1F) == 0x19;

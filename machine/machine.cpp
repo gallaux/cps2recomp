@@ -1035,13 +1035,18 @@ void Machine::WriteRegister(uint32_t address, uint16_t value, uint16_t mask) {
 // with their coin and Start (in both bytes). F1C006: the settings memory's data out. All 0 while pressed.
 uint16_t Machine::ReadCps1(uint32_t address) {
     const uint16_t p1 = players[0], p2 = players[1];
-    // (a quiz game's fourth button, the first kick's bit, is on the byte's top line)
-    const uint16_t lines = m_roms.board.fourButtons ? 0xFF : 0x7F;
+    // (a quiz game's fourth button and a CPS Changer's, the first kick's bit, are on the byte's top line)
+    const uint16_t lines = m_roms.board.fourButtons || m_roms.board.changer ? 0xFF : 0x7F;
     auto stick = [lines](uint16_t p) { return static_cast<uint16_t>(p & lines); };
     if (address >= 0x800000 && address < 0x800008) {
         // (players 3 and 4's third button is in the bit over players 1 and 2's: Slam Masters)
         auto third = [](uint16_t p) { return static_cast<uint16_t>((p & 0x40) << 1); };
         return static_cast<uint16_t>(~(stick(p1) | third(players[2]) | ((stick(p2) | third(players[3])) << 8)));
+    }
+    if (address == 0x800018 && m_roms.board.changer) {
+        const unsigned pressed = ((p1 & kKick2) ? 0x01 : 0) | ((p2 & kKick2) ? 0x02 : 0) | ((p1 & kCoin) ? 0x04 : 0) | ((p2 & kCoin) ? 0x08 : 0) |
+                                 ((p1 & kStart) ? 0x10 : 0) | ((p2 & kStart) ? 0x20 : 0) | ((p1 & kKick3) ? 0x40 : 0) | ((p2 & kKick3) ? 0x80 : 0);
+        return static_cast<uint16_t>(((~pressed & 0xFF) << 8) | 0xFF);
     }
     if (address == 0x800018) {
         const unsigned pressed = ((p1 & kCoin) ? 0x01 : 0) | ((p2 & kCoin) ? 0x02 : 0) | (serviceButton ? 0x04 : 0) | ((p1 & kStart) ? 0x10 : 0) |
@@ -1208,7 +1213,18 @@ void Machine::WriteCps1(uint32_t address, uint16_t value, uint16_t mask) {
         // which its Z80 reads at F008 and F00A
         if (mask & 0x00FF) {
             // (a request: a custom soundtrack may take it, machine/soundtrack.h)
-            if (HasPackMusic() && address < 0x800188) {
+            if (m_roms.board.changer) {
+                // (the CPS Changer's: the two latches are one request, the first its low byte, and a song is below 0100, an effect
+                // from there on, a command from F000 on; taken by the soundtrack, the board's music stops: F000)
+                const bool high = address >= 0x800188;
+                m_latch[high] = static_cast<uint8_t>(value);
+                if (high && (value & 0xFF) == 0xF0) {
+                    soundtrack.RequestClassic(0xF0, frame);
+                } else if (high && (value & 0xFF) == 0 && m_latch[0] != 0 && m_latch[0] < 0xF0 && soundtrack.RequestClassic(m_latch[0], frame) == 0xF0) {
+                    m_latch[0] = 0;
+                    m_latch[1] = 0xF0;
+                }
+            } else if (HasPackMusic() && address < 0x800188) {
                 // (CPS+ 2.0: what the custom soundtrack leaves goes to the session; the Z80 reads the byte the session
                 // gives it, ReadClassic)
                 m_latch[0] = soundtrack.RequestClassic(static_cast<uint8_t>(value), frame);

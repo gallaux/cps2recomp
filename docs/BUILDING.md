@@ -22,6 +22,7 @@ the build tells you which one is missing or different.
 | [Hyper Street Fighter II](../games/hsf2/README.md) | `hsf2` | `hsf2` (USA 040202) |
 | [Jyangokushi](../games/jyangoku/README.md) | `jyangoku` | `jyangoku` (Japan 990527) |
 | [Street Fighter Alpha](../games/sfa/README.md) | `sfa` | `sfa` (Europe 950727) |
+| [Street Fighter Zero (CPS Changer)](../games/sfzch/README.md) | `sfzch` | `sfzch` (Japan 951020) |
 | [Street Fighter Alpha 2](../games/sfa2/README.md) | `sfa2` | `sfa2u` (USA 960430) |
 | [Street Fighter Alpha 2 (Japan)](../games/sfz2j/README.md) | `sfz2j` | `sfz2j` (Japan 960430) |
 | [Street Fighter Zero 2 Alpha](../games/sfz2al/README.md) | `sfz2al` | `sfz2al` (Asia 960826) |

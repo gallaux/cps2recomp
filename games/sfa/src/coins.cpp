@@ -17,6 +17,9 @@ namespace {
 // alone and sets what the board's start sets for that mode; from then on Start lets a player in without a coin and the
 // title says "FREE PLAY" where it would count credits.
 void CoinsFrame(Machine &) {
+    if constexpr (!sfa::family::kCoins) {
+        return; // (Start is enough: the CPS Changer's)
+    }
     if (FeatureOn("free_play")) {
         if (!Ram8(kFreePlay)) {
             SetRam8(kFreePlay, 1);
@@ -33,6 +36,9 @@ void CoinsFrame(Machine &) {
 }
 
 void RegisterCoins() {
+    if constexpr (!sfa::family::kCoins) {
+        return;
+    }
     TheGame().features.push_back({"free_play", "Game", "Free play", "Start works without a coin.", kFeatureEnhanced});
 }
 

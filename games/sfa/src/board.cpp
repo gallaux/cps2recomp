@@ -111,8 +111,7 @@ void BoardState(Archive &ar) {
 
 void RegisterBoard() {
     Game &game = TheGame();
-    game.pages.push_back({kPage, "", "The board's own settings, as its test menu has them (Configuration): each as the board is set "
-                                     "unless chosen here. Taken when the game starts or is reset."});
+    game.pages.push_back({kPage, "", sfa::family::kBoardWords});
     constexpr const char *kAsSet = "As the board is set";
     game.features.push_back({"board_difficulty", kPage, "Difficulty", "How well the computer fights.", 0,
                              {kAsSet, "Easy", "Normal", "Hard 1", "Hard 2", "Hard 3", "Hard 4", "Hard 5", "Expert"}});
@@ -130,8 +129,8 @@ void RegisterBoard() {
                              {kAsSet, "Off", "Free select"}});
     game.features.push_back({"board_continue", kPage, "Continue", "Whether a game over can be continued.", 0, {kAsSet, "Off", "On"}});
     game.features.push_back({"board_demo_sound", kPage, "Demo sound", "Whether the attract mode plays sound.", 0, {kAsSet, "Off", "On"}});
-    AddHook(HookAt(0x001108), "SettingsRead", SettingsRead);
-    AddHook(HookAt(0x004076), "GameBegins", GameBegins);
+    AddHook(HookAt(sfa::At(0x001108)), "SettingsRead", SettingsRead);
+    AddHook(HookAt(sfa::At(0x004076)), "GameBegins", GameBegins);
 }
 
 } // namespace cps2recomp

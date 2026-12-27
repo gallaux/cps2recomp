@@ -26,9 +26,9 @@ namespace {
 } // namespace
 
 void RegisterDramatic() {
-    AddHook(HookAt(0x018DB2), "CodesDone", CodesDone);
-    dramatic::Register("Two players, player 1 choosing Ryu and player 2 Ken, fight M. Bison together: the board's "
-                       "dramatic battle, with no code.");
+    AddHook(HookAt(sfa::At(0x018DB2)), "CodesDone", CodesDone);
+    AddHook(HookAt(sfa::family::kCodesDoneToo), "CodesDoneToo", CodesDone);
+    dramatic::Register(sfa::family::kDramaticHelp);
 }
 
 } // namespace cps2recomp

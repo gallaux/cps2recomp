@@ -48,7 +48,8 @@ void ChoosingBeforeFrame(Machine &machine) {
 }
 
 void RegisterChoosing() {
-    AddHook(HookAt(0x0191AC), "Choosing", Choosing);
+    AddHook(HookAt(sfa::At(0x0191AC)), "Choosing", Choosing);
+    AddHook(HookAt(sfa::family::kChoosingToo), "ChoosingToo", Choosing);
     TheGame().features.push_back({"hidden_characters", "Game", "Hidden characters",
                                   "The three hidden characters with no code: hold Start as you choose Ryu for Akuma, Sagat for M. "
                                   "Bison, or Ken for Dan (the button still chooses the colours)."});

@@ -37,7 +37,7 @@ namespace {
 
     // The interrupt's call of the routine that starts the bases again (0011F0, before the writes at 0011F4), and the
     // scroll registers' writes (0016A4)
-    constexpr uint32_t kWriteBases = 0x0011F0, kScrollService = 0x0016A4;
+    constexpr uint32_t kWriteBases = sfa::At(0x0011F0), kScrollService = sfa::At(0x0016A4);
 
     bool On() {
         return FeatureOn("one_frame_less");
@@ -85,6 +85,9 @@ namespace {
 } // namespace
 
 void RegisterEarlyPicture() {
+    if constexpr (!sfa::family::kObjectBanks) {
+        return; // (the CPS Changer's: a CPS-1 has one bank)
+    }
     Machine::objectBankShown = BankShown;
     AddWatch(kWriteBases, "EarlyBases", WriteBases);
     AddWatch(kScrollService, "EarlyScroll", ScrollService);

@@ -92,6 +92,10 @@ struct Board {
     // (a classic CPS-1) a dial for each player on the B-board, whose place a uPD4701 counts: game.cfg's
     // `board = cps1-classic dial` (Forgotten Worlds; Machine::TurnDials)
     bool dial = false;
+    // (a classic CPS-1) a CPS Changer's cartridge, played with two pads (game.cfg's `board = cps1-classic changer`): six buttons
+    // each and Select, no coins, no service button and no test switch. Button 4 is on the top line of the stick's byte, and
+    // buttons 5 and 6 and Select, which is where the coin is on other boards, are among the system's switches (MAME's sfzch)
+    bool changer = false;
     uint32_t gfxBanks[4] = {};
     std::vector<GfxRange> gfxMap;
     // (a CPS-1) its 68000's clock in MHz, 10 or 12 (game.cfg's cpu_clock), and its three banks of DIP switches, A, B

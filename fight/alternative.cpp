@@ -441,7 +441,7 @@ bool ToRound(Machine &machine, int32_t &frames, bool choose) {
     if (RoundFought()) {
         return true;
     }
-    if (Ram8(d.credits) < 2) {
+    if (!d.noCoins && Ram8(d.credits) < 2) {
         SetRam8(d.credits, 2);
     }
     const bool press = frames++ % 16 < 6;
@@ -471,6 +471,12 @@ void PlaySound(uint16_t code) {
     if (d.soundEntry == 2) { // (a ring of words)
         SetRam16(d.soundQueue + at, code);
         SetRam16(d.soundQueueEnd, static_cast<uint16_t>((at + 2) & d.soundQueueMask));
+        return;
+    }
+    if (d.soundEntry == 4) { // (a ring of words, two for each)
+        SetRam16(d.soundQueue + at, code);
+        SetRam16(d.soundQueue + ((at + 2) & d.soundQueueMask), 0xFF00);
+        SetRam16(d.soundQueueEnd, static_cast<uint16_t>((at + 4) & d.soundQueueMask));
         return;
     }
     SetRam32(d.soundQueue + at, code);

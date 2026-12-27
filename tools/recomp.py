@@ -435,7 +435,7 @@ def main():
             names.update((n, at(w, int(v, 16))) for n, w, v in
                          re.findall(r"\b(k\w+)\s*=\s*(?:\w+::)?(At\(\s*)?0x([0-9A-Fa-f]+)", text))
         for text in texts:
-            for wrapped, where in re.findall(r"(?:Add(?:Hook|Rewrite)|HookAt)\(\s*(?:HookAt\(\s*)?(?:\w+::)?(At\(\s*)?(0x[0-9A-Fa-f]+|k\w+)",
+            for wrapped, where in re.findall(r"(?:Add(?:Hook|Rewrite)|HookAt)\(\s*(?:HookAt\(\s*)?(?:\w+::)*(At\(\s*)?(0x[0-9A-Fa-f]+|k\w+)",
                                              text):
                 if where.startswith("0x"):
                     hooks.add(at(wrapped, int(where, 16)))

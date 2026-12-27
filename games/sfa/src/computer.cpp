@@ -33,25 +33,25 @@ namespace {
     using namespace sfa;
 
     // The routines here, and the game's that they use
-    constexpr uint32_t kChance = 0x0227F6, kComputerThinks = 0x022810, kBrokenOff = 0x02348A;
-    constexpr uint32_t kComputerReactions = 0x023B78, kAnswerNow = 0x023CC6;
-    constexpr uint32_t kRandom = 0x016462;        // a made-up byte in D0
-    constexpr uint32_t kAttackComing = 0x0226B2;  // is an attack of the other side's coming? (in the flags)
-    constexpr uint32_t kAttackAnswer = 0x02191A;  // a normal at the other's attack, by which of its boxes reach (kStance...)
+    constexpr uint32_t kChance = sfa::At(0x0227F6), kComputerThinks = sfa::At(0x022810), kBrokenOff = sfa::At(0x02348A);
+    constexpr uint32_t kComputerReactions = sfa::At(0x023B78), kAnswerNow = sfa::At(0x023CC6);
+    constexpr uint32_t kRandom = sfa::At(0x016462);        // a made-up byte in D0
+    constexpr uint32_t kAttackComing = sfa::At(0x0226B2);  // is an attack of the other side's coming? (in the flags)
+    constexpr uint32_t kAttackAnswer = sfa::At(0x02191A);  // a normal at the other's attack, by which of its boxes reach (kStance...)
 
     // The scripts' tables, by character (a long each): the four banks'. And, read through the program counter, the
     // characters' own tests of whether a special can be done now (a routine each) and their think times (a table each)
-    constexpr uint32_t kPlans = 0x023E2A, kTactics = 0x023E5E, kReactionScripts = 0x023E92, kAnswers = 0x023EC6;
-    constexpr uint32_t kCanDoSpecial = 0x023A3E, kThinkByCharacter = 0x0239FC;
+    constexpr uint32_t kPlans = sfa::At(0x023E2A), kTactics = sfa::At(0x023E5E), kReactionScripts = sfa::At(0x023E92), kAnswers = sfa::At(0x023EC6);
+    constexpr uint32_t kCanDoSpecial = sfa::At(0x023A3E), kThinkByCharacter = sfa::At(0x0239FC);
     // A think time's part at random: one of 16 (signed words)
-    constexpr uint32_t kThinkRandom = 0x023EFA;
+    constexpr uint32_t kThinkRandom = sfa::At(0x023EFA);
     // Chance tables: a long for each level, of which a random bit says yes or no (Chance). kCharacterChances by
     // character (128 bytes each): whether to break in; its first character's also whether to Alpha counter. For
     // everyone: the others.
     constexpr uint32_t kPlanOrTactic = 0x11FB18, kBrokenOffChances = 0x11FB98, kGoToChances = 0x120498;
     constexpr uint32_t kCharacterChances = 0x11FC18;
     // Projectiles by a class (bytes): 16 for each kind of projectile, by its step (tests 30 and 32)
-    constexpr uint32_t kProjectileClasses = 0x0231C4;
+    constexpr uint32_t kProjectileClasses = sfa::At(0x0231C4);
 
     constexpr int32_t kNoComputer = 0x2E0E;    // from A5, a byte: not zero: the computer does nothing
 

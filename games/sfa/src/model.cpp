@@ -38,7 +38,7 @@ namespace {
     // The characters in the menu's order, by their numbers in the game
     constexpr int kCharacterNumbers[] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};
     // The "Animation" choice: standing as in a fight, or one of the three tables (in the order they are in the ROM)
-    constexpr uint32_t kAnimationTables[3] = {0x01FEBE, 0x01FEF2, 0x01FF5A};
+    constexpr uint32_t kAnimationTables[3] = {sfa::At(0x01FEBE), sfa::At(0x01FEF2), sfa::At(0x01FF5A)};
     constexpr int kMostAnimations = 256;
     constexpr uint32_t kFrameBytes = 0x18, kFramePicture = 0x04, kFrameJump = 0x18, kFrameFollows = 0x02;
     constexpr uint16_t kForGood = 0x0FFF;

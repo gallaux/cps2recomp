@@ -5,6 +5,7 @@
 #include "battle.h"
 #include "colours.h"
 #include "game.h"
+#include "places.h"
 #include "session.h"
 
 namespace cps2recomp {
@@ -51,6 +52,9 @@ void RegisterGame() {
     RegisterColours();
     RegisterChoosing();
     RegisterDramatic();
+    if constexpr (sfa::family::kRegisterOwn != nullptr) {
+        sfa::family::kRegisterOwn();
+    }
     RegisterWidescreen();
     RegisterCoins();
     RegisterCheats();

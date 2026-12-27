@@ -123,6 +123,7 @@ the in-game menu.
 | Ring of Destruction | `ringdest` |
 | Saturday Night Slam Masters | `slammast` |
 | Street Fighter Alpha | `sfa` |
+| Street Fighter Zero CPS Changer | `sfzch` |
 | Street Fighter Alpha 2 | `sfa2` |
 | Street Fighter Alpha 2 Japan | `sfz2j` |
 | Street Fighter Alpha 3 | `sfa3` |

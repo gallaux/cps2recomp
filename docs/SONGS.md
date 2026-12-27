@@ -50,6 +50,7 @@ no name for yet by number.
 - [Puzz Loop 2](#puzz-loop-2) (16)
 - [Janpai Puzzle Choukou](#janpai-puzzle-choukou) (22)
 - [Street Fighter Alpha](#street-fighter-alpha) (37)
+- [Street Fighter Zero CPS Changer](#street-fighter-zero-cps-changer) (36)
 - [Street Fighter Alpha 2](#street-fighter-alpha-2) (59)
 - [Street Fighter Alpha 3](#street-fighter-alpha-3) (44)
 - [Street Fighter II Champion Edition](#street-fighter-ii-champion-edition) (29)
@@ -1300,6 +1301,47 @@ The same songs as [Progear](#progear).
 | `continue` | `11` | Continue? |
 | `game_over` | `13` | Game over (played once) |
 | `ranking` | `24` | Score ranking (played once) |
+## Street Fighter Zero CPS Changer
+
+| File name | Number | What it is |
+|---|---|---|
+| `ryu` | `01` | Ryu's theme |
+| `ken` | `02` | Ken's theme |
+| `chunli` | `03` | Chun-Li's theme |
+| `sagat` | `04` | Sagat's theme |
+| `sodom` | `05` | Sodom's theme |
+| `adon` | `06` | Adon's theme |
+| `birdie` | `07` | Birdie's theme |
+| `guy` | `08` | Guy's theme |
+| `charlie` | `09` | Charlie's theme |
+| `rose` | `0A` | Rose's theme |
+| `akuma` | `0B` | Akuma's theme |
+| `bison` | `0C` | M. Bison's theme |
+| `dan` | `32` | Dan's theme |
+| `attract` | `0D` | The introduction (and its demonstration fights) (played once) |
+| `player_select` | `0E` | Player select |
+| `versus` | `0F` | Versus screen (played once) |
+| `winner` | `10` | Winner (the winner's quote) (played once) |
+| `challenger` | `12` | Here comes a new challenger (played once) |
+| `continue` | `11` | Continue? |
+| `game_over` | `13` | Game over (played once) |
+| `ranking` | `24` | Score ranking (played once) |
+| `ryu_ending` | `15` | Ryu's ending |
+| `ken_ending` | `16` | Ken's ending |
+| `chunli_ending` | `17` | Chun-Li's ending (and its staff roll) (played once) |
+| `sagat_ending` | `18` | Sagat's ending |
+| `sodom_ending` | `19` | Sodom's ending |
+| `adon_ending` | `1A` | Adon's ending |
+| `birdie_ending` | `1B` | Birdie's ending |
+| `guy_ending` | `1C` | Guy's ending |
+| `charlie_ending` | `1D` | Charlie's ending |
+| `rose_ending` | `1E` | Rose's ending |
+| `akuma_ending` | `1F` | Akuma's ending |
+| `bison_ending` | `20` | M. Bison's ending |
+| `dan_ending` | `33` | Dan's ending |
+| `staff_roll_a` | `21` | Staff roll (after Ryu's, Akuma's, Charlie's, Guy's, Rose's, M. Bison's and Sagat's endings) |
+| `staff_roll_b` | `31` | Staff roll (after Ken's, Adon's, Sodom's, Birdie's and Dan's endings) |
+
 ## Three Wonders
 
 | File name | Number | What it is |

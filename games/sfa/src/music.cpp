@@ -4,12 +4,16 @@
 // program (driver 1.05A) keeps a table of its songs at 0x9006, four bytes a song, as Alpha 2's 1.05C does: the
 // word at 0x9000 is how many (0x300), and a song whose data starts with a 0 is music.
 #include "game.h"
+#include "places.h"
+
+#include <vector>
 
 namespace cps2recomp {
 
 void RegisterMusic() {
-    TheGame().songTable = 0x9006;
-    TheGame().songCount = 0x300;
+    TheGame().songTable = sfa::family::kSongTable;
+    TheGame().songCount = sfa::family::kSongCount;
+    TheGame().songEntry = sfa::family::kSongEntry;
     // Found by playing (CPS2RECOMP_SOUNDTRACK_LOG, with pictures where each starts): a fight on each stage, the
     // one-player ladder to its end with every character, a lost game, a challenger and attract mode; and --music-test
     // for the ones the board plays once (`true`: quiet before 90 s). Three the board has are not placed yet: 14 (once,
@@ -56,6 +60,9 @@ void RegisterMusic() {
         {0x21, "staff_roll_a", "Staff roll (after Ryu's, Akuma's, Charlie's, Guy's, Rose's, M. Bison's and Sagat's endings)"},
         {0x31, "staff_roll_b", "Staff roll (after Ken's, Adon's, Sodom's, Birdie's and Dan's endings)"},
     };
+    if constexpr (!sfa::family::kQSoundNotice) {
+        std::erase_if(TheGame().songs, [](const Song &song) { return song.number == 0x22; });
+    }
 }
 
 } // namespace cps2recomp

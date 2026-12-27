@@ -69,11 +69,11 @@ void RegisterColours() {
     d.ranges = Ranges;
     // The last of the set's program files has every character's colours; PalMod never changes its first part, which is
     // the game's data
-    d.romFile = "sfz.06";
+    d.romFile = sfa::family::kColourFile;
     d.romFileAt = 0x180000;
     d.romFileSize = 0x80000;
     d.same = {0x180000, 0x190000};
-    d.romFileWhose = "Street Fighter Alpha's, 950727";
+    d.romFileWhose = sfa::family::kColourFileWhose;
     d.featureDescription = "Characters in the colours of the files in the \"palettes\" folder in the game's data folder: a "
                            "sfz.06 changed with PalMod, and text files, one a character (Sakura.txt), which go before it. "
                            "With no files the game's own colours. They are taken when a player is coloured: at the next round.";

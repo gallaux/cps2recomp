@@ -10,6 +10,12 @@
   player: pairs joined by a line of two corners at most, before the two halves of the tiles meet. The tiles that can go outlined, a pointer
   that finds them, any pair taken and four other cheats, a first chapter to choose, score attack, attract mode by its parts, the board's
   settings (Gal mode among them: the game has nudity unless it is off), the ranking kept, the custom soundtrack.
+- **Street Fighter Zero for the CPS Changer** (early; `games/sfzch`, set `sfzch`, Japan 951020): the home cartridge's Street Fighter Alpha, a
+  CPS-1 game, with everything Alpha's port has (training, the battle modes, widescreen, custom colours, the viewers, online play) from the
+  same sources, and the cartridge's own extras as switches: a dramatic battle with any two characters or with the computer as the partner,
+  Tokoton, the hidden mode, the choice of the route. The toolkit knows the Changer's two pads (`board = cps1-classic changer`) and its
+  two-byte sound requests.
+
 - **Pnickies** (early; `games/pnickies`, set `pnickj`, CPS-1, Japan 940608): Compile's and Capcom's falling jelly of 1994, for one player or
   two against each other or side by side, at one machine or online. The game's words in Japanese or in the English the program has too,
   a start at any level, any of the board's thirty-two unused songs, cheats, score attack, attract mode by its parts, the pictures in a viewer,

@@ -150,7 +150,7 @@ namespace {
         if (Ram8(m.playersIn) == 3 || ++g_bootFrames > kBootMost) {
             g_boot = false;
             SetFastForward(false);
-        } else if (Ram8(m.credits) < 2 && !FeatureOn("free_play")) {
+        } else if (!m.noCoins && Ram8(m.credits) < 2 && !FeatureOn("free_play")) {
             one = press ? kCoin : 0;
         } else if (m.startsTogether) {
             one = two = press ? kStart : 0;

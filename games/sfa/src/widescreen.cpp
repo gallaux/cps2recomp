@@ -47,13 +47,13 @@ namespace {
     constexpr uint32_t kStripAcross = 0x38, kStripUp = 0x39; // bytes: which half of 64 pixels the last strip was drawn at
     constexpr uint32_t kAtEdge = 0x13C; // a player's: 1 at the picture's left edge, 2 at its right
     // Routines the rewrites call
-    constexpr uint32_t kOuterEdges = 0x01A9A8; // D0: the players' left edge, D1 their right (the camera follows these)
-    constexpr uint32_t kHeights = 0x01AA2A;    // D1: the higher player's height (D0 the lower)
-    constexpr uint32_t kStripPlace = 0x01ADA0; // D0 the way it went: D2, D3 where the strip is from the camera
-    constexpr uint32_t kStripMap = 0x01ACEA;   // A1: where in the map; D5, D6 the strip's place
-    constexpr uint32_t kStripPlan = 0x01AD24;  // A0: where in the stage's plan
-    constexpr uint32_t kStripDown = 0x01ADBC;  // a column of the plan drawn into the map
-    constexpr uint32_t kStripAcrossRow = 0x01AE44; // a row
+    constexpr uint32_t kOuterEdges = sfa::At(0x01A9A8); // D0: the players' left edge, D1 their right (the camera follows these)
+    constexpr uint32_t kHeights = sfa::At(0x01AA2A);    // D1: the higher player's height (D0 the lower)
+    constexpr uint32_t kStripPlace = sfa::At(0x01ADA0); // D0 the way it went: D2, D3 where the strip is from the camera
+    constexpr uint32_t kStripMap = sfa::At(0x01ACEA);   // A1: where in the map; D5, D6 the strip's place
+    constexpr uint32_t kStripPlan = sfa::At(0x01AD24);  // A0: where in the stage's plan
+    constexpr uint32_t kStripDown = sfa::At(0x01ADBC);  // a column of the plan drawn into the map
+    constexpr uint32_t kStripAcrossRow = sfa::At(0x01AE44); // a row
 
     bool g_play = false;  // fights are played in the wide picture
     bool g_shown = false; // fights are shown in the wide picture (played in it, or played as on the board)
@@ -456,15 +456,15 @@ namespace {
 void RegisterWidescreen() {
     modes::Focus(FocusPlace, 44, 112);
     TheGame().widestPicture = [] { return Video::kWidth + (FeatureOn("widescreen") ? 2 * kSide : 0); };
-    AddRewrite(0x01A57A, "CameraAcross", CameraAcross, kFreeFlags, 256);
-    AddRewrite(0x01A5F2, "CameraUp", CameraUp, kFreeFlags, 222);
-    AddRewrite(0x01EEEA, "KeepIn", KeepIn, kFreeFlags, 148);
-    AddRewrite(0x01EFA2, "KeepBothIn", KeepBothIn, kFreeFlags, 200);
+    AddRewrite(sfa::At(0x01A57A), "CameraAcross", CameraAcross, kFreeFlags, 256);
+    AddRewrite(sfa::At(0x01A5F2), "CameraUp", CameraUp, kFreeFlags, 222);
+    AddRewrite(sfa::At(0x01EEEA), "KeepIn", KeepIn, kFreeFlags, 148);
+    AddRewrite(sfa::At(0x01EFA2), "KeepBothIn", KeepBothIn, kFreeFlags, 200);
     // (a stage's pieces in the wide picture's added columns: the game draws an object only near the board's picture,
     // and played wide that counts the added columns too: fight/wide_near.h)
     // (015BA6: D0 the object's place less its scroll screen's; drawn at 015BC4, not at 015BE4)
-    AddHook(0x015BBA, "NearPicture", [](M68K &c) {
-        return Margin() && wide::NearPicture(c, static_cast<int16_t>(c.d[0]), 0x40, 0x200, Margin(), 0x015BC4, 0x015BE4);
+    AddHook(sfa::At(0x015BBA), "NearPicture", [](M68K &c) {
+        return Margin() && wide::NearPicture(c, static_cast<int16_t>(c.d[0]), 0x40, 0x200, Margin(), sfa::At(0x015BC4), sfa::At(0x015BE4));
     });
     // (not in the Enhanced preset: it shows more of the stage than the board does, and a player who wants the game as
     // it is played in competition must not get that without asking)

@@ -35,10 +35,12 @@ inline constexpr const char *kColourFile = "sfz.06", *kColourFileWhose = "Street
 // - a second copy of the character choice, and in it 018DB2 (src/dramatic.cpp) and 0191AC (src/choosing.cpp); none: 0
 inline constexpr uint32_t kCodesDoneToo = 0, kChoosingToo = 0;
 // - the dramatic battle's two (src/dramatic.cpp)
-inline constexpr const char *kDramaticHelp = "Two players, player 1 choosing Ryu and player 2 Ken, fight M. Bison together: the board's "
-                                             "dramatic battle, with no code.";
+inline constexpr const char *kDramaticHelp = "Two players, whoever they choose, fight M. Bison together: the board's dramatic battle, "
+                                             "with no code. (The board has it for Ryu and Ken alone; its CPS Changer version for any two.)";
 // - the tiles of the fighters' shadows (src/sfa.h, IsShadow)
 inline constexpr uint32_t kShadows = 0x1B7A0, kShadowsEnd = 0x1B7B0;
+// - what the CPS Changer's version added, as switches of this one (src/extras.cpp)
+inline constexpr bool kExtras = true;
 // - what its own sources add (none)
 inline constexpr void (*kRegisterOwn)() = nullptr;
 

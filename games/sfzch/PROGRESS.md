@@ -15,7 +15,8 @@
 
 ## What differs from Alpha's program
 
-- Not used from Alpha's sources: the computer player's rewrites (this program's own code runs) and One frame less (this board has one bank of objects).
+- Not used from Alpha's sources: the computer player's rewrites (this program's own code runs), One frame less (this board has one bank of objects), and the
+  extras made for Alpha (extras.cpp: this program has them itself).
 - The character choice is there twice: at 015E3C, and at 017016 for the hidden mode, with the routes after it. Both have Alpha's hooks.
 - The hit's routine tests one more byte before the health goes down (Tokoton's), so 00FA2A is 00E238 here.
 - The fighters' shadows are tiles B7A0 to B7CC.

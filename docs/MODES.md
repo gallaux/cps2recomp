@@ -69,7 +69,8 @@ into a fighter knocks them down. First to 3, 5 or 10, against the CPU or player 
 Alpha, Zero 2 Alpha and Alpha 3 have a dramatic battle of the board's own: two fighters against one of the computer's,
 entered on the board with a code. The switch on the page does what the code does, so the next game begun is the
 dramatic battle. In Zero 2 Alpha and Alpha 3, two players fight side by side, and a player alone gets the computer as
-partner. In Alpha, player 1 must choose Ryu and player 2 Ken, against M. Bison. It is the game's own fight, so online
+partner. In Alpha, two players fight M. Bison, whoever they choose (the board asks for Ryu and Ken), and a player alone with Ryu
+or Ken can have the computer play the other: both from the game's CPS Changer version. It is the game's own fight, so online
 it plays as any match does. The sources: `fight/dramatic.h` and each game's `dramatic.cpp`.
 
 Alpha 3 also has it 2 vs 2, all four fighters on screen at once: players 1 and 2 against two of the computer's; player

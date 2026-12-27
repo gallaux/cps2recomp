@@ -335,10 +335,38 @@ the Board page's and the title's tests above); Vampire Savior's and the games bu
 - The game's own extras for the dummy, as Alpha 2's port has them (the Alpha counter while guarding), once their
   commands are checked here.
 
+## From the CPS Changer's version (src/extras.cpp)
+
+The game's home version (games/sfzch, whose program is this one with its code moved) has extras the board has not. Read from the two
+programs side by side, and made here as hooks at the board's own tests, each doing nothing without its switch. The marks are bytes the
+game clears and never uses, FFAE4F to FFAE54, where the Changer's program has its own.
+
+- **The dramatic battle with any two characters**: 0043AC asks for Ryu and Ken, and from there the board tells the three fighters apart by
+  character: "is it Ken" (+A2 is 1) for player 2 and "is it M. Bison" (+A2 is 0A) for the opponent. The Changer's tells them by their
+  records. About thirty places: the hits kept apart (00F4FC, 00F6A6), thrown things (00FF82, 0101AA, 010556, 010568), the places at a round's
+  start (01CDF8), M. Bison's coming in (01CD80, 032AB2), who landed the last hit (00FAC6, 021164, and 016CB6 and 006914 that ask), the end
+  (00520A), the winner's words (006222), the panel's faces and names (01890C, 018936; their colours 011144, 01133E).
+- **Its colours**: the board loads Ryu's first seven lines with Ken's first after them, and M. Bison's (01103C, 01123A); player 2 is then in
+  line 7. The Changer loads player 1's eight in 00-07, M. Bison's in 08-0F and player 2's in 18-1E, the stage's own pieces' (this fight's stage
+  has none). The places that put player 2 back in its colours: 01D818, 01DA7C, 01DAC4, 01DB60, 01DF46, 01E888, 021634, 02DD74, 01EE9A, and 03C556.
+- Ryu and Ken in their own colours are left to the board's code, unchanged.
+- **The computer as the partner**: a one-player game with Ryu or Ken in the punch's colours. The set-up (0043AC) as the Changer's 003A08; the
+  round's winner is never the partner (004CBE); after it the player goes on to the first of the list (00520A). Its levels as the board's
+  dramatic battle has them (01C028).
+- **The opponents**: 007134, 64 bytes a character: eight lists of eight, the same bytes in both programs. The board draws one as a game begins
+  (0040F6: FFAE21); the "Opponents" switch says which. The Changer's four hidden routes fill the list with one character (007004) and do not
+  pass over those already met (006FC4, 007086).
+- **Tokoton**: the clock, the health and the gauges held, with the cheats' own hooks.
+- Alpha EX changes this same code for a dramatic battle of its own: with that set none of these hooks is made.
+- Checked (2026-12-27): every switch off, the same frames as before over 60,000; rollback with each switch, online with the dramatic battle, and
+  the native picture of a pair's and a partner's fight; every fighter seen in it, won, lost and continued. Not played by hand.
+- Not taken: the hidden mode's red title and its option screen (this board has a test menu), and its character choice (the hidden characters
+  have their own switch here).
+
 ## Dramatic battle
 
 The board's hidden three-fighter fight (src/dramatic.cpp): Ryu (player 1) and Ken (player 2) against M. Bison in the
 third record (C00) on his stage. Its codes set A5+2E49 when the second player has chosen (018D98: both players' +66
-negative, no hidden pick); a round's set-up (0043AC) with it and the two characters sets A5+2E38. The Alternative
+negative, no hidden pick); a round's set-up (0043AC) with it and the two characters sets A5+2E38 (any two characters: above). The Alternative
 modes switch takes the codes as done at 018DB2. Run with games/sfa/movies/versus.txt (whose players choose Ryu and
 Ken) and `--features free_play,dramatic_battle`: 12,000 frames with no instruction left to the interpreter.

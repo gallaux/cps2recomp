@@ -10,6 +10,8 @@
 
 namespace cps2recomp {
 
+bool Tokoton(); // extras.cpp
+
 namespace {
     using namespace sfa;
 
@@ -32,7 +34,7 @@ namespace {
         if (c.d[3] & 0xFFFF) {
             session::Hit(player, c.d[3] & 0xFFFF, 0, !throwHit && Ram8(Player(player) + kGuardedHit) == 0xFF);
         }
-        if (FeatureOn(player == 0 ? "no_damage" : "no_damage_2")) {
+        if (Tokoton() || FeatureOn(player == 0 ? "no_damage" : "no_damage_2")) {
             SetLow16(c.d[3], 0);
         } else if (player == 1 && FeatureOn("one_hit")) {
             SetLow16(c.d[3], kHealthFull + 1);
@@ -68,7 +70,7 @@ void CheatsFrame(Machine &) {
     }
     static const char *const kFullGauge[2] = {"full_gauge", "full_gauge_2"};
     for (int n = 0; n < 2; n++) {
-        if (!FeatureOn(kFullGauge[n]) || Ram8(Player(n) + kState) != 2) {
+        if (!(Tokoton() || FeatureOn(kFullGauge[n])) || Ram8(Player(n) + kState) != 2) {
             continue;
         }
         if (Ram16(Player(n) + kSpecialGauge) < kSpecialGaugeFull) {
@@ -91,7 +93,7 @@ void RegisterCheats() {
         }
         session::Hit(player, 1, 0, Ram8(record + kGuardedHit) == 0xFF);
         const int16_t health = static_cast<int16_t>(Ram16(record + kHealth));
-        if (FeatureOn(player == 0 ? "no_damage" : "no_damage_2") || (session::NoKnockOut() && health < 1)) {
+        if (Tokoton() || FeatureOn(player == 0 ? "no_damage" : "no_damage_2") || (session::NoKnockOut() && health < 1)) {
             g_kept = {record, health};
         }
         return false;
@@ -106,7 +108,7 @@ void RegisterCheats() {
     // 004B3A: subq.b #1 off the round's clock, a second gone (below nothing, time is up). With the cheat the second
     // is given back first, so the clock stands still.
     AddHook(sfa::At(0x004B3A), "ClockSecond", [](M68K &) {
-        if (FeatureOn("infinite_time") || session::NoClock()) {
+        if (Tokoton() || FeatureOn("infinite_time") || session::NoClock()) {
             SetRam8(kRoundClock, static_cast<uint8_t>(Ram8(kRoundClock) + 1));
         }
         return false;

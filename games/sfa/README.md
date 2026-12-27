@@ -69,6 +69,8 @@ block is checked against an interpreter of the same program ([how it was made](P
 - Cheats: no damage (each player), one-hit knockouts, infinite time.
 - **Hidden characters** (launcher, Game section): Akuma, M. Bison and Dan with no code. Hold Start as you choose Ryu for Akuma,
   Sagat for M. Bison, or Ken for Dan; the button still chooses the colours.
+- **Opponents** (launcher, Game section): which opponents a one-player game meets. Every character has eight lists of them, of which the
+  board draws one: choose it, or meet Akuma, M. Bison, Dan or your own character over and over, up to the last fight.
 - **The board's speed**: the processor runs as on the arcade board, so the game plays at the board's speed and
   slows down where and as much as the board does; **Slowdown → None** (launcher, Game section) gives it every clock instead.
   [More →](../../docs/TIMING.md)
@@ -118,10 +120,17 @@ have. Each has a page with a Start row and its own choices, and runs until anoth
 | Model viewer | One character by itself, on a stage or a plain colour, from a quarter of its size to 25 times. It stands and moves with your controls, or goes through any of its animations, played or a frame at a time, from a panel beside it, and is saved as pictures or an animated GIF |
 | Colour editor | Change a character's colours while you watch: [custom colours](#custom-colours) |
 | Survival | One computer opponent after another on the health you have left. How many can you beat? |
-| Dramatic battle | The board's own hidden fight, with no code: with the switch on the page, two players who choose Ryu (player 1) and Ken (player 2) fight M. Bison together |
+| Dramatic battle | The board's own hidden fight, with no code: with the switch on the page, two players fight M. Bison together, whoever they choose (the board has it for Ryu and Ken alone) |
+| Dramatic battle, one player | A one-player game with Ryu or Ken, in his own colours (a punch), begins with the two of them against M. Bison, the computer playing the other. The other opponents follow |
+| Tokoton | Practice: neither the clock nor the health goes down, and the gauges are full |
 | Endless battle | Two fighters the game plays, for as long as you like, with no clock, on one stage, on stages that fade one into another, or on a floor that scrolls through them all. Touch the controls to take a fighter over |
 | Ring out | No knock-outs. Knock your opponent over the end of the stage (it is thrown into the air, as by a knock-down, and falls through the floor), then jump down after it and land on the next stage |
 | Ball battle | A ball game. A line splits the stage and each fighter keeps to a half; hit the big ball with your attacks (harder attacks send it faster, and where you strike it decides the angle: under it for a lob, over it for a spike) past the other fighter and off their end for a point. Three hits in a row make a power shot; the ball makes whoever it hits reel or fall unless they block, and the fighters can hit each other too (nobody loses health). First to 3, 5 or 10, against the CPU (easy, medium or hard) or player 2; the whole court in a 16:9 frame, or a camera that follows the play ([more](../../docs/COURT.md)) |
+
+The dramatic battle for any two or with the computer, Tokoton and the choice of opponents come from the game's home version for the CPS
+Changer ([its own port](../sfzch/README.md)). They are not with the Alpha EX patch, which has a dramatic battle of its own (Tokoton is).
+
+![The dramatic battle with any two characters: Rose and Birdie against M. Bison](../../docs/screenshots/sfa/dramatic.png)
 
 ## Widescreen
 

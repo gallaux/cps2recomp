@@ -15,7 +15,12 @@
   same sources, and the cartridge's own extras as switches: a dramatic battle with any two characters or with the computer as the partner,
   Tokoton, the hidden mode, the choice of the route. The toolkit knows the Changer's two pads (`board = cps1-classic changer`) and its
   two-byte sound requests.
+- **Street Fighter Alpha: what its CPS Changer version added**: the dramatic battle with any two characters, or in a one-player game with the
+  computer as Ryu's or Ken's partner; Tokoton (no clock, no damage, full gauges); and which opponents a one-player game meets, one of the
+  eight lists the board draws from or the same one up to the last fight.
 
+- **Developer in the launcher's Filter & Sort**: only the games by Capcom, Eighting, Mitchell, Takumi and so on, or Other for
+  the makers of one game. The search finds games by their developer too.
 - **Pnickies** (early; `games/pnickies`, set `pnickj`, CPS-1, Japan 940608): Compile's and Capcom's falling jelly of 1994, for one player or
   two against each other or side by side, at one machine or online. The game's words in Japanese or in the English the program has too,
   a start at any level, any of the board's thirty-two unused songs, cheats, score attack, attract mode by its parts, the pictures in a viewer,

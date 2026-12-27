@@ -48,6 +48,7 @@ no name for yet by number.
 - [Quiz & Dragons](#quiz--dragons) (43)
 - [Quiz Nanairo Dreams](#quiz-nanairo-dreams) (40)
 - [Puzz Loop 2](#puzz-loop-2) (16)
+- [Janpai Puzzle Choukou](#janpai-puzzle-choukou) (22)
 - [Street Fighter Alpha](#street-fighter-alpha) (37)
 - [Street Fighter Alpha 2](#street-fighter-alpha-2) (59)
 - [Street Fighter Alpha 3](#street-fighter-alpha-3) (44)
@@ -1245,6 +1246,33 @@ The same songs as [Progear](#progear).
 | `name_entry` | `14` | Name Entry |
 | `game_over` | `11` | Game Over (played once) |
 | `ranking` | `02` | The Ranking |
+
+## Janpai Puzzle Choukou
+
+| File name | Number | What it is |
+|---|---|---|
+| `story` | `09` | The show: the story and the title |
+| `chapter_begins` | `01` | A chapter's name, and its tiles dealt |
+| `battle_1` | `0A` | The battle: a companion's first chapter |
+| `battle_2` | `0E` | The battle: a companion's second chapter |
+| `training_1` | `15` | How to play, and the training's even chapters |
+| `training_2` | `0F` | The training's odd chapters |
+| `all_stops` | `0B` | An item that stops the sides and the clock |
+| `chapter_won` | `07` | A chapter won |
+| `picture` | `10` | The picture after a chapter |
+| `choice` | `03` | The choice of a companion or a chapter |
+| `between` | `00` | Between two chapters, and after the name's entry |
+| `sides_met` | `13` | A chapter lost: the two sides meet |
+| `no_pair` | `14` | A chapter lost: no pair can go |
+| `continue` | `04` | Continue? |
+| `game_over` | `02` | The end of a game, and the name's entry |
+| `ranking` | `08` | The staff, and the ranking |
+| `song_05` | `05` | In the sound program, but not heard in play |
+| `song_06` | `06` | In the sound program, but not heard in play |
+| `song_0c` | `0C` | In the sound program, but not heard in play |
+| `song_0d` | `0D` | In the sound program, but not heard in play |
+| `song_11` | `11` | In the sound program, but not heard in play |
+| `song_12` | `12` | In the sound program, but not heard in play |
 
 ## Street Fighter Alpha
 

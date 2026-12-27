@@ -416,6 +416,23 @@
 		<rom name="ca_18.11c" size="131072" crc="4a613a2c" sha1="06e10644fc60925b85d2ca0888c9fa057bfe996a"/>
 		<rom name="ca_19.12c" size="131072" crc="74584493" sha1="5cfb15f1b9729323707972646313aee8ab3ac4eb"/>
 	</game>
+	<game name="choko">
+		<description>Janpai Puzzle Choukou (Japan 010820)</description>
+		<rom name="tkoj.03" size="524288" crc="11f5452f" sha1="1575729cdbb857a3a780df6e3e0efd6968926fb8"/>
+		<rom name="tkoj.04" size="524288" crc="68655378" sha1="a2d82996394cc28622e93f6c338f9b78aa798775"/>
+		<rom name="tkoj1_d.simm1" size="2097152" crc="6933377d" sha1="a79e129e5faaadd401379905ac76a24fa616d736"/>
+		<rom name="tkoj1_c.simm1" size="2097152" crc="7f668950" sha1="247b2b3fa24afd43b0fe6cfb3df987a38c7385cf"/>
+		<rom name="tkoj1_b.simm1" size="2097152" crc="cfb68ca9" sha1="36460724b8df36a4ccf88228d9d5f027714c6628"/>
+		<rom name="tkoj1_a.simm1" size="2097152" crc="437e21c5" sha1="2c4ace6fa421c91effab8ab8db931b8451b8e6b1"/>
+		<rom name="tkoj3_d.simm3" size="2097152" crc="a9e32b57" sha1="0ddbfefa0cc110e46297ecbfbf4b8bc87ce43c95"/>
+		<rom name="tkoj3_c.simm3" size="2097152" crc="b7ab9338" sha1="0bb57640eed167e672b5f40cdff0a7b177ff2507"/>
+		<rom name="tkoj3_b.simm3" size="2097152" crc="4d3f919a" sha1="eb7f90415a263f0a2b94d9699d72c1d14b4fdaad"/>
+		<rom name="tkoj3_a.simm3" size="2097152" crc="cfef17ab" sha1="1de738c1e537c3df80171e82bc1cc05a25d9cc13"/>
+		<rom name="tko.01" size="131072" crc="6eda50c2" sha1="7e67c104094a3ced8b3fdd81f52ee42483b30fc5"/>
+		<rom name="tkoj5_a.simm5" size="2097152" crc="ab45d509" sha1="c58cf87d3828dfe0643cf4c58615f3352bd45508"/>
+		<rom name="tkoj5_b.simm5" size="2097152" crc="fa905c3d" sha1="3eae65b01d50ec4ec4aeff49f434b9b88a50463c"/>
+		<rom name="choko.key" size="20" crc="08505e8b" sha1="5c481ffaa93faec57d0b80b678c8c0cca1a699c0"/>
+	</game>
 	<game name="csclub">
 		<description>Capcom Sports Club (Europe 971017)</description>
 		<year>1997</year>

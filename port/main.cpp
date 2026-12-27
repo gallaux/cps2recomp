@@ -1034,7 +1034,8 @@ void RegisterPortFeatures() {
         TheGame().commands.push_back({"side_art_show_folder", kBesidePage, "Show side art folder",
                                       "Opens side-art beside your saves in your file manager. Put your own left.png, right.png "
                                       "or split.png there to show it in place of the cover or the game's pictures: it shows as "
-                                      "soon as it is there.",
+                                      "soon as it is there. "
+                                              "It can be a PNG, JPG, GIF or BMP of any size; a tall one fits left and right best.",
                                       nullptr});
     }
 #endif

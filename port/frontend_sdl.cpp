@@ -260,25 +260,35 @@ void Port::SideArtFrame() {
     const int cover = std::clamp(choice - covers + 1, 0, 2); // (1 Cover, 2 Two covers)
     if (!sideArtTried) {
         sideArtTried = true;
-        // (pictures made before, for an older list, are shown until the launcher makes them again)
-        if (!cover && !SideArtMade(SideArtFolder(), plan)) {
-            shotSaid = "SIDE ART: MAKE IT ON THE LAUNCHER, TOOLS > MAKE SIDE ART";
-            shotTicks = kSpeedTicks;
-        }
         sideArt.Load(SideArtFolder());
+        sideArtSay = true;
     }
     if (sideArtWatch && ++sideArtWatchPolls % 30 == 0) {
         if (std::string stamp = OwnSideArtStamp(SideArtFolder()); stamp != sideArtOwnStamp) {
             sideArtOwnStamp = std::move(stamp);
             sideArt.Load(SideArtFolder());
+            sideArtSay = true;
         }
     }
-    if (!cover) {
-        sideArtNoCover = false;
-    } else if (!sideArt.HasCover() && !sideArtNoCover) {
-        sideArtNoCover = true; // (said once each time it is chosen)
-        shotSaid = "NO COVER FOR THIS GAME: SEE THE LAUNCHER, TOOLS > COVERS";
-        shotTicks = kSpeedTicks;
+    // (said once each time the pictures are looked for, or Cover or Split chosen: what is wrong with the player's own; with
+    // none of theirs shown, that the game has no cover, or that its pictures are to be made on the launcher. Those made
+    // before, for an older list, are shown until then)
+    const bool split = SideArtNow() == SideArtMode::Split;
+    if (const int asked = cover + (split ? 4 : 0); asked != sideArtAsked) {
+        sideArtAsked = asked;
+        sideArtSay = true;
+    }
+    if (sideArtSay) {
+        sideArtSay = false;
+        const bool own = sideArt.HasOwn(split), has = cover ? sideArt.HasCover() : SideArtMade(SideArtFolder(), plan);
+        const char *why = recomp::pictures::Trouble(SideArtPath(SideArtFolder()), split, own || has);
+        if (!why && !own && !has) {
+            why = cover ? recomp::pictures::kNoCover : "SIDE ART: MAKE IT ON THE LAUNCHER, TOOLS > MAKE SIDE ART";
+        }
+        if (why) {
+            shotSaid = why;
+            shotTicks = kSpeedTicks;
+        }
     }
     int pick = -1;
     std::string left, right;
@@ -293,7 +303,7 @@ void Port::SideArtFrame() {
             }
         }
     }
-    sideArt.Choose(SideArtNow() == SideArtMode::Split, FeatureValue("side_art_size") == 1, pick, left, right, cover);
+    sideArt.Choose(split, FeatureValue("side_art_size") == 1, pick, left, right, cover);
 #endif
 }
 

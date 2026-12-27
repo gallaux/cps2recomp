@@ -221,7 +221,8 @@ struct Port {
     std::unique_ptr<ArtScan> artScan; // (--art-scan: looked at every few frames, in the frame hook)
     // ... and while it is on: its pictures, made only by the launcher, and the folder
     SideArt sideArt;
-    bool sideArtTried = false, sideArtNoCover = false; // (looked for; said that the game has no cover)
+    bool sideArtTried = false, sideArtSay = false; // (looked for; to be said why nothing, or not the player's, is shown)
+    int sideArtAsked = -1; // (Cover and Split as they were when that was last looked at)
     // (after Show side art folder: the player's own pictures looked at every 30th time, shown as soon as one is put there)
     bool sideArtWatch = false;
     unsigned sideArtWatchPolls = 0;

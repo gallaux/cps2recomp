@@ -3110,6 +3110,28 @@
 		<rom name="tqz.12m" size="2097152" crc="2e049b13" sha1="e026f444b905e679e8240c7dd371658c4a3fd713"/>
 		<rom name="qndream.key" size="20" crc="97eee4ff" sha1="541da3a62311e35e563cbf720389988464b6ed7d"/>
 	</game>
+	<game name="qtono2j">
+		<description>Quiz Tonosama no Yabou 2: Zenkoku-ban (Japan 950123)</description>
+		<rom name="tn2j_30.11e" size="131072" crc="9226eb5e" sha1="91649974f9652caed90eb28ec6caf4fe61f5d279"/>
+		<rom name="tn2j_37.11f" size="131072" crc="d1d30da1" sha1="7ca1695ed804b5860d4c15964cdbb922db3918ee"/>
+		<rom name="tn2j_31.12e" size="131072" crc="015e6a8a" sha1="0835bec4867438a167bd01e3550090c88e7ae779"/>
+		<rom name="tn2j_38.12f" size="131072" crc="1f139bcc" sha1="ee907f1bfef1a887e2c768648fe811e0733eddf7"/>
+		<rom name="tn2j_28.9e" size="131072" crc="86d27f71" sha1="89d6d18e05deaaa1ac7deb70ca03d051d2fde472"/>
+		<rom name="tn2j_35.9f" size="131072" crc="7a1ab87d" sha1="f1729a8c0c82cf42f60644a7796dc8a39bf7c6fa"/>
+		<rom name="tn2j_29.10e" size="131072" crc="9c384e99" sha1="3d3961f625ccc4776531eff50fc1b4bee062370e"/>
+		<rom name="tn2j_36.10f" size="131072" crc="4c4b2a0a" sha1="9a25fcfb9358ea42d9bc662df2cafea08febb411"/>
+		<rom name="tn2-02m.4a" size="524288" crc="f2016a34" sha1="3862960fa14742547f6a6deacf0b9f409d08fee8"/>
+		<rom name="tn2-04m.6a" size="524288" crc="094e0fb1" sha1="7c9a9a7d03e226109002dd389c872e3d4be43287"/>
+		<rom name="tn2-01m.3a" size="524288" crc="cb950cf9" sha1="8337a500141c1aec82b6636ad79ecafbdbebd691"/>
+		<rom name="tn2-03m.5a" size="524288" crc="18a5bf59" sha1="afbfcb28c40551747bb5276aac2b9c15a24328e1"/>
+		<rom name="tn2-11m.4c" size="524288" crc="d0edd30b" sha1="a76d7f134f9e52f79a485402d17dcc7a1fe99f29"/>
+		<rom name="tn2-13m.6c" size="524288" crc="426621c3" sha1="89156bc9d585f546cd619db419dd1f4d9871d930"/>
+		<rom name="tn2-10m.3c" size="524288" crc="a34ece70" sha1="15864d6b280f624245add8a611f1699da570392b"/>
+		<rom name="tn2-12m.5c" size="524288" crc="e04ff2f4" sha1="774c19909a2ae2c691f5d3f15b6e19cc94baf799"/>
+		<rom name="tn2j_09.12a" size="65536" crc="e464b969" sha1="18a0b9fd3a1eb4d1364b0e8601cd49a9574406c8"/>
+		<rom name="tn2j_18.11c" size="131072" crc="a40bf9a7" sha1="07cb1076262a281e31a621cbcc10be0cae883175"/>
+		<rom name="tn2j_19.12c" size="131072" crc="5b3b931e" sha1="cf28891f84814cbfaa3adaade8bb08b1e0546a3d"/>
+	</game>
 	<game name="ringdest">
 		<description>Ring of Destruction: Slammasters II (Europe 940902)</description>
 		<year>1994</year>

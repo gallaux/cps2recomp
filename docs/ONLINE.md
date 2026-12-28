@@ -257,7 +257,7 @@ run-ahead and Early frame (said in the hello; ? until known), and One frame less
 **Corner** stacks all of it in three lines at the top right, with the frame rate (the FPS counter is then not drawn as well).
 Beside long or large names the readings are shortened; what still finds no room goes under the names. Each number has a place of its own (`overlay::Number`), so that the words
 around it stay where they are, and a win streak is under the player's name while any of it shows.
-**N SPECTATORS** shows at the bottom for the players for five seconds as someone starts or stops watching, Network stats or not.
+**N SPECTATORS** shows at the bottom for the players for five seconds as someone starts or stops watching, Network stats or not; **Hide spectator count** (Online page, and the match's menu) hides it.
 
 **Overlay text** (Display) is the size of all the port writes over the game: Normal, Large or Extra large. In the window it is at
 the screen's own size (`port/smooth_text.h`), in square dots, each a whole number of the screen's pixels, or with
@@ -283,8 +283,8 @@ size, then on more lines. A match's code is Extra large, or Large where that doe
   (`online: the host was heard from another address than it told`). A waiting host keeps its port open on the router
   and tells the service when its address changes, so a code works after a long wait too. Where neither network lets a
   direct packet in, the two meet through the relay, after three seconds of trying without it.
-- **Joining by address** works too, without the service: on a home network, the host's own address (the Online card
-  lists it); over the internet, the host's public address with UDP port 7845 forwarded to it on the router (`--host
+- **Joining by address** works too, without the service: on a home network, the host's own address (its game shows it
+  while it waits, once **Show IP addresses** on the Online page is on: off at first, so that no address is on a stream); over the internet, the host's public address with UDP port 7845 forwarded to it on the router (`--host
   7900` and `--join ADDRESS:7900` for another port); or a VPN such as [Tailscale](https://tailscale.com). That is
   also the way for networks a code can't connect (including some mobile networks). In a match of four, each
   joining machine goes to the host's address the same way.

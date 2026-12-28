@@ -89,6 +89,7 @@ the in-game menu.
 | Three Wonders | `3wonders` |
 | Pang! 3 | `pang3` |
 | Pnickies | `pnickies` |
+| Pokonyan! Balloon | `pokonyan` |
 | Ultra Final Fighter | `ffightsf2` |
 | Final Fight Anniversary Edition | `ffightae` |
 | Forgotten Worlds | `forgottn` |

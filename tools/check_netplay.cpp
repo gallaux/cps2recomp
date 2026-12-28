@@ -38,6 +38,11 @@ int FeatureValue(const char *name) {
     if (!strcmp(name, tag::kTeamOrder)) return testTeamOrder;
     throw std::runtime_error("unexpected game feature lookup");
 }
+std::map<std::string, int> testFeatures; // (what a match has made of the features: OwnFeaturesOnline)
+void SetFeatureForNow(const char *name, int value) { testFeatures[name] = value; }
+namespace session {
+bool Described() { return false; }
+}
 }
 namespace launcher {
 std::vector<LocalAddress> local_addresses() {
@@ -1776,6 +1781,20 @@ struct NetplayTest {
         }
     }
 
+    // What a joining side keeps of its own on the Game page, whatever the host has: its SOCD cleaner
+    static void OwnFeaturesOnline() {
+        const auto previous = TheGame();
+        TheGame().features = {{"socd", "Game", "", ""}, {"free_play", "Game", "", ""}};
+        for (const std::map<std::string, int> &host : {std::map<std::string, int>{}, {{"socd", 1}, {"free_play", 1}}}) {
+            testFeatures = {{"socd", 2}, {"free_play", 0}};
+            Settle(false, host);
+            Require(testFeatures["socd"] == 2, "the joining side's SOCD cleaner is not its own");
+            Require(testFeatures["free_play"] == static_cast<int>(host.count("free_play")), "a Game page choice is not the host's");
+        }
+        Require(!Netplay::MatchDecides(TheGame().features[0]), "the SOCD cleaner can't be changed during a match");
+        TheGame() = previous;
+    }
+
     static void Run() {
         for (const auto &[name, run] : std::initializer_list<std::pair<const char *, void (*)()>>{
                  {"a packet read late keeps the time it came, and no ping of 0", ArrivalTimes},
@@ -1800,6 +1819,7 @@ struct NetplayTest {
                  {"four-stream confirmed spectators and read-only controls", SpectatorControls},
                  {"host seat changes in a match of four, three or two, frame-exact and rolled back to", SeatChanges},
                  {"preferred sides in a match of two: given, both the same at random, the hello's flags", PreferredSides},
+                 {"the SOCD cleaner each player's own, the rest of the Game page the host's", OwnFeaturesOnline},
                  {"a strict network from two STUN servers' answers", StrictNetwork},
                  {"a strict host, heard from another port than it told", StrictHost},
                  {"one machine heard from several addresses as its way changes", MovedLinks},

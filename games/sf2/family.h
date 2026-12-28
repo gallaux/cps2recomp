@@ -257,6 +257,8 @@ inline constexpr uint32_t kCameraCopies[] = {0xFF8BD8, 0xFF8CF4}; // (Champion E
 
 // (none: this game's row scroll buffer is not moved in two steps; src/row_scroll.cpp)
 inline constexpr uint32_t kRowScrollStep = 0, kBlankInterrupt = 0;
+// The new strip of the 8-pixel plane: the way it goes made into its place (src/scroll_columns.cpp)
+inline constexpr uint32_t kStripPlace = 0x084142;
 // One frame less (src/early_picture.cpp): the frame service the vertical blank's interrupt calls, whose first writes to the
 // video's registers are from values kept the vertical blank before; a watch (game.cfg's watches), not a hook
 inline constexpr uint32_t kEarlyFrameService = 0x001736;

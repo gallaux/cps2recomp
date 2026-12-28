@@ -44,6 +44,7 @@ no name for yet by number.
 - [Night Warriors](#night-warriors) (24)
 - [Pang! 3](#pang-3) (14)
 - [Pnickies](#pnickies) (44)
+- [Pokonyan! Balloon](#pokonyan-balloon) (3)
 - [Progear](#progear) (10)
 - [Progear Japan](#progear-japan) (10)
 - [Puzz Loop 2](#puzz-loop-2) (16)
@@ -1142,6 +1143,14 @@ The same songs as [Mega Man: The Power Battle](#mega-man-the-power-battle).
 | `unused_48` | `48` | Only in the test menu: 48 (played once) |
 | `unused_49` | `49` | Only in the test menu: 49 |
 | `unused_4a` | `4A` | Only in the test menu: 4A (played once) |
+
+## Pokonyan! Balloon
+
+| File name | Number | What it is |
+|---|---|---|
+| `title` | `01` | The title |
+| `flight` | `02` | The flight |
+| `house` | `03` | The house |
 
 ## Progear
 

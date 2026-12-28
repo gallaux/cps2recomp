@@ -18,6 +18,7 @@ void CoinsBeforeFrame(Machine &machine);
 void RegisterCheats(); // cheats.cpp
 void RegisterTitle(); // title.cpp
 void RegisterRowScroll(); // row_scroll.cpp
+void RegisterScrollColumns(); // scroll_columns.cpp
 void RegisterEarlyPicture(); // early_picture.cpp
 void RegisterElephants(); // elephants.cpp
 void RowScrollFrame(Machine &machine);
@@ -62,6 +63,7 @@ void RegisterGame() {
     RegisterCheats();
     RegisterTitle();
     RegisterRowScroll();
+    RegisterScrollColumns();
     RegisterEarlyPicture();
     RegisterElephants();
     RegisterBoard();

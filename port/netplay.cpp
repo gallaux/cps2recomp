@@ -153,6 +153,9 @@ namespace {
             return Share::Off; // (never in a match: runtime/game.h)
         }
         if (name == "keyboard_only" || name == "right_stick_click" || name == "run_ahead" || name == "early_frame" || name == "one_frame_less" || name == "rewind" || name == "rewind_countdown" || name == "practice_point") return Share::Own; // (this machine's input devices; its picture)
+        if (name == "socd") {
+            return Share::Own; // (on the Game page, but it cleans this machine's own controls before they are sent: port/socd.h)
+        }
         if (name == "custom_colours") {
             return Share::Off; // (custom colours: each player's own library, which the other side has not)
         }
@@ -1234,11 +1237,14 @@ bool Netplay::Begin(Port &port, std::string &error) {
             UdpSocket::Split(settings.address, host, hostPort);
             NetAddress address;
             if (!UdpSocket::Resolve(host, hostPort, address, error)) {
+                if (!FeatureOn("online_show_address")) {
+                    error = "cannot find the host at the address given"; // (Resolve's names it)
+                }
                 return false;
             }
             candidates = {address};
             joinPort = hostPort;
-            waiting = "Joining " + host + " (UDP port " + std::to_string(hostPort) + ")";
+            waiting = (FeatureOn("online_show_address") ? "Joining " + host : std::string("Joining the host")) + " (UDP port " + std::to_string(hostPort) + ")";
         }
     }
     if (settings.hosting && settings.service != "off" && !settings.service.empty()) {

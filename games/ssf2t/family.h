@@ -130,6 +130,8 @@ inline constexpr uint32_t kCameraCopies[] = {0xFF8ED4, 0xFF8FEA, 0xFF8FEC, 0xFF8
 
 // (none: this game's row scroll buffer is not moved in two steps; src/row_scroll.cpp)
 inline constexpr uint32_t kRowScrollStep = 0, kBlankInterrupt = 0;
+// The new strip of the 8-pixel plane: the way it goes made into its place (src/scroll_columns.cpp)
+inline constexpr uint32_t kStripPlace = 0x0CD412;
 
 // One frame less (src/early_picture.cpp): the vertical blank's frame service, a watch (game.cfg's watches), not a
 // hook: the game's blocks are the same with it

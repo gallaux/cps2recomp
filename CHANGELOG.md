@@ -23,6 +23,20 @@
   for one or two players, at one machine or online. Questions about one of eighteen things alone, a start with 10, 20, 30 or all but one of
   the provinces, the right answer marked and four other cheats, score attack, attract mode by its parts, the board's settings, the two
   rankings kept, the custom soundtrack.
+- **Pokonyan! Balloon** (early; `games/pokonyan`, set `pokonyan`, CPS-1, Japan 940322): Capcom's 1994 ride for small children, in Japanese: a
+  flight in a balloon over three of six places. Flights of 6 or 12 places or with no end, a choice of each place and of who is at home at
+  the end, stage and model viewers, free play, the board's settings, the custom soundtrack.
+- **SOCD cleaner online is each player's own**: a player who joined got the host's choice in place of theirs, so it was off
+  unless the host had it on. The player who joins needs this version; the host doesn't.
+- **Hide spectator count** (Online page, and the online match's menu): others can watch your match with nothing on your screen saying that one came or
+  left. Off at first: the count shows for five seconds as it changes.
+- **Street Fighter II games: a strip of the stage no longer goes missing** (Zangief's fence without its post, reported from Hyper
+  Fighting): a rare fault of the games' own. **Fix the missing strip in the stage** (launcher, Advanced) is on in the Enhanced preset
+  and off in Pure.
+- **No IP address on the screen unless you ask**: while you host, the game showed this machine's address on your network, and so did the
+  launcher. **Show IP addresses** (Online page, and the in-game menu's Online tab) brings them back; it is off at first.
+- **Hosting while you play takes one small line**: the match's code was always in the largest letters, whatever Overlay text said, with
+  more lines around it. It now follows Overlay text, on one line with "In the lobby".
 - **Your own side art can be a JPG, GIF or BMP**, not only a PNG: `left`, `right` or `split` in the game's side-art folder (Side art >
   Show side art folder), of any size. A picture that is there and not shown now says why: another kind of file, another name,
   or one for Split while it is On. With your own picture shown, nothing is said of a missing cover any more.

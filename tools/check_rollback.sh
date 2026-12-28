@@ -27,6 +27,7 @@ mkdir -p "$work"
 : > "$work/rollback-settings.ini"
 players=$(python3 tools/gamecfg.py players "$GAME")
 players=${players:-2}
+[ "$players" -ge 2 ] || players=2 # (what is run again is what the others press: a game of one player gets a second here)
 # (the on/off features of the Game, Cheats and Display pages, but for those that only show the game another way)
 play=$("build/$GAME/$GAME" --list-features 2>&1 | awk -F'\t' '($2=="Game"||$2=="Cheats"||$2=="Display") && NF==5 &&
     $1 !~ /^(display_|window_size|run_ahead|rapid_fire|custom_soundtrack|widescreen_walls)/ {print $1}' | paste -sd, -)

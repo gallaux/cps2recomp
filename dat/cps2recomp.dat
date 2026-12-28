@@ -2903,6 +2903,32 @@
 		<rom name="pnij_24.12c" size="131072" crc="5092257d" sha1="95dc9d10940653b2fb37baf5c1ed27145b02104e"/>
 		<rom name="pnij_25.13c" size="131072" crc="22109aaa" sha1="cf21e75674d81b2daae2083d02f9f4b6e52722c6"/>
 	</game>
+	<game name="pokonyan">
+		<description>Pokonyan! Balloon (Japan 940322)</description>
+		<rom name="xmqq-12f.bin" size="131072" crc="196297bf" sha1="4724c4ccb755d3d457f5224d4c4ea860664d3b10"/>
+		<rom name="xmqq-12h.bin" size="131072" crc="2d7ee2e9" sha1="af9f8c346e36b4bd6284913129782187e242aa3f"/>
+		<rom name="xmqq-13f.bin" size="131072" crc="8f6abf26" sha1="e9918abc5ca02c8b3f3b5b2410aedc350dc12ec2"/>
+		<rom name="xmqq-13h.bin" size="131072" crc="3fefe432" sha1="42763c047fd976c9a8fec3a38f2b132b6e2e15a9"/>
+		<rom name="xmqq-4b.bin" size="131072" crc="933ab76d" sha1="a51536b0ad89e08356cbb500c60099bd2a192a76"/>
+		<rom name="xmqq-4a.bin" size="131072" crc="b098e7a9" sha1="c848ddc0e6559dac6ca23d29c12bc65ea19b7dc4"/>
+		<rom name="xmqq-9b.bin" size="131072" crc="b66d62d4" sha1="1be1b89aa24382b4a3d4585b22b83f35b2a27333"/>
+		<rom name="xmqq-9a.bin" size="131072" crc="9c23e40b" sha1="9b5de73c4c6679a53871a45743a60c7cdefc8aaa"/>
+		<rom name="xmqq-5e.bin" size="131072" crc="63d06d6f" sha1="364d81aafa4d97e8d709e13b481585f655924254"/>
+		<rom name="xmqq-5c.bin" size="131072" crc="e2169bb5" sha1="2ca3d6eeee27606af0b21c69491c3bfbe1f82ed6"/>
+		<rom name="xmqq-8h.bin" size="131072" crc="113121f5" sha1="d5b3c97e70c3f53d4d68ed56d98e84df59f42073"/>
+		<rom name="xmqq-8f.bin" size="131072" crc="beb00e07" sha1="ab0264cb98fe9d77c5acff86800273ed4bdf2e1f"/>
+		<rom name="xmqq-5b.bin" size="131072" crc="05354905" sha1="6a53c47c9d87f76bf73b8cab540910cdcfcb9133"/>
+		<rom name="xmqq-5a.bin" size="131072" crc="bd40215e" sha1="7350e56ecef8e87cf5a4d4f50231fada6fc5356b"/>
+		<rom name="xmqq-10b.bin" size="131072" crc="9fa773ef" sha1="4f0cf813cfe7fbdf20403cfab81b1c01907eb62f"/>
+		<rom name="xmqq-10a.bin" size="131072" crc="638d4bc7" sha1="fca924ad53ad1d00dc2e70436fd22de81c08115f"/>
+		<rom name="xmqq-7e.bin" size="131072" crc="72c45858" sha1="e1ea89568077739b891c95f57c867c02f6c109ff"/>
+		<rom name="xmqq-7c.bin" size="131072" crc="d91cda18" sha1="ef40cb78484355be74d2a08fdd870b49263ab57d"/>
+		<rom name="xmqq-9h.bin" size="131072" crc="3cd8594b" sha1="a099428d0f0231f91881beee0bd6a80ba2c3d693"/>
+		<rom name="xmqq-9f.bin" size="131072" crc="1ec10bed" sha1="139563c41450591b5674d885e3260cb99b206e25"/>
+		<rom name="xmqq-13b.bin" size="65536" crc="4e8b81a8" sha1="4a837345223c51d668ec7f4d7460871c00f71482"/>
+		<rom name="xmqq-12c.bin" size="131072" crc="71ac69ad" sha1="401fe0294c6b7bc79426ab1922e02a97415cd2ef"/>
+		<rom name="xmqq-13c.bin" size="131072" crc="71e29699" sha1="8f19a925bbd47ef965c41af233359a1552c7f8b0"/>
+	</game>
 	<game name="progear">
 		<description>Progear (Europe 010117)</description>
 		<year>2001</year>

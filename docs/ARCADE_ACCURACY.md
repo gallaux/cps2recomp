@@ -598,6 +598,32 @@ differs (the frame after is the same again), and the pictures differ on those fo
 the background shows another part of the stage off, and the right one on. Translated code is the interpreter run the same way
 (`--cpu blocks`) through it, and online play's rollback (`--rollback-test 9`) the same as a plain run, off and on.
 
+## The Street Fighter II games' missing strip
+
+Now and then a 32-pixel strip of a stage's near plane shows another part of the stage until the camera has been away and
+back: a player's Hyper Fighting showed Zangief's fence without its post, and a piece of the lever from the stage's far
+end in the gap. It is the game's own fault, in all of the family (World Warrior, Champion Edition, Hyper Fighting, Super,
+Super Turbo and Hyper Street Fighter II have the same routines), and an Advanced option stops it (`fix_missing_strip`,
+[games/ssf2t/src/scroll_columns.cpp](../games/ssf2t/src/scroll_columns.cpp)): on in the Enhanced preset, off in Pure.
+
+**The cause** (Hyper Fighting's places). The plane's map is 512 pixels round. Each time its place across passes a multiple of
+32 (0A537E), the game draws the strip coming into view, on the side the camera last went (0A5C4E). The plane's place is the
+camera's and an offset the floor's row scroll routine works out (0A6428), which keeps four tables, each with the camera's
+place it was made for. Where the next table is already for this place it leaves at once (0A6462), and the offset stays the
+last step's. When the camera then stands still, the way it went is set to right (no move counts as one to the right,
+0A51D8), and the offset, put right a step late, takes the plane one pixel left. Where that pixel passes a multiple of 32,
+the strip is drawn on the right; if the plane goes on to the left, the strip it needed is not drawn.
+
+**How often.** Rarely: the plane went against the camera's way 3 times in 504,000 frames of made-up walking and once in
+168,000 of made-up play, never over a multiple of 32, so the fault itself was not met by chance. With the camera led along
+such a path (1DA, 1DB, 1DC, 1DC, 1DA, 1DA, then left; the rest the game's own code) it comes every time, and the picture is
+the player's. Below, that path with the option off and on. It has not been looked for on a board.
+
+![Zangief's fence with the option off and on](evidence/sf2hf-missing-strip.png)
+
+**The option.** The side is picked by where the plane is: just past a multiple of 32 it went right, just short of one left.
+Only the map in video RAM differs. `CPS2RECOMP_STRIP_LOG=1` tells of each strip about to be drawn on the wrong side.
+
 ## Where it stands
 
 For Street Fighter Alpha 2's game logic, the arcade timing matches a cycle-level model of the board frame for

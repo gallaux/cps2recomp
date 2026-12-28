@@ -96,6 +96,7 @@ the build tells you which one is missing or different.
 | [Capcom World 2](../games/cworld2j/README.md) | `cworld2j` | `cworld2j` (Japan 920611) |
 | [Dynasty Wars](../games/dynwar/README.md) | `dynwar` | `dynwar` (USA, B-Board 89624B-?) |
 | [Mercs](../games/mercs/README.md) | `mercs` | `mercs` (World 900302) |
+| [Pokonyan! Balloon](../games/pokonyan/README.md) | `pokonyan` | `pokonyan` (Japan 940322) |
 
 ## macOS
 

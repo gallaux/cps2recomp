@@ -2913,6 +2913,21 @@
 		<rom name="pcf.12m" merge="pcf.12m" size="4194304" crc="4ce235fe" sha1="795b94557e954cc0e45fd3778b609064d57a34a2"/>
 		<rom name="pfghtj.key" size="20" crc="62297638" sha1="efe090ffa8992823cfd787ade736df5487d69ca7"/>
 	</game>
+	<game name="pmonster">
+		<description>Gamushara Battle! Puchi Monster (Japan 990519)</description>
+		<rom name="gbpj_23a.8f" size="524288" crc="52ef2d85" sha1="e6ec80159474e974987c6057a989d71ccb9b1b89"/>
+		<rom name="gbpj_01.3a" size="524288" crc="a7bea5bb" sha1="57b594afcc4b42d7c61bab90574d45a53c2a4237"/>
+		<rom name="gbpj_02.4a" size="524288" crc="357b76ec" sha1="247e18e0a289d833d6c0268265f775148c498378"/>
+		<rom name="gbpj_03.5a" size="524288" crc="bcbc1881" sha1="15793dda4b72125a2c9e14b1d931648e4fb490fe"/>
+		<rom name="gbpj_04.6a" size="524288" crc="b1126fde" sha1="5258226018ab8233d245f3b2f8fbe205dd338f27"/>
+		<rom name="gbpj_05.7a" size="524288" crc="bb5be4b0" sha1="7febfb78606912419a65d66aef89772fa2fdd26c"/>
+		<rom name="gbpj_06.8a" size="524288" crc="1be8fd86" sha1="4b1dac47c15dd08e60f47c36d110844937a18c14"/>
+		<rom name="gbpj_07.9a" size="524288" crc="deb8ef02" sha1="25217e988ea26c8af1ba877f914185abd3bd70b2"/>
+		<rom name="gbpj_08.10a" size="524288" crc="9f90359d" sha1="cb673c9d902a75ed833248e5abacba4bb785930d"/>
+		<rom name="gbpj_09.12a" size="65536" crc="fc431024" sha1="58e90c1b98cd3c2e2597f2f11374395952b8a8f3"/>
+		<rom name="gbpj_18.11c" size="131072" crc="cc54778d" sha1="bc31397d6b0ae7357c1df9e537bbe5acbea430b2"/>
+		<rom name="gbpj_19.12c" size="131072" crc="ea8b56d8" sha1="ac0b2a32f5ac1c624bf7a80636a6b0e3944b9acc"/>
+	</game>
 	<game name="pnickj">
 		<description>Pnickies (Japan 940608)</description>
 		<rom name="pnij_36.12f" size="131072" crc="2d4ffb2b" sha1="6e49cf89a36834fd1de8b4b860fe66f3d7d67a84"/>

@@ -386,6 +386,7 @@ The last boards have three more: `rasters`, the CPS-B-21's raster interrupt, whi
 counters at 80014E to 800152); `timekeeper`, a memory with a battery (an M48T35) as the low byte of each word of work RAM, with a clock in
 its last eight bytes (`Machine::TurnClock`), which the port keeps in `battery.bin`; and `hopper`, which pays medals out (its motor bit 3 of
 800030, its eye the top line of 800018; `Machine::TurnHopper`, `Machine::medalsPaid`). Ganbare! Marine Kun has all three.
+Puchi Monster has them too, and `select`: player 1's second button is the cabinet's Select, on the top line of the stick's byte.
 A `gfx_map` whose objects go on past 0x1FFFF (a set made for this port: no board has as many tiles) gives each object entry a
 17th tile bit: bit 13 of its y, when bit 7 of its attributes is set (`MoreObjectTile`, `machine/romset.h`).
 

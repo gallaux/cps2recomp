@@ -436,6 +436,9 @@ RomList ParseRomList(const char *program, const char *graphics, const char *soun
             if (word == "hopper") {
                 list.board.hopper = true;
             }
+            if (word == "select") {
+                list.board.select = true;
+            }
             if (word == "timekeeper") {
                 list.board.timekeeper = true;
             }

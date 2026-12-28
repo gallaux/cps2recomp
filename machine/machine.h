@@ -392,6 +392,9 @@ private:
     // The players' dials (Board::dial): where each is turned to, and where it was when the program last set its counter to 0
     uint16_t m_dial[2] = {}, m_dialFrom[2] = {};
     void TurnDials();
+    // Player 1's handle (Board::handle): which quarter of a step it is at
+    uint8_t m_handle = 0;
+    void TurnHandle();
     // A CPS-1 whose chip has the raster counters where a program can read them: a CPS-B-21 with no key (Champion Edition's
     // and Hyper Fighting's). The chips before it have none, and the keys of the QSound boards put them out of the way
     // (all three at 3E). The only boards here with that chip are the 12 MHz ones with no QSound.

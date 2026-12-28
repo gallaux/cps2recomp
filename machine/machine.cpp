@@ -162,6 +162,7 @@ void Machine::Reset() {
     cpu.cycles = 0;
     memset(m_dial, 0, sizeof(m_dial));
     memset(m_dialFrom, 0, sizeof(m_dialFrom));
+    m_handle = 0;
     m_blankInterrupt = m_rasterInterrupt = false;
     m_rasterCounter[0] = m_rasterCounter[1] = m_rasterCounter[2] = 0;
     m_rasterReload[0] = m_rasterReload[1] = 0x1FF;
@@ -256,6 +257,9 @@ void Machine::RunFrame() {
     }
     if (m_roms.board.dial) {
         TurnDials();
+    }
+    if (m_roms.board.handle) {
+        TurnHandle();
     }
     do {
         RunLine();
@@ -1034,7 +1038,10 @@ void Machine::WriteRegister(uint32_t address, uint16_t value, uint16_t mask) {
 // high byte (coins 1 and 2, the service button, Start 1 and 2, the test switch). F1C000, F1C002: players 3 and 4,
 // with their coin and Start (in both bytes). F1C006: the settings memory's data out. All 0 while pressed.
 uint16_t Machine::ReadCps1(uint32_t address) {
-    const uint16_t p1 = players[0], p2 = players[1];
+    // (a handle's two lines, in the order they change as it turns: none, one, both, the other)
+    constexpr uint16_t kLines[] = {0, kRight, kRight | kLeft, kLeft};
+    const uint16_t p1 = m_roms.board.handle ? static_cast<uint16_t>((players[0] & ~(kRight | kLeft)) | kLines[m_handle]) : players[0];
+    const uint16_t p2 = players[1];
     // (a quiz game's fourth button and a CPS Changer's, the first kick's bit, are on the byte's top line)
     const uint16_t lines = m_roms.board.fourButtons || m_roms.board.changer ? 0xFF : 0x7F;
     auto stick = [lines](uint16_t p) { return static_cast<uint16_t>(p & lines); };
@@ -1155,6 +1162,12 @@ void Machine::TurnDials() {
         const int turn = ((players[n] & kPunch3) ? 1 : 0) - ((players[n] & kPunch2) ? 1 : 0);
         m_dial[n] = static_cast<uint16_t>((m_dial[n] + turn * dialStep + dialTurn[n]) & 0xFFF);
     }
+}
+
+// A frame of player 1's handle: a quarter of a step to the side held
+void Machine::TurnHandle() {
+    const int turn = ((players[0] & kRight) ? 1 : 0) - ((players[0] & kLeft) ? 1 : 0);
+    m_handle = static_cast<uint8_t>((m_handle + turn) & 3);
 }
 
 void Machine::WriteCps1(uint32_t address, uint16_t value, uint16_t mask) {
@@ -1475,6 +1488,9 @@ void Machine::Serialize(Archive &ar) {
     if (m_roms.board.dial) {
         ar.Pod(m_dial);
         ar.Pod(m_dialFrom);
+    }
+    if (m_roms.board.handle) {
+        ar.Pod(m_handle);
     }
     ar.Pod(m_objectBank);
     ar.Pod(m_soundRunning);

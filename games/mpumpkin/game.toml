@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Its catalog entry: recomp-common/launcher/catalog/README.md
+schema = 1
+id = "mpumpkin"
+title = "Magical Pumpkin"
+titles = ["Magical Pumpkin: Puroland de Daibouken"]
+released = "1996-07"
+developer = ["Capcom"]
+publisher = ["Capcom"]
+board = "cps1"
+genre = "misc"
+players = { max = 1, simultaneous = false, coop = false, versus = false }
+orientation = "horizontal"
+controls = { stick = "2-way", buttons = 3 }
+status = "beta"
+features = ["soundtrack", "side-art", "modes", "model-viewer", "stages", "crt", "save-states"]

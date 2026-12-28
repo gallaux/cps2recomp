@@ -96,6 +96,9 @@ struct Board {
     // each and Select, no coins, no service button and no test switch. Button 4 is on the top line of the stick's byte, and
     // buttons 5 and 6 and Select, which is where the coin is on other boards, are among the system's switches (MAME's sfzch)
     bool changer = false;
+    // (a classic CPS-1) player 1's right and left are the two lines of a handle that turns, one a quarter of a step behind the
+    // other: `board = cps1-classic handle` (Magical Pumpkin; Machine::TurnHandle)
+    bool handle = false;
     uint32_t gfxBanks[4] = {};
     std::vector<GfxRange> gfxMap;
     // (a CPS-1) its 68000's clock in MHz, 10 or 12 (game.cfg's cpu_clock), and its three banks of DIP switches, A, B

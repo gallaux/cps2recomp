@@ -31,6 +31,7 @@ no name for yet by number.
 - [Jyangokushi](#jyangokushi) (13)
 - [Knights of the Round](#knights-of-the-round) (31)
 - [Magic Sword](#magic-sword) (23)
+- [Magical Pumpkin](#magical-pumpkin) (9)
 - [Marvel Super Heroes](#marvel-super-heroes) (22)
 - [Marvel Super Heroes vs. Street Fighter](#marvel-super-heroes-vs-street-fighter) (29)
 - [Marvel vs. Capcom](#marvel-vs-capcom) (28)
@@ -749,6 +750,20 @@ no name for yet by number.
 | `staff` | `12` | Staff |
 | `game_over` | `14` | Game Over (played once) |
 | `ranking` | `13` | Enter Your Name |
+
+## Magical Pumpkin
+
+| File name | Number | What it is |
+|---|---|---|
+| `opening` | `06` | The opening, and the title |
+| `warnings` | `0C` | Before a ride |
+| `meeting` | `04` | The friends meet |
+| `village` | `07` | The fairies' village |
+| `toy_town` | `01` | The toy town |
+| `dragon_comes` | `03` | The dragon comes |
+| `dragon_road` | `08` | The dragon's road |
+| `dragon` | `09` | The dragon |
+| `party` | `0B` | The way home, and the party |
 
 ## Marvel Super Heroes
 

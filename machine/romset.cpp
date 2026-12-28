@@ -427,6 +427,9 @@ RomList ParseRomList(const char *program, const char *graphics, const char *soun
             if (word == "dial") {
                 list.board.dial = true;
             }
+            if (word == "handle") {
+                list.board.handle = true;
+            }
             if (word.rfind("stars=", 0) == 0) { // (Board::starsAt, starsEnable)
                 unsigned at = 0, first = 0, second = 0;
                 if (sscanf(word.c_str() + 6, "%x,%x,%x", &at, &first, &second) == 3) {

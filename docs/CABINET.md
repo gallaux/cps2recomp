@@ -101,6 +101,7 @@ the in-game menu.
 | Jyangokushi | `jyangoku` |
 | Knights of the Round | `knights` |
 | Magic Sword | `msword` |
+| Magical Pumpkin | `mpumpkin` |
 | Mars Matrix | `mmatrix` |
 | Marvel Super Heroes | `msh` |
 | Marvel Super Heroes Japan | `mshj` |

@@ -26,6 +26,10 @@
 - **Pokonyan! Balloon** (early; `games/pokonyan`, set `pokonyan`, CPS-1, Japan 940322): Capcom's 1994 ride for small children, in Japanese: a
   flight in a balloon over three of six places. Flights of 6 or 12 places or with no end, a choice of each place and of who is at home at
   the end, stage and model viewers, free play, the board's settings, the custom soundtrack.
+- **Magical Pumpkin** (early; `games/mpumpkin`, set `mpumpkin`, CPS-1, Japan 960712): Capcom's 1996 ride for small children with Hello Kitty,
+  Keroppi and Badtz-Maru, in Japanese. A ride that begins at any of its parts, a choice of the place on the way, stage and model viewers,
+  free play, the board's settings, the custom soundtrack. The cabinet's handle is the stick held left or right (`board = cps1-classic
+  handle`).
 - **SOCD cleaner online is each player's own**: a player who joined got the host's choice in place of theirs, so it was off
   unless the host had it on. The player who joins needs this version; the host doesn't.
 - **Hide spectator count** (Online page, and the online match's menu): others can watch your match with nothing on your screen saying that one came or

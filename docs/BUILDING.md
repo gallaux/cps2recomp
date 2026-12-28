@@ -97,6 +97,7 @@ the build tells you which one is missing or different.
 | [Dynasty Wars](../games/dynwar/README.md) | `dynwar` | `dynwar` (USA, B-Board 89624B-?) |
 | [Mercs](../games/mercs/README.md) | `mercs` | `mercs` (World 900302) |
 | [Pokonyan! Balloon](../games/pokonyan/README.md) | `pokonyan` | `pokonyan` (Japan 940322) |
+| [Magical Pumpkin](../games/mpumpkin/README.md) | `mpumpkin` | `mpumpkin` (Japan 960712) |
 
 ## macOS
 

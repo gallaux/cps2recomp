@@ -1971,6 +1971,25 @@
 		<rom name="mpn-simm.05b" size="2097152" crc="5462f4e8" sha1="299fbdab700e735e6395c5d9e3f079bb2e3dbd73"/>
 		<rom name="mpang.key" size="20" crc="95354b0f" sha1="6e015eda29ac94aa420d7c70cdebffee52fde032"/>
 	</game>
+	<game name="mpumpkin">
+		<description>Magical Pumpkin: Puroland de Daibouken (Japan 960712)</description>
+		<rom name="mpa_23.8f" size="524288" crc="38b9883a" sha1="94a89a360a502f209aa905e7eb2f1d472960850f"/>
+		<rom name="mpa_01.3a" size="524288" crc="7c8c0c22" sha1="29659c37a519470452afcd553a501788ad56dc1e"/>
+		<rom name="mpa_02.4a" size="524288" crc="23f95339" sha1="09227f55ecdf86265e85ea3d09e0a829a1220f3a"/>
+		<rom name="mpa_03.5a" size="524288" crc="107842a6" sha1="8410370d97ac2e6e23774375c4e9d5d000a6eda4"/>
+		<rom name="mpa_04.6a" size="524288" crc="fce457ae" sha1="7e2116aeeb6204311a78af5f3c1736fbff4e6723"/>
+		<rom name="mpa_05.7a" size="524288" crc="ba8f3585" sha1="7f43328d8a921478a24909eed18c8c921177add0"/>
+		<rom name="mpa_06.8a" size="524288" crc="037f20cc" sha1="d702d648bcf47fe6f9fa033aa5b9fa1238191cf2"/>
+		<rom name="mpa_07.9a" size="524288" crc="ba8f3585" sha1="7f43328d8a921478a24909eed18c8c921177add0"/>
+		<rom name="mpa_08.10a" size="524288" crc="037f20cc" sha1="d702d648bcf47fe6f9fa033aa5b9fa1238191cf2"/>
+		<rom name="mpa_10.3c" size="524288" crc="870f3a2a" sha1="7e852cb7a0d2c49aeb3ff28676b2f66bb42646ed"/>
+		<rom name="mpa_11.4c" size="524288" crc="8923fc3a" sha1="619ac7218ef14d863180e70c9d55729025f14d7c"/>
+		<rom name="mpa_12.5c" size="524288" crc="87b88629" sha1="85fed8a00e4c960456732ba6e6ae45ce23a60470"/>
+		<rom name="mpa_13.6c" size="524288" crc="a09a6acf" sha1="cb6b75dabb5422572123be60356765cedcdcbfe9"/>
+		<rom name="mpa_09.12a" size="65536" crc="0b5b1b72" sha1="a8883f141a00870c98a74d9d57378c4a607dc590"/>
+		<rom name="mpa_18.11c" size="131072" crc="cef6d39e" sha1="3180a3f397b5c4fbbc2b8f84cf461764ddd10d4e"/>
+		<rom name="mpa_19.12c" size="131072" crc="24947f8e" sha1="e26270962cc4b0f9a6a5c306fa09d2cdd524cfa9"/>
+	</game>
 	<game name="msh">
 		<description>Marvel Super Heroes (Europe 951024)</description>
 		<year>1995</year>

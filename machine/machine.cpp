@@ -25,6 +25,7 @@ namespace {
         p[0] = static_cast<uint8_t>(value >> 8);
         p[1] = static_cast<uint8_t>(value);
     }
+    constexpr uint8_t kMedalEvery = 10, kMedalSeen = 3; // frames (Machine::TurnHopper)
     void Unmapped(const char *what, uint32_t address, uint32_t pc) {
         static int reports = getenv("CPS2RECOMP_UNMAPPED") ? 200 : 0;
         if (reports > 0) {
@@ -130,7 +131,17 @@ Machine::Machine(const RomSet &roms)
 }
 
 void Machine::Reset() {
-    std::fill(ram.begin(), ram.end(), 0);
+    if (m_roms.board.timekeeper) {
+        for (size_t at = 0; at < ram.size(); at += 2) {
+            ram[at] = 0; // (the low bytes are the battery's: Board::timekeeper)
+        }
+    } else {
+        std::fill(ram.begin(), ram.end(), 0);
+    }
+    m_clockLines = m_clockLate = 0;
+    m_hopperRuns = false;
+    m_hopperFrames = 0;
+    medalsPaid = 0;
     std::fill(videoRam.begin(), videoRam.end(), 0);
     std::fill(objectRam.begin(), objectRam.end(), 0);
     std::fill(extraRam.begin(), extraRam.end(), 0);
@@ -167,7 +178,7 @@ void Machine::Reset() {
     m_rasterCounter[0] = m_rasterCounter[1] = m_rasterCounter[2] = 0;
     m_rasterReload[0] = m_rasterReload[1] = 0x1FF;
     m_rasterReload[2] = 0;
-    if (m_cps1) {
+    if (!HasRasters()) {
         m_rasterCounter[0] = m_rasterCounter[1] = 0x1FF;
         m_rasterReload[2] = 0x1FF;
     }
@@ -261,6 +272,9 @@ void Machine::RunFrame() {
     if (m_roms.board.handle) {
         TurnHandle();
     }
+    if (m_roms.board.hopper) {
+        TurnHopper();
+    }
     do {
         RunLine();
     } while (m_line != kBlankingLine);
@@ -289,10 +303,13 @@ void Machine::RunLine() {
             objectRegs[n] = Word(&ram[0xFFF0 + n * 2]);
         }
     }
+    if (m_roms.board.timekeeper) {
+        TurnClock();
+    }
     // The video chip's two line counters count down each line (and start again at the top of the frame);
     // one reaching zero asks for a raster interrupt, which comes as far into the line as the third says
     bool raster = false;
-    for (int n = 0; n < 2 && !m_cps1; n++) {
+    for (int n = 0; n < 2 && HasRasters(); n++) {
         if (m_line == 0) {
             m_rasterCounter[n] = m_rasterReload[n];
         } else {
@@ -408,7 +425,7 @@ void Machine::RunLine() {
         }
     };
     if (raster) {
-        const uint64_t due = start + static_cast<uint64_t>(m_rasterCounter[2]) * 4;
+        const uint64_t due = start + RasterClocks(m_rasterCounter[2]);
         cpu.dueAt = exact ? due : 0;
         exact ? runExact(due) : cpu.Run(due, cpuMode);
         cpu.dueAt = 0;
@@ -416,10 +433,10 @@ void Machine::RunLine() {
         UpdateInterruptLevel();
     }
     // (not over the vertical blank's start, where a frame ends and a state is kept)
-    const bool rasterNext = exact && !m_cps1 && m_line + 1 < kLines && m_line + 1 != kBlankingLine &&
+    const bool rasterNext = exact && HasRasters() && m_line + 1 < kLines && m_line + 1 != kBlankingLine &&
                             (m_rasterCounter[0] == 1 || m_rasterCounter[1] == 1);
     if (rasterNext) {
-        cpu.dueAt = m_lineStart + static_cast<uint64_t>(m_rasterReload[2]) * 4;
+        cpu.dueAt = m_lineStart + RasterClocks(m_rasterReload[2]);
         runExact(m_lineStart);
         cpu.dueAt = 0;
     } else {
@@ -1057,7 +1074,8 @@ uint16_t Machine::ReadCps1(uint32_t address) {
     }
     if (address == 0x800018) {
         const unsigned pressed = ((p1 & kCoin) ? 0x01 : 0) | ((p2 & kCoin) ? 0x02 : 0) | (serviceButton ? 0x04 : 0) | ((p1 & kStart) ? 0x10 : 0) |
-                                 ((p2 & kStart) ? 0x20 : 0) | (testSwitch ? 0x40 : 0);
+                                 ((p2 & kStart) ? 0x20 : 0) | (testSwitch ? 0x40 : 0) |
+                                 (m_roms.board.hopper && m_hopperFrames < kMedalEvery - kMedalSeen ? 0x80 : 0);
         return static_cast<uint16_t>(((~pressed & 0xFF) << 8) | 0xFF);
     }
     if (address >= 0x80001A && address < 0x800020) {
@@ -1137,6 +1155,13 @@ uint16_t Machine::ReadCps1(uint32_t address) {
         return static_cast<uint16_t>((address & 0x3E) == board.multiply[2] ? product : product >> 16);
     }
     if (address >= 0x800140 && address < 0x800180) {
+        if (board.rasters && address >= 0x80014E && address <= 0x800152) { // (as a CPS-2's)
+            if (address == 0x80014E) {
+                const int column = LineCycles() * 256 / m_cyclesPerLine; // (steps of two pixels, 256 a line)
+                return static_cast<uint16_t>((((m_rasterCounter[2] - column) << 1) & 0x1FE) | (cpsB[0x0E / 2] & 1));
+            }
+            return m_rasterCounter[(address - 0x800150) / 2] & 0x1FF;
+        }
         if (HasCps1Counters() && address >= 0x80014E && address <= 0x800152) {
             // The CPS-B-21's raster counters, nine bits each: how far along the line (8 MHz, down from what was written),
             // and two of lines. What was written is taken at the line's start, and the frame's
@@ -1170,6 +1195,100 @@ void Machine::TurnHandle() {
     m_handle = static_cast<uint8_t>((m_handle + turn) & 3);
 }
 
+// A frame of the hopper: while its motor runs a medal comes every tenth of them or so, and is in front of the eye for the last few. (The
+// program has the motor on, waits for the eye to be covered and for it to be clear again, and counts one medal; it takes 60 frames
+// covered for a medal that is stuck, and 625 with none for an empty hopper. How fast a cabinet's own hopper was is not known.)
+void Machine::TurnHopper() {
+    if (!m_hopperRuns) {
+        m_hopperFrames = 0;
+    } else if (++m_hopperFrames >= kMedalEvery) {
+        m_hopperFrames = 0;
+        medalsPaid++;
+    }
+}
+
+// The clock of the battery-backed RAM, an M48T35 (its data sheet has the registers): the last eight of its bytes, in decimal
+// digits: control, seconds, minutes, hours, the day of the week, the day, the month, the year. While the program holds bit 7
+// of the control (to set the clock) or bit 6 (to read it) they stand still, and the seconds that went by meanwhile are put in
+// after a read; bit 7 of the seconds stops the clock.
+namespace {
+    constexpr uint32_t kClock = 0xFFF1; // (the control's place in work RAM: every other byte from there)
+    enum { kClockControl, kClockSecond, kClockMinute, kClockHour, kClockWeekday, kClockDay, kClockMonth, kClockYear };
+    uint8_t Digits(int value) {
+        return static_cast<uint8_t>(value / 10 % 10 * 16 + value % 10);
+    }
+}
+
+void Machine::TurnClock() {
+    constexpr uint32_t kLinesPerSecond = 15625; // (8 MHz of 512 a line)
+    uint8_t *const clock = &ram[kClock];
+    const auto at = [clock](int n) -> uint8_t & { return clock[2 * n]; };
+    if (++m_clockLines >= kLinesPerSecond) {
+        m_clockLines = 0;
+        if (!(at(kClockControl) & 0x80) && !(at(kClockSecond) & 0x80)) {
+            m_clockLate++;
+        }
+    }
+    if (at(kClockControl) & 0x80) {
+        m_clockLines = m_clockLate = 0; // (it goes on from what is set)
+        return;
+    }
+    if (m_clockLate == 0 || (at(kClockControl) & 0x40)) {
+        return;
+    }
+    m_clockLate--;
+    // One on in a register's decimal digits, back to its first after its last (or where it holds no number): true where it went back
+    const auto next = [&at](int n, uint8_t mask, int first, int last) {
+        const uint8_t digits = at(n) & mask;
+        const int value = (digits >> 4) * 10 + (digits & 0xF);
+        const bool back = value >= last;
+        at(n) = static_cast<uint8_t>((at(n) & ~mask) | Digits(back ? first : value + 1));
+        return back;
+    };
+    if (!next(kClockSecond, 0x7F, 0, 59) || !next(kClockMinute, 0x7F, 0, 59) || !next(kClockHour, 0x3F, 0, 23)) {
+        return;
+    }
+    next(kClockWeekday, 0x07, 1, 7);
+    const auto value = [&at](int n, uint8_t mask) { return ((at(n) & mask) >> 4) * 10 + (at(n) & mask & 0xF); };
+    const int month = value(kClockMonth, 0x1F), year = value(kClockYear, 0xFF);
+    const int days = month == 2 ? (year % 4 == 0 ? 29 : 28) : month == 4 || month == 6 || month == 9 || month == 11 ? 30 : 31;
+    if (next(kClockDay, 0x3F, 1, days) && next(kClockMonth, 0x1F, 1, 12)) {
+        next(kClockYear, 0xFF, 0, 99);
+    }
+}
+
+std::vector<uint8_t> Machine::Battery() const {
+    std::vector<uint8_t> kept;
+    if (m_roms.board.timekeeper) {
+        for (size_t at = 1; at < ram.size(); at += 2) {
+            kept.push_back(ram[at]);
+        }
+    }
+    return kept;
+}
+
+void Machine::SetBattery(const std::vector<uint8_t> &kept) {
+    if (m_roms.board.timekeeper && kept.size() == ram.size() / 2) {
+        for (size_t at = 0; at < kept.size(); at++) {
+            ram[2 * at + 1] = kept[at];
+        }
+    }
+}
+
+void Machine::SetClock(int year, int month, int day, int weekday, int hour, int minute, int second) {
+    if (m_roms.board.timekeeper) {
+        const int values[] = {0, second, minute, hour, weekday, day, month, year % 100};
+        for (size_t n = 0; n < std::size(values); n++) {
+            ram[kClock + 2 * n] = Digits(values[n]);
+        }
+    }
+}
+
+// How far into its line a raster interrupt comes, in the 68000's clocks: a quarter of a microsecond for each of the counter's steps
+uint64_t Machine::RasterClocks(uint16_t steps) const {
+    return m_cps1 ? static_cast<uint64_t>(steps) * static_cast<uint64_t>(m_cyclesPerLine) / 256 : static_cast<uint64_t>(steps) * 4;
+}
+
 void Machine::WriteCps1(uint32_t address, uint16_t value, uint16_t mask) {
     auto combine = [&](uint16_t &reg) {
         reg = static_cast<uint16_t>((reg & ~mask) | (value & mask));
@@ -1195,6 +1314,19 @@ void Machine::WriteCps1(uint32_t address, uint16_t value, uint16_t mask) {
     }
     if (address >= 0x800140 && address < 0x800180) {
         combine(cpsB[(address & 0x3E) / 2]);
+        if (m_roms.board.rasters && address >= 0x80014E && address <= 0x800152) { // (as a CPS-2's)
+            const uint16_t now = cpsB[(address & 0x3E) / 2];
+            if (address == 0x80014E) {
+                m_rasterReload[2] = (now >> 1) & 0xFF;
+            } else {
+                const int n = (address - 0x800150) / 2;
+                m_rasterReload[n] = now & 0x1FF;
+                if (now & 0x8000) {
+                    m_rasterCounter[n] = m_rasterReload[n];
+                }
+            }
+            return;
+        }
         if (HasCps1Counters() && address >= 0x80014E && address <= 0x800152) { // (bit 15 says nothing here)
             m_rasterReload[address == 0x80014E ? 2 : (address - 0x800150) / 2] = cpsB[(address & 0x3E) / 2] & 0x1FF;
         }
@@ -1255,6 +1387,9 @@ void Machine::WriteCps1(uint32_t address, uint16_t value, uint16_t mask) {
         const int player = address == 0x800048 ? 1 : 0;
         m_dialFrom[player] = m_dial[player]; // (the counter cleared, whatever is written)
         return;
+    }
+    if (m_roms.board.hopper && address == 0x800030 && (mask & 0xFF00)) {
+        m_hopperRuns = (value & 0x0800) != 0;
     }
     if ((address >= 0x800030 && address < 0x800038) || address == 0xF1C004 || (address >= 0x800180 && address < 0x800190)) {
         return; // (coin counters and lock-outs; the CPS-1's sound latches, which a QSound board does not use)
@@ -1491,6 +1626,15 @@ void Machine::Serialize(Archive &ar) {
     }
     if (m_roms.board.handle) {
         ar.Pod(m_handle);
+    }
+    if (m_roms.board.timekeeper) {
+        ar.Pod(m_clockLines);
+        ar.Pod(m_clockLate);
+    }
+    if (m_roms.board.hopper) {
+        ar.Pod(m_hopperRuns);
+        ar.Pod(m_hopperFrames);
+        ar.Pod(medalsPaid);
     }
     ar.Pod(m_objectBank);
     ar.Pod(m_soundRunning);

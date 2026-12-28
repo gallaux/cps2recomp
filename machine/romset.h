@@ -99,6 +99,15 @@ struct Board {
     // (a classic CPS-1) player 1's right and left are the two lines of a handle that turns, one a quarter of a step behind the
     // other: `board = cps1-classic handle` (Magical Pumpkin; Machine::TurnHandle)
     bool handle = false;
+    // (a classic CPS-1) the CPS-B-21's raster interrupt reaches the 68000, as the CPS-2's does (level 4, the last boards' jumper
+    // JP1: `board = cps1-classic rasters`; Ganbare! Marine Kun)
+    bool rasters = false;
+    // (a classic CPS-1) a battery-backed RAM with a clock in it, an M48T35, is the low byte of each word of work RAM: it keeps
+    // what it holds at power off, and its last eight bytes are the clock (`timekeeper`; Machine::TurnClock)
+    bool timekeeper = false;
+    // (a classic CPS-1) a hopper that pays medals out: its motor is bit 3 of 800030, and the top line of 800018 is on while a medal
+    // goes past its eye (`hopper`; Machine::TurnHopper)
+    bool hopper = false;
     uint32_t gfxBanks[4] = {};
     std::vector<GfxRange> gfxMap;
     // (a CPS-1) its 68000's clock in MHz, 10 or 12 (game.cfg's cpu_clock), and its three banks of DIP switches, A, B

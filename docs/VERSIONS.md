@@ -1,6 +1,6 @@
 # Regions and patches
 
-Every ROM set CPS-2 Recomp plays: 183 of Capcom's, 1 community game, 56 patched ones, and 5 mods. No game files and no patches are
+Every ROM set CPS-2 Recomp plays: 184 of Capcom's, 1 community game, 56 patched ones, and 5 mods. No game files and no patches are
 included.
 
 <!-- Made by tools/versions.py from games/*/game.cfg and games/*/patched/*.cfg: change those, not this. -->
@@ -135,6 +135,7 @@ regions: they run on the same program, and play as the board plays in that regio
 | [Final Fight](../games/ffight/README.md) | `ffight` (World, set 1) | `ffightj` (Japan) |
 | [Final Fight Anniversary Edition](../games/ffightae/README.md) | `ffightae_cps2` (CPS-2) | – |
 | [Forgotten Worlds](../games/forgottn/README.md) | `forgottn` (World, newer) | `forgottna` (World), `forgottnuaa` (USA, B-Board 88618B-2, Rev. AA) |
+| [Ganbare! Marine Kun](../games/ganbare/README.md) | `ganbare` (Japan 2K0411) | – |
 | [Ghouls n Ghosts](../games/ghouls/README.md) | `ghouls` (World) | – |
 | [Ghouls n Ghosts Japan](../games/daimakair/README.md) | `daimakair` (Japan Resale Ver.) | – |
 | [Giga Wing](../games/gigawing/README.md) | `gigawing` (USA 990222) | `gigawinga` (Asia 990222), `gigawingh` (Hispanic 990222), `gigawingb` (Brazil 990222), `gigawingj` (Japan 990223) |

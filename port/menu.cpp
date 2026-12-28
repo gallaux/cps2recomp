@@ -322,7 +322,12 @@ void Menu::Configure(bool withStates) {
             const cps2recomp::Feature &f = cps2recomp::TheGame().features[(*of)[row - base]];
             return choice >= 0 && choice < static_cast<int>(f.choices.size()) ? f.choices[static_cast<size_t>(choice)] : "";
         };
-        config.favourite = [favourites, name](size_t feature, int choice) { return favourites->count(name(feature, choice)) != 0; };
+        // (a favourite whose game's set is not here is kept, and passed over: runtime/game.h, choiceMissing)
+        config.favourite = [favourites, name](size_t feature, int choice) {
+            const std::string stage = name(feature, choice);
+            const auto missing = cps2recomp::TheGame().choiceMissing;
+            return favourites->count(stage) != 0 && !(missing && missing(stage.c_str()));
+        };
         config.setFavourite = [favourites, name](size_t feature, int choice, bool marked) {
             const std::string stage = name(feature, choice);
             if (stage.empty()) {
@@ -446,6 +451,14 @@ void Menu::Configure(bool withStates) {
         std::vector<std::vector<bool>> offered;
         for (const recomp::FeatureInfo &info : cps2recomp::FeatureList()) {
             offered.push_back(recomp::MenuChoices(settings, info));
+            // (... and none that cannot be played here: another game's stage without its set, runtime/game.h)
+            if (const auto missing = cps2recomp::TheGame().choiceMissing) {
+                for (size_t choice = 0; choice < info.choices.size() && choice < offered.back().size(); choice++) {
+                    if (missing(info.choices[choice].c_str())) {
+                        offered.back()[choice] = false;
+                    }
+                }
+            }
             if (info.flags & cps2recomp::kFeatureLauncherOnly) {
                 // (none but the one chosen and off, which the menu always offers: the row can only be put back to off)
                 offered.back().assign(std::max<size_t>(info.choices.size(), 2), false);

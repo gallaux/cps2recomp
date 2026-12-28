@@ -1860,6 +1860,7 @@ bool Port::Init(std::string &error) {
             std::filesystem::rename(std::filesystem::u8path(scoresPath), std::filesystem::u8path(scoresPath + ".bad"), ignored);
         }
     }
+    ReadBattery();
     SyncBoardFreePlay(true);
     if (!opt.moviePlay.empty() && !playMovie.Load(opt.moviePlay)) {
         error = "cannot read the movie " + opt.moviePlay;
@@ -4647,6 +4648,42 @@ void Port::SaveScores(bool atEnd) {
     std::filesystem::rename(std::filesystem::u8path(scoresPath + ".new"), std::filesystem::u8path(scoresPath), failed);
 }
 
+// The battery-backed RAM as it was at the last play's end, and its clock at this computer's time. Not where a run is to be the same each
+// time: a movie's, and any with no window, are a new board's
+void Port::ReadBattery() {
+    if (machine->Battery().empty() || PlayerFolder().empty() || opt.headless || opt.rollbackTest || !opt.moviePlay.empty() ||
+        !opt.movieRecord.empty() || opt.exportVideo) {
+        return;
+    }
+    batteryPath = PlayerFolder() + "battery.bin";
+    std::vector<uint8_t> data;
+    if (ReadFile(batteryPath, data)) {
+        machine->SetBattery(data);
+    }
+    const time_t now = time(nullptr);
+    if (const tm *at = localtime(&now)) {
+        machine->SetClock(at->tm_year + 1900, at->tm_mon + 1, at->tm_mday, at->tm_wday + 1, at->tm_hour, at->tm_min, at->tm_sec);
+    }
+    batteryKept = machine->Battery();
+}
+
+void Port::SaveBattery() {
+    if (batteryPath.empty()) {
+        return;
+    }
+    if (net || matches.playing) {
+        batteryPath.clear();
+        return;
+    }
+    std::vector<uint8_t> data = machine->Battery();
+    if (data == batteryKept || !WriteFile(batteryPath + ".new", data.data(), data.size())) {
+        return;
+    }
+    std::error_code failed;
+    std::filesystem::rename(std::filesystem::u8path(batteryPath + ".new"), std::filesystem::u8path(batteryPath), failed);
+    batteryKept = std::move(data);
+}
+
 void Port::ScoresPutOver() {
     if (scores.Any() && ScoresOn()) {
         scores.PutOver();
@@ -6876,6 +6913,9 @@ void Port::RunFrame() {
             }
         }
     }
+    if (!batteryPath.empty() && (net || matches.playing || frame % 1800 == 0)) { // (every half a minute, and at the end)
+        SaveBattery();
+    }
     early.pending = keepEarly && !SpareRan();
     if (opt.earlyTest && early.pending) {
         EarlyAmend(whole);
@@ -7109,6 +7149,7 @@ void Port::Finish() {
         recMovie.Save(opt.movieRecord);
     }
     SaveScores(true);
+    SaveBattery();
     if (!opt.eepromPath.empty() && machine->eeprom.changed && !opt.exportVideo) { // (an export ends in the replay's game, not the player's)
         WriteFile(opt.eepromPath, machine->eeprom.words, sizeof(machine->eeprom.words));
     }

@@ -207,6 +207,11 @@ public:
     // own sources turn each player's in the next one: both set before every frame, and not in save states
     int dialStep = 32;
     int dialTurn[2] = {0, 0};
+    // (a board with a battery-backed RAM, Board::timekeeper) what it keeps while the power is off, 32 KB, and the clock in it set
+    std::vector<uint8_t> Battery() const;
+    uint32_t medalsPaid = 0; // (Board::hopper: since the reset)
+    void SetBattery(const std::vector<uint8_t> &kept);
+    void SetClock(int year, int month, int day, int weekday, int hour, int minute, int second); // (weekday 1-7, Sunday first)
     const uint8_t *DipAsSet() const {
         return m_roms.board.dip;
     }
@@ -395,11 +400,23 @@ private:
     // Player 1's handle (Board::handle): which quarter of a step it is at
     uint8_t m_handle = 0;
     void TurnHandle();
+    // The CPS-B-21's raster counters interrupt the 68000 (a CPS-2's always; a CPS-1's by its board: Board::rasters)
+    bool HasRasters() const {
+        return !m_cps1 || m_roms.board.rasters;
+    }
+    // The clock in the battery-backed RAM (Board::timekeeper), stepped by the lines of the picture: 15,625 a second
+    uint32_t m_clockLines = 0, m_clockLate = 0; // (lines since the last second; seconds that wait until the program lets go)
+    void TurnClock();
+    // The hopper (Board::hopper): its motor, and for how many frames it has run since a medal last left it
+    bool m_hopperRuns = false;
+    uint8_t m_hopperFrames = 0;
+    void TurnHopper();
+    uint64_t RasterClocks(uint16_t steps) const;
     // A CPS-1 whose chip has the raster counters where a program can read them: a CPS-B-21 with no key (Champion Edition's
     // and Hyper Fighting's). The chips before it have none, and the keys of the QSound boards put them out of the way
     // (all three at 3E). The only boards here with that chip are the 12 MHz ones with no QSound.
     bool HasCps1Counters() const {
-        return m_cps1 && !m_roms.board.qsound && m_roms.board.cpuClock == 12 && m_roms.board.layerControl == 0x26;
+        return m_cps1 && !m_roms.board.qsound && !m_roms.board.rasters && m_roms.board.cpuClock == 12 && m_roms.board.layerControl == 0x26;
     }
     const int m_cyclesPerLine;  // the 68000's
     uint16_t ReadCps1(uint32_t address);

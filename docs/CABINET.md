@@ -93,6 +93,7 @@ the in-game menu.
 | Ultra Final Fighter | `ffightsf2` |
 | Final Fight Anniversary Edition | `ffightae` |
 | Forgotten Worlds | `forgottn` |
+| Ganbare! Marine Kun | `ganbare` |
 | Ghouls n Ghosts | `ghouls` |
 | Ghouls n Ghosts Japan | `daimakair` |
 | Giga Wing | `gigawing` |

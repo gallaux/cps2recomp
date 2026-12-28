@@ -30,6 +30,10 @@
   Keroppi and Badtz-Maru, in Japanese. A ride that begins at any of its parts, a choice of the place on the way, stage and model viewers,
   free play, the board's settings, the custom soundtrack. The cabinet's handle is the stick held left or right (`board = cps1-classic
   handle`).
+- **Ganbare! Marine Kun** (early; `games/ganbare`, set `ganbare`, CPS-1, Japan 2K0411): Capcom's 2000 medal game of a little submarine and the
+  ships that go by, in Japanese. Medals from the Start button, two cheats, stage and model viewers, the board's settings (the payout rate too), the
+  custom soundtrack. New for its board: the CPS-B-21's raster interrupt on a CPS-1 (`rasters`), a memory with a battery and a clock, kept in
+  `battery.bin` (`timekeeper`), and a medal hopper (`hopper`).
 - **SOCD cleaner online is each player's own**: a player who joined got the host's choice in place of theirs, so it was off
   unless the host had it on. The player who joins needs this version; the host doesn't.
 - **Hide spectator count** (Online page, and the online match's menu): others can watch your match with nothing on your screen saying that one came or
@@ -89,6 +93,9 @@
 - **Overlay font** (Display, and the Online menu): Retro, in square dots, or Smooth, the launcher's font.
 - **Window size 1x** (Display): the board's own 224 lines, for a program that enlarges the window itself.
 - **Android TV** (issue #629): the app is listed among a TV's apps, with a picture of its own.
+- **Stage lists: only the other games whose ROM sets are there.** The in-game menu's Stage page, its favourites and the
+  stage viewer pass over another game's stages when its set is missing. (Since 1.6.0 such a stage played as the game's own
+  choice, but the lists still offered it.)
 
 ## 2.8.0
 

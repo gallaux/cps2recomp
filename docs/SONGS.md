@@ -24,6 +24,7 @@ no name for yet by number.
 - [Eco Fighters](#eco-fighters) (26)
 - [Final Fight](#final-fight) (19)
 - [Forgotten Worlds](#forgotten-worlds) (20)
+- [Ganbare! Marine Kun](#ganbare-marine-kun) (6)
 - [Giga Wing](#giga-wing) (16)
 - [Gulun.Pa!](#gulunpa) (34)
 - [Hyper Street Fighter II](#hyper-street-fighter-ii) (43)
@@ -533,6 +534,17 @@ no name for yet by number.
 | `ending` | `14` | Ending |
 | `staff` | `10` | Staff |
 | `game_over` | `13` | Game Over |
+
+## Ganbare! Marine Kun
+
+| File name | Number | What it is |
+|---|---|---|
+| `opening` | `01` | The opening, and the title |
+| `how_to_play` | `02` | How to play |
+| `sea` | `03` | The sea |
+| `won` | `06` | A ship sunk |
+| `crocodile` | `04` | The great crocodile |
+| `crocodile_over` | `05` | The great crocodile gone |
 
 ## Giga Wing
 

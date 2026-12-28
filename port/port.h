@@ -318,6 +318,13 @@ struct Port {
     bool scoresWereOn = true;
     bool ScoresOn() const;
     bool ScoresFair() const;
+    // What a board's battery-backed RAM keeps (romset.h, Board::timekeeper): battery.bin beside the EEPROM's file, from the start
+    // to the end of the player's own play. Once an online match or a replay has run on the board it is not the player's any more,
+    // and nothing more is written until the next start.
+    std::string batteryPath;
+    std::vector<uint8_t> batteryKept;
+    void ReadBattery();
+    void SaveBattery();
     void SaveScores(bool atEnd);
     void ScoresPutOver(); // (after a state put back that the player chose: a save state, rewind, the practice point)
     bool RewindOn() const;

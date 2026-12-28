@@ -1325,6 +1325,21 @@
 		<rom name="lw-03u.14c" merge="lw-03u.12e" size="131072" crc="807d051f" sha1="720e4733787b9b11f4d1cdce0892b69475802844"/>
 		<rom name="lw-04u.13c" merge="lw-04u.13e" size="131072" crc="e6cd098e" sha1="667f6e5736f76a1c4c450c4e2035574ea89d7910"/>
 	</game>
+	<game name="ganbare">
+		<description>Ganbare! Marine Kun (Japan 2K0411)</description>
+		<rom name="mrnj_23d.8f" size="524288" crc="f929be72" sha1="d175bdcace469277479ef85bf4e1b9d5a63cffde"/>
+		<rom name="mrnj_01.3a" size="524288" crc="3f878020" sha1="b18faa50d88c76d19db1af73cf4b3095e928f51f"/>
+		<rom name="mrnj_02.4a" size="524288" crc="3e5624d8" sha1="502e4897916af1c9e121b096de1369d06f1ffe87"/>
+		<rom name="mrnj_03.5a" size="524288" crc="d1e61f96" sha1="5f6dee8adbf83c697416e440fbdd3a84a6e698da"/>
+		<rom name="mrnj_04.6a" size="524288" crc="d241971b" sha1="b641740b40a043affbb79ea91ba12f821a259bad"/>
+		<rom name="mrnj_05.7a" size="524288" crc="c0a14562" sha1="2fb6cf98fed83ac92c33df9526102a101454e276"/>
+		<rom name="mrnj_06.8a" size="524288" crc="e6a71dfc" sha1="67178b020f87fb28ef35292d008ce9b80e02a2db"/>
+		<rom name="mrnj_07.9a" size="524288" crc="99afb6c7" sha1="5caead2b71cd54f6b53765f09829cc9e92e1e2d6"/>
+		<rom name="mrnj_08.10a" size="524288" crc="52882c20" sha1="5e3fca6da3470aeb78534f01e1575d8c0e067c0e"/>
+		<rom name="mrnj_09.12a" size="65536" crc="62470d72" sha1="1de357a20f794defb49ed01af5b95ad00e2aa1d9"/>
+		<rom name="mrnj_18.11c" size="131072" crc="08e13940" sha1="5c7dd7ff6a66f100b59cf9244e78f2c8702faca1"/>
+		<rom name="mrnj_19.12c" size="131072" crc="5fa59927" sha1="f05246cf566c214b008a91816c71e7c03b7cc218"/>
+	</game>
 	<game name="ghouls">
 		<description>Ghouls'n Ghosts (World)</description>
 		<year>1988</year>

@@ -98,6 +98,7 @@ the build tells you which one is missing or different.
 | [Mercs](../games/mercs/README.md) | `mercs` | `mercs` (World 900302) |
 | [Pokonyan! Balloon](../games/pokonyan/README.md) | `pokonyan` | `pokonyan` (Japan 940322) |
 | [Magical Pumpkin](../games/mpumpkin/README.md) | `mpumpkin` | `mpumpkin` (Japan 960712) |
+| [Ganbare! Marine Kun](../games/ganbare/README.md) | `ganbare` | `ganbare` (Japan 2K0411) |
 
 ## macOS
 

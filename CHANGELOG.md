@@ -4,6 +4,8 @@
 
 - **The Punisher: a character select** (Board page, off by default): either player can be the Punisher or Nick Fury, and both the
   same one, the second in other colours.
+- **The Punisher: three players** (Board page: Players), the port's own: the third has his panel, his points and his place in the
+  scenes, the results, the bonus round, the ranking and the ending. Off, the game is the board's.
 - **CRT output on Linux** (X11: a CRT on Batocera, say): the game makes its own mode at the board's exact rate as it starts, as on
   Windows, and puts the desktop back at the end. CRT picture works there too. Before, it only took a mode the system listed.
 - **How the computer player works** ([docs/COMPUTER_PLAYER.md](docs/COMPUTER_PLAYER.md)): the design the Vampire Savior and Alpha games share,

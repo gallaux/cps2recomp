@@ -5,7 +5,7 @@
 
 An unofficial native PC port of the arcade game *The Punisher* (Capcom, 1993, CPS-1 board with QSound) for macOS,
 Linux (Steam Deck included) and Windows, made by static recompilation: a beat-'em-up for two players, the Punisher and
-Nick Fury, with free play, a stage to start at, a score attack, viewers for its stages and characters, the board's own
+Nick Fury, or three ([the port's own](#three-players)), with free play, a stage to start at, a score attack, viewers for its stages and characters, the board's own
 settings and cheats.
 
 > **Beta.** The game plays through its stages in made-up play and its code is checked instruction by instruction, but
@@ -38,6 +38,7 @@ out from your own ROM when it loads, as for that game; no key is in this reposit
 - **Character select** (Board page, off unless you choose it): after Start each player picks the Punisher or Nick Fury, and
   both can be the same one, the second in other colours. The panels, the story's words and the continue screen go by who was
   picked.
+- **Three players** (Board page, off unless you choose it): [below](#three-players).
 - Plays with a keyboard, a gamepad or an arcade stick; every key and button can be changed, for each player, in the
   launcher, where the buttons are called what the game calls them: **Attack** and **Jump** (both together: the special
   attack). In the collection it can have a layout of its own, apart from the other games'.
@@ -66,6 +67,28 @@ out from your own ROM when it loads, as for that game; no key is in this reposit
 
 ![The stage viewer: stage 2, Raid on Pantaberde, with nobody on it](../../docs/screenshots/punisher/stage-viewer.png)
 
+## Three players
+
+The Punisher is a two-player game. The port adds a third player of its own, which the board's program does not have: the
+Board page's **Players** set to "Three", from the next game on.
+
+- **The character select** is always on, with a box for each of the three. Two of them can be the same character, and no more;
+  whoever comes to him second has him in other colours: a black Punisher, a black Nick Fury.
+- Three panels along the top, narrower than the board's two: portrait, name, lives, points and health, and the enemy's or the
+  weapon's under them. The clock is left out, and shows in the middle for its last ten seconds.
+- The third deals and takes blows, picks up weapons, is gone after by the enemies, joins at any time and continues as the others.
+- He is in the scenes between the stages, in the stage's results, in the barrel bonus with a sight and a count of his own, in
+  the ending and in the ranking.
+- The continue screen has a picture for each.
+- Online too: three machines, one player at each ([docs/ONLINE.md](../../docs/ONLINE.md)).
+- The enemies are as many and as strong as the board has them for two.
+
+![The character select for three: the Punisher, Nick Fury and a second Punisher](../../docs/screenshots/punisher/three-select.png)
+
+![Three players in the bar, stage 1](../../docs/screenshots/punisher/three-players.png)
+
+![The continue screen: the third player goes on](../../docs/screenshots/punisher/three-continue.png)
+
 ## What you need
 
 - The ROM set `punisheru` (*The Punisher*, USA 930422): `punisheru.zip` (with `punisher.zip` beside it if your
@@ -73,7 +96,7 @@ out from your own ROM when it loads, as for that game; no key is in this reposit
   every file by checksum and tells you which is missing or different. Japan's `punisherj` (930422) plays too, as
   [a version of its own](../punisherj/README.md).
 - One of: macOS 13 or later (Apple silicon or Intel); Linux x86_64 or SteamOS; Windows 10 or 11, 64-bit.
-- For two players: two gamepads, or keys chosen for the second player on the Controllers page.
+- For two or three players: a gamepad each, or keys chosen for the others on the Controllers page.
 
 ## Playing
 

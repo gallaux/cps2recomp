@@ -86,9 +86,23 @@ attack, the stage and model viewers: the toolkit's `beat/`), and the music's nam
   so is his flash (the game's is palette 4 for both players: 017656).
 - Two pouches of Nick Fury's belt are drawn in his skin's colours: the second one's have tiles of the port's own, after the board's
   (`src/belt.cpp`: which tiles and points, from all his pictures).
-- A player who joins later is whoever nobody is; he is not asked.
-- With both players down the continue screen has the board's two pictures, the Punisher and Nick Fury, whoever they were.
-- The endings have not been reached with it.
+- A player who joins later is whoever his box at the select has shown; he is not asked.
+- The continue screen has each player's character (`src/goon.cpp`): its background, palettes and sprites are made again from the
+  board's two pictures. The Punisher and Nick Fury, in this order, have the board's own. For one player alone only the
+  colours and what the picture goes by are his.
+
+## Three players (`src/third.cpp`, `src/panels.cpp`, `src/tally.cpp`, `src/goon.cpp`)
+
+- The third is the second's understudy: a like of everything the program names for the second (his record at FF8F68, his seat's,
+  points, lives, controls, a bit in some bytes, half the panels) is in the last bytes of work RAM, and the two are exchanged, with
+  every pointer to them, while the second's code is run again for him. `third.cpp` begins with how; `kRanges` is the list.
+- Whoever of the two is playing has the second's place, so that a second player who is out hides nobody.
+- The text map for three is a copy at 924000 (`panels.cpp`), the continue screen's background and palettes copies at 928000 and
+  92A000: video memory the program has no use for.
+- The results run in turn for the second and the third (`tally.cpp`). A bonus round's sights, hits and totals are three.
+- A scene walks each player to a mark by his number: the third has one a step behind the second's.
+- The ranking takes three names; the third writes his under the picture.
+
 
 The stage viewer shows each stage's first stretch: the stage's own code moves the camera from one part to the next,
 and the viewer cannot begin a game at a later part. The model viewer's game is begun with the character's own Start
@@ -119,8 +133,19 @@ three cheats, which take it through stage 1 and into stage 2 (at frame 22,556) b
 - Cadillacs and Dinosaurs, after the toolkit's two changes: 8,000 frames of a game the same as before them.
 - The launcher's three pages, with no window.
 
+## Checks of the third player (2026-12-30)
+
+- Off: 12,000 frames of a game for two, the hash log byte for byte the same as before it was there; after the places three players
+  reach were added to `entries.txt`, 2 of the frames are not (the timer's interrupt is taken where a block ends), and in the
+  interpreter (`--cpu interp`, 10,700 frames) none.
+- Three made-up players, with the cheats: all six stages, their bosses, results, bonus round and scenes, the ending, the ranking.
+  To pass where they were stuck, the enemies there were taken away; no stage was played through by hand.
+- `check` (7,000 to 9,600 frames a run: stages, the continue screen, a game over, widescreen): translated code as the interpreter.
+- `check-rollback` (4,000 frames, 878 rollbacks) and the continue screen by itself: the same. `check-online` with three machines
+  (3,600 frames), and the match's replay: the same.
+
 ## Not done yet
 
 - The later parts of each stage in the stage viewer.
-- The ending not reached, and its music not named; pieces not heard are listed by number only.
+- The ending's music not named; pieces not heard are listed by number only.
 - Nobody has played it by hand; the sound has not been listened to.

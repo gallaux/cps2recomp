@@ -4,6 +4,10 @@
 // The Punisher: the second Nick Fury's belt (pick.cpp has his colours). Two of its pouches are drawn in the colours of his
 // skin, and would stay so whatever he wears. The tiles they are in have a second one each, after the board's, where they
 // are in his jacket's colours as the other pouches are; only his sprites are drawn from those.
+//
+// After them the 3 of the third player's arrow, and of his sight in the bonus round, drawn as the game's own 1 and 2 are; and
+// the big 1, 2, 3 and P of the text as sprites' tiles, for the players' marks on the character select (select.cpp), which
+// stand where the text's 8-pixel steps do not.
 #include "game.h"
 #include "pick.h"
 
@@ -111,13 +115,32 @@ namespace {
         }
         return count;
     }();
+    // The 3, a row of points each: a colour of the arrow's, . none
+    constexpr const char *kThree[16] = {".....AAAAAAA....",
+                                         "....A7611167A...",
+                                         "...A611111116A..",
+                                         "..A7111AAA1117A.",
+                                         "..AAAAA...A111A.",
+                                         ".........A1117A.",
+                                         "......AAA1116A..",
+                                         "......A11117A...",
+                                         "......AAA1116A..",
+                                         ".........A1117A.",
+                                         "..AAAAA...A111A.",
+                                         "..A111A...A111A.",
+                                         "..A7111AAA1117A.",
+                                         "...A611111116A..",
+                                         "....A7611167A...",
+                                         ".....AAAAAAA...."};
+    constexpr uint16_t kTwos[] = {0x4C8D, 0x4C8C, 0x4C7A}; // (the game's 2, in the three lights it blinks in)
+    constexpr uint16_t kBig[] = {0x0E00, 0x0E02, 0x0E04, 0x0DAE}; // (the text's, four of 8 by 8 each: two, and two 0x10 on)
     bool g_made = false;
 
     void MakeTiles(std::vector<uint8_t> &graphics) {
         if (graphics.size() != kBoardTiles * kBytes) {
             return;
         }
-        graphics.resize((kBoardTiles + kTiles) * kBytes);
+        graphics.resize((kBoardTiles + kTiles + std::size(kTwos) + std::size(kBig)) * kBytes);
         size_t made = kBoardTiles - 1;
         for (size_t n = 0; n < std::size(kPouches); n++) {
             const Row &row = kPouches[n];
@@ -146,10 +169,44 @@ namespace {
                 }
             }
         }
+        for (size_t row = 0; row < 16; row++) {
+            for (size_t x = 0; x < 16; x++) {
+                const char point = kThree[row][x];
+                const int colour = point == '.' ? 15 : point >= 'A' ? point - 'A' + 10 : point - '0';
+                for (size_t which = 0; which < std::size(kTwos); which++) { // (lit, filled with 1, 6 and 7; with 7 to 9; and dark, with 9 and 10)
+                    const int filled = which == 0 || colour >= 10 ? colour : which == 1 ? (colour == 1 ? 7 : colour + 2) : 9;
+                    uint8_t *planes = &graphics[(kBoardTiles + kTiles + which) * kBytes + row * 8 + (x < 8 ? 0 : 4)];
+                    for (int plane = 0; plane < 4; plane++) {
+                        planes[plane] = static_cast<uint8_t>(planes[plane] | (filled >> plane & 1) << (7 - x % 8));
+                    }
+                }
+            }
+        }
+        for (size_t n = 0; n < std::size(kBig); n++) {
+            for (size_t part = 0; part < 4; part++) { // (a text's tile is 64 bytes, a row of it 8, the same four twice)
+                const size_t from = (kBig[n] + part % 2 + part / 2 * 0x10) * 64, to = (kBoardTiles + kTiles + std::size(kTwos) + n) * kBytes + part / 2 * 64 + part % 2 * 4;
+                for (size_t row = 0; row < 8; row++) {
+                    std::copy_n(graphics.begin() + static_cast<std::ptrdiff_t>(from + row * 8), 4, graphics.begin() + static_cast<std::ptrdiff_t>(to + row * 8));
+                }
+            }
+        }
         g_made = true;
     }
     [[maybe_unused]] const bool kMade = SetGraphicsAdjust(MakeTiles);
 } // namespace
+
+uint16_t punisher::ThreesTile(uint16_t twos) {
+    for (size_t n = 0; g_made && n < std::size(kTwos); n++) {
+        if (kTwos[n] == twos) {
+            return static_cast<uint16_t>(kBoardTiles + kTiles + n);
+        }
+    }
+    return twos;
+}
+
+uint16_t punisher::MarkTile(int n) {
+    return static_cast<uint16_t>(kBoardTiles + kTiles + std::size(kTwos) + static_cast<size_t>(n));
+}
 
 uint16_t punisher::SecondsTile(uint16_t tile) {
     size_t made = kBoardTiles - 1;

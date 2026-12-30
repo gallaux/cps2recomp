@@ -30,6 +30,7 @@ import portmap  # noqa: E402
 import recomp  # noqa: E402
 
 AT = re.compile(r"\bAt\(\s*(0x[0-9A-Fa-f]+|kVars \+ 0x[0-9A-Fa-f]+)\s*\)")
+AT_GIVEN = re.compile(r"<\s*(0x[0-9A-Fa-f]{6})\s*[,>]")  # one given to a template, which has it as At(Site)
 AT_A5 = re.compile(r"\bAtA5\(\s*(-?0x[0-9A-Fa-f]+)\s*\)")
 LINE = re.compile(r"\{\s*0x([0-9A-Fa-f]+),\s*0x([0-9A-Fa-f]+)\s*\},?\s*(//.*)?$")
 BEGIN, END = "// places: begin", "// places: end"
@@ -43,6 +44,8 @@ def named_places(folder):
             for m in AT.finditer(code):
                 v = m.group(1)
                 found.add(0xFF8000 + int(v.split("+")[1], 16) if v.startswith("kVars") else int(v, 16))
+            for m in AT_GIVEN.finditer(code):
+                found.add(int(m.group(1), 16))
             for m in AT_A5.finditer(code):
                 found.add((0xFF8000 + int(m.group(1), 16)) & 0xFFFFFF)
     return found

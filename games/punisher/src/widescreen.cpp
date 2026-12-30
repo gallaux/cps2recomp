@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Cyberbonzo
 #include "punisher.h"
 #include "state.h"
+#include "third.h"
 
 #include <algorithm>
 #include <cstdlib>
@@ -192,7 +193,10 @@ bool BusChase(const Machine &m) {
 
 // On the continue screen the two scenery planes share a fixed map. The game
 // never writes its outer columns; tile zero is lettering on this graphics set.
-bool FixedScreenSide(int which, int, int, int, uint16_t &code, uint16_t &attr) {
+bool FixedScreenSide(int which, int col, int, int, uint16_t &code, uint16_t &attr) {
+    if (which == 2 && GoOnTogether() && col >= 1 && col <= 12) {
+        return false; // (the players' own: the last of three has his sheet end just past the board's picture)
+    }
     constexpr uint16_t blanks[] = {0x0020, 0x5400, 0x1b80};
     code = blanks[which];
     attr = 0;

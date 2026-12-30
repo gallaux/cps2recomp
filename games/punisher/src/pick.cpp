@@ -11,8 +11,6 @@
 #include "hook_calls.h"
 #include "pick.h"
 
-#include <algorithm>
-
 namespace cps2recomp {
 
 namespace {
@@ -114,16 +112,9 @@ namespace {
                                        {0, 0, 0x8AC, 0x469, 0x246, 0x123, 0xCDF, 0x9BD, 0x7AC, 0x469, 0x356}};
     // ... and what he flashes in at a special attack and as he gets up: the game's is palette 4 for both
     constexpr uint8_t kFlash = 4;
-    constexpr uint32_t kSkin = 11; // (the skin's four colours, 11-14: the flash hardly changes the first's, and not the second's)
-    // (each colour of the second suit moved as far as the first's is by the flash)
-    constexpr uint16_t FlashOf(uint16_t flash, uint16_t first, uint16_t second) {
-        uint16_t colour = flash & 0xF000;
-        for (int shift = 0; shift < 12; shift += 4) {
-            const int to = (second >> shift & 15) + (flash >> shift & 15) - (first >> shift & 15);
-            colour = static_cast<uint16_t>(colour | std::clamp(to, 0, 15) << shift);
-        }
-        return colour;
-    }
+    // ... and the second one's, by character: 0 those that are the game's
+    constexpr uint16_t kTwinFlash[2][16] = {{0, 0, 0, 0, 0, 0, 0xFCC, 0xE99, 0xC77, 0xA55, 0x722},
+                                            {0, 0, 0xFCD, 0xD89, 0xB57, 0x724, 0xDEF, 0xBCE, 0x99C, 0x669, 0x436}};
     // For each seat (kTwins on), for his suit and then for his flash: byte 0 the palette (0: none), 2 the 16 words last written
     // there, 0x22 the 16 that were there; for his suit, 0x42 and 0x44 where his sprites begin and end in the frame's list
     constexpr uint32_t kTwinSize = 0x46;
@@ -151,11 +142,9 @@ namespace {
         const int who = CharacterOf(seat);
         for (uint32_t n = 0; n < 16; n++) {
             // (his character's as it is now, faded or not)
-            const uint16_t first = Ram16(kPalettes + static_cast<uint32_t>(who) * 32 + n * 2);
-            const uint16_t flash = Ram16(kPalettes + kFlash * 32u + n * 2), second = kTwin[who][n];
-            uint16_t colour = kind == kFlashing ? flash : first;
-            if (second != 0) {
-                colour = kind == kFlashing && n < kSkin ? FlashOf(flash, first, second) : static_cast<uint16_t>((first & 0xF000) | second);
+            uint16_t colour = Ram16(kPalettes + (kind == kFlashing ? kFlash : static_cast<uint32_t>(who)) * 32 + n * 2);
+            if (const uint16_t second = (kind == kFlashing ? kTwinFlash : kTwin)[who][n]; second != 0) {
+                colour = static_cast<uint16_t>((colour & 0xF000) | second);
             }
             const uint32_t at = kPalettes + palette * 32 + n * 2;
             if (Ram16(at) != Ram16(twin + 2 + n * 2)) {

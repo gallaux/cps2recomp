@@ -110,8 +110,9 @@ namespace {
     // written there. He moves to another as soon as something comes that uses it, and what he leaves is put back as it was.
     constexpr uint32_t kPalettes = 0x914000; // (the objects': 32 of 16 words, a colour's low 12 bits, its brightness above)
     // ... his colours, by character: the 16 of his palette, 0 those that stay as they are
-    constexpr uint16_t kTwin[2][16] = {{0, 0xFFF, 0xDDD, 0xBBB, 0x999, 0x777, 0x555, 0x222, 0x111, 0x111, 0x001},
-                                       {0, 0, 0x888, 0x555, 0x333, 0x222, 0x777, 0x555, 0x444, 0x333, 0x222, 0x975, 0x743, 0x532, 0x321}};
+    // (Nick Fury's second, the white, is duller: it is the shine on his skin too, which stands out on a darker one)
+    constexpr uint16_t kTwin[2][16] = {{0, 0xFFF, 0xDDD, 0xBBB, 0x999, 0x777, 0x777, 0x444, 0x333, 0x222, 0x111},
+                                       {0, 0xBA9, 0x888, 0x555, 0x333, 0x222, 0x777, 0x555, 0x444, 0x333, 0x222, 0xB86, 0x964, 0x743, 0x432}};
     // ... and what he flashes in at a special attack and as he gets up: the game's is palette 4 for both
     constexpr uint8_t kFlash = 4;
     constexpr uint32_t kSkin = 11; // (the skin's four colours, 11-14: the flash hardly changes the first's, and not the second's)

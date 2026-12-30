@@ -84,6 +84,8 @@ attack, the stage and model viewers: the toolkit's `beat/`), and the music's nam
 - The picks and all that goes with them are in work RAM the program names nothing in (FF1900-FF4DFF), so save states have them.
 - The second of a character: his sprites are changed in each frame's finished list to a palette nothing else is drawn in, and
   so is his flash (the game's is palette 4 for both players: 017656).
+- Two pouches of Nick Fury's belt are drawn in his skin's colours: the second one's have tiles of the port's own, after the board's
+  (`src/belt.cpp`: which tiles and points, from all his pictures).
 - A player who joins later is whoever nobody is; he is not asked.
 - With both players down the continue screen has the board's two pictures, the Punisher and Nick Fury, whoever they were.
 - The endings have not been reached with it.

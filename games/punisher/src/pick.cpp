@@ -110,9 +110,8 @@ namespace {
     // written there. He moves to another as soon as something comes that uses it, and what he leaves is put back as it was.
     constexpr uint32_t kPalettes = 0x914000; // (the objects': 32 of 16 words, a colour's low 12 bits, its brightness above)
     // ... his colours, by character: the 16 of his palette, 0 those that stay as they are
-    // (Nick Fury's white is the shine on his skin too: on a much darker one it stands out as spots)
     constexpr uint16_t kTwin[2][16] = {{0, 0xFFF, 0xDDD, 0xBBB, 0x999, 0x777, 0x777, 0x444, 0x333, 0x222, 0x111},
-                                       {0, 0, 0x888, 0x555, 0x333, 0x222, 0x777, 0x555, 0x444, 0x333, 0x222, 0xEB9, 0xC97, 0xA75, 0x753}};
+                                       {0, 0, 0x6AC, 0x259, 0x136, 0x013, 0xAEF, 0x8CF, 0x6AD, 0x379, 0x146}};
     // ... and what he flashes in at a special attack and as he gets up: the game's is palette 4 for both
     constexpr uint8_t kFlash = 4;
     constexpr uint32_t kSkin = 11; // (the skin's four colours, 11-14: the flash hardly changes the first's, and not the second's)
@@ -252,6 +251,9 @@ namespace {
             }
             Choose(seat, kSuit, is, static_cast<uint8_t>(CharacterOf(seat)), from, to, used);
             Choose(seat, kFlashing, is, kFlash, from, to, used);
+            for (uint32_t at = from; is && CharacterOf(seat) == 1 && at < to; at += 8) {
+                SetRam16(at + 4, SecondsTile(Ram16(at + 4)));
+            }
         }
         return false;
     }

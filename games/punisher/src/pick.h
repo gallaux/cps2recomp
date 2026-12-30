@@ -46,4 +46,7 @@ inline int SeatOf(uint32_t record) {
     return -1;
 }
 
+// The tile the second Nick Fury has in place of one of Nick Fury's (belt.cpp: most are the same)
+uint16_t SecondsTile(uint16_t tile);
+
 } // namespace cps2recomp::punisher

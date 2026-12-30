@@ -111,7 +111,7 @@ namespace {
     constexpr uint32_t kPalettes = 0x914000; // (the objects': 32 of 16 words, a colour's low 12 bits, its brightness above)
     // ... his colours, by character: the 16 of his palette, 0 those that stay as they are
     constexpr uint16_t kTwin[2][16] = {{0, 0xFFF, 0xDDD, 0xBBB, 0x999, 0x777, 0x777, 0x444, 0x333, 0x222, 0x111},
-                                       {0, 0, 0x6AC, 0x259, 0x136, 0x013, 0xAEF, 0x8CF, 0x6AD, 0x379, 0x146}};
+                                       {0, 0, 0x8AC, 0x469, 0x246, 0x123, 0xCDF, 0x9BD, 0x7AC, 0x469, 0x356}};
     // ... and what he flashes in at a special attack and as he gets up: the game's is palette 4 for both
     constexpr uint8_t kFlash = 4;
     constexpr uint32_t kSkin = 11; // (the skin's four colours, 11-14: the flash hardly changes the first's, and not the second's)

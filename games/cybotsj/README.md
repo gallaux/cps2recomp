@@ -29,8 +29,9 @@ This project is not affiliated with, endorsed by, or sponsored by Capcom. *Cyber
 
 [Cyberbots' English Restoration](https://arcadepatches.com/cybots-restoration/) by Steve Gordon (strygo) is the Japanese release with
 every story scene, ending and victory quote in English, the chapter titles the English release never showed, and the Japanese game's
-play and voices. The patch is not included: its kit makes `cybotsru.zip` from your own `cybotsj.zip`, as its readme says. Show it to the
-launcher, with `cybotsj.zip` beside it; it is then in the Version list, with everything this port adds. Version rc1 is the one supported.
+play and voices. The patch is not included: its kit makes `cybotsre.zip` from your own `cybotsj.zip`, as its readme says. Show it to the
+launcher, with `cybotsj.zip` beside it; it is then in the Version list, with everything this port adds. Version rc2 is the one supported; the rc1 kit's
+`cybotsru.zip` still plays.
 
 ![A story scene in the English Restoration](../../docs/screenshots/cybotsj/restoration.png)
 
@@ -51,7 +52,7 @@ The patch is not included: its kit makes the sets from your own `cybotsj.zip` an
 discs, as its readme says. Show the launcher the `cybotsex.zip` or `cybotsexj.zip` it makes for HBMAME, with `cybotsj.zip` beside it.
 Each is then in the Version list, with everything this port adds; the port's hidden characters switch gives way to EX's SPECIAL plate.
 The game starts in its Arcade mode, as in HBMAME; its console mode is chosen in the board's service menu (Configuration, EX, Game mode), as the kit says. Version
-rc1 is the one supported. EX's Arcade run was played here to its end; its console mode has not been tried. The kit's voiced story scenes
+rc2 is the one supported, and rc1's zips still play. EX's Arcade run was played here to its end; its console mode has not been tried. The kit's voiced story scenes
 are for the MiSTer only.
 
 ## What you need

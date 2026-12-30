@@ -175,8 +175,9 @@ adds. Version rc3 is the one supported.
 the PlayStation 2 collection as an arcade set, in English: Jedah, Lilith, Q-Bee, B.B. Hood and Dee join the character screen,
 and the fights have its own rules (no health that comes back, counter hits, trades). The patch is not included: its kit makes the set from your own
 *Vampire: Darkstalkers Collection* disc (Japan) and your `vhunt2.zip`, `vsav2.zip` and `vsavj.zip`, as its readme says. Show
-the launcher the `vhunt2s02.zip` it makes in `out/hbmame` (`vhunt2s03.zip` is the same in Japanese). It is then in the launcher's
-Version list on this game, with everything this port adds. Version rc5 is the one supported. The music is the arcade
+the launcher the `vhunt2aru.zip` it makes in `out/hbmame` (`vhunt2arj.zip` is the same in Japanese). It is then in the launcher's
+Version list on this game, with everything this port adds. Version rc7 is the one supported; the
+`vhunt2s02.zip` and `vhunt2s03.zip` of the rc5 and rc6 kits still play. The music is the arcade
 game's (the disc's plays on MiSTer only).
 
 ![Night Warriors 2 Arrange's character screen](../../docs/screenshots/vhunt2/arrange-select.png)

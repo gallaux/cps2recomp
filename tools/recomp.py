@@ -236,12 +236,14 @@ def directly(insn, mem, nxt):
                 "c.pc = 0x%Xu;" % nxt, "c.MoveToSR(0x%04X);" % value, "c.cycles += 16 + c.busWait;"]
     return None
 
-def emit_routine(out, head, members, blocks, mem, hooks=(), watches=(), sound_bus=False, patches=()):
+def emit_routine(out, head, members, blocks, mem, hooks=(), watches=(), sound_bus=False, patches=(), tail=False):
+    """tail: the rest of a block, from a place inside it (tools/recomp_patched.py): entered at its one start with no look at
+    the time, and left at every way out"""
     def label(addr):
         return "L_%06X" % addr
 
     def inside(addr):
-        return addr in blocks and blocks[addr].routine == head
+        return not tail and addr in blocks and blocks[addr].routine == head
 
     def go(addr):
         """Control to the block at addr"""
@@ -249,15 +251,17 @@ def emit_routine(out, head, members, blocks, mem, hooks=(), watches=(), sound_bu
             return "GOTO(%s, 0x%Xu);" % (label(addr), addr)
         return "LEAVE(0x%Xu);" % addr
 
-    out.append("void fn_%06X(M68K &c) {" % head)
-    out.append("    switch (c.pc) {")
-    for addr in members:
-        out.append("    case 0x%X: goto %s;" % (addr, label(addr)))
-    out.append("    default: cps2recomp::native::NotHere(c, 0x%Xu);" % head)
-    out.append("    }")
+    out.append("void %s_%06X(M68K &c) {" % ("tail" if tail else "fn", head))
+    if not tail:
+        out.append("    switch (c.pc) {")
+        for addr in members:
+            out.append("    case 0x%X: goto %s;" % (addr, label(addr)))
+        out.append("    default: cps2recomp::native::NotHere(c, 0x%Xu);" % head)
+        out.append("    }")
     for index, addr in enumerate(members):
         block = blocks[addr]
-        out.append("    BLOCK(%s, 0x%Xu)" % (label(addr), addr))
+        if not tail:
+            out.append("    BLOCK(%s, 0x%Xu)" % (label(addr), addr))
         if addr in hooks:
             out.append("    HOOK(0x%Xu)" % addr)
         # (the board's bus waits, when the machine counts them: one a word of each instruction, as the interpreter's
@@ -340,7 +344,7 @@ def emit_routine(out, head, members, blocks, mem, hooks=(), watches=(), sound_bu
                 out.append("        %s" % go(insn.target))
                 ended = True
             elif insn.flow == "call":
-                target = blocks.get(insn.target)
+                target = None if tail else blocks.get(insn.target)
                 if target is None:
                     out.append("        LEAVE(0x%Xu);" % insn.target)
                 elif inside(nxt):
@@ -387,6 +391,9 @@ def main():
     ap.add_argument("--patches", default=None,
                     help="instructions another set of the game has changed (game.cfg's patched_at): with that set, the interpreter "
                          "does the block from there on; no block is started there (files of them, as --watches)")
+    ap.add_argument("--patched-programs", default=None,
+                    help="the deciphered programs of patched sets (with %s between): the instructions they change are patches too, "
+                         "whether patched_at has them or not (it is made from one tree's translation, and more is found later)" % os.pathsep)
     ap.add_argument("--places", default=None,
                     help="for sources shared with another game: the list of where the places they name as At(0x...) are in "
                          "this one (a game's family.h: {0x..., 0x...} pairs)")
@@ -464,7 +471,9 @@ def main():
     if args.guess:
         # (guessing takes a minute or two, so the guesses are kept, and made again when the entries change)
         import hashlib
-        key = hashlib.sha1(("%d " % limit + " ".join("%X" % e for e in sorted(entries))).encode()).hexdigest()
+        # (guesses made without the program as data are other ones, and are not kept for when it is there)
+        there = args.data and os.path.exists(args.data)
+        key = hashlib.sha1(("%d " % limit + " ".join("%X" % e for e in sorted(entries)) + ("" if there else " no data")).encode()).hexdigest()
         lines = open(args.guess).read().split() if os.path.exists(args.guess) else []
         if lines and lines[0] == key:
             guessed = [int(v, 16) for v in lines[1:]]
@@ -476,6 +485,11 @@ def main():
                 f.write(key + "\n" + "".join("%06X\n" % g for g in guessed))
         insns, starts, calls = discover(mem, entries + guessed, limit, not args.no_tables)
     blocks = make_blocks(insns, starts)
+    for path in path_list(args.patched_programs):
+        if path:
+            theirs = open(path, "rb").read()
+            changed = {a for a, i in insns.items() if mem[a:a + i.length] != theirs[a:a + i.length]}
+            patches |= changed
     for address in sorted(patches):
         # (a patched set's changed instruction has to be one of the translation's, or the old one would run unseen)
         if address not in insns and any(b.addr <= address < b.end for b in blocks.values()):
@@ -495,6 +509,11 @@ def main():
         if not os.path.exists(path) or open(path).read() != text:
             with open(path, "w") as f:
                 f.write(text)
+
+    # (what tools/recomp_patched.py goes by: the blocks, the hooks and the watches)
+    write("patches.txt", "".join("%X\n" % a for a in sorted(patches & set(insns))))
+    write("blocks.txt", "".join("%X %X\n" % (a, blocks[a].end) for a in sorted(blocks)))
+    write("hooks.txt", "".join("%X\n" % h for h in hooks))
 
     header = ['// Generated by cps2recomp/tools/recomp.py from the game\'s program. Not for the repository.',
               '#include "native.h"', '#include "native_decl.h"', "",

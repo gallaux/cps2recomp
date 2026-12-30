@@ -83,7 +83,7 @@ if (UNIX AND NOT APPLE)
 endif ()
 
 # Switchres (GPL-2.0-or-later, Antonio Giner and others), the modes made for an arcade monitor at the board's exact rate
-# (recomp-common/arcade_screen.h): downloaded and linked in statically on Windows by recomp-common's switchres.cmake
+# (recomp-common/arcade_screen.h): downloaded and linked in statically on Windows and Linux by recomp-common's switchres.cmake
 include(recomp-common/switchres.cmake)
 # (Side art's pictures of the player's own, recomp-common/own_pictures.h: stb_image, downloaded)
 include(recomp-common/own_pictures.cmake)
@@ -155,6 +155,11 @@ function(cps2recomp_game GAME GAME_DIR WORK_DIR)
     if (NOT GEN_Z80_SOURCES)
         set(GEN_Z80_SOURCES runtime/no_z80_blocks.cpp)
     endif ()
+    # The game's patched sets translated: work/<game>/gen/patched_*.cpp, written by tools/recomp_patched.py
+    file(GLOB GEN_PATCHED_SOURCES CONFIGURE_DEPENDS "${WORK_DIR}/gen/patched_*.cpp")
+    if (NOT GEN_PATCHED_SOURCES)
+        set(GEN_PATCHED_SOURCES runtime/no_patched_blocks.cpp)
+    endif ()
     # The game's own sources; without any, nothing is added
     file(GLOB GAME_SOURCES CONFIGURE_DEPENDS "${GAME_DIR}/src/*.cpp")
     # ... and those of the games it shares sources with (game.cfg's "sources": another game made from the same program,
@@ -174,7 +179,7 @@ function(cps2recomp_game GAME GAME_DIR WORK_DIR)
     if (NOT GAME_SOURCES)
         set(GAME_SOURCES runtime/no_game.cpp)
     endif ()
-    set(OWN ${PORT_SOURCES} ${GAME_SOURCES} ${GEN_SOURCES} ${GEN_Z80_SOURCES})
+    set(OWN ${PORT_SOURCES} ${GAME_SOURCES} ${GEN_SOURCES} ${GEN_Z80_SOURCES} ${GEN_PATCHED_SOURCES})
     # The game on cps2recomp's machine (machine/); classic CPS-1 uses the credited ymfm YM2151 library.
     # (Android: a library, which the game's activity loads and calls the main of)
     if (ANDROID)

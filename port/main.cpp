@@ -188,7 +188,7 @@ namespace {
 } // namespace
 
 namespace {
-    constexpr uint32_t kStateVersion = 23; // (5: the 68000's wait kept; 6: the custom soundtrack's place; 7: the board timing's palette copy;
+    constexpr uint32_t kStateVersion = 24; // (5: the 68000's wait kept; 6: the custom soundtrack's place; 7: the board timing's palette copy;
                                           // 8: widescreen's camera a frame ago; 9: a guest board's, runtime/guest.h;
                                           // 10: classic CPS-1 sound, machine/cps1_sound.h; 11: live tag swaps (upstream),
                                           // or MVC starting order/Cross Fever clock (the four-player preview);
@@ -202,7 +202,8 @@ namespace {
                                           // 20: the QSound board's bus on a CPS-1, machine/m68k.h, SoundBusWait;
                                           // 21: a CPS-2's timing as a board's is measured: its QSound bus and its object RAM's walk;
                                           // 22: a CPS+ soundtrack pack's player, machine/machine.cpp;
-                                          // 23: the QSound chip's output stage, sound/qsound.cpp)
+                                          // 23: the QSound chip's output stage, sound/qsound.cpp;
+                                          // 24: training enhancements: reversal/gap tracking, round-start replay, SF2 auto-reversals)
 
     // (a path is UTF-8 text: by its wide name on Windows, where a folder with an accent is not in the system's code page)
     FILE *OpenFile(const std::string &path, const wchar_t *wideMode, const char *mode) {
@@ -1304,7 +1305,7 @@ void RegisterPortFeatures() {
                                   "The picture's size and place on the CRT, set on the CRT itself: a test grid in place of the "
                                   "game, the d-pad or the arrows moving it, the shoulders or Q and E making it narrower or wider "
                                   "(the mode's own timings, never scaled). Kept for every game on this computer. Only with the "
-                                  "CRT output on, on Windows.",
+                                  "CRT output on, on Windows or Linux (X11).",
                                   nullptr});
     static const std::string crtOutput = recomp::sdl::CrtOutputDescription({Video::kWidth, Video::kHeight, Machine::kFramesPerSecond});
     TheGame().features.push_back({"crt_output", "Arcade monitor", "CRT output", crtOutput.c_str(),
@@ -1506,6 +1507,7 @@ bool Port::Init(std::string &error) {
     AdjustGraphics(roms.graphics); // (the game sources' own tiles, if they have some: runtime/game.h)
     if (roms.patched) {
         SetPatchedSet(roms.set);
+        patchedNative = SelectPatchedCode(roms.patchedCrc);
         g_playedId = roms.set;
         g_playedName = roms.name;
 #ifdef GAME_PATCHED_NAMES
@@ -1690,10 +1692,12 @@ bool Port::Init(std::string &error) {
         error = "--cpu: native, blocks, interp or check";
         return false;
     }
-    // (a patched set's own sound program: the interpreter alone. Not as the translated code is run, block by block: those are
+    // (a patched set's own sound program: translated with the set (tools/recomp_patched.py), or the interpreter alone. Not as the translated code is run, block by block: those are
     // the game's own program's blocks, and a loop of this one inside one of them would never end)
     if (roms.patchedSound) {
-        machine->soundMode = Z80::Mode::Interpreter;
+        if (!patchedNative) {
+            machine->soundMode = Z80::Mode::Interpreter; // (no translation of it in this build: runtime/native.h, PatchedCode)
+        }
         opt.sound = "z80";
     }
     // The sound program as ordinary code where there is one for it, unless the Z80's code is what is being
@@ -2043,7 +2047,8 @@ void Port::SoundtrackFollow() {
 }
 
 namespace {
-// (CPS+ 2.0) the packs of several folders by name: a name in an earlier folder is that folder's
+// (CPS+ 2.0) the packs of several folders by name: a name in an earlier folder is that folder's. A copy of a pack under
+// another name ("ssf2_arrange (1).cpk") is left out: two packs of one recording would both be refused.
 struct PackFolders : cpsplus2::Source {
     std::vector<cpsplus2::FolderSource> folders;
     std::vector<std::string> names() override {
@@ -2055,6 +2060,14 @@ struct PackFolders : cpsplus2::Source {
         }
         std::sort(all.begin(), all.end());
         all.erase(std::unique(all.begin(), all.end()), all.end());
+        std::set<std::pair<uint64_t, std::vector<uint8_t>>> seen; // (the header has the checksums of all the rest)
+        all.erase(std::remove_if(all.begin(), all.end(),
+                                 [&](const std::string &name) {
+                                     const std::unique_ptr<cpsplus2::Blob> blob = open(name);
+                                     return blob && blob->size() >= cpsplus2::HEADER_SIZE &&
+                                            !seen.insert({blob->size(), blob->slice(0, cpsplus2::HEADER_SIZE)}).second;
+                                 }),
+                  all.end());
         return all;
     }
     std::unique_ptr<cpsplus2::Blob> open(const std::string &name) override {
@@ -2066,34 +2079,76 @@ struct PackFolders : cpsplus2::Source {
         return nullptr;
     }
 };
+
+// The set whose packs play with `set` when none name it (game.cfg's pack_sets: "sf2hf:sf2hfu ..."), or ""
+std::string PackStandIn(const std::string &set) {
+#ifdef GAME_PACK_SETS
+    std::istringstream pairs(GAME_PACK_SETS);
+    for (std::string pair; pairs >> pair;) {
+        const size_t colon = pair.find(':');
+        if (colon != std::string::npos && pair.compare(0, colon, set) == 0) {
+            return pair.substr(colon + 1);
+        }
+    }
+#endif
+    (void)set;
+    return "";
+}
 } // namespace
 
 // CPS+ 2.0: the packs for this set and board (the launcher derived from their headers, each slot admitted:
-// third_party/cpsplus2_audio.h), in the soundtrack folder and in the soundtracks folder beside settings.ini, where
-// the kits put them; attached to the machine when a launcher is derived, also with no slot admitted (the device then
-// reports no media)
+// third_party/cpsplus2_audio.h), in the custom soundtrack's folder, the soundtrack and soundtracks folders beside
+// settings.ini, and the soundtracks folder every game shares, beside launcher.ini; attached to the machine when a
+// launcher is derived, also with no slot admitted (the device then reports no media)
 void Port::CpsPlusOpen(const std::string &set) {
     PackFolders source;
-    const std::string folder = SoundtrackFolder();
-    if (!folder.empty()) {
-        source.folders.emplace_back(folder);
-    }
-    if (!opt.settingsPath.empty()) {
-        const std::string kits = PathText(TextPath(opt.settingsPath).parent_path() / "soundtracks");
-        if (kits != folder) {
-            source.folders.emplace_back(kits);
+    std::vector<std::string> folders;
+    auto add = [&](const std::string &folder) {
+        if (!folder.empty() && std::find(folders.begin(), folders.end(), folder) == folders.end()) {
+            folders.push_back(folder);
+            source.folders.emplace_back(folder);
         }
+    };
+    add(SoundtrackFolder());
+    if (!opt.settingsPath.empty()) {
+        const std::filesystem::path own = TextPath(opt.settingsPath).parent_path();
+        add(PathText(own / "soundtrack")); // (where the kits' recomp folder goes, whatever folder Custom soundtrack has)
+        add(PathText(own / "soundtracks"));
+        // (the shared one, made here so that it is there to put packs in; CPS2RECOMP_SOUNDTRACKS for another. A run with no
+        // window, a check, has only that one: what it plays is not the player's packs' to change)
+        if (const char *given = getenv("CPS2RECOMP_SOUNDTRACKS"); given && *given) {
+            add(given);
+        }
+#ifndef __ANDROID__ // (no player reaches the app's own folder there: Add music… copies into the game's)
+        else if (const std::filesystem::path launcher = opt.headless ? std::filesystem::path() : LauncherFolder(); !launcher.empty()) {
+            std::error_code error;
+            std::filesystem::create_directories(launcher / "soundtracks", error);
+            add(PathText(launcher / "soundtracks"));
+        }
+#endif
     }
     if (source.folders.empty() || set.empty()) {
         return;
     }
     auto session = std::make_unique<cpsplus2::Session>();
-    const bool derived = session->open(source, set, machine->CpsPlusFamily(), Machine::kMusicRate);
+    bool derived = session->open(source, set, machine->CpsPlusFamily(), Machine::kMusicRate);
+    if (const std::string other = PackStandIn(set); !derived && !other.empty()) {
+        derived = session->open(source, other, machine->CpsPlusFamily(), Machine::kMusicRate);
+        if (derived) {
+            fprintf(stderr, "cps+: %s plays the packs for %s\n", set.c_str(), other.c_str());
+        }
+    }
+    cpsplusRefused.clear();
     for (const auto &[file, rule] : session->rejected_files) {
         fprintf(stderr, "cps+: %s not taken (%s)\n", file.c_str(), rule.c_str());
+        cpsplusRefused += (cpsplusRefused.empty() ? "" : ", ") + file;
     }
     for (const auto &[slot, rule] : session->rejected) {
-        fprintf(stderr, "cps+: slot %d not taken (%s)\n", slot, rule.c_str());
+        const std::string file = session->slot_files.count(slot) ? session->slot_files.at(slot) : "";
+        fprintf(stderr, "cps+: slot %d not taken (%s) %s\n", slot, rule.c_str(), file.c_str());
+        if (!file.empty()) {
+            cpsplusRefused += (cpsplusRefused.empty() ? "" : ", ") + file;
+        }
     }
     if (!derived) {
         return;
@@ -2106,31 +2161,41 @@ void Port::CpsPlusOpen(const std::string &set) {
 }
 
 // The Sound page's rows for the packs (before the settings are read: kept by the recording's id and the percentage);
-// none when no pack was admitted. The Custom soundtrack row stays: it plays while Original is chosen.
+// when there is no pack at all; the soundtrack's row alone, with the reason, when none of those there can be played. The
+// Custom soundtrack row stays: it plays while Original is chosen.
 void Port::CpsPlusFeatures() {
-    if (!PackMusic()) {
+    if (!PackMusic() && cpsplusRefused.empty()) {
         return;
     }
     std::vector<Feature> &features = TheGame().features;
-    if (!cpsplus->automatic()) {
+    if (!PackMusic() || !cpsplus->automatic()) {
         // (in menu order; an id names the recording, so installing another pack does not move the choice)
         cpsplusTitles.clear();
         cpsplusIds = {"original"};
         cpsplusKeys = {0};
-        for (const cpsplus2::Choice &c : cpsplus->choices) {
+        for (const cpsplus2::Choice &c : PackMusic() ? cpsplus->choices : std::vector<cpsplus2::Choice>()) {
             cpsplusTitles.push_back(c.title.empty() ? "Pack " + std::to_string(c.recording) : c.title);
             cpsplusIds.push_back("r" + std::to_string(c.recording));
             cpsplusKeys.push_back(c.key);
         }
-        Feature soundtrackRow{"cpsplus_soundtrack", "Sound", "CPS+ soundtrack",
-                              "The board's music, or an installed CPS+ soundtrack pack in its place. The sound effects and "
-                              "voices are the board's. A game with its own music menu can change it too.",
+        const char *description = "The board's music, or an installed CPS+ soundtrack pack in its place. The sound effects and "
+                                  "voices are the board's. A game with its own music menu can change it too.";
+        if (!cpsplusRefused.empty()) { // (translated here: the menu has no translation of a file's name)
+            cpsplusDescription = std::string(recomp::Tr(description)) + " " +
+                                 recomp::i18n::TrFormat("Can't be played (damaged, a duplicate, or made by another version of the kit): {}.",
+                                                        {cpsplusRefused});
+            description = cpsplusDescription.c_str();
+        }
+        Feature soundtrackRow{"cpsplus_soundtrack", "Sound", "CPS+ soundtrack", description,
                               0, {"Original"}, {cpsplusIds[0].c_str()}};
         for (size_t i = 1; i < cpsplusKeys.size(); i++) {
             soundtrackRow.choices.push_back(cpsplusTitles[i - 1].c_str());
             soundtrackRow.ids.push_back(cpsplusIds[i].c_str());
         }
         features.push_back(soundtrackRow);
+    }
+    if (!PackMusic()) {
+        return;
     }
     features.push_back({"cpsplus_volume", "Sound", "Pack volume", "How loud a CPS+ soundtrack pack plays beside the board's sound.",
                         0, {"100%", "125%", "150%", "75%"}, {"100", "125", "150", "75"}});
@@ -2360,7 +2425,7 @@ void Port::RunCommand(size_t index) {
         if (recomp::sdl::SwitchresActive()) {
             crtPictureAsked = true;
         } else {
-            menu.Note(recomp::i18n::Tr("Only with the CRT output on, in full screen on the CRT, on Windows."));
+            menu.Note(recomp::i18n::Tr("Only with the CRT output on, in full screen on the CRT, on Windows or Linux (X11)."));
         }
         return;
     }
@@ -7385,6 +7450,8 @@ void Usage() {
             "  --net-invite-name NAME ... TO's name, as the wait says it\n"
             "  --net-delay N          this machine's own input delay, over the game's and the launcher's (0-8 frames)\n"
             "  --net-fake MS[:JIT[:LOSS]]  (tests) each packet sent MS ms late, give or take JIT, LOSS in 100 lost\n"
+            "  --net-stall FRAME:MS[:EVERY[:TIMES]]  (tests) the window's loop held up MS ms at that frame of a match\n"
+            "  --tick-log FILE        (tests) the window's loop, a line a tick: milliseconds, frame, whether one ran\n"
             "  --test-switch FROM:TO  the operator's test switch held from frame FROM to TO\n"
             "  --music-test FRAMES    each piece of the game's music in turn on the board, FRAMES each (with the test\n"
             "                         switch held, say), and how long each made a sound for (to tell the ones that end)\n"
@@ -7621,6 +7688,16 @@ bool ParseArgs(int argc, char **argv, port::Options &o) {
             else o.launcherNetDelay = value[0] - '0';
         } else if (a == "--net-people") {
             o.net.people = std::clamp(atoi(next()), 1, port::Netplay::kMostSeats);
+        } else if (a == "--net-stall") {
+            // (FRAME:MS[:EVERY[:TIMES]])
+            unsigned long long at = 0, every = 0; int ms = 0, times = 1;
+            sscanf(next(), "%llu:%d:%llu:%d", &at, &ms, &every, &times);
+            o.stallAt = at;
+            o.stallMs = ms;
+            o.stallEvery = every;
+            o.stallTimes = times;
+        } else if (a == "--tick-log") {
+            o.tickLog = next();
         } else if (a == "--net-fake") {
             const std::string v = next();
             const size_t colon = v.find(':'), second = colon == std::string::npos ? colon : v.find(':', colon + 1);
@@ -7991,7 +8068,18 @@ int main(int argc, char **argv) {
                 fclose(ops);
             }
         }
+        // (and a CPS+'s plain program, the second ROM and what follows it: PlusWindowAt has where the 68000 sees it)
+        if (!p.roms.window.empty()) {
+            if (FILE *window = fopen((p.opt.dumpProgram + ".window").c_str(), "wb")) {
+                fwrite(p.roms.window.data(), 1, p.roms.window.size(), window);
+                fclose(window);
+            }
+        }
         // (and the program as data: what the game's tables are read from)
+        if (FILE *crc = p.roms.patched ? fopen((p.opt.dumpProgram + ".crc").c_str(), "wb") : nullptr) {
+            fprintf(crc, "%08x\n", p.roms.patchedCrc); // (which patched set it is: runtime/native.h, PatchedCode)
+            fclose(crc);
+        }
         if (FILE *data = fopen((p.opt.dumpProgram + ".data").c_str(), "wb")) {
             fwrite(p.roms.program.data(), 1, p.roms.program.size(), data);
             fclose(data);

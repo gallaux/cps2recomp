@@ -2,6 +2,36 @@
 
 ## Unreleased
 
+- **CRT output on Linux** (X11: a CRT on Batocera, say): the game makes its own mode at the board's exact rate as it starts, as on
+  Windows, and puts the desktop back at the end. CRT picture works there too. Before, it only took a mode the system listed.
+- **How the computer player works** ([docs/COMPUTER_PLAYER.md](docs/COMPUTER_PLAYER.md)): the design the Vampire Savior and Alpha games share,
+  where each game's notes are, and how to teach it a new mode.
+
+## 2.9.0
+
+**Thirteen more arcade games, Hyper Street Fighter II EX, the newest arcadepatches releases, and smoother online play.**
+Capcom World 2, Quiz Nanairo Dreams, Pnickies, Gulun.Pa!, Street Fighter Zero for the CPS Changer, Mega Man: The Power Battle's
+CPS-2 version and seven more Japanese quizzes, puzzles, medal games and rides join the collection, all early: tell us what you find.
+strygo's releases of 27 December play, and most of what a patched version changes is now translated ahead of time. A hitch on one computer
+no longer slows both players' games, the fighting games have more training aids, and all the text over the game has new letters.
+The new games and patched versions were checked by the program playing itself, not yet by hand.
+**Online, both players need this version.**
+
+- **Hyper Street Fighter II EX** (sets `hsf2ex` and `hsf2exj`, rc2, by strygo): an Arcade mode for each game from The World Warrior to Ultra,
+  every fighter's Ultra version, Evil Ryu and Violent Ken, Ultra's stages, and a console mode, in Hyper Street Fighter II's Version list,
+  with training, the modes and everything else this port adds.
+- **strygo's releases of 27 December 2026**: Alpha EX rc6, Alpha 2 EX rc7, Alpha 3 MAX and Double Upper rc5, Alpha 3 Upper rc8, Alpha 3's English
+  Restoration rc9, Super Street Fighter II EX rc17, Ultra Street Fighter II rc10, Cyberbots EX and its Restoration rc2, Darkstalkers EX rc2, Night
+  Warriors EX rc2 and its Restoration rc3, Darkstalkers Chronicle EX rc2, Vampire Savior Arrange rc8, Vampire Savior 2 Arrange and Night Warriors 2
+  Arrange rc7. The kits' new names for the zips are known too, and zips of the earlier releases still play.
+- **EX's Console mode with Free play off**: Start did nothing on its title. The port put out the free play that Console mode turns on for itself.
+- **X-Men vs. Street Fighter PLUS** (set `xmvsfplus`, version 1.5, by rob2d): six colours a character, Akuma and a random choice on the character screen, and more
+  choices in the test menu, in X-Men vs. Street Fighter's Version list, with training, the modes, widescreen and all six colours in the colour editor.
+- **Patched sets run as translated code**: most of what a patch changes in a game, on both processors, is translated ahead of
+  time like the game itself, where the interpreter ran it before. Code that no test run has reached yet, in a few battles of some
+  sets, still runs on the interpreter, and so does more of the older versions of a patch. The next release goes on with it.
+- **Online, patched versions**: two players on different releases of the same patched version (EX rc7 and rc8) are told so, where they were matched and
+  came apart.
 - **Jyangokushi** (early; `games/jyangoku`, set `jyangoku`, CPS-2, Japan 990527): Capcom's 1999 mahjong for the China of the Three Kingdoms, in
   Japanese, for one player: a ruler of four, a map to take a province at a time, and a general to beat for each. The opponent's tiles shown, a
   ready hand dealt and seven other cheats, score attack, attract mode by its parts, the board's settings, the ranking kept, the custom
@@ -10,15 +40,6 @@
   player: pairs joined by a line of two corners at most, before the two halves of the tiles meet. The tiles that can go outlined, a pointer
   that finds them, any pair taken and four other cheats, a first chapter to choose, score attack, attract mode by its parts, the board's
   settings (Gal mode among them: the game has nudity unless it is off), the ranking kept, the custom soundtrack.
-- **Street Fighter Zero for the CPS Changer** (early; `games/sfzch`, set `sfzch`, Japan 951020): the home cartridge's Street Fighter Alpha, a
-  CPS-1 game, with everything Alpha's port has (training, the battle modes, widescreen, custom colours, the viewers, online play) from the
-  same sources, and the cartridge's own extras as switches: a dramatic battle with any two characters or with the computer as the partner,
-  Tokoton, the hidden mode, the choice of the route. The toolkit knows the Changer's two pads (`board = cps1-classic changer`) and its
-  two-byte sound requests. Its USA (`sfach`) and Brazil (`sfzbch`) releases play too: a game's `region_at` can now name several places.
-- **Street Fighter Alpha: what its CPS Changer version added**: the dramatic battle with any two characters, or in a one-player game with the
-  computer as Ryu's or Ken's partner; Tokoton (no clock, no damage, full gauges); and which opponents a one-player game meets, one of the
-  eight lists the board draws from or the same one up to the last fight.
-
 - **Quiz Tonosama no Yabou 2** (early; `games/qtono2j`, set `qtono2j`, CPS-1, Japan 950123): Capcom's 1995 quiz to conquer Japan, in Japanese,
   for one or two players, at one machine or online. Questions about one of eighteen things alone, a start with 10, 20, 30 or all but one of
   the provinces, the right answer marked and four other cheats, score attack, attract mode by its parts, the board's settings, the two
@@ -37,6 +58,26 @@
   ships that go by, in Japanese. Medals from the Start button, two cheats, stage and model viewers, the board's settings (the payout rate too), the
   custom soundtrack. New for its board: the CPS-B-21's raster interrupt on a CPS-1 (`rasters`), a memory with a battery and a clock, kept in
   `battery.bin` (`timekeeper`), and a medal hopper (`hopper`).
+- **Street Fighter Zero for the CPS Changer** (early; `games/sfzch`, set `sfzch`, Japan 951020): the home cartridge's Street Fighter Alpha, a
+  CPS-1 game, with everything Alpha's port has (training, the battle modes, widescreen, custom colours, the viewers, online play) from the
+  same sources, and the cartridge's own extras as switches: a dramatic battle with any two characters or with the computer as the partner,
+  Tokoton, the hidden mode, the choice of the route. The toolkit knows the Changer's two pads (`board = cps1-classic changer`) and its
+  two-byte sound requests. Its USA (`sfach`) and Brazil (`sfzbch`) releases play too: a game's `region_at` can now name several places.
+- **Street Fighter Alpha: what its CPS Changer version added**: the dramatic battle with any two characters, or in a one-player game with the
+  computer as Ryu's or Ken's partner; Tokoton (no clock, no damage, full gauges); and which opponents a one-player game meets, one of the
+  eight lists the board draws from or the same one up to the last fight.
+
+- **More training aids in the Street Fighter II games**: the dummy's reversals (as it gets up, stops reeling or both; which move and how strong,
+  or at random), projectiles thrown again and again, charge meters and charges that are always ready, hints (a cross-up, a safe jump), and throw
+  boxes all the time or only as a throw is tried. Hyper Street Fighter II has the throw boxes with hit boxes off.
+- **More training aids in every fighting game**: how long the health waits before it comes back, how late a reversal was, the gap between two
+  attacks and the distance between the players. The stun meter shows bars, text or both.
+- **Online: a hitch on one computer no longer slows both games**: a game waiting for the other player's controls goes on the
+  moment they come (it gave up a whole frame each time, which on an uneven connection played slow all through, music too), one
+  that was held up catches up at once, and the two are kept level by a frame here and there, not a burst at half speed.
+- **Online: what went wrong is said**: a controller that disconnects in a match, on the screen; in the log, controllers coming and
+  going and whatever held this computer's game up, by its part. A match that goes through a relay or is held up tells the online
+  service how it went, in numbers: no names, no addresses; the service adds the country and the provider.
 - **SOCD cleaner online is each player's own**: a player who joined got the host's choice in place of theirs, so it was off
   unless the host had it on. The player who joins needs this version; the host doesn't.
 - **Hide spectator count** (Online page, and the online match's menu): others can watch your match with nothing on your screen saying that one came or
@@ -99,6 +140,11 @@
 - **Stage lists: only the other games whose ROM sets are there.** The in-game menu's Stage page, its favourites and the
   stage viewer pass over another game's stages when its set is missing. (Since 1.6.0 such a stage played as the game's own
   choice, but the lists still offered it.)
+- **CPS+ soundtracks: one folder for every game** (issue #935). Put all your `.cpk` packs in `soundtracks/` beside `launcher.ini`; each
+  game finds its own. The world versions of Street Fighter II, Champion Edition, Hyper Fighting, Final Fight, Ghouls'n Ghosts,
+  Strider, Magic Sword, Captain Commando and Slam Masters now play their packs, which name only other regions, and so do Alpha 2
+  Gold, Alpha EX and Super Street Fighter II EX (Japan). A second copy of a pack no longer stops both from playing, and a pack
+  that can't be played is named in the Sound page's help. Tried with made-up packs so far: tell us how a real one does.
 
 ## 2.8.0
 

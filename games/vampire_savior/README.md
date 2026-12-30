@@ -277,8 +277,9 @@ one supported.
 [Vampire Savior Arrange](https://arcadepatches.com/vsav-arrange/) by Steve Gordon (strygo) is the arranged Vampire Savior of
 the PlayStation 2 collection as an arcade set: Donovan, Huitzil, Pyron and Dee are on the character screen. The patch is
 not included: its kit makes the set from your own *Vampire: Darkstalkers Collection* disc (Japan), `vsavj.zip` and
-`vsav2.zip`, as its readme says. Show the launcher the `vsavs01.zip` it makes in `out/hbmame` (`vsavs02.zip` is the
-same in Japanese). It is then in the launcher's Version list on Vampire Savior. Version rc6 is the one supported. The music
+`vsav2.zip`, as its readme says. Show the launcher the `vsavaru.zip` it makes in `out/hbmame` (`vsavarj.zip` is the
+same in Japanese). It is then in the launcher's Version list on Vampire Savior. Version rc8 is the one supported; the
+`vsavs01.zip` and `vsavs02.zip` of the rc6 and rc7 kits still play. The music
 is the arcade game's (the disc's plays on MiSTer only).
 
 ![Dee and Huitzil on Vampire Savior Arrange's character screen](../../docs/screenshots/vampire_savior/arrange-select.png)

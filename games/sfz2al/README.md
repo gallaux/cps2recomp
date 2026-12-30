@@ -192,8 +192,8 @@ supported.
 with a title menu (Versus, Survival, Dramatic Battle and its own Training among it), Cammy with a place of her own on the
 character screen, and every hidden character there from the start. Its kit makes it as Gold's does, from the same set and
 disc: show the launcher the `sfa2ex.zip` in `out/hbmame`, with `sfz2al.zip` beside it. To have the console mode, open the game's
-own test menu (F2, or from the in-game menu) and set GAME MODE to CONSOLE on its EX page. Version rc5, USA, with the
-8 MB samples is the one supported.
+own test menu (F2, or from the in-game menu) and set GAME MODE to CONSOLE on its EX page. Version rc7, USA, with the
+8 MB samples is the one supported, and rc5's and rc6's zips still play.
 
 ## Building from source
 

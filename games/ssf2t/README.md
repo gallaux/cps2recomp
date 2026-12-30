@@ -98,7 +98,10 @@ the page holds the aids below.
 | Feature | What it does |
 | --- | --- |
 | Hit boxes | The boxes the game itself tests: where a player can be hit (blue), attacks (red; orange for things thrown), pushing boxes (green) |
-| Throw range | The box in front of each player that the other has to be in for a throw, as the game tests it, and the other's place to be thrown by (a yellow bar) |
+| Throw boxes | The box in front of each player that the other has to be in for a throw, as the game tests it, and the other's place to be thrown by (a yellow bar): all the time, or only as a throw is tried |
+| Reversals | The dummy answers with a special, the super, a throw or its recording on the first frame it can: after getting up, after being hit, or both |
+| Projectiles | The dummy throws them again and again, as soon as it can or at random |
+| Charge meters and easy charge | How far each charge has come; or charges that are always ready |
 | Frame data and frame meter | Startup, active and recovery of each move and the advantage after a hit or a guarded hit, counted in the game's own steps; a row of cells for each player, one a step; optionally every move written to `frame_data.csv` beside the settings |
 | Input display | What each player presses and for how long, in numpad notation from the player's side |
 | Combo readout | Hits and damage of a combo, the round's best |
@@ -189,9 +192,10 @@ fighter and a console mode with a title menu (Versus, Training and Options). The
 ![The car bonus stage in EX](../../docs/screenshots/ssf2t/ex-bonus.png)
 
 The patch is not included: its kit makes the sets from your own `ssf2xj.zip`, as its readme says. Show the launcher the
-`ssf2tuc.zip` (USA) or `ssf2xuc.zip` (Japan) it makes in its `hbmame` folder. Each is then in the Version list on this game, with
+`ssf2tuc.zip` (USA) or `ssf2xucj.zip` (Japan) it makes in its `hbmame` folder. Each is then in the Version list on this game, with
 everything this port adds. To have the console mode, open the game's own test menu from the in-game menu, set GAME MODE to CONSOLE
-under EX CONFIGURATION, and press Start on EXIT. Version rc16 is the one supported.
+under EX CONFIGURATION, and press Start on EXIT. Version rc17 is the one supported; rc15's and rc16's
+zips (`ssf2xuc.zip` is the Japanese one) still play.
 
 ![SUPER SELECT, in EX CONFIGURATION: the version chosen after the fighter](../../docs/screenshots/ssf2t/ex-type.png)
 
@@ -213,7 +217,7 @@ sounds and endings, and a console mode with a title menu (Arcade, Versus, Traini
 The patch is not included: its kit makes the sets from your own `ssf2xj.zip` and Switch game, as its readme says. Show the launcher
 the `usf2u.zip` (USA) or `usf2j.zip` (Japan) it makes. Each is then in the Version list on this game, with what this port adds. To
 have the console mode, open the game's own test menu from the in-game menu, set GAME MODE to CONSOLE under ULTRA CONFIGURATION, and
-press Start on EXIT. Version rc9 is the one supported.
+press Start on EXIT. Version rc10 is the one supported, and rc9's zips still play.
 
 - **Hidden characters** and **Custom colours** are not in Ultra's menu: the fighters have their own places, and the colours are
   Ultra's own, chosen on its colour select.

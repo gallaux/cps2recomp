@@ -19,6 +19,7 @@
 #include "loading.h"
 #include "../model/model.h"
 #include "../model/model_panel.h"
+#include "loop_watch.h"
 #include "online_pad_queue.h"
 #include "smooth_text.h"
 #include "socd.h"
@@ -826,6 +827,8 @@ int RunWindowed(Port &port) {
     int zoomRow = port.zoom.Choice();
     const double kFrameNs = 1e9 / Machine::kFramesPerSecond;
     uint64_t nextFrame = SDL_GetTicksNS();
+    int unshown = 0; // (frames in a row run without showing them, catching up in a match)
+    FILE *const tickLog = port.opt.tickLog.empty() ? nullptr : fopen(port.opt.tickLog.c_str(), "w");
     // (Early frame, the Game page's: the wait for the board's next frame cut short by a press or a release of the
     // players' controls, so the frame that reads it starts at once. The controls as the keys and the gamepads are held,
     // each player's in 16 bits: as they were when the frame before read them, and as they are while it waits)
@@ -982,12 +985,20 @@ int RunWindowed(Port &port) {
     }
     while (running && !port.quit && (port.opt.frames == 0 || port.frame < port.opt.frames)) {
         SDL_Event ev;
+        LoopWatch *const watch = port.net && !port.connecting ? &port.net->loop : nullptr;
+        if (watch) watch->Turn(SDL_GetTicksNS());
         const bool menuWasOpen = port.menu.IsOpen() || port.leaving;
         const bool viewWasOpen = port.view3d.IsOpen(); // (what closes it is not also a press in the menu under it)
         idleMouse.Frame(menuWasOpen || crtPicture.IsOpen() || buttonSetup.IsOpen());
         syncGamepads();
         if (port.typing && (!port.net || port.connecting)) {
             chatOpen(false); // (the match over, or waited for again)
+        }
+        // (tests, --net-stall: held up here, as SDL holds the loop up while it looks through the system's devices)
+        if (port.net && !port.connecting && port.opt.stallTimes > 0 && port.frame >= port.opt.stallAt) {
+            port.opt.stallTimes--;
+            port.opt.stallAt += port.opt.stallEvery;
+            SDL_Delay(static_cast<Uint32>(port.opt.stallMs));
         }
         while (SDL_PollEvent(&ev)) {
             idleMouse.Event(ev);
@@ -1263,16 +1274,35 @@ int RunWindowed(Port &port) {
                     padsGivenFor = -1;
                 }
                 break;
-            case SDL_EVENT_GAMEPAD_ADDED:
+            case SDL_EVENT_GAMEPAD_ADDED: {
+                const uint64_t from = SDL_GetTicksNS();
+                const bool had = controllers.Has(ev.gdevice.which);
                 controllers.Added(ev.gdevice.which);
                 padsGivenFor = -1;
+                if (!had && controllers.Has(ev.gdevice.which)) {
+                    const char *name = SDL_GetGamepadNameForID(ev.gdevice.which);
+                    fprintf(stderr, "controller connected: %s (opened in %.0f ms), frame %llu\n", name ? name : "?",
+                            static_cast<double>(SDL_GetTicksNS() - from) / 1e6, static_cast<unsigned long long>(port.frame));
+                    if (port.net) port.net->controllersAdded++;
+                }
                 break;
+            }
             case SDL_EVENT_GAMEPAD_REMOVED: {
                 // (the seat is the player it was: a gamepad that played nobody leaves none)
                 const int player = playerOf(ev.gdevice.which);
+                if (SDL_Gamepad *gone = SDL_GetGamepadFromID(ev.gdevice.which); gone && controllers.Has(ev.gdevice.which)) {
+                    const char *name = SDL_GetGamepadName(gone);
+                    fprintf(stderr, "controller disconnected: %s%s, frame %llu\n", name ? name : "?",
+                            player >= 0 ? (" (player " + std::to_string(player + 1) + "'s here)").c_str() : "", static_cast<unsigned long long>(port.frame));
+                    if (port.net) port.net->controllersLost++;
+                }
                 const int seat = controllers.Removed(ev.gdevice.which) >= 0 ? player : -1;
                 padsGivenFor = -1;
                 onlinePads.ReleaseSeat(seat);
+                if (seat >= 0 && port.net && !port.connecting && !port.net->Watching()) {
+                    // (the match goes on: said, or it looks as if the game had stopped listening)
+                    port.Said("Controller disconnected");
+                }
                 if (seat >= 0 && !port.net && !port.paused && !port.menu.IsOpen() && TheGame().pauseOnPadRemoval &&
                     TheGame().pauseOnPadRemoval(seat)) {
                     toggleMenu();
@@ -1839,10 +1869,17 @@ int RunWindowed(Port &port) {
             onlinePads.Clear();
         }
         const uint64_t workFrom = NowNs();
+        if (watch) watch->Did(LoopWatch::Events, SDL_GetTicksNS());
         // (Early frame, run again: the last frame with the buttons that came since, shown in its place, its sound the first's)
         const bool redone = again;
         again = false;
         const bool ran = redone ? port.EarlyAgain() : port.Tick();
+        if (tickLog) {
+            fprintf(tickLog, "%.2f %llu %d\n", static_cast<double>(workFrom) / 1e6, static_cast<unsigned long long>(port.frame), ran);
+        }
+        // (the match over in this tick: its Netplay may be gone, or another's in its place)
+        LoopWatch *const timed = watch && port.net && !port.connecting && watch == &port.net->loop ? watch : nullptr;
+        if (timed) timed->Did(LoopWatch::Game, SDL_GetTicksNS());
         if (redone && ran) {
             controlsRead = EarlyAmendedAll(controlsBefore, controlsRead, controlsHeld());
         }
@@ -1970,6 +2007,7 @@ int RunWindowed(Port &port) {
                             port.MusicRate());
         }
 
+        if (timed) timed->Did(LoopWatch::Sound, SDL_GetTicksNS());
         // (zoomed: the part of the picture the camera looks at, the readout's panels as they are)
         Zoomed zoomed;
         // The picture as the window shows it, the text over the game drawn on the overlay in the screen's own pixels: again
@@ -2041,6 +2079,14 @@ int RunWindowed(Port &port) {
             drawn = true;
         } else if (jumping == 1) {
             drawn = true; // (nothing presented: the last picture stays)
+        }
+        // (a match being caught up, two frames or more behind: only every fourth of them is shown, as a wait for the
+        // screen's refresh at each, with VSync on, would keep it behind)
+        const uint64_t late = SDL_GetTicksNS();
+        const bool behind = port.net && !port.connecting && ran && !port.menu.IsOpen() && late > nextFrame && late - nextFrame > 2 * static_cast<uint64_t>(kFrameNs);
+        unshown = behind && !drawn && unshown < 3 ? unshown + 1 : 0;
+        if (unshown) {
+            drawn = true;
         }
         // (Play in 3D: the frame just run taken apart and shown so; not online, nor where there is no scene to take)
         if (port.view3d.Playing() && port.net) {
@@ -2119,17 +2165,24 @@ int RunWindowed(Port &port) {
             port.FrameShown(SDL_GetTicksNS(), atPace ? handedAt - workFrom : 0);
         }
 
+        uint64_t wakeAt = SDL_GetTicksNS();
+        if (timed) timed->Did(LoopWatch::Picture, wakeAt);
         if (syncScreen && !port.opt.unthrottled && !FastForward()) {
             // (paced by the screen: the picture just shown waited for its refresh; the frame delay waits before the next)
             nextFrame = Arcade().Shown();
         } else if (!port.opt.unthrottled && !FastForward()) {
             Arcade().BoardPace(arcadeMode); // (in an arcade mode, the rate as measured goes in the log)
-            if (!redone) {
+            // (a tick that only waited for the other player's controls is not a frame: what it took is made up, up to the
+            // tenth of a second below, once they come)
+            if (!redone && !(port.net && !port.connecting && port.net->Starved())) {
                 nextFrame += static_cast<uint64_t>(kFrameNs);
             }
             const uint64_t now = SDL_GetTicksNS();
             if (now > nextFrame && now - nextFrame > 100000000ull) {
-                nextFrame = now; // (fell far behind: start counting again)
+                // (fell far behind: start counting again; in a match, from as far back as the other player has got in the
+                // meantime. Those frames are run at once: left behind, this machine would hold the other at the end of
+                // its guesses, and then have it wait frame by frame until the two were level again)
+                nextFrame = now - (port.net && !port.connecting ? static_cast<uint64_t>(port.net->Behind(port.frame) * kFrameNs) : 0);
             } else if (const uint64_t start = Arcade().BoardStart(nextFrame, now); start > now) {
                 // (the board's frame due at nextFrame; with VSync on, started later by the frame delay, but the frames
                 // still the board's: nextFrame, the board's clock, goes on as it was)
@@ -2158,6 +2211,7 @@ int RunWindowed(Port &port) {
                                 break;
                             }
                         }
+                        wakeAt = start;
                         const uint64_t left = start - at;
                         if (left > 1500000) {
                             SDL_DelayNS(500000); // (looked again every half millisecond)
@@ -2167,7 +2221,14 @@ int RunWindowed(Port &port) {
                     }
                 } else {
                     SDL_DelayPrecise(start - now);
+                    wakeAt = start;
                 }
+            }
+        }
+        if (timed) {
+            timed->Slept(wakeAt, SDL_GetTicksNS());
+            if (const std::string line = timed->Done(port.frame); !line.empty()) {
+                fprintf(stderr, "%s\n", line.c_str());
             }
         }
     }
@@ -2182,6 +2243,7 @@ int RunWindowed(Port &port) {
             WritePng(shot, pixels.data(), static_cast<uint32_t>(width), static_cast<uint32_t>(height));
         }
     }
+    if (tickLog) fclose(tickLog);
     controllers.Close();
     if (audio) {
         SDL_DestroyAudioStream(audio);

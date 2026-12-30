@@ -97,14 +97,26 @@ namespace {
         return false;
     }
 
-    // The game's own aids: the gauge kept full, and the partner's health refilled with the point character's
-    void Hud(Machine &machine, std::vector<HudLine> &, std::vector<HudBox> &) {
+    // The game's own aids: the gauge kept full, no stun, visual stun meter, and the partner's health refilled with the point character's
+    void Hud(Machine &machine, std::vector<HudLine> &, std::vector<HudBox> &boxes) {
         g_machine = &machine;
+        const int side = marvel::WideSide();
         for (int n = 0; n < 2; n++) {
             const uint32_t player = Player(n);
             if (FeatureOn("gauge_refill")) {
                 SetRam8(player + kGaugeLevel, kGaugeFull);
                 SetRam16(player + kGaugeBar, kGaugeBarFull);
+            }
+            const int most = StunMost(machine.cpu, player);
+            if (FeatureOn("stun_off") && most > 0) {
+                SetRam8(player + kStunLeft, static_cast<uint8_t>(most));
+                SetRam8(player + kStunBack, 0);
+            }
+            if (FeatureOn("stun_readout") && most > 0) {
+                const int left = Ram8(player + kStunLeft);
+                const int taken = std::clamp(most - left, 0, most);
+                const int bx = n == 0 ? side + 8 : side + Video::kWidth - 8 - 80;
+                fight::DrawMeter(boxes, bx, 42, 80, 4, taken, most, 240, taken * 3 >= most * 2 ? 55 : 190, 55, n == 1);
             }
             if (FeatureOn("health_refill")) {
                 const uint32_t partner = PartnerOf(n);
@@ -194,9 +206,10 @@ void RegisterTraining() {
     };
     d.playerReadout = PlayerReadout;
     d.dummyView = DummyView;
-    d.readoutFeatures = {{"stun_readout", "Training mode", "Stun readout",
+    d.readoutFeatures = {{"stun_readout", "Training mode", "Stun meter",
                           "Under each bar: how much stun the character on point has taken and how much stuns it (thrown high into "
-                          "the air); it all comes back a second after the last hit."}};
+                          "the air); it all comes back a second after the last hit."},
+                         {"stun_off", "Training mode", "No stun", "Neither player is ever stunned (no stun builds up)."}};
     // The throw's tech: the stick held and a medium or strong button pressed, again and again while held
     d.dummy.heldAction = [](int frame, uint16_t, uint16_t away) -> uint16_t {
         return static_cast<uint16_t>(away | ((frame & 1) ? (kPunch2 | kPunch3) : 0));
@@ -212,7 +225,7 @@ void RegisterTraining() {
                              "difficulty setting).");
     game.features.push_back({"fixed_damage", "Training mode", "Fixed damage",
                              "No random part in a hit's damage (the average in its place), so a combo always does the same."});
-    TrainingAids({"fixed_damage", "stun_readout"});
+    TrainingAids({"fixed_damage", "stun_readout", "stun_off"});
     AddHook(HookAt(0x00D0D8), "PlayerStep", marvel::PlayerStep);
     AddHook(HookAt(0x01C9C0), "RandomPart", RandomPart);
     AddHook(HookAt(0x023F96), "SideOnPanel", SideOnPanel);

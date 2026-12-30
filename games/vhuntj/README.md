@@ -29,8 +29,9 @@ trademarks of Capcom Co., Ltd.
 ## In English
 
 [Night Warriors' English Restoration](https://arcadepatches.com/nwarr-restoration/) by Steve Gordon (strygo) is the Japanese release with its 323 win quotes, its endings and the epilogues every export version skipped in a new English translation, with the Night Warriors title, the Western names and the English test menu.
-The patch is not included: its kit makes `nwarrru.zip` from your own `vhuntj.zip`, as its readme says. Show the launcher the one in the
-kit's `hbmame` folder; it is then in the Version list, with everything this port adds. Version rc2 is the one supported.
+The patch is not included: its kit makes `nwarrre.zip` from your own `vhuntj.zip`, as its readme says. Show the launcher the one in the
+kit's `hbmame` folder; it is then in the Version list, with everything this port adds. Version rc3 is the one supported; the rc2 kit's `nwarrru.zip` still
+plays.
 
 ![An ending in the English Restoration](../../docs/screenshots/vhuntj/restoration.png)
 
@@ -40,7 +41,7 @@ kit's `hbmame` folder; it is then in the Version list, with everything this port
 Options, each match with a pause menu), and the first Darkstalkers' stage music, colours and scenery, each with its own
 setting. The USA version has the English Restoration's words; *Vampire Hunter EX* keeps the Japanese. Its kit makes `nwarrex.zip` (USA)
 or `nwarrexj.zip` (Japan) from your own `vhuntj` and `vampj` sets; show the launcher the one it makes for HBMAME, and it is in the
-Version list. Version rc1 is the one supported.
+Version list. Version rc2 is the one supported, and rc1's zips still play.
 
 The console mode is a setting of the board's: in the test menu, Configuration, EX, Game mode, then Save & exit.
 

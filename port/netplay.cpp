@@ -2832,14 +2832,12 @@ void Netplay::Pump() {
     }
 }
 
-bool Netplay::Ready(uint64_t frame) {
-    SendHeld();
-    Pump();
-    WatchService();
+// What has come since the last look: each packet taken by its link
+void Netplay::Receive() {
     uint8_t packet[2048];
     NetAddress from;
     int got;
-    uint64_t now = NowMs();
+    const uint64_t now = NowMs();
     while ((got = socket.Receive(packet, sizeof(packet), from)) >= 0) {
         if (got < 5 || memcmp(packet, kMagic, 4)) {
             continue;
@@ -2882,7 +2880,15 @@ bool Netplay::Ready(uint64_t frame) {
         }
         Take(*link, packet, static_cast<size_t>(got), socket.Arrived());
     }
-    now = NowMs(); // (after what came, each heard at its own time)
+}
+
+bool Netplay::Ready(uint64_t frame) {
+    SendHeld();
+    Pump();
+    WatchService();
+    Receive();
+    starved = false;
+    uint64_t now = NowMs(); // (after what came, each heard at its own time)
     // (each machine reached through this side's relay: told so every 2 seconds, so its RELAY tag shows too)
     for (Link &link : links) {
         if ((socket.Through(link.address) || socket.HeardThrough(link.address)) && now - link.relayNoted >= 2000) {
@@ -2956,13 +2962,36 @@ bool Netplay::Ready(uint64_t frame) {
     }
     // Too far ahead of another machine's controls: wait for them
     if (frame >= Slowest() + kMostAhead) {
-        predictionWaits++;
-        waits++;
         SendInputs(now);
-        return false;
+        // (looked for again every half millisecond for most of a frame's time, and the frame run as soon as they come: a
+        // packet a millisecond late costs that millisecond, not a whole frame. Given up frame by frame, a connection
+        // whose delay comes and goes past the limit played slow all through, its music with it)
+        const uint64_t from = SDL_GetTicksNS();
+        while (ended.empty() && frame >= Slowest() + kMostAhead && SDL_GetTicksNS() - from < kStarvedWaitNs) {
+            SDL_DelayNS(500000);
+            Pump();
+            Receive();
+        }
+        const uint64_t took = SDL_GetTicksNS() - from;
+        starvedNs += took;
+        starvedRun += took;
+        starvedMost = std::max(starvedMost, starvedRun);
+        if (!ended.empty()) {
+            return false;
+        }
+        if (frame >= Slowest() + kMostAhead) {
+            predictionWaits++;
+            waits++;
+            starved = true;
+            SendInputs(NowMs());
+            return false;
+        }
     }
+    starvedRun = 0;
     // Sample the clock once per second of play, as upstream does. Only spend the remaining
     // budget while a peer's latest simulation frame still places it behind us.
+    // The waits come every few frames, not every other tick (eight so were a quarter of a second at half speed), and
+    // the budget is looked at every frame: the machines level, it is over
     if (frame && frame != waitedAt && (waitTicks || frame % 60 == 0)) {
         double lead = 0;
         for (const Link &link : links) {
@@ -2972,7 +3001,7 @@ bool Netplay::Ready(uint64_t frame) {
         }
         const int available = static_cast<int>(std::min(lead, 8.0));
         waitTicks = frame % 60 == 0 ? available : std::min(waitTicks, available);
-        if (waitTicks > 0) {
+        if (waitTicks > 0 && (frame % 60 == 0 || frame < waitedAt || frame - waitedAt >= kWaitApart)) {
             --waitTicks;
             waitedAt = frame;
             waits++;
@@ -2981,6 +3010,14 @@ bool Netplay::Ready(uint64_t frame) {
         }
     }
     return true;
+}
+
+double Netplay::Behind(uint64_t frame) const {
+    double most = 0;
+    for (const Link &link : links) {
+        most = std::max(most, static_cast<double>(link.frame) - static_cast<double>(frame));
+    }
+    return settings.watching ? 0 : std::min(most, static_cast<double>(kMostAhead + 2));
 }
 
 static_assert(Machine::kMaxPlayers == 4, "Netplay::shownWith");
@@ -3599,18 +3636,26 @@ void Netplay::TryDirect(uint64_t now) {
     }
 }
 
-void Netplay::Report(uint64_t now) {
-    if (reported || settings.watching || links.empty() || settings.service.empty() || settings.service == "off" || getenv("CPS2RECOMP_NET_NO_REPORT")) {
-        return;
+// The kind of address one is, for the connection report, which never has the address: a home network's, the internet's,
+// an IPv6 one, or one of 100.64/10 (a carrier's own network, or Tailscale's)
+const char *AddressKind(const NetAddress &address) {
+    sockaddr_storage stored{};
+    memcpy(&stored, address.storage.data(), std::min<size_t>(sizeof(stored), address.storage.size()));
+    uint32_t ip = 0;
+    if (stored.ss_family == AF_INET) {
+        ip = ntohl(reinterpret_cast<const sockaddr_in *>(&stored)->sin_addr.s_addr);
+    } else if (stored.ss_family == AF_INET6) {
+        const uint8_t *b = reinterpret_cast<const sockaddr_in6 *>(&stored)->sin6_addr.s6_addr;
+        static const uint8_t kMapped[12] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xFF, 0xFF};
+        if (memcmp(b, kMapped, 12) != 0) return "ipv6";
+        ip = static_cast<uint32_t>(b[12]) << 24 | b[13] << 16 | b[14] << 8 | b[15];
     }
-    if (!reportAt) {
-        reportAt = now + 10000; // (the ways settled: the relay's notes come every 2 seconds)
-        return;
-    }
-    if (now < reportAt) {
-        return;
-    }
-    reported = true;
+    if ((ip >> 24) == 10 || (ip >> 20) == 0xAC1 || (ip >> 16) == 0xC0A8 || (ip >> 24) == 127) return "lan";
+    return (ip >> 22) == (0x64400000u >> 22) ? "shared" : "internet";
+}
+
+// What the service is told of how this match is connected: nothing about who (no address, no name). The object left open
+std::string Netplay::ConnectionBody(uint64_t now) const {
     const auto text = [](const std::string &t) {
         std::string out;
         for (const char c : t.substr(0, 60)) {
@@ -3643,39 +3688,94 @@ void Netplay::Report(uint64_t now) {
         const Link &link = links[i];
         const bool here = socket.Through(link.address) || socket.HeardThrough(link.address);
         const bool there = link.relayHeard && now - link.relayHeard < 5000;
-        // (the kind of address its packets come from: its home network's, the internet's, an IPv6 one)
-        std::string kind = "internet";
-        sockaddr_storage stored{};
-        memcpy(&stored, link.address.storage.data(), std::min<size_t>(sizeof(stored), link.address.storage.size()));
-        uint32_t ip = 0;
-        if (stored.ss_family == AF_INET) {
-            ip = ntohl(reinterpret_cast<const sockaddr_in *>(&stored)->sin_addr.s_addr);
-        } else if (stored.ss_family == AF_INET6) {
-            const uint8_t *b = reinterpret_cast<const sockaddr_in6 *>(&stored)->sin6_addr.s6_addr;
-            static const uint8_t kMapped[12] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0xFF, 0xFF};
-            if (memcmp(b, kMapped, 12) == 0) {
-                ip = static_cast<uint32_t>(b[12]) << 24 | b[13] << 16 | b[14] << 8 | b[15];
-            } else {
-                kind = "ipv6";
-            }
-        }
-        if (ip && ((ip >> 24) == 10 || (ip >> 20) == 0xAC1 || (ip >> 16) == 0xC0A8 || (ip >> 24) == 127)) {
-            kind = "lan";
-        } else if (ip && (ip >> 22) == (0x64400000u >> 22)) {
-            kind = "shared"; // (100.64/10: a carrier's own network, or Tailscale's)
-        }
         const bool told = std::find(candidates.begin(), candidates.end(), link.address) != candidates.end();
-        body += std::string(i ? "," : "") + "{\"way\":\"" + (here ? "relay-here" : there ? "relay-there" : "direct") + "\",\"peer\":\"" + kind +
+        body += std::string(i ? "," : "") + "{\"way\":\"" + (here ? "relay-here" : there ? "relay-there" : "direct") + "\",\"peer\":\"" + AddressKind(link.address) +
                 "\",\"told\":" + (told ? "true" : "false") + ",\"directHeard\":" + (socket.HeardDirectly(link.address) ? "true" : "false") +
                 ",\"ms\":" + std::to_string(from && link.madeAt > from ? link.madeAt - from : 0) +
                 ",\"offRelayMs\":" + std::to_string(link.offRelayAt && link.madeAt ? link.offRelayAt - link.madeAt : 0) + "}";
     }
-    body += "]}";
-    fprintf(stderr, "online: connection report %s\n", body.c_str());
-    reportAsking = std::async(std::launch::async, [url = settings.service + "/v1/report", body] {
-        const auto [status, answer] = Http("POST", url, body);
-        return HttpAnswer{status, answer};
-    });
+    body += "]";
+    return body;
+}
+
+void Netplay::Report(uint64_t now) {
+    if (settings.watching || links.empty() || settings.service.empty() || settings.service == "off" || getenv("CPS2RECOMP_NET_NO_REPORT")) {
+        return;
+    }
+    if (!reportAt) {
+        reportAt = now + 10000; // (the ways settled: the relay's notes come every 2 seconds)
+        return;
+    }
+    for (const Link &link : links) {
+        relayedMs += LinkRelayed(link, now) && relayedLook && now > relayedLook ? now - relayedLook : 0;
+    }
+    relayedLook = now;
+    if (now < reportAt || (reportAsking.valid() && reportAsking.wait_for(std::chrono::seconds(0)) != std::future_status::ready)) {
+        return; // (not yet, or the last one still going out: never waited for)
+    }
+    const auto send = [&](const char *where, const std::string &body) {
+        reportAsking = std::async(std::launch::async, [url = settings.service + where, body] {
+            const auto [status, answer] = Http("POST", url, body);
+            return HttpAnswer{status, answer};
+        });
+    };
+    if (!reported) {
+        reported = true;
+        reportAt = now + 20000;
+        const std::string body = ConnectionBody(now) + "}";
+        fprintf(stderr, "online: connection report %s\n", body.c_str());
+        send("/v1/report", body);
+        return;
+    }
+    // Half a minute in, and every two minutes after, a few times: again, only where the match goes through a relay or
+    // was held up since the last, with what is known by then. So a match that goes badly explains itself, both sides'
+    // reports under the same number, and one that goes well says nothing more
+    reportAt = now + 120000;
+    const uint64_t troubleNow = starvedNs + loop.total + relayedMs * 1000000;
+    if (troublesSent >= 6 || troubleNow - troubleTold < 500000000) {
+        return;
+    }
+    troubleTold = troubleNow;
+    troublesSent++;
+    const std::string body = ConnectionBody(now) + TroubleBody(now) + "}";
+    fprintf(stderr, "online: trouble report %s\n", body.c_str());
+    send("/v1/trouble", body);
+}
+
+// ... and how the match has gone: numbers only
+std::string Netplay::TroubleBody(uint64_t now) const {
+    // (the match's number, the same from both sides: made from its code, which it does not give away more than the
+    // service, that made the code, knows already. 0: joined by an address)
+    uint32_t match = 0;
+    if (const std::string &key = settings.hosting ? code : joinCode; !key.empty()) {
+        match = 2166136261u;
+        for (const char c : key) {
+            if (c != '-') match = (match ^ static_cast<uint8_t>(c)) * 16777619u;
+        }
+    }
+    const auto ms = [](uint64_t ns) { return std::to_string(ns / 1000000); };
+    const auto number = [](double value) { return std::to_string(static_cast<int>(std::lround(std::clamp(value, 0.0, 1e6)))); };
+    int kinds[4] = {};
+    for (const NetAddress &to : candidates) {
+        const std::string kind = AddressKind(to);
+        kinds[kind == "lan" ? 0 : kind == "internet" ? 1 : kind == "ipv6" ? 2 : 3]++;
+    }
+    double ping = 0, jitter = 0;
+    for (const Link &link : links) {
+        ping = std::max(ping, link.ping);
+        jitter = std::max(jitter, link.jitter);
+    }
+    std::string by;
+    for (int part = 0; part < LoopWatch::kParts; part++) {
+        by += (part ? "," : "") + std::to_string(loop.by[part]);
+    }
+    return ",\"match\":" + std::to_string(match) + ",\"part\":" + std::to_string(troublesSent) + ",\"seconds\":" +
+           std::to_string(links[0].madeAt ? (now - links[0].madeAt) / 1000 : 0) + ",\"relayedMs\":" + std::to_string(relayedMs) +
+           ",\"addresses\":[" + std::to_string(kinds[0]) + "," + std::to_string(kinds[1]) + "," + std::to_string(kinds[2]) + "," +
+           std::to_string(kinds[3]) + "],\"ping\":" + number(ping) + ",\"jitter\":" + number(jitter) + ",\"delay\":" + std::to_string(delay) +
+           ",\"rollbacks\":" + std::to_string(rollbacks) + ",\"waitedMs\":" + ms(starvedNs) + ",\"waitedMost\":" + ms(starvedMost) +
+           ",\"held\":" + std::to_string(loop.times) + ",\"heldMs\":" + ms(loop.total) + ",\"heldMost\":" + ms(loop.longest) + ",\"heldBy\":[" + by +
+           "],\"padsLost\":" + std::to_string(controllersLost) + ",\"padsAdded\":" + std::to_string(controllersAdded);
 }
 
 void Netplay::WatchService() {
@@ -3768,6 +3868,10 @@ void Netplay::Report(bool last) {
     if (!settings.watching) {
         fprintf(stderr, "online: delay %d frames, prediction waits %llu, pacing waits %llu\n",
                 delay, static_cast<unsigned long long>(predictionWaits), static_cast<unsigned long long>(waits - predictionWaits));
+        fprintf(stderr, "online: waited %.0f ms for the other player's controls (at most %.0f at once); this computer held up %d times, %.0f ms "
+                        "(at most %.0f); controllers: %d connected, %d disconnected\n",
+                static_cast<double>(starvedNs) / 1e6, static_cast<double>(starvedMost) / 1e6, loop.times, static_cast<double>(loop.total) / 1e6,
+                static_cast<double>(loop.longest) / 1e6, controllersAdded, controllersLost);
         for (const Link &link : links) {
             if (link.ping < 0) {
                 fprintf(stderr, "online: machine %d to machine %d awaiting first RTT sample\n", local, link.machine);

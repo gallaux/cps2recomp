@@ -79,6 +79,7 @@ namespace {
         view.canAct = CanAct(player);
         view.attacking = Ram8(player + kAttacking) != 0;
         view.jumping = state == kJump;
+        view.knockedDown = state == kDown;
         const uint32_t frame = Ram32(player + kFrame);
         view.attackOut = frame < 0x400000 && c.Read(frame + kFrameAttack, 0) != 0;
         session::Step(n, view);
@@ -105,9 +106,9 @@ namespace {
 
     fight::MoveLog::Start MoveStart(int n) {
         const uint32_t player = Player(n);
-        const uint8_t who = Ram8(player + kCharacter);
         fight::MoveLog::Start start;
-        start.character = who == kAkuma ? "Akuma" : who < kCharacters ? kCharacterNames[who] : "?";
+        const char *name = FighterName(n);
+        start.character = name ? name : "?";
         start.input = fight::Notation(PanelHeld(n), Ram8(player + kFacesRight) == 0);
         start.air = Ram8(player + kState) == kJump || Ram8(player + kInAir) != 0;
         start.id = Ram32(player + kFrame); // (the move's first animation frame)
@@ -151,7 +152,8 @@ namespace {
             const uint32_t player = Player(n), other = Player(1 - n);
             const int across = static_cast<int16_t>(Ram16(player + kThrowX)), up = static_cast<int16_t>(Ram16(player + kThrowY));
             const int halfWidth = static_cast<int16_t>(Ram16(player + kThrowHalfWidth)), halfHeight = static_cast<int16_t>(Ram16(player + kThrowHalfHeight));
-            if (halfWidth <= 0 || halfHeight <= 0 || Ram8(player + kInAir) || !CanAct(player)) {
+            const bool inJump = Ram8(player + kState) == kJump;
+            if (halfWidth <= 0 || halfHeight <= 0 || (!inJump && (Ram8(player + kInAir) || !CanAct(player)))) {
                 continue;
             }
             const int x = static_cast<int16_t>(Ram16(player + kX)) + (Ram8(player + kFacesRight) ? -across : across);
@@ -174,7 +176,8 @@ namespace {
     std::vector<fight::StageBox> Boxes(Machine &machine) {
         M68K &c = machine.cpu;
         std::vector<fight::StageBox> boxes;
-        for (int n = 0; n < 2; n++) {
+        const bool all = FeatureOn("hit_boxes"); // (off: only the throw range is asked for, Description::alwaysBoxes)
+        for (int n = 0; all && n < 2; n++) {
             const uint32_t player = Player(n);
             if (Ram8(player + kFighting) != 2) {
                 continue;
@@ -196,7 +199,7 @@ namespace {
         }
         // What the players throw (the pool from FF9554, records of a player's layout): their attacks (the thrown things'
         // hit test, 0C2C0A, takes them as a player's)
-        for (int n = 0; n < kThrownRecords; n++) {
+        for (int n = 0; all && n < kThrownRecords; n++) {
             const uint32_t thrown = kThrown + static_cast<uint32_t>(n) * kThrownSize;
             if (Ram8(thrown) != 1) {
                 continue;
@@ -211,18 +214,34 @@ namespace {
         return boxes;
     }
 
-    // The game's own aids: the gauge kept full, and each player's stun against how much stuns it
-    void Hud(Machine &machine, std::vector<HudLine> &lines, std::vector<HudBox> &) {
+    // The game's own aids: the gauge kept full, and each player's stun meter & timer bar against how much stuns it
+    void Hud(Machine &machine, std::vector<HudLine> &lines, std::vector<HudBox> &boxes) {
+        const int side = WideSide();
+        const int stunView = FeatureValue("stun_readout"); // 0 off, 1 bars+text, 2 text only, 3 bars only
         for (int n = 0; n < 2; n++) {
             const uint32_t player = Player(n);
             if (FeatureOn("gauge_refill") && Ram8(player + kSuperGauge) < kGaugeFull) {
                 SetRam8(player + kSuperGauge, kGaugeFull);
             }
-            if (FeatureOn("stun_readout")) {
-                char text[32];
+            if (stunView > 0) {
                 const uint32_t most = kStunMost + (Ram8(player + kStunTimes) & 0x1E);
-                snprintf(text, sizeof text, "stun %d/%d", Ram16(player + kStun), machine.Read16(most));
-                lines.push_back({n == 0 ? 0.02f : 0.98f, 0.12f, n == 0 ? -1 : 1, text});
+                const int stun = Ram16(player + kStun);
+                const int thr = std::max(1, static_cast<int>(machine.Read16(most)));
+                const int timer = Ram16(player + 0x5C);
+                if (stunView == 1 || stunView == 3) {
+                    const int bx = n == 0 ? side + 8 : side + Video::kWidth - 8 - 84;
+                    const uint8_t r = 240, g = stun * 3 >= thr * 2 ? 55 : (stun * 3 >= thr ? 165 : 220), b = 55;
+                    fight::DrawMeter(boxes, bx, 38, 84, 4, stun, thr, r, g, b, n == 1);
+                    fight::DrawMeter(boxes, bx, 43, 84, 2, timer, 0x82, 245, 225, 65, n == 1);
+                    if (Ram8(player + kStunned)) {
+                        fight::DrawMeter(boxes, bx, 46, 84, 3, Ram16(player + 0x60), 0xD0, 255, 70, 200, n == 1);
+                    }
+                }
+                if (stunView == 1 || stunView == 2) {
+                    char text[32];
+                    snprintf(text, sizeof text, "stun %d/%d", stun, thr);
+                    lines.push_back({n == 0 ? 0.02f : 0.98f, 0.12f, n == 0 ? -1 : 1, text});
+                }
             }
         }
     }
@@ -274,12 +293,13 @@ void RegisterTraining() {
     d.cornerApart = 100;
     d.fighting = Fighting;
     d.mayRefill = [](int n) { return CanAct(Player(n)); };
-    d.chosen = [](int n) { return Ram8(Player(n) + kChosen) != 0; };
+    d.chosen = [](int n) { return HasChosen(Player(n)); };
     d.panelHeld = PanelHeld;
     d.facingLeft = [](int n) { return Ram8(Player(n) + kFacesRight) == 0; };
     d.moveStart = MoveStart;
     d.boxes = Boxes;
     d.boxKinds |= fight::kShowThrow;
+    d.alwaysBoxes = [] { return FeatureOn("throw_range"); };
     d.guardView = [](Machine &machine, bool &inRange, bool &standing) {
         inRange = AttackInRange(machine.cpu, Player(1));
         standing = inRange && GuardStanding(machine.cpu, Player(1));
@@ -298,7 +318,7 @@ void RegisterTraining() {
                                   "Super Turbo's version.";
     }
     d.boxFeatures = {{"throw_range", modes::kTraining, "Throw range",
-                      "With hit boxes on: the box in front of each player that the other has to be in for a throw, as the game "
+                      "The box in front of each player that the other has to be in for a throw, as the game "
                       "tests it, while the player could throw (on the floor and free to act), and the other's place to be thrown "
                       "by, a yellow bar: a throw reaches when the bar is in the box. Each character's shows once it has tried a "
                       "throw: the game puts the box of the throw tried in place only then."}};
@@ -317,9 +337,10 @@ void RegisterTraining() {
     d.ownAids = {"gauge_refill", "stun_readout"};
     Game &game = TheGame();
     game.features.push_back({"gauge_refill", modes::kTraining, "Gauge refills", "Both players' super combo gauge kept full."});
-    game.features.push_back({"stun_readout", modes::kTraining, "Stun readout",
-                             "Under each player's bar: the stun built up, against how much stuns the player (it goes away when they "
-                             "are left alone for a while, and takes more each time they have been stunned)."});
+    game.features.push_back({"stun_readout", modes::kTraining, "Stun meter",
+                             "Under each player's bar: the stun built up, stun decay timer, and dizzy countdown against how much stuns "
+                             "the player (it goes away when they are left alone for a while, and takes more each time they have been stunned).",
+                             0, {"Off", "Bars and text", "Text only", "Bars only"}});
     session::Register(d);
     game.features.push_back({"dummy_stun_mash", "Dummy", "Mashes out of stun",
                              "Stunned, the dummy works the stick and the buttons as fast as the game counts them, as a player does to get "

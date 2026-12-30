@@ -47,7 +47,7 @@ the Night Warriors colours. The USA version (*Darkstalkers EX*) has the English 
 The patch is not included: its kit makes the sets from your own `vampj.zip`, as its readme says. Show the launcher the
 `dstlkex.zip` (USA) or `dstlkexj.zip` (Japan) it makes for HBMAME. Each is then in the launcher's Version list, with everything this
 port adds; the port's custom colours leave EX's own alone (a PalMod file of the Japanese set's would undo them), and its hidden
-characters switch gives way to EX's roster. Version rc1 is the one supported. EX's Arcade run was played here to its end, Huitzil and
+characters switch gives way to EX's roster. Version rc2 is the one supported, and rc1's zips still play. EX's Arcade run was played here to its end, Huitzil and
 Pyron among the opponents; its console mode has not been tried by hand.
 
 ## What you need

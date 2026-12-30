@@ -63,6 +63,10 @@ PROGRAM := $(WORK)/program.bin
 # before each translation, and explore and record add this tree's back to the repository's, so that what they find
 # shows in git status. Addresses only, nothing of the game's code (tools/audit.sh checks that).
 ENTRIES := $(WORK)/entries.txt
+# Where the game's patched sets are (games/$(GAME)/patched; the player's own files, made with each patch's kit): the ones
+# found anywhere below are translated too (tools/recomp_patched.py). One that is not there still plays, with the
+# interpreter running what the patch changed.
+PATCHED_ROMS ?= ../cps2-roms/arcadepatches
 TRACKED := games/$(GAME)/entries.txt
 # (this tree's lists into the repository's)
 KEEP_ENTRIES = $(CR)/tools/merge_entries.sh $(TRACKED) $(ENTRIES) && $(CR)/tools/merge_entries.sh $(TRACKED).z80 $(ENTRIES).z80
@@ -111,12 +115,14 @@ gen:
 		python3 $(CR)/tools/recomp.py --program $(PROGRAM) --entries $(ENTRIES) --out $(GEN) \
 			--limit $(shell $(CFG) code_end $(GAME)) --list $(WORK)/program.lst \
 			--guess $(WORK)/guessed.txt --data $(PROGRAM).data --sound-bus \
-			--hook-sources "$(HOOK_SOURCES)" --places games/$(GAME)/family.h --hooks $(GEN)/graft_data_hooks.txt:$(GEN)/region_hooks.txt:$(GEN)/video_hooks.txt --watches $(GEN)/video_watches.txt --patches $(GEN)/patches.txt; \
+			--hook-sources "$(HOOK_SOURCES)" --places games/$(GAME)/family.h --hooks $(GEN)/graft_data_hooks.txt:$(GEN)/region_hooks.txt:$(GEN)/video_hooks.txt --watches $(GEN)/video_watches.txt --patches $(GEN)/patches.txt \
+			--patched-programs "$$(ls -d $(WORK)/patched/*/program.bin 2>/dev/null | paste -sd: -)"; \
 	fi
 	@if [ -f $(PROGRAM).z80 ]; then \
 		python3 $(CR)/tools/recompz80.py --program $(PROGRAM).z80 --entries $(ENTRIES).z80 --out $(GEN) \
 			--list $(WORK)/sound.lst $(if $(wildcard $(PROGRAM).z80ops),--opcodes $(PROGRAM).z80ops); \
 	fi
+	@if [ -f $(PROGRAM) ] && [ -d games/$(GAME)/patched ]; then python3 $(CR)/tools/recomp_patched.py $(GAME); fi
 
 configure:
 	@cmake -S $(CR) -B $(B) -G Ninja -DCMAKE_BUILD_TYPE=Release -DGAME=$(GAME) $(CCACHE_ARGS) \
@@ -126,7 +132,10 @@ port: gen configure
 	@ninja -C $(B) $(GAME)
 	@sh $(CR)/tools/shaders_beside.sh $(B)
 	@if [ -z "$(NO_ROM)" ] && { [ ! -f $(PROGRAM).z80 ] || { [ -n "$(EXTRA_SET)" ] && [ ! -f $(PROGRAM).extra ]; }; }; then \
-		$(PORT) --rom "$(ROM)" --dump-program $(PROGRAM) && $(MAKE) --no-print-directory port; fi
+		$(PORT) --rom "$(ROM)" --dump-program $(PROGRAM) && $(MAKE) --no-print-directory port; \
+	elif [ -z "$(NO_ROM)" ] && [ -d games/$(GAME)/patched ]; then \
+		python3 $(CR)/tools/recomp_patched.py $(GAME) --dump $(PORT) --rom "$(ROM)" --sets "$(PATCHED_ROMS)"; \
+		if [ $$? = 10 ]; then $(MAKE) --no-print-directory port; fi; fi
 
 run: port
 	$(PORT) $(RUN_ARGS) $(ARGS)

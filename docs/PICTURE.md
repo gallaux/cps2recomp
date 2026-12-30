@@ -62,7 +62,8 @@ the monitor can't take is never chosen while playing.
     modes, and switches the CRT to it; at the end the desktop's mode comes back and the mode is taken out again. The
     lines are one for one, and the monitor blends the 2560 columns so each of the board's 384 comes out the same width,
     which a graphics card can't do at 384. Where the card can't make that, 384 x 224.
-  - Where Switchres can't (another system, or a driver that won't take new modes), a mode the system lists: a super
+    On Linux it does the same on an X11 desktop (Batocera, say), with XRandR.
+  - Where Switchres can't (macOS, a Wayland desktop, or a driver that won't take new modes), a mode the system lists: a super
     resolution of the board's lines (or of 240 lines, the picture in the middle), else 384 x 224, within 5 Hz of the
     board's rate; else the CRT's desktop as it is, the picture scaled into it.
   - In such a mode the game runs one frame for each of the screen's refreshes, with a frame delay: each frame's controls
@@ -70,7 +71,7 @@ the monitor can't take is never chosen while playing.
     says the delay and the rate measured). Online, always the board's own clock.
   - The in-game menu is drawn compact on it, so a page fits in 224 lines. A vertical game is shown as the board sends
     it, for a monitor turned on its side. Turn Widescreen off with it.
-- **CRT picture** (in the menu, Display > Arcade monitor; Windows, with the CRT output on): the picture's size and place
+- **CRT picture** (in the menu, Display > Arcade monitor; Windows or Linux on X11, with the CRT output on): the picture's size and place
   on the CRT, set on the CRT itself. A test grid takes the game's place, its very edges marked: the d-pad (or the
   arrows) moves the picture, the shoulders (or Q and E) make it narrower or wider, X (or Delete) puts it back to 0, A
   (or Enter) keeps it and B (or Esc) puts back what it was. It changes the mode's own timings, as GroovyMAME's geometry

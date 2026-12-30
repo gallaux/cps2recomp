@@ -279,6 +279,9 @@ bool Watching();
 // take free play out when it is off, whatever the operator's coin mode had (else they leave the operator's alone)
 void SetBoardKeepsFreePlay(bool on);
 bool BoardKeepsFreePlay();
+// With Free play off: is the game's free play flag on (`flag`) for the switch to take out? A community patch's own Console
+// mode sets the flag itself, with the operator's coin mode (`coinMode`: it is free play) left as it was: that one stays
+bool FreePlayLeftOn(bool flag, bool coinMode);
 // The game's sources mark features of theirs as training aids (kFeatureTraining), by name
 void TrainingAids(std::initializer_list<const char *> names);
 // ... and as their own (kFeatureOwn), by name
@@ -375,6 +378,7 @@ void SetProgram(uint8_t *program, uint32_t size);
 void SetProgramOpcodes(uint8_t *opcodes);
 uint32_t ProgramSize();
 uint8_t *Program(uint32_t address); // (the extra set's too, and a CPS+'s second ROM, where the 68000 sees them)
+void SetSecondRom(size_t size); // (recomp.cpp: SetPlusBoard gives it the size of a CPS+'s second program ROM)
 bool InProgram(uint32_t address);   // (the game's program, the extra set's or a CPS+'s second ROM)
 // A CPS+ (machine/romset.h, Board::plus): its second program ROM, where the 68000 sees it. And is the board one? (for what
 // is told of an object by its tile: native_video::FirstTile)

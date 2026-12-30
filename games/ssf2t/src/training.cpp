@@ -11,7 +11,9 @@
 #include "alternative.h"
 #include "session.h"
 #include "ssf2t.h"
+#include "training_ext.h"
 
+#include <algorithm>
 #include <cstdio>
 #include <iterator>
 
@@ -85,9 +87,11 @@ namespace {
         view.canAct = CanAct(player);
         view.attacking = Ram8(player + kAttacking) != 0;
         view.jumping = state == kJump;
+        view.knockedDown = state == kDown;
         const uint32_t frame = Ram32(player + kFrame);
         view.attackOut = frame < 0x400000 && c.Read(frame + kFrameAttack, 0) != 0;
         session::Step(n, view);
+        TrainingExtPlayerStep(player);
         return false;
     }
 
@@ -149,89 +153,79 @@ namespace {
         return tables + static_cast<uint32_t>(static_cast<int16_t>(c.Read(tables + table, 1))) + which * size;
     }
 
-    // The throw range: the box of the throw a player last tried, which the game puts in its record as it tries one
-    // (kThrowX...), drawn in front of the player while it could throw (on the floor and free to act), with the other's
-    // place to be thrown by: a bar at its height, as wide as the test takes it. The throw is in range when the bar
-    // reaches into the box.
-    void ThrowRanges(std::vector<fight::StageBox> &boxes) {
-        for (int n = 0; n < 2; n++) {
-            const uint32_t player = Player(n), other = Player(1 - n);
-            const int across = static_cast<int16_t>(Ram16(player + kThrowX)), up = static_cast<int16_t>(Ram16(player + kThrowY));
-            const int halfWidth = static_cast<int16_t>(Ram16(player + kThrowHalfWidth)), halfHeight = static_cast<int16_t>(Ram16(player + kThrowHalfHeight));
-            if (halfWidth <= 0 || halfHeight <= 0 || Ram8(player + kInAir) || !CanAct(player)) {
-                continue;
-            }
-            const int x = static_cast<int16_t>(Ram16(player + kX)) + (Ram8(player + kFacesRight) ? -across : across);
-            boxes.push_back({fight::BoxKind::ThrowRange, x, static_cast<int16_t>(Ram16(player + kY)) + up, halfWidth, halfHeight, false,
-                             static_cast<int8_t>(n)});
-            // (the other's place to be thrown by, as 0046F4 takes it)
-            int place = static_cast<int16_t>(Ram16(other + kX));
-            if (family::kTurbo && Ram8(other + kThrowableMoved)) {
-                const int moved = static_cast<int16_t>(Ram16(other + kThrowableX));
-                place += Ram8(other + kFacesRight) ? moved : -moved;
-            }
-            const int placeWidth = static_cast<int16_t>(Ram16(other + kThrowableHalfWidth));
-            if (placeWidth > 0) {
-                boxes.push_back({fight::BoxKind::Throw, place, static_cast<int16_t>(Ram16(other + kY)) + static_cast<int16_t>(Ram16(other + kThrowableY)),
-                                 placeWidth, 1, false, static_cast<int8_t>(1 - n)});
-            }
-        }
-    }
-
     std::vector<fight::StageBox> Boxes(Machine &machine) {
         M68K &c = machine.cpu;
         std::vector<fight::StageBox> boxes;
-        for (int n = 0; n < 2; n++) {
-            const uint32_t player = Player(n);
-            if (Ram8(player + kFighting) != 2) {
-                continue;
-            }
-            if (const uint32_t box = BoxOf(c, player, kFramePush, kTablePush, kBoxSize)) {
-                AddBox(c, boxes, fight::BoxKind::Push, player, box);
-            }
-            constexpr struct {
-                uint32_t number, table;
-            } kHurt[] = {{kFrameHead, kTableHead}, {kFrameBody, kTableBody}, {kFrameLegs, kTableLegs}};
-            for (const auto &hurt : kHurt) {
-                if (const uint32_t box = BoxOf(c, player, hurt.number, hurt.table, kBoxSize)) {
-                    AddBox(c, boxes, fight::BoxKind::Hurt, player, box);
+        if (FeatureOn("hit_boxes")) {
+            for (int n = 0; n < 2; n++) {
+                const uint32_t player = Player(n);
+                if (Ram8(player + kFighting) != 2) {
+                    continue;
+                }
+                if (const uint32_t box = BoxOf(c, player, kFramePush, kTablePush, kBoxSize)) {
+                    AddBox(c, boxes, fight::BoxKind::Push, player, box);
+                }
+                constexpr struct {
+                    uint32_t number, table;
+                } kHurt[] = {{kFrameHead, kTableHead}, {kFrameBody, kTableBody}, {kFrameLegs, kTableLegs}};
+                for (const auto &hurt : kHurt) {
+                    if (const uint32_t box = BoxOf(c, player, hurt.number, hurt.table, kBoxSize)) {
+                        AddBox(c, boxes, fight::BoxKind::Hurt, player, box);
+                    }
+                }
+                if (const uint32_t box = BoxOf(c, player, kFrameAttack, kTableAttack, kAttackBoxSize)) {
+                    AddBox(c, boxes, fight::BoxKind::Attack, player, box);
                 }
             }
-            if (const uint32_t box = BoxOf(c, player, kFrameAttack, kTableAttack, kAttackBoxSize)) {
-                AddBox(c, boxes, fight::BoxKind::Attack, player, box);
+            // What the players throw (the pool from FF97A2, records of a player's layout): their attacks (the thrown things'
+            // hit test, 0BEB0E, takes them as a player's)
+            for (int n = 0; n < kThrownRecords; n++) {
+                const uint32_t thrown = kThrown + static_cast<uint32_t>(n) * kThrownSize;
+                if (Ram8(thrown) != 1) {
+                    continue;
+                }
+                if (const uint32_t box = BoxOf(c, thrown, kFrameAttack, kTableAttack, kAttackBoxSize)) {
+                    AddBox(c, boxes, fight::BoxKind::Attack, thrown, box, true);
+                }
             }
         }
-        // What the players throw (the pool from FF97A2, records of a player's layout): their attacks (the thrown things'
-        // hit test, 0BEB0E, takes them as a player's)
-        for (int n = 0; n < kThrownRecords; n++) {
-            const uint32_t thrown = kThrown + static_cast<uint32_t>(n) * kThrownSize;
-            if (Ram8(thrown) != 1) {
-                continue;
-            }
-            if (const uint32_t box = BoxOf(c, thrown, kFrameAttack, kTableAttack, kAttackBoxSize)) {
-                AddBox(c, boxes, fight::BoxKind::Attack, thrown, box, true);
-            }
-        }
-        if (FeatureOn("throw_range")) {
-            ThrowRanges(boxes);
+        if (FeatureValue("throw_range") > 0) {
+            TrainingExtThrowBoxes(boxes);
         }
         return boxes;
     }
 
-    // The game's own aids: the gauge kept full, and each player's stun against how much stuns it
-    void Hud(Machine &machine, std::vector<HudLine> &lines, std::vector<HudBox> &) {
+    // The game's own aids: the gauge kept full, stun meter & timer bar, charge meters, and training hints
+    void Hud(Machine &machine, std::vector<HudLine> &lines, std::vector<HudBox> &boxes) {
+        const int side = WideSide();
+        const int stunView = FeatureValue("stun_readout"); // 0 off, 1 bars+text, 2 text only, 3 bars only
         for (int n = 0; n < 2; n++) {
             const uint32_t player = Player(n);
             if (family::kTurbo && FeatureOn("gauge_refill") && Ram8(player + kSuperGauge) < kGaugeFull) {
                 SetRam8(player + kSuperGauge, kGaugeFull);
             }
-            if (FeatureOn("stun_readout")) {
-                char text[32];
+            if (stunView > 0) {
                 const uint32_t most = kStunMost + (kStunSteps ? Ram8(player + kStunTimes) & 0x1E : 0);
-                snprintf(text, sizeof text, "stun %d/%d", Ram16(player + kStun), machine.Read16(most));
-                lines.push_back({n == 0 ? 0.02f : 0.98f, 0.12f, n == 0 ? -1 : 1, text});
+                const int stun = Ram16(player + kStun);
+                const int thr = std::max(1, static_cast<int>(machine.Read16(most)));
+                const int timer = Ram16(player + kStunTime);
+                if (stunView == 1 || stunView == 3) {
+                    const int bx = n == 0 ? side + 8 : side + Video::kWidth - 8 - 84;
+                    const uint8_t r = 240, g = stun * 3 >= thr * 2 ? 55 : (stun * 3 >= thr ? 165 : 220), b = 55;
+                    fight::DrawMeter(boxes, bx, 38, 84, 4, stun, thr, r, g, b, n == 1);
+                    fight::DrawMeter(boxes, bx, 43, 84, 2, timer, 0x82, 245, 225, 65, n == 1);
+                    if (Ram8(player + kStunned)) {
+                        fight::DrawMeter(boxes, bx, 46, 84, 3, Ram16(player + 0x60), 0xD0, 255, 70, 200, n == 1);
+                    }
+                }
+                if (stunView == 1 || stunView == 2) {
+                    char text[32];
+                    snprintf(text, sizeof text, "stun %d/%d", stun, thr);
+                    lines.push_back({n == 0 ? 0.02f : 0.98f, 0.12f, n == 0 ? -1 : 1, text});
+                }
             }
         }
+        TrainingExtHud(machine, lines, boxes);
     }
 
     // The dummy: the game knows when it is knocked down; the game's own computer player plays it if asked for (handed
@@ -255,6 +249,7 @@ namespace {
         if (FeatureOn("dummy_stun_mash") && view.fighting && Ram8(Player(1) + kPerson) && Ram8(Player(1) + kStunned)) {
             machine.players[1] = machine.frame & 1 ? 0 : static_cast<uint16_t>((machine.frame & 2 ? kLeft : kRight) | kPunch1 | kKick1);
         }
+        TrainingExtAfterDummy(machine, view);
     }
 } // namespace
 
@@ -287,6 +282,7 @@ void RegisterTraining() {
     d.moveStart = MoveStart;
     d.boxes = Boxes;
     d.boxKinds |= fight::kShowThrow;
+    d.alwaysBoxes = [] { return FeatureValue("throw_range") > 0; };
     d.guardView = [](Machine &machine, bool &inRange, bool &standing) {
         inRange = AttackInRange(machine.cpu, Player(1));
         standing = inRange && GuardStanding(machine.cpu, Player(1));
@@ -303,11 +299,11 @@ void RegisterTraining() {
         d.dummy.heldActionWords = "Player 2 softens a throw as it is thrown (the stick to either side and a medium or heavy button within "
                                   "a moment of the throw's start), and takes half its damage.";
     }
-    d.boxFeatures = {{"throw_range", modes::kTraining, "Throw range",
-                      "With hit boxes on: the box in front of each player that the other has to be in for a throw, as the game "
-                      "tests it, while the player could throw (on the floor and free to act), and the other's place to be thrown "
-                      "by, a yellow bar: a throw reaches when the bar is in the box. Each character's shows once it has tried a "
-                      "throw: the game puts the box of the throw tried in place only then."}};
+    d.boxFeatures = {{"throw_range", modes::kTraining, "Throw boxes",
+                      "Where each player's throw reaches, and the other's place to be thrown by (a bar): the throw is in range when "
+                      "the bar is in the box. Shown with hit boxes off too. Fixed: all the time (Super Turbo and Hyper Fighting; in "
+                      "the other games, and for Super Turbo's other throws, once one has been tried). Flash: as a throw is tried.",
+                      0, {"Off", "Fixed (always on)", "Flash on attempt"}, {"off", "fixed", "flash"}}};
     d.wideStage = WideStage;
     d.wideSide = WideSide;
     d.wideMargin = WideMargin;
@@ -326,12 +322,15 @@ void RegisterTraining() {
         d.ownAids.insert(d.ownAids.begin(), "gauge_refill");
         game.features.push_back({"gauge_refill", modes::kTraining, "Gauge refills", "Both players' super combo gauge kept full."});
     }
-    game.features.push_back({"stun_readout", modes::kTraining, "Stun readout",
-                             family::kTurbo ? "Under each player's bar: the stun built up, against how much stuns the player (it goes away "
-                                              "when they are left alone for a while, and takes more each time they have been stunned)." :
-                                              "Under each player's bar: the stun built up, against how much stuns the player (it goes away "
-                                              "when they are left alone for a while)."});
+    game.features.push_back({"stun_readout", modes::kTraining, "Stun meter",
+                             family::kTurbo ? "Under each player's bar: the stun built up, stun decay timer, and dizzy countdown against "
+                                              "how much stuns the player (it goes away when they are left alone for a while, and takes more "
+                                              "each time they have been stunned)." :
+                                              "Under each player's bar: the stun built up, stun decay timer, and dizzy countdown against "
+                                              "how much stuns the player (it goes away when they are left alone for a while).",
+                             0, {"Off", "Bars and text", "Text only", "Bars only"}});
     session::Register(d);
+    RegisterTrainingExt();
     game.features.push_back({"dummy_stun_mash", "Dummy", "Mashes out of stun",
                              "Stunned, the dummy works the stick and the buttons as fast as the game counts them, as a player does to get "
                              "out sooner."});

@@ -7,6 +7,8 @@
 #include "vsav.h"
 #include "session.h"
 
+#include <algorithm>
+
 namespace cps2recomp {
 
 void TrainingHit(int player, unsigned forGood, unsigned besides); // training.cpp
@@ -20,6 +22,9 @@ namespace {
     using namespace vsav;
 
     constexpr uint32_t kCounterHit = 0x1CD; // byte, Night Warriors 2 Arrange's: the player was hit in an attack of its own
+    // Its damage routine, in the second ROM: from its rc7 on, `mulu.w #3,d4` before the division by four (a word of code)
+    constexpr uint32_t kArrangeDamage = 0xA7FEC0;
+    constexpr uint16_t kTimesThree = 0xC8FC;
 
     // 018AB0. Takes the damage of the hit being dealt off the health of the player at A1. A hit takes some
     // health for good and some besides that comes back by itself; A3 is the attack's entry.
@@ -62,11 +67,16 @@ namespace {
             }
         }
         if (ArrangeRules()) {
-            // (its health has no part that comes back: a hit takes a quarter of the numbers, all of them in a Dark Force, and
-            // the other bar follows by itself)
+            // (its health has no part that comes back: a hit takes three quarters of the numbers, a quarter up to rc6, all of
+            // them in a Dark Force, and the other bar follows by itself)
             const bool cheat = player == 1 && FeatureOn("one_hit");
+            const bool timesThree = Mem16(c, kArrangeDamage) == kTimesThree;
+            const uint32_t parts = static_cast<uint32_t>(all) * (timesThree ? 3 : 1);
+            if (timesThree && !allForGood) {
+                c.d[4] = parts; // (the multiplication's, all 32 bits of it)
+            }
             if (!allForGood && all && !cheat) {
-                all = static_cast<uint16_t>(all < 4 ? 1 : all >> 2);
+                all = static_cast<uint16_t>(std::max<uint32_t>(1, (parts & 0xFFFF) >> 2));
             }
         } else {
             SetRam16(victim + kHealthCeiling, static_cast<uint16_t>(Ram16(victim + kHealthCeiling) - (allForGood ? all : forGood)));

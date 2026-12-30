@@ -80,20 +80,45 @@ namespace {
         SetLow16(damage, static_cast<uint32_t>(std::max(without + average, 1)));
         return false;
     }
+    // After every frame: the gauges kept full, and stun control (in a round only: the records hold other things outside one)
+    constexpr uint32_t kStun = 0x5E, kStunTime = 0x5C, kStunImmune = 0x1F0, kStunTimes = 0x2B1, kStunMost = 0x06D830;
 } // namespace
 
-// After every frame: the gauges kept full (in a round only: the records hold other things outside one)
-void CheatsFrame(Machine &) {
+void CheatsFrame(Machine &machine) {
     if (!modes::RoundFought()) {
         return;
     }
     static const char *const kFullGauge[2] = {"full_gauge", "full_gauge_2"};
+    const int stunMode = FeatureValue("stun_off");
     for (int n = 0; n < 2; n++) {
-        if (!FeatureOn(kFullGauge[n]) || Ram8(Player(n) + kVersion) != kSuperTurbo || Ram8(Player(n) + kFighting) != 2) {
+        const uint32_t player = Player(n);
+        if (Ram8(player + kFighting) != 2) {
             continue;
         }
-        if (Ram8(Player(n) + kSuperGauge) < kSuperGaugeFull) {
-            SetRam8(Player(n) + kSuperGauge, kSuperGaugeFull);
+        if (FeatureOn(kFullGauge[n]) && Ram8(player + kVersion) == kSuperTurbo && Ram8(player + kSuperGauge) < kSuperGaugeFull) {
+            SetRam8(player + kSuperGauge, kSuperGaugeFull);
+        }
+        if (stunMode == 1) {
+            // Keep post-dizzy immunity non-zero so the game's stun routine adds nothing even mid-combo
+            if (Ram16(player + kStunImmune) < 0x10) {
+                SetRam16(player + kStunImmune, 0x3C);
+            }
+            if (Ram16(player + kStun) != 0) {
+                SetRam16(player + kStun, 0);
+            }
+            if (CanAct(player) && Ram16(player + kStunTime) != 0) {
+                SetRam16(player + kStunTime, 0);
+            }
+        } else if (stunMode == 2 && CanAct(player) && !Ram8(player + kStunned)) {
+            const uint32_t most = kStunMost + (Ram8(player + kStunTimes) & 0x1E);
+            const uint16_t thr = machine.Read16(most);
+            if (thr > 1 && Ram16(player + kStun) < thr - 1) {
+                SetRam16(player + kStun, static_cast<uint16_t>(thr - 1));
+                SetRam16(player + kStunTime, 0x60);
+                if (Ram16(player + kStunImmune) != 0) {
+                    SetRam16(player + kStunImmune, 0);
+                }
+            }
         }
     }
 }
@@ -128,7 +153,11 @@ void RegisterCheats() {
     game.features.push_back({"infinite_time", "Cheats", "Infinite time", "The round's clock stands still."});
     game.features.push_back({"fixed_damage", "Training mode", "Fixed damage",
                              "No random part in a hit's damage (the average in its place), so a combo always does the same."});
-    TrainingAids({"fixed_damage"});
+    game.features.push_back({"stun_off", "Training mode", "Stun",
+                             "Normal: stun works as on the board. No stun: neither player is ever stunned (no stun builds up). "
+                             "Always dizzy: the next hit stuns the player.",
+                             0, {"Normal", "No stun", "Always dizzy"}, {"normal", "off", "always"}});
+    TrainingAids({"fixed_damage", "stun_off"});
 }
 
 } // namespace cps2recomp

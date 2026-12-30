@@ -275,6 +275,36 @@ inline bool IsStagePiece(uint16_t attributes) {
 inline bool NotTheStage(uint32_t, uint16_t attributes) {
     return !IsStagePiece(attributes);
 }
+// Hyper Street Fighter II EX (USA or Japan: games/hsf2/patched) is played
+inline bool IsEx() {
+    const std::string &set = cps2recomp::PatchedSet();
+    return set == "hsf2ex" || set == "hsf2exj";
+}
+// EX's fighters are the game's own characters and versions to the game, with the patch's own memory for the rest: a byte a
+// side, 1 for the Ultra version (its kVersion is Super Turbo's: 0F0830), and a record a side of the form chosen, its first
+// byte 2 for Evil Ryu (Ryu's number) and Violent Ken (Ken's), 0 for an Ultra Ryu or Ken (RAM dumps of fights as each; EX
+// clears the first long itself for no form: 0EF28A, 0EF296), which its form routine reads with the Ultra byte (0FDC7E)
+constexpr uint32_t kExUltra = 0xFFFA5E, kExForm = 0xFF1DB0, kExFormSize = 8;
+inline void NotEx(int player) { // (EX's version and forms no more)
+    if (IsEx()) {
+        cps2recomp::SetRam8(kExUltra + static_cast<uint32_t>(player), 0);
+        cps2recomp::SetRam32(kExForm + static_cast<uint32_t>(player) * kExFormSize, 0);
+    }
+}
+// EX's select has steps of its own, a byte: 0 the character, 1 the version, 2 the colours, 3 done (0EEA16, 0EEA94); there
+// kChosen is set while the colours are chosen (0EEB7A)
+constexpr uint32_t kExChoosing = 0x82;
+inline bool HasChosen(uint32_t player) {
+    return IsEx() ? cps2recomp::Ram8(player + kExChoosing) >= 3 : cps2recomp::Ram8(player + kChosen) != 0;
+}
+// Who a side's player is, by name (null: nobody known)
+inline const char *FighterName(int player) {
+    const uint8_t who = cps2recomp::Ram8(Player(player) + kCharacter);
+    if (IsEx() && cps2recomp::Ram8(kExForm + static_cast<uint32_t>(player) * kExFormSize) && (who == 0 || who == 4)) {
+        return who == 0 ? "Evil Ryu" : "Violent Ken";
+    }
+    return who == kAkuma ? "Akuma" : who < kCharacters ? kCharacterNames[who] : nullptr;
+}
 // A player's own colour sets (its side's), as a mask of bits
 constexpr uint32_t kPlayerSets[2] = {0x3Eu, 0x7C0u};
 

@@ -39,6 +39,27 @@ struct NativeCode {
 };
 // The game's translated code (generated; an empty set when there is none)
 extern const NativeCode kNativeCode;
+
+// What a patched set of the game changes and adds, translated too (tools/recomp_patched.py; docs/TOOLKIT.md, "Patched
+// sets"), by its program's checksum (RomSet::patchedCrc): blocks of code the game's own set does not have, and the rest of
+// its blocks from the places inside them that the patch changed or comes back to (`tails`: no look at the time there)
+struct Z80Code;
+struct PatchedCode {
+    uint32_t crc;
+    const char *name;
+    NativeCode code;
+    const NativeEntry *tails;
+    size_t tailCount;
+    const Z80Code *sound; // its sound program (nullptr: the game's own)
+};
+struct PatchedCodeList {
+    const PatchedCode *sets;
+    size_t count;
+};
+extern const PatchedCodeList kPatchedCode; // (generated; empty when there is none)
+// Before anything runs: the patched set played. False: the program has no translation of it, and the interpreter runs
+// what it changed.
+bool SelectPatchedCode(uint32_t crc);
 bool HasNativeCode();
 
 #ifdef CPS2RECOMP_CHECK

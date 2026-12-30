@@ -74,7 +74,11 @@ namespace {
         return true;
     }
 
-    constexpr int kRefillAfter = 90; // frames without a hit after which health comes back
+    constexpr int kRefillChoices[] = {90, 1, 15, 30, 45, 60, 120, 180, 240};
+    int RefillAfter() {
+        const int v = std::clamp(FeatureValue("health_refill_delay"), 0, static_cast<int>(std::size(kRefillChoices)) - 1);
+        return kRefillChoices[v];
+    }
     constexpr uint16_t kSticks = kLeft | kRight | kUp | kDown;
     constexpr uint16_t kAllButtons = kPunch1 | kPunch2 | kPunch3 | kKick1 | kKick2 | kKick3;
 
@@ -341,6 +345,15 @@ void Hit(int player, unsigned damage, unsigned comesBack, bool chip) {
 fight::Doing Now(int player) {
     return g_frames.Now(player);
 }
+bool HasRecording() {
+    return g_dummy.HasRecording();
+}
+bool TriggerRecordedReversal(bool any) {
+    return g_dummy.TriggerRecordedReversal(any);
+}
+bool ReplayingRecording() {
+    return g_dummy.Replaying();
+}
 
 void BeforeFrame(Machine &machine) {
     M68K::NoWaits quiet(machine.cpu); // (the dummy's reads: M68K::NoWaits)
@@ -405,9 +418,10 @@ void Frame(Machine &machine) {
     std::vector<HudLine> lines;
     std::vector<HudBox> boxes;
     const bool readout = FeatureOn("damage_readout"), refill = FeatureOn("health_refill"), inputs = FeatureOn("input_display");
+    const int refillAfter = RefillAfter();
     for (int n = 0; n < 2; n++) {
         const uint16_t health = Ram16(Player(n) + d.health);
-        if (refill && g_combos.Since(n) > kRefillAfter && health < d.healthFull && (!d.mayRefill || d.mayRefill(n))) {
+        if (refill && g_combos.Since(n) >= refillAfter && health < d.healthFull && (!d.mayRefill || d.mayRefill(n))) {
             SetRam16(Player(n) + d.health, d.healthFull);
             if (d.healthCeiling) {
                 SetRam16(Player(n) + d.healthCeiling, d.healthFull);
@@ -431,7 +445,18 @@ void Frame(Machine &machine) {
     }
     const int side = d.wideSide ? d.wideSide() : 0;
     g_frames.Hud(FeatureOn("frame_data"), FeatureOn("frame_meter"), lines, boxes, d.framesY, d.framesTop, Video::kWidth, side);
-    if (d.boxes && FeatureOn("hit_boxes")) {
+    if (FeatureOn("reversal_indicator")) {
+        g_frames.ReversalHud(lines);
+    }
+    if (FeatureOn("gap_display")) {
+        g_frames.GapHud(lines);
+    }
+    if (FeatureOn("distance_readout")) {
+        char text[32];
+        snprintf(text, sizeof(text), "dist: %d", std::abs(X(0) - X(1)));
+        lines.push_back({0.5f, 0.19f, 0, text});
+    }
+    if (d.boxes && (FeatureOn("hit_boxes") || (d.alwaysBoxes && d.alwaysBoxes()))) {
         // What the game's memory says now is what the next picture shows, so the boxes are drawn a frame after they
         // are worked out (in a wide picture the stage is further right than on the board's)
         const int stage = d.wideStage ? d.wideStage() : 0;
@@ -559,8 +584,23 @@ void Register(const Description &description) {
                              "can, blue after; yellow reeling from a hit, light blue from a guarded one; grey in the air."});
     game.features.push_back({"health_refill", page, "Health refills", "A player's health comes back when they have not been hit for a moment.",
                              kFeatureEnhanced}); // (on by default: the Enhanced preset, a new settings file's)
+    game.features.push_back({"health_refill_delay", page, "Health refill delay",
+                             "How many frames after a hit before health restores back to full.",
+                             0,
+                             {"90 frames (default)", "1 frame (instant)", "15 frames", "30 frames", "45 frames", "60 frames", "120 frames",
+                              "180 frames", "240 frames"},
+                             {"90", "1", "15", "30", "45", "60", "120", "180", "240"}});
+    game.features.push_back({"reversal_indicator", page, "Reversal indicator",
+                             "Shows REVERSAL! when a player starts an attack on the first actionable frame after stun, knockdown wakeup, or "
+                             "landing, or how many frames late it was."});
+    game.features.push_back({"gap_display", page, "Gap / frame trap",
+                             "When a player leaves hitstun or blockstun and is hit or guarded again within 30 frames, shows how many free "
+                             "frames were in the gap."});
+    game.features.push_back({"distance_readout", page, "Distance readout",
+                             "Shows the horizontal distance (in stage pixels) between the two players."});
     fight::RegisterDummy(d.dummy);
-    for (const char *name : {"damage_readout", "input_display", "hit_boxes", "frame_data", "frame_log", "frame_meter", "health_refill", "training_clock"}) {
+    for (const char *name : {"damage_readout", "input_display", "hit_boxes", "frame_data", "frame_log", "frame_meter", "health_refill",
+                             "health_refill_delay", "reversal_indicator", "gap_display", "distance_readout", "training_clock"}) {
         TrainingAids({name});
     }
     for (const char *name : d.ownAids) {

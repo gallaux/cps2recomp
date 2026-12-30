@@ -1,0 +1,7 @@
+# Places the game's code was seen to reach in ways the translator cannot follow
+02FA56
+02FA5A
+02FA76
+02FA7A
+02FA9A
+321AE8

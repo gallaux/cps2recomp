@@ -169,10 +169,11 @@ void RegisterModes() {
     AddHook(HookAt(At(0x00B7EE)), "MatchMade", MatchMade);
     AddHook(HookAt(At(0x0090B8)), "StageTaken", StageTaken);
     AddHook(HookAt(At(0x003AB2)), "FightTune", FightTune);
-    // (Alpha 3 MAX and Upper take the tune from a table of their own, F9180, and come back at F918E, the same place one on: new
-    // code, the interpreter's. MAX since rc2 goes first to B9A650, which takes the tune of fight 0x29 from another table
+    // (Alpha 3 MAX and Upper take the tune from a table of their own, F9180, and come back at F918E, the same place one on.
+    // MAX since rc2 goes first to B9A650, which takes the tune of fight 0x29 from another table
     // and comes back at B9A66C, the same place again, and sends the rest to F9180. The places are not written where
-    // tools/recomp.py looks for hooks, which would translate the game's own program there, blank ROM)
+    // tools/recomp.py looks for hooks, which would translate the game's own program there, blank ROM: each set's
+    // patched/<set>.entries.txt has them, so that a block starts there)
     if (PlusSet()) {
         AddHook(0x0F9180 + 0x0E, "FightTune", FightTune);
     }

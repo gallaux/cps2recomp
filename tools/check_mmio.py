@@ -70,5 +70,5 @@ int main(int argc,char** argv) {
 exe=out/('check-mmio.exe' if os.name=='nt' else 'check-mmio')
 flags=['-std=c++20','-O1','-DCPS2RECOMP_CHECK','-I'+str(root),'-I'+str(root/'runtime'),'-I'+str(root/'machine'),'-I'+str(root/'recomp-common')]
 if os.name=='nt': flags+=['-static']
-subprocess.run([args.cxx,*flags,str(out/'check.cpp'),str(root/'machine/m68k.cpp'),str(root/'runtime/recomp.cpp'),*[str(p) for p in sorted((out/'gen').glob('native_*.cpp'))],'-o',str(exe)],check=True)
+subprocess.run([args.cxx,*flags,str(out/'check.cpp'),str(root/'machine/m68k.cpp'),str(root/'runtime/recomp.cpp'),*[str(root/'runtime'/one) for one in ('recomp_z80.cpp','no_z80_blocks.cpp','no_patched_blocks.cpp')],*[str(p) for p in sorted((out/'gen').glob('native_*.cpp'))],'-o',str(exe)],check=True)
 subprocess.run([str(exe),str(out/'program.bin')],check=True)

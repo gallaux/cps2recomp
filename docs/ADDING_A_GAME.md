@@ -235,8 +235,8 @@ scroll screen.
 - **The camera's zoom** on a fighter or both (`port/zoom.h`): `modes::Focus(place, lift, tall)` in the game's
   `widescreen.cpp`. Tune `lift` and `tall` from frames rendered at 2x with and without widescreen
   (`--zoom` and `--present-every`).
-- Optional, by the game: **tag team battle** (only where the game has no tag team of its own), **the CPU coach**
-  for tag style and ring out (`battle::Description::computerPlaysModes`), game-specific training aids, and the
+- Optional, by the game: **tag team battle** (only where the game has no tag team of its own), **the CPU's
+  play** of the tag style and ring out ([COMPUTER_PLAYER.md](COMPUTER_PLAYER.md)), game-specific training aids, and the
   **Ball battle** ([COURT.md](COURT.md), `fight/court.h`).
 
 Every piece is opt-in, checked, listed in the game's README, and in its `PROGRESS.md`.

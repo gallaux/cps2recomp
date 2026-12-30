@@ -14,7 +14,7 @@ made for it: the [European port](../xmvsf/PROGRESS.md)'s sources (`sources = xmv
 
 ## The EX sets (`patched/`)
 
-- `xmvsfex` (USA) and `xmvsfexj` (Japan), rc3, and rc2 kept beside it as `-rc2.cfg`. Both are made from this set, and the interpreter runs what they change.
+- `xmvsfex` (USA) and `xmvsfexj` (Japan), rc3, and rc2 kept beside it as `-rc2.cfg`. Both are made from this set, and what they change is translated when their files are there at the build (docs/TOOLKIT.md, "Patched sets").
 - The damage, clock and character choice code is EX's own at the places the cheats, training mode and hidden character hook, does
   the same there, and comes back to them.
 - The colours: a set's byte (`kColourChoice`) is 0 for a punch, 1 a kick, 2 the heavy punch and 3 the heavy kick. The last two are in

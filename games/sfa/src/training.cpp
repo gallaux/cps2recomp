@@ -157,16 +157,24 @@ namespace {
         return boxes;
     }
 
-    // The game's own readouts and aids: the gauge kept full, and each player's stun against how much stuns it
-    void Hud(Machine &, std::vector<HudLine> &lines, std::vector<HudBox> &) {
+    // The game's own readouts and aids: the gauge kept full, no stun, and each player's stun meter against how much stuns it
+    void Hud(Machine &, std::vector<HudLine> &lines, std::vector<HudBox> &boxes) {
+        const int side = WideSide();
         for (int n = 0; n < 2; n++) {
             const uint32_t player = Player(n);
             if (FeatureOn("gauge_refill") && Ram16(player + kSpecialGauge) < kGaugeFull) {
                 SetRam16(player + kSpecialGauge, kGaugeFull);
             }
+            if (FeatureOn("stun_off")) {
+                SetRam8(player + kStun, 0);
+                SetRam8(player + kStunTimer, 0);
+            }
             if (FeatureOn("stun_readout")) {
+                const int stun = Ram8(player + kStun), thr = std::max(1, static_cast<int>(Ram8(player + kStunMost)));
+                const int bx = n == 0 ? side + 8 : side + Video::kWidth - 8 - 80;
+                fight::DrawMeter(boxes, bx, 38, 80, 4, stun, thr, 240, stun * 3 >= thr * 2 ? 55 : 190, 55, n == 1);
                 char text[32];
-                snprintf(text, sizeof text, "stun %d/%d", Ram8(player + kStun), Ram8(player + kStunMost));
+                snprintf(text, sizeof text, "stun %d/%d", stun, thr);
                 lines.push_back({n == 0 ? 0.02f : 0.98f, 0.12f, n == 0 ? -1 : 1, text});
             }
         }
@@ -218,10 +226,11 @@ void RegisterTraining() {
     d.inputWords = "What each player presses and for how many frames: the stick as a keypad number from the player's side (6 "
                    "forward, 4 back, 2 down), then the buttons.";
     d.hud = Hud;
-    d.ownAids = {"gauge_refill", "stun_readout"};
+    d.ownAids = {"gauge_refill", "stun_readout", "stun_off"};
     Game &game = TheGame();
     game.features.push_back({"gauge_refill", modes::kTraining, "Gauge refills", "Both players' super combo gauge kept full (three levels)."});
-    game.features.push_back({"stun_readout", modes::kTraining, "Stun readout",
+    game.features.push_back({"stun_off", modes::kTraining, "No stun", "Neither player is ever stunned (no stun builds up)."});
+    game.features.push_back({"stun_readout", modes::kTraining, "Stun meter",
                              "Under each player's bar: the stun built up, against how much stuns the player (it drains when they "
                              "are left alone for a while)."});
     session::Register(d);

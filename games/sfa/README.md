@@ -212,10 +212,10 @@ menu. Only the menu's "Quit game" row (or closing the window) ends the game.
 [Street Fighter Alpha EX](https://arcadepatches.com/sfa-ex/) by Steve Gordon (strygo) adds a console mode with a title menu
 (Versus, Training, Dramatic Battle and Survival among it), Akuma, Dan and M. Bison on the character screen, and six colours
 a fighter. The patch is not included: its kit makes the set from your own `sfzj.zip` (*Street Fighter Zero*, Japan
-950727), as its readme says. Show the launcher the `sfaexu.zip` it makes in `out/hbmame`. It is then in the launcher's
+950727), as its readme says. Show the launcher the `sfaex.zip` it makes in `out/hbmame`. It is then in the launcher's
 Version list on this game, with everything this port adds. To have the console mode, open the game's own test menu (F2,
 or from the in-game menu) and set GAME MODE to CONSOLE on its EX page (under Configuration), then Save & Exit. Version
-rc4, USA, is the one supported.
+rc6, USA, is the one supported; the `sfaexu.zip` of the rc4 and rc5 kits still plays.
 
 ### Street Fighter Alpha's English Restoration
 

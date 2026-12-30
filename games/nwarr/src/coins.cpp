@@ -25,7 +25,7 @@ void CoinsFrame(Machine &) {
         } else if (!modes::AttractMode() && Ram8(nwarr::kCredits) < 2) {
             SetRam8(nwarr::kCredits, 2);
         }
-    } else if (forced || (BoardKeepsFreePlay() && Ram8(nwarr::kFreePlay))) {
+    } else if (forced || FreePlayLeftOn(Ram8(nwarr::kFreePlay), Ram8(nwarr::kCoinMode) == nwarr::kCoinFreePlay)) {
         SetRam8(nwarr::kFreePlay, !BoardKeepsFreePlay() && Ram8(nwarr::kCoinMode) == nwarr::kCoinFreePlay);
         forced = false;
     }

@@ -25,7 +25,7 @@ void CoinsFrame(Machine &) {
             SetRam16(kCoinsPerCredit2, kFreePlayCoins);
             g_forced = true;
         }
-    } else if (g_forced || (BoardKeepsFreePlay() && Ram8(kFreePlay))) {
+    } else if (g_forced || FreePlayLeftOn(Ram8(kFreePlay), Ram8(kCoinMode) == kCoinFreePlay)) {
         // Off: Start needs a coin again (the coin words are put right at the next reset). The operator's own free play
         // stays, unless the menu's Free play is the board's (game.cfg's board_free_play): then it was switched off here
         SetRam8(kFreePlay, !BoardKeepsFreePlay() && Ram8(kCoinMode) == kCoinFreePlay);

@@ -11,6 +11,7 @@
 #include "court.h"
 #include "ssf2t.h"
 #include "state.h"
+#include "training_ext.h"
 
 #include <cstdio>
 #include <cstdlib>
@@ -297,7 +298,10 @@ void RegisterCourt() {
     d.state = [](Archive &ar) { ar.Pod(g_spent); }; // (the gauges' last values: in a save state, for rollback)
     court::Register(d);
     AddHook(HookAt(At(0x0BF662)), "CourtPushApart", PushApart);
-    AddHook(HookAt(At(0x004634)), "CourtNoThrow", [](M68K &c) { return NoThrow(c, At(0x0047D0)); });
+    AddHook(HookAt(At(0x004634)), "CourtNoThrow", [](M68K &c) {
+        TrainingExtThrowTest(c);
+        return NoThrow(c, At(0x0047D0));
+    });
     AddHook(HookAt(At(0x07E274)), "CourtNoComputerThrow", [](M68K &c) { return NoThrow(c, At(0x07E36A)); });
     AddHook(HookAt(At(0x07AC78)), "CourtBallReaction", BallReaction);
 }

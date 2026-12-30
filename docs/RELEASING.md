@@ -54,11 +54,13 @@ code is not part of that source: it is made from the player's own ROM sets by th
    On a Mac with every ROM set in `rom/<id>/` and every game's code found (the tracked `games/<id>/entries.txt`
    lists hold what explores have found; `make GAME=<id> explore` finds more and adds it to them, about seven minutes
    a game; `tools/seed_entries.sh <another tree>` takes what that tree found and has not committed),
-   `tools/release/checks.sh` passes (about 40 minutes, three games at once: `JOBS`): for every game its build,
-   `check`, `check-blocks`, `check-release` over its ladder movie (40,000 frames; Puzzle Fighter's 66,000),
-   `check-rewrites` and `check-widescreen` where it has them, `check-rollback` and `check-online` (what online play
-   needs of every game: [TOOLKIT.md](TOOLKIT.md), Online play), then `make check`. A game that is another version of one
-   that is here (`version_of`: the Japanese programs) has only its build, `check` and `check-online`; `ALL=1` runs it all. It stops at once if a game's code has not been
+   `tools/release/checks.sh` passes (three games at once: `JOBS`). For every game: its build, `check`, `check-blocks`
+   and `check-online` (what online play needs of every game: [TOOLKIT.md](TOOLKIT.md), Online play). For the thirteen
+   main games (`MAIN` in the script) and every game whose own code changed since the last release (`--list` names
+   them): also `check-release` over its ladder movie (40,000 frames; Puzzle Fighter's 66,000), `check-rewrites` and
+   `check-widescreen` where it has them, and `check-rollback`. Then `make check`. `FULL=1` runs all of it for every
+   game: after a change to the translator or the board (`machine/`, `runtime/`, `tools/recomp*`), and a few times a
+   year. It stops at once if a game's code has not been
    found: a tree that has not, translating from guesses, fails `check` and `check-blocks` for that alone. Put
    its lines in the pull request. Merge it.
 2. On `main`: `git tag -a vX.Y.Z -m "X.Y.Z"` and `git push origin vX.Y.Z`.

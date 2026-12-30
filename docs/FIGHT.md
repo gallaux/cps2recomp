@@ -140,7 +140,7 @@ The ring out needs two things of the game's player code, at each player's step o
   (`CameraWanted::beyondEnds`) and comes down as the winner falls, the old stage's picture going up and the next
   one's coming in below it, the fighters over both, until the game's own jump lands it.
 
-**The computer's play of the modes.** The game's computer player fights every fight as a fight: it knows nothing of a
+**The computer's play of the modes** (how the computer player itself works: [COMPUTER_PLAYER.md](COMPUTER_PLAYER.md)). The game's computer player fights every fight as a fight: it knows nothing of a
 tag (the toolkit's, not the game's), nor that in a ring out only the stage's ends count. A side the game plays is
 coached in these, as a person would play them (`battle.cpp`, the coach). In the tag style the coach says when the side
 tags and whom it tags in: when the one on is low and a partner has more, or a partner who has rested has much more;

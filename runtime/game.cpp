@@ -147,6 +147,7 @@ void SetPlusBoard(uint8_t *window, uint32_t size, uint32_t base) {
     g_window = window;
     g_windowSize = size;
     g_windowBase = base;
+    SetSecondRom(size);
 }
 bool PlusBoard() {
     return g_plus;
@@ -355,6 +356,9 @@ void SetBoardKeepsFreePlay(bool on) {
 }
 bool BoardKeepsFreePlay() {
     return g_boardKeepsFreePlay;
+}
+bool FreePlayLeftOn(bool flag, bool coinMode) {
+    return g_boardKeepsFreePlay && flag && (coinMode || PatchedSet().empty());
 }
 
 void TrainingAids(std::initializer_list<const char *> names) {

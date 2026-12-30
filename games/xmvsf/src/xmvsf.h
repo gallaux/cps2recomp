@@ -223,6 +223,14 @@ inline const family::ExSet *PlayedEx() {
 inline bool Ex() {
     return PlayedEx() != nullptr;
 }
+// PLUS (a patched set, by rob2d) has a table of its own instead of the board's, in the ROM it fills (305912): six longs a row, a
+// set for each attack button (the light, medium and heavy punch, then the kicks; the light ones' are the board's two), and
+// two rows a character, of which the round's start takes the first (its row is the word kCharacter, twice the number)
+constexpr uint32_t kPlusColours = 0x300000;
+constexpr int kPlusSets = 6;
+inline bool Plus() {
+    return cps2recomp::PatchedSet() == "xmvsfplus";
+}
 constexpr uint32_t kColourChoice = 0x217, kPalette = 0x228;
 constexpr uint32_t kPaletteBuffer = 0x914000;
 constexpr unsigned kPlayer1Set = 0x0C, kPlayer2Set = 0x0F, kShadowSet = 0x08;

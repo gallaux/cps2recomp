@@ -82,11 +82,23 @@ namespace {
         return false;
     }
 
-    // A hit's or a throw's stun is about to be added to the player's whose record is `victim`. With no stun the rest of
-    // the routine is left out: nothing is built up (and what was is gone), so nothing is compared with what stuns.
+    // The stun threshold for a player: in Super Turbo (and mods like CSL Remix with SSF2T_FAMILY_STUN_TIMES), a word
+    // table indexed by the number of times stunned (+0x2B1 or SSF2T_FAMILY_STUN_TIMES); in classic games, a single word.
+    uint16_t StunThreshold(Machine &machine, uint32_t player) {
+#ifdef SSF2T_FAMILY_STUN_TIMES
+        const uint32_t most = At(0x07F1C6) + (Ram8(player + SSF2T_FAMILY_STUN_TIMES) & 0x1E);
+#else
+        const uint32_t most = At(0x07F1C6) + (family::kTurbo ? (Ram8(player + 0x2B1) & 0x1E) : 0);
+#endif
+        const uint16_t thr = machine.Read16(most);
+        return thr ? thr : 0x1E;
+    }
+
+    // A hit's or a throw's stun is about to be added to the player's whose record is `victim`. With no stun (choice 1)
+    // the rest of the routine is left out: nothing is built up (and what was is gone), so nothing is compared with what stuns.
     bool StunAdded(M68K &c, uint32_t victim) {
         const int player = PlayerOf(victim);
-        if (player < 0 || !FeatureOn("stun_off")) {
+        if (player < 0 || FeatureValue("stun_off") != 1) {
             return false;
         }
         SetRam16(Player(player) + kStun, 0);
@@ -96,18 +108,37 @@ namespace {
     }
 } // namespace
 
-// After every frame: the gauges kept full (in a round only: the records hold other things outside one)
-void CheatsFrame(Machine &) {
+// After every frame: the gauges kept full, and "Always dizzy" stun priming (in a round only)
+void CheatsFrame(Machine &machine) {
     if (!modes::RoundFought()) {
         return;
     }
     static const char *const kFullGauge[2] = {"full_gauge", "full_gauge_2"};
+    const int stunMode = FeatureValue("stun_off");
     for (int n = 0; n < 2; n++) {
-        if (!FeatureOn(kFullGauge[n]) || !family::kTurbo || Ram8(Player(n) + kFighting) != 2) {
+        const uint32_t player = Player(n);
+        if (Ram8(player + kFighting) != 2) {
             continue;
         }
-        if (Ram8(Player(n) + kSuperGauge) < kSuperGaugeFull) {
-            SetRam8(Player(n) + kSuperGauge, kSuperGaugeFull);
+        if (FeatureOn(kFullGauge[n]) && family::kTurbo && Ram8(player + kSuperGauge) < kSuperGaugeFull) {
+            SetRam8(player + kSuperGauge, kSuperGaugeFull);
+        }
+        if (stunMode == 1) {
+            if (Ram16(player + kStun) != 0) {
+                SetRam16(player + kStun, 0);
+            }
+            if (CanAct(player) && Ram16(player + kStunTime) != 0) {
+                SetRam16(player + kStunTime, 0);
+            }
+        } else if (stunMode == 2 && CanAct(player) && !Ram8(player + kStunned)) {
+            const uint16_t thr = StunThreshold(machine, player);
+            if (thr > 1 && Ram16(player + kStun) < thr - 1) {
+                SetRam16(player + kStun, static_cast<uint16_t>(thr - 1));
+                SetRam16(player + kStunTime, 0x60);
+                if (Ram16(player + 0x1F0) != 0) {
+                    SetRam16(player + 0x1F0, 0); // clear post-dizzy immunity
+                }
+            }
         }
     }
 }
@@ -147,7 +178,10 @@ void RegisterCheats() {
     game.features.push_back({"infinite_time", "Cheats", "Infinite time", "The round's clock stands still."});
     game.features.push_back({"fixed_damage", "Training mode", "Fixed damage",
                              "No random part in a hit's damage (the average in its place), so a combo always does the same."});
-    game.features.push_back({"stun_off", "Training mode", "No stun", "Neither player is ever stunned (no stun builds up)."});
+    game.features.push_back({"stun_off", "Training mode", "Stun",
+                             "Normal: stun works as on the board. No stun: neither player is ever stunned (no stun builds up). "
+                             "Always dizzy: the next hit stuns the player.",
+                             0, {"Normal", "No stun", "Always dizzy"}, {"normal", "off", "always"}});
     TrainingAids({"fixed_damage", "stun_off"});
 }
 

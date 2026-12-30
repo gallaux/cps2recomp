@@ -37,7 +37,7 @@ namespace {
                 SetRam16(kCoinsPerCredit2, kFreePlayCoins);
                 forced = true;
             }
-        } else if (forced || (BoardKeepsFreePlay() && Ram8(kFreePlay))) {
+        } else if (forced || FreePlayLeftOn(Ram8(kFreePlay), Ram8(kCoinMode) == kCoinFreePlay)) {
             SetRam8(kFreePlay, !BoardKeepsFreePlay() && Ram8(kCoinMode) == kCoinFreePlay);
             forced = false;
         }

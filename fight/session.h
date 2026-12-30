@@ -75,6 +75,8 @@ struct Description {
     // the Hit boxes page has a colour for each)
     std::vector<fight::StageBox> (*boxes)(Machine &machine) = nullptr;
     unsigned boxKinds = fight::kShowHurt | fight::kShowAttack | fight::kShowShot | fight::kShowPush;
+    // Draw boxes even when "Show hit boxes" is off (e.g. persistent/flash throw boxes on their own)
+    bool (*alwaysBoxes)() = nullptr;
     // For the dummy's guard: whether something of player 1's is near enough to guard, and whether it must be guarded
     // standing (none: the dummy guards whenever player 1 attacks)
     void (*guardView)(Machine &machine, bool &inRange, bool &standing) = nullptr;
@@ -155,6 +157,10 @@ void Contact(int victim, bool guarded);
 void Hit(int player, unsigned damage, unsigned comesBack = 0, bool chip = false);
 // What a player is doing (the frame data's view of it)
 fight::Doing Now(int player);
+// Trigger or query the dummy's recorded slot playback (for game-specific auto-reversals)
+bool HasRecording();
+bool TriggerRecordedReversal(bool any = false);
+bool ReplayingRecording();
 
 // Around the port's machine's frame (the game's beforeFrame and frame), and its save states
 void BeforeFrame(Machine &machine);

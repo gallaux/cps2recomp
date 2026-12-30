@@ -100,6 +100,11 @@ build_programs() {
             echo "error: $game's graft is missing or made from an old map: run 'make GAME=$game' again first" >&2
             exit 1
         fi
+        # (a patched set whose files the builder does not have plays all the same, but the interpreter runs what the patch
+        # changes: said, so that no release goes out so unnoticed)
+        if [ "${NO_GAME_CODE:-}" != 1 ]; then
+            (cd "$ROOT" && python3 tools/recomp_patched.py "$game" --missing "$generated") >&2
+        fi
         list="$list${list:+;}$game"
     done
     cmake -S "$ROOT" -B "$build/games" -G Ninja -DCMAKE_BUILD_TYPE=Release -DGAMES="$list" \

@@ -231,6 +231,10 @@ reads) and the region's instruction: compare the two, word by word, deciphered a
 same if it is in either). Then run it: its warning screen says its region, the versus movie plays, and the game's
 own set's `--hash-log` is what it was. Other revisions (other dates) move the code, and are other ports.
 
+CPS+ soundtrack packs name the exact sets they are for. `pack_sets = sf2hf:sf2hfu` (pairs, spaces between) has a set they
+don't name play the packs for another, tried only when no pack names the set itself. It is right only when both have the
+same songs under the same commands: the same sound program file, or one compared song by song (Strider).
+
 ## Patched sets
 
 A community patch of a game's own set (a translation, say) is played by that game's program too, with no second game
@@ -251,10 +255,20 @@ ones beside the latest; `dat/cps2recomp.dat` has the latest only. If the new kit
 (the player's settings and saves are under it) and `also_named` has the new one, by which the launcher finds the zip too.
 
 `patched_at` lists the translated instructions the patch changes. The translator (`tools/recomp.py --patches`) puts a
-check before each: with a patched set the interpreter does the block from there to its end, as `--cpu blocks` would, and
-with the game's own set nothing else is different, the blocks and so the interrupts' places included. Code a patch adds
-in blank ROM is the interpreter's as well. `tools/patched_set.py GAME STOCK PATCHED` prints the checksums and the
-addresses from the two sets, and lists what else changed.
+check before each: with a patched set the block is handed over from there to its end, and with the game's own set nothing
+else is different, the blocks and so the interrupts' places included. `tools/patched_set.py GAME STOCK PATCHED` prints the
+checksums and the addresses from the two sets, and lists what else changed.
+
+**What the patch changes is translated too** (`tools/recomp_patched.py`, run by `make`), from the builder's own patched set,
+found by its name and checksums anywhere below `PATCHED_ROMS` (`../cps2-roms/arcadepatches` unless said): the code the
+patch adds, the rest of each block of the game's from the first instruction it changed or a place inside it that its code comes
+back to, and its sound program. All of it is beside the game's translation, which every set shares (`PatchedCode`,
+`runtime/native.h`), and is picked by the program's checksum. What only computed jumps reach is found by play, as the game's own code is:
+`tools/explore_patched.sh GAME SET record` adds the places to `games/<id>/patched/<set>.entries.txt` (commit it), then `make`
+again, until `tools/explore_patched.sh GAME SET` finds nothing (it prints each run's instructions left to the interpreter, for both
+CPUs). **A set is done when that is close to none.** A set whose files are not there when the port is built still plays, with
+the interpreter running those parts as `--cpu blocks` would; `make` and the release scripts say which. A CPS+'s second ROM is
+translated the same way.
 
 A patch made for another region's set, whose code is the game's own, works the same way with that set's key in the file's
 `key` (Alpha EX, made from Japan's `sfzj`, on the European `sfa`). The files then differ everywhere, so `patched_set.py`
@@ -279,15 +293,17 @@ it is a game of its own (`games/sf2hf_csl`). To check one:
   can leave those rewrites to the game's own code for the whole run with that set: `LeaveOutRewrites` (runtime/lift.h;
   Darkstalkers Chronicle EX's in Vampire Savior's `game.cpp`). Look for them in each of the patch's modes, not only the
   ones made-up play reaches.
-- A sound program it changes is run by the interpreter, an instruction at a time; the translated one and the sound driver are
-  the game's own.
+- A sound program it changes is translated whole, beside the game's own; the sound driver in C++ is the game's own, so the Z80's code runs.
+- `tools/check_patched.sh GAME SET` plays the set translated and with `--cpu blocks` and compares every frame's state.
+- `make GAME=<id> check-blocks ROM=<patched set>` runs every translated block, the patch's too, beside the interpreter.
 - A character the patch adds goes in the lists of the modes only with that set (`PatchedSet()`, `kPatchedCharacters` in
   Zero 2 Alpha's `family.h`), and in the characters the rewrites are checked with.
 
 A patch made for the CPS+, strygo's extension of the CPS-2 (a second program ROM at A00000, 64 MB of graphics, a larger
 sound program, of 512 KB or 1 MB: `machine/romset.h`), says `board = cpsplus` in its file, and lists the second ROM last in `program`. Vampire
 Savior Arrange is the first; Vampire Savior 2's and Vampire Hunter 2's are the same way (`kArrangeSets` in each `family.h`).
-The second ROM's code is the interpreter's; `Program()` and `InProgram()` reach its data. An object's tile has one more bit
+The second ROM's code is translated too, from what the patch's own code calls and what the runs find (`--dump-program FILE` writes
+the ROM beside the program, as `FILE.window`); `Program()` and `InProgram()` reach its data. An object's tile has one more bit
 there: work it out with `native_video::FirstTile`.
 
 The launcher lists it under the game as a mod with its own settings and saves, and says which set is to be played

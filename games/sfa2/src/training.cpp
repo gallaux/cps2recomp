@@ -236,13 +236,24 @@ namespace {
     }
 
     // The game's own aid: the super combo gauge kept full (in a fight, and not while a Custom Combo goes on: the gauge
-    // is spent as it begins, and filled again once it is over)
-    void Hud(Machine &, std::vector<HudLine> &, std::vector<HudBox> &) {
+    // is spent as it begins, and filled again once it is over), no stun, and visual stun meter
+    void Hud(Machine &, std::vector<HudLine> &, std::vector<HudBox> &boxes) {
+        const int side = WideSide();
         for (int n = 0; n < 2; n++) {
             const uint32_t player = Player(n);
             if (FeatureOn("gauge_refill") && Ram8(player + kState) == 2 && !Ram8(player + kCustomCombo) &&
                 Ram16(player + kSpecialGauge) < kSpecialGaugeFull) {
                 SetRam16(player + kSpecialGauge, kSpecialGaugeFull);
+            }
+            if (FeatureOn("stun_off")) {
+                SetRam8(player + kStun, 0);
+            }
+            if (FeatureOn("stun_readout")) {
+                const int stun = Ram8(player + kStun), thr = Ram8(player + kStunMost);
+                if (thr > 0) {
+                    const int bx = n == 0 ? side + 8 : side + Video::kWidth - 8 - 80;
+                    fight::DrawMeter(boxes, bx, 38, 80, 4, stun, thr, 240, stun * 3 >= thr * 2 ? 55 : 190, 55, n == 1);
+                }
             }
         }
     }
@@ -401,9 +412,10 @@ void RegisterTraining() {
                    "4 back, 2 down), then the buttons.";
     d.framesPrintVariable = "SFA2_FRAMES";
     d.hud = Hud;
-    d.readoutFeatures = {{"stun_readout", "Training mode", "Stun readout",
+    d.readoutFeatures = {{"stun_readout", "Training mode", "Stun meter",
                           "Under each bar: how much stun the player has taken and how much stuns them (it drains when they are left "
                           "alone for a while)."},
+                         {"stun_off", "Training mode", "No stun", "Neither player is ever stunned (no stun builds up)."},
                          {"custom_combo_readout", "Training mode", "Custom Combo time",
                           "While a player's Custom Combo goes on, how much of its time is left, under that player's bar."}};
     d.boxFeatures = {{"throw_range", "Training mode", "Throw range",
@@ -438,7 +450,7 @@ void RegisterTraining() {
     // (after the session's own, so it follows "Health refills"; a training aid, as the session's are)
     game.features.push_back({"gauge_refill", modes::kTraining, "Gauge refills",
                              "Both players' super combo gauge kept full (three levels), filled again after a Custom Combo."});
-    TrainingAids({"gauge_refill"});
+    TrainingAids({"gauge_refill", "stun_off"});
     game.features.push_back({"dummy_stun_mash", "Dummy", "Mashes out of stun",
                              "Stunned, the dummy works the stick and the buttons as fast as it can, as a player does to get out sooner."});
     g_dummyComputer = fight::AddDummyWay("computer", "Played by the game",

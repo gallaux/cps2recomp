@@ -22,6 +22,9 @@ namespace {
         return ProgramLong(table + static_cast<uint32_t>(number) * 4);
     }
     uint32_t SetAddress(int number, int set) {
+        if (Plus()) {
+            return ProgramLong(kPlusColours + static_cast<uint32_t>(number * 2 * kPlusSets + set) * 4);
+        }
         if (set >= 2) {
             return Base(number, PlayedEx()->colourTable) + static_cast<uint32_t>(set - 2) * kColourSetSize;
         }
@@ -29,6 +32,9 @@ namespace {
     }
     // (every character's sets, one after another: from Wolverine's to the end of Alpha Chun-Li's; and EX's more each)
     std::vector<colours::Range> Ranges() {
+        if (Plus()) {
+            return {{SetAddress(0, 0), SetAddress(kCharacters - 1, kPlusSets - 1) + kColourSetSize}};
+        }
         std::vector<colours::Range> ranges = {{Base(0), Base(kCharacters - 1) + 2 * kColourSetSize}};
         if (const family::ExSet *ex = PlayedEx()) {
             ranges.push_back({Base(0, ex->colourTable),
@@ -58,7 +64,7 @@ namespace {
 void RegisterColours() {
     colours::Description d;
     for (int n = 0; n < kCharacters; n++) {
-        if (Ex() && n == kApocalypseNumber) { // (he has no more than the board's two there: HP and HK are those again)
+        if ((Ex() || Plus()) && n == kApocalypseNumber) { // (he has no more than the board's two there: HP and HK are those again)
             continue;
         }
         // (the names the game has in Japan, for files called by them: M. Bison is Vega there, Charlie is Nash)
@@ -68,6 +74,9 @@ void RegisterColours() {
     const bool fifth = Ex() && PlayedEx()->colourSets > 2;
     if (fifth) {
         d.setNames.push_back("MK");
+    }
+    if (Plus()) {
+        d.setNames = {"LP", "MP", "HP", "LK", "MK", "HK"};
     }
     d.palettesInSet = kPalettesInSet;
     d.setAddress = SetAddress;
@@ -79,6 +88,12 @@ void RegisterColours() {
     d.romFileSize = 0x80000;
     d.same = {kColourTable, kColourTable + kCharacters * 4};
     d.romFileWhose = "X-Men vs. Street Fighter's, 961004";
+    if (Plus()) { // (the last of its program files)
+        d.romFile = "xvsplus.09";
+        d.romFileAt = 0x300000;
+        d.same = {kPlusColours, kPlusColours + kCharacters * 2 * kPlusSets * 4};
+        d.romFileWhose = "X-Men vs. Street Fighter PLUS's, 1.5";
+    }
     d.featureDescription = "Characters in the colours of the files in the \"palettes\" folder in the game's data folder: an "
                            "xvs.05a changed with PalMod, and text files, one a character (Cyclops.txt), which go before it. "
                            "With no files the game's own colours. They are taken when a player is coloured: at the next round.";
@@ -94,6 +109,17 @@ void RegisterColours() {
                          "# of 16 colours; the character is drawn in the first line's, the others are its effects. The 16th\n"
                          "# colour of a line is never seen. A colour is #RRGGBB or #RGB, rounded to the board's 16 levels of\n"
                          "# each; - keeps the game's. Sets and lines that are left out keep the game's colours.\n";
+    }
+    if (Plus()) {
+        d.featureDescription = "Characters in the colours of the files in the \"palettes\" folder in the game's data folder: an "
+                               "xvsplus.09 changed with PalMod, and text files, one a character (Cyclops.txt), which go before it. "
+                               "With no files the game's own colours. They are taken when a player is coloured: at the next round.";
+        d.originalHelp = "# To change them, copy this file to the palettes folder and change the colours there. Each set is\n"
+                         "# chosen by the button that chose the character ([LP], [MP], [HP]: the punches, [LK], [MK], [HK]: the\n"
+                         "# kicks) and has three lines of 16 colours; the character is drawn in the first line's, the others are\n"
+                         "# its effects. The 16th colour of a line is never seen. A colour is #RRGGBB or #RGB, rounded to the\n"
+                         "# board's 16 levels of each; - keeps the game's. Sets and lines that are left out keep the game's\n"
+                         "# colours.\n";
     }
     d.showSet = ShowSet;
     d.startViewer = marvel::StartModelViewer;

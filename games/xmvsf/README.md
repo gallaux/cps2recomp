@@ -140,6 +140,14 @@ modes page (or the launcher's Features page) chooses how.
 
 ![The model viewer: Cyclops on white, three times his size](../../docs/screenshots/xmvsf/model-viewer.png)
 
+## X-Men vs. Street Fighter PLUS
+
+[X-Men vs. Street Fighter PLUS](https://rob2d.itch.io/x-men-vs-street-fighter-plus) by rob2d gives every character but
+Apocalypse six colours, one for each attack button, puts Akuma, Chun-Li in her *Street Fighter Alpha* clothes and a random choice on the
+character screen, and adds choices to the game's test menu: the music, less flashing, the time to choose, and the computer's teams. Version 1.5 is the one supported. Its Patcher download makes
+`xmvsfplus.zip` from your own `xmvsf` set: show the launcher that file, and it is then in the Version list. The modes, training,
+widescreen and the colour editor (all six sets) work with it. Online, both players need it.
+
 ## Widescreen
 
 ![Widescreen: Cyclops and Ryu on the refinery, more of the stage on each side](../../docs/screenshots/xmvsf/widescreen.png)
@@ -172,11 +180,11 @@ someone else made.
 
 - **The colour editor** shows the character with a panel at the right, worked with player 1's controls: the
   character, background, size and animation; the **set** (by the button that chooses the character: a punch (P) or a
-  kick (K)); the **line** (the character's own colours, or one of two lines for its effects); each colour's red,
+  kick (K); in PLUS, each of the six buttons); the **line** (the character's own colours, or one of two lines for its effects); each colour's red,
   green and blue; random colours; saving a set to the character's library and loading it into any set. Changes show
   at once and are saved as you go. To play in them, choose the character with the button of the set you changed.
 - **Files**: `palettes/<Character>.txt` in the game's data folder (one section a set, a line of 16 colours a
-  palette), or an `xvs.05a` changed with PalMod. "Write the game's colours" writes the game's own to start from.
+  palette), or an `xvs.05a` (PLUS: `xvsplus.09`) changed with PalMod. "Write the game's colours" writes the game's own to start from.
 
 ## The board's settings
 

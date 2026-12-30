@@ -138,6 +138,19 @@ Facts were confirmed with the help of the FBNeo training mode's scripts (peon2/f
   the fighting modes with their random seed held for the test): every frame's hash alike, and the composed pictures
   of the endless battle, ring out, model viewer and training in widescreen alike.
 
+## PLUS (`patched/xmvsfplus.cfg`)
+
+- X-Men vs. Street Fighter PLUS 1.5, by rob2d, made from this set. Its code is in the ROM the board's set leaves blank (300000 to 37FF9D).
+- Its colours: a table at 300000, six longs a row, two rows a character (the round's start takes the first), the set by the button
+  that chose the character: light, medium, heavy punch, then the kicks. Each of the six was recoloured in the palettes folder and
+  chosen with its button: the right one every time. Apocalypse has the board's two.
+- Its choices, in the test menu's Game configuration: music, reduce flashing, selection time, and CPU selection (team mode, random colours).
+- Translated 2026-12-27, both processors. `tools/explore_patched.sh`, 22 runs (attract, versus, the ladder, co-op, made-up play, the
+  test menu, five settings of its own choices, the port's modes): the interpreter ran none of the 68000's instructions, and
+  1 to 4 of the Z80's in a run. `tools/check_patched.sh`, 11 runs, 101,000 frames: every frame's state the same as with `--cpu blocks`.
+- `--video check` over 8,000 frames: none differ. `check-rollback` (5,000 frames), `check-online` (3,000) and `check-widescreen` pass.
+- Nobody has played it by hand.
+
 ## Not checked by a person
 
 Nobody has played it in a window, used a gamepad with it, or listened to it: every check above is headless. The

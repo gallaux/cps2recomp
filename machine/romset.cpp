@@ -839,7 +839,9 @@ bool ReadRomSet(const std::string &path, const RomList &list, RomSet &set, std::
     }
     if (set.patched) {
         set.patchedCrc = static_cast<uint32_t>(crc32(0, set.program.data(), static_cast<uInt>(set.program.size())));
-        set.patchedCrc = static_cast<uint32_t>(crc32(set.patchedCrc, set.window.data(), static_cast<uInt>(set.window.size())));
+        if (!set.window.empty()) { // (crc32 of no buffer is 0, whatever came before it)
+            set.patchedCrc = static_cast<uint32_t>(crc32(set.patchedCrc, set.window.data(), static_cast<uInt>(set.window.size())));
+        }
     }
     if (list.board.cps1) {
         set.opcodes = set.program; // (a CPS-1's program is not enciphered)

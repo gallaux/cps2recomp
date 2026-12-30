@@ -1057,16 +1057,14 @@ void Machine::WriteRegister(uint32_t address, uint16_t value, uint16_t mask) {
 uint16_t Machine::ReadCps1(uint32_t address) {
     // (a handle's two lines, in the order they change as it turns: none, one, both, the other)
     constexpr uint16_t kLines[] = {0, kRight, kRight | kLeft, kLeft};
-    uint16_t p1 = players[0];
+    // (a board with a Select button: player 1's second is that one, in the place of the first kick)
+    const bool selects = m_roms.board.select && (players[0] & kPunch2);
+    const uint16_t p1 = m_roms.board.handle   ? static_cast<uint16_t>((players[0] & ~(kRight | kLeft)) | kLines[m_handle])
+                        : m_roms.board.select ? static_cast<uint16_t>((players[0] & ~(kPunch2 | kKick1)) | (selects ? kKick1 : 0))
+                                              : players[0];
     const uint16_t p2 = players[1];
-    if (m_roms.board.handle) {
-        p1 = static_cast<uint16_t>((p1 & ~(kRight | kLeft)) | kLines[m_handle]);
-    }
-    if (m_roms.board.select) { // (player 1's second button is that one, in the place of the first kick)
-        p1 = static_cast<uint16_t>((p1 & ~(kPunch2 | kKick1)) | ((p1 & kPunch2) ? kKick1 : 0));
-    }
-    // (a quiz game's fourth button, a CPS Changer's and that Select, the first kick's bit, are on the byte's top line)
-    const uint16_t lines = m_roms.board.fourButtons || m_roms.board.changer || m_roms.board.select ? 0xFF : 0x7F;
+    // (a quiz game's fourth button, that Select and a CPS Changer's, the first kick's bit, are on the byte's top line)
+    const uint16_t lines = m_roms.board.fourButtons || m_roms.board.select || m_roms.board.changer ? 0xFF : 0x7F;
     auto stick = [lines](uint16_t p) { return static_cast<uint16_t>(p & lines); };
     if (address >= 0x800000 && address < 0x800008) {
         // (players 3 and 4's third button is in the bit over players 1 and 2's: Slam Masters)

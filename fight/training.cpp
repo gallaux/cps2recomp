@@ -254,6 +254,9 @@ void RegisterDummy(const DummyOptions &options) {
     game.features.push_back({"dummy_reversal_random", "Dummy", "Answers now and then",
                              "With an answer chosen: player 2 answers only one time in two, with any slot that has a recording, "
                              "so you cannot learn when or how it will."});
+    game.features.push_back({"dummy_round_start", "Dummy", "Round start action",
+                             "Player 2 plays the recorded slot once as soon as a round begins (or after Start over).",
+                             0, {"Off", "Replay slot", "Replay any slot"}});
     if (options.heldAction) {
         game.features.push_back({"dummy_tech", "Dummy", options.heldActionTitle, options.heldActionWords, 0, {"Off", "Always", "At random"}});
     }
@@ -336,6 +339,27 @@ void Dummy::Afresh() {
     m_g.stunFrames = 0;
     m_g.inRange = m_g.guardThis = false;
     m_g.down = false;
+    m_roundStartPending = true;
+}
+
+bool Dummy::HasRecording() const {
+    for (int n = 0; n < kSlots; n++) {
+        if (!m_recordings[n].empty()) {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool Dummy::TriggerRecordedReversal(bool any) {
+    if (m_g.recording || m_g.reversal) {
+        return false;
+    }
+    if (!StartReplay(any)) {
+        return false;
+    }
+    m_g.reversal = true;
+    return true;
 }
 
 namespace {
@@ -414,6 +438,13 @@ void Dummy::BeforeFrame(uint16_t &one, uint16_t &two, const DummyView &view) {
     }
     if (!view.fighting) {
         return;
+    }
+    if (m_roundStartPending) {
+        m_roundStartPending = false;
+        const int rs = FeatureValue("dummy_round_start");
+        if (rs > 0 && !record && !replay && !m_g.reversal && StartReplay(rs == 2)) {
+            m_g.reversal = true;
+        }
     }
     constexpr uint16_t kHeld = kSticks | kButtons;
     const uint16_t keep = two & ~kHeld;
@@ -576,6 +607,11 @@ void Dummy::Serialize(Archive &ar) {
     } else {
         m_countdown = 0;
     }
+    if (ar.version == 0 || ar.version >= 24) {
+        ar.Pod(m_roundStartPending);
+    } else {
+        m_roundStartPending = false;
+    }
 }
 
 void Dummy::Hud(std::vector<HudLine> &lines, float y) const {
@@ -616,6 +652,20 @@ HudBox ToPicture(const StageBox &box, int cameraX, int cameraY, int floorLine) {
     default: shown.r = 70, shown.g = 130, shown.b = 255; break;
     }
     return shown;
+}
+
+void DrawMeter(std::vector<HudBox> &boxes, int x, int y, int width, int height, int value, int max, uint8_t r, uint8_t g, uint8_t b,
+               bool rightAligned) {
+    if (width <= 0 || height <= 0 || max <= 0) {
+        return;
+    }
+    const int clamped = std::clamp(value, 0, max);
+    const int fillW = (width * clamped) / max;
+    boxes.push_back({x, y, width, height, 20, 22, 28, 170});
+    if (fillW > 0) {
+        const int fx = rightAligned ? x + width - fillW : x;
+        boxes.push_back({fx, y, fillW, height, r, g, b, 235});
+    }
 }
 
 } // namespace cps2recomp::fight

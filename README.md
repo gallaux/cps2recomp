@@ -264,8 +264,8 @@ Linux, the Steam Deck and Windows can play each other.
   xBRZ and more, or your own preset). A camera zoom follows either fighter, keeps both in view, or closes in
   and out with the fighters' distance while the health bars stay put ([more](docs/PICTURE.md)).
 - **Arcade monitors and CRT TVs**: one setting (CRT output) and the game goes full screen on the CRT at the board's
-  own 224 lines and exact 59.637 Hz, synced to it with a frame delay. On Windows the mode is made as the game starts
-  with Switchres, as GroovyMAME does: CRT Emudriver is all it needs, no modes to install.
+  own 224 lines and exact 59.637 Hz, synced to it with a frame delay. On Windows and Linux (X11) the mode is made as the game starts
+  with Switchres, as GroovyMAME does: on Windows, CRT Emudriver is all it needs, no modes to install.
 - **Controls**: keyboard, gamepad or arcade stick, every button changeable per player and per game, also from the in-game menu: press each direction and button as the panel shown asks (handy for a stick with no labels).
 - **An in-game menu**: save states (on a gamepad button too, each slot saying what it holds), reset and quit always in its top row, every option under the same tabs in every
   game (Game, Display, Sound, Online, Training, Modes, Stage, Cheats, Capture), rewind and a practice point, speed and
@@ -281,8 +281,8 @@ Linux, the Steam Deck and Windows can play each other.
 - **Run-ahead** (Auto picks as many frames as this machine can afford, never past the game's own lag) **Early frame** (experimental: a press starts the next frame at once: about 6 ms less lag) and, in the fighting games (not the Slam Masters ones), **One frame less** (experimental: the picture the game holds back a frame shown at once: 16 ms less lag, the game the same; [how it is measured](docs/LATENCY.md)), the board's operator settings, free play, rapid fire, and straight to the title at start-up.
 - **Your high scores kept**: the ranking stays from one play to the next (the board forgets it at power off).
 - **A custom soundtrack**: your own music files in place of the board's music ([how](docs/SOUNDTRACK.md)).
-- **CPS+ 2.0 soundtracks**. Put the `.cpk` files in `soundtracks/` beside `settings.ini` or in your custom soundtrack
-  folder. For a supported game, choose **CPS+ soundtrack** and **Pack volume** on the Sound page. **Original** lets
+- **CPS+ 2.0 soundtracks**. Put all your `.cpk` files in `soundtracks/` beside `launcher.ini`; each game finds its own
+  ([more](docs/SOUNDTRACK.md#cps-soundtrack-packs)). For a supported game, choose **CPS+ soundtrack** and **Pack volume** on the Sound page. **Original** lets
   you use the board's music or your custom soundtrack. Packs are off during online play.
 - **Multi game**: play several games one after another, such as an endless battle through every stage of each
   ([more](docs/MODES.md#multi-game)).
@@ -391,14 +391,14 @@ from any game, ever, and never a key). Security reports go by [SECURITY.md](SECU
   arelkair (GPL-3.0-or-later), in `recomp-common/launcher/`.
 - The programs use SDL 3 (zlib), Dear ImGui (MIT) and the Inter font (SIL OFL 1.1); the release archives carry their
   licenses.
-- The Windows programs make arcade-monitor modes with [Switchres](https://github.com/antonioginer/switchres) (Chris
+- The Windows and Linux programs make arcade-monitor modes with [Switchres](https://github.com/antonioginer/switchres) (Chris
   Kennedy, Antonio Giner, Alexandre Wodarczyk, Gil Delescluse; GPL-2.0-or-later), downloaded at build time.
 
 The repository holds no game data and nothing derived from it.
 
 This project is not affiliated with, endorsed by, or sponsored by Capcom or Marvel. *Street Fighter*, *Super Puzzle
 Fighter*, *Super Gem Fighter*, *Pocket Fighter*, *Vampire Savior*, *Vampire Hunter*, *Night Warriors*, *Darkstalkers*, *Mega Man*,
-*Ghouls'n Ghosts*, *Gulun.Pa!*, *Strider*, *Magic Sword*, *Captain Commando*, *Carrier Air Wing*, *The King of Dragons*, *Knights of the Round*, *Cyberbots*, *Giga Wing*, *Mars Matrix*, *Battle Circuit*, *Progear*, *Pnickies*, *Ganbare! Marine Kun*, *Gamushara Battle! Puchi Monster*, *Magical Pumpkin*, *Pokonyan! Balloon*, *Nemo*, *Mega Twins*, *Three Wonders*, *Quiz & Dragons*, *Janpai Puzzle Choukou*, *Jyangokushi*, *Quiz Nanairo Dreams*, *Capcom World 2*, *Dynasty Wars*, *Dimahoo*, *U.N. Squadron*, *1941: Counter Attack*, *Eco Fighters*, *Varth: Operation Thunderstorm*, *19XX: The War Against Destiny* and *1944: The Loop Master* are trademarks of Capcom Co., Ltd.; *X-Men*, *Marvel Super Heroes*,
+*Ghouls'n Ghosts*, *Gulun.Pa!*, *Strider*, *Magic Sword*, *Captain Commando*, *Carrier Air Wing*, *The King of Dragons*, *Knights of the Round*, *Cyberbots*, *Giga Wing*, *Mars Matrix*, *Battle Circuit*, *Progear*, *Pnickies*, *Nemo*, *Mega Twins*, *Three Wonders*, *Quiz & Dragons*, *Jyangokushi*, *Janpai Puzzle Choukou*, *Pokonyan! Balloon*, *Magical Pumpkin*, *Ganbare! Marine Kun*, *Gamushara Battle! Puchi Monster*, *Quiz Nanairo Dreams*, *Capcom World 2*, *Dynasty Wars*, *Dimahoo*, *U.N. Squadron*, *1941: Counter Attack*, *Eco Fighters*, *Varth: Operation Thunderstorm*, *19XX: The War Against Destiny* and *1944: The Loop Master* are trademarks of Capcom Co., Ltd.; *X-Men*, *Marvel Super Heroes*,
 *The Punisher* and their characters are trademarks of Marvel Characters, Inc.; *Alien vs. Predator*, *Cadillacs and Dinosaurs*,
 *Hello Kitty*, *Keroppi*, *Badtz-Maru*, *Willow*, *Warriors of Fate*, *Pang! 3*, *Puzz Loop 2*, *Mighty! Pang* and *Dungeons & Dragons* are trademarks of their owners; "CPS-1", "CPS-2" and "QSound" are names and trademarks of their
 owners, used here only to say what the programs work with.

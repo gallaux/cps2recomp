@@ -136,6 +136,9 @@ struct Options {
     uint64_t netSayAt = 120;
     // --net-command FRAME:TEXT, again for more: (tests) an event this side makes at FRAME of the match (Netplay::Command:
     // "mode=1:7" the ball battle with seed 7, "court_one=3" a fighter)
+    uint64_t stallAt = 0, stallEvery = 0; // --net-stall: the window's loop held up stallMs at that frame of a match (tests)
+    int stallMs = 0, stallTimes = 0;
+    std::string tickLog; // --tick-log: a line a tick of the window's loop (tests)
     std::vector<std::pair<uint64_t, std::string>> netCommands;
     std::string netTyping;      // --net-typing TEXT: (pictures) a line shown as being typed, all through the match
     std::string sideArtOut;     // --make-side-art FOLDER: the run through game.cfg's side art moments, headless (side_art.h)
@@ -176,6 +179,7 @@ struct RollbackTest {
 struct Port {
     Options opt;
     cps2recomp::RomSet roms;
+    bool patchedNative = false; // (a patched set, and this build has its translation: runtime/native.h, PatchedCode)
     cps2recomp::RomSet extraRoms; // (game.cfg's extra_set: another set the game reads, if it has one)
     std::unique_ptr<cps2recomp::Machine> machine;
     uint64_t frame = 0;       // frames run
@@ -491,12 +495,13 @@ struct Port {
     // shader's name ("crt-lottes"), "own:" and the preset's name for Your own, "file:" and the file's for --shader
     std::string ShaderKey(const std::string &preset) const;
     void SoundtrackFollow(); // (each frame: the feature switched on or off in the menu)
-    // CPS+ 2.0 soundtrack packs (third_party/cpsplus2_audio.h): the loose .cpk files in the soundtrack folder and in
-    // the soundtracks folder beside settings.ini whose directories name this set. The Sound page's CPS+ soundtrack
+    // CPS+ 2.0 soundtrack packs (third_party/cpsplus2_audio.h): the loose .cpk files in the soundtrack folders and in
+    // the soundtracks folder every game shares, whose directories name this set (or its stand-in: game.cfg's pack_sets). The Sound page's CPS+ soundtrack
     // (Original, then each admitted pack in menu order) and Pack volume are kept in settings.ini by the recording and
     // the percentage. Custom soundtrack plays while Original is chosen. Packs are disabled online because
     // both machines would need the same packs and choice.
     std::unique_ptr<cpsplus2::Session> cpsplus;
+    std::string cpsplusRefused, cpsplusDescription; // (the files that can't be played; the row's description with them)
     std::vector<std::string> cpsplusTitles, cpsplusIds; // (cpsplusIds: "original", then "r" and the recording ID)
     std::vector<int> cpsplusKeys; // (the menu's choices' slots: 0 Original)
     int cpsplusChoice = -1, cpsplusVolume = -1;

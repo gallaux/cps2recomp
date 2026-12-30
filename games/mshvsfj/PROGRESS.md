@@ -13,7 +13,7 @@ made for it: the [European port](../mshvsf/PROGRESS.md)'s sources (`sources = ms
 
 ## The EX sets (`patched/`)
 
-- `mshvsfex` (USA) and `mshvsfej` (Japan; the rc8 kit calls it `mshvsfexj`), rc8, and rc7 kept beside it as `-rc7.cfg`. Both are made from this set, and the interpreter runs what they change.
+- `mshvsfex` (USA) and `mshvsfej` (Japan; the rc8 kit calls it `mshvsfexj`), rc8, and rc7 kept beside it as `-rc7.cfg`. Both are made from this set, and what they change is translated when their files are there at the build (docs/TOOLKIT.md, "Patched sets").
 - EX calls its own code from places inside a translated block, and comes back into the middle of one. The runtime then
   carries that block on to its end before it looks at the time, as `--cpu blocks` does (`M68K::Run`, `runtime/recomp.cpp`);
   without that the two parted by an instruction in 2 frames of 12,000.
@@ -24,11 +24,20 @@ made for it: the [European port](../mshvsf/PROGRESS.md)'s sources (`sources = ms
 - At the start the port says that the instruction at 0006B4 is "not native": EX changes it, and the machine itself tells the
   native video instead (`Machine::TellVideo`).
 
+- Translated 2026-12-27, both sets, both processors (before, the interpreter ran 16 to 22 % of the 68000's instructions and all of the
+  Z80's). `tools/explore_patched.sh`, 24 runs a set (attract, versus, the ladder, co-op, made-up play for one and two, the
+  test menu, EX's Console mode with Versus, Training and Options, and the port's modes): the interpreter ran none of the
+  68000's instructions in 47 of the 48 and 450 in one (Japan, ring out), and 1 to 4 of the Z80's in a run.
+- `tools/check_patched.sh`, 10 runs a set, 93,000 frames each: every frame's state the same as with `--cpu blocks`. `--video check` over
+  8,000 frames: none differ. `check-rollback` (5,000 frames) and `check-online` (3,000) pass with the USA set.
+- EX's Console mode is in the test menu: Configuration, EX, Game mode; then Save & Exit. Nobody has played either set by hand since they were translated.
+
 ## The English Restoration (`patched/`)
 
 - `mshvsfru` (USA) and `mshvsfrj` (Japan), rc1: text and pictures, with a little code that lays the text out. Its characters and colours are the game's own.
 - Checked 2026-12-04: `--cpu native` and `--cpu blocks` the same over the ladder (40,000 frames, its ending too), versus (12,000) and the co-op and 2 vs 2 movies;
   `--video check` over 12,000; online's rollback.
+- Translated 2026-12-27: `tools/check_patched.sh`, 6 runs a set, the same as with `--cpu blocks` on every frame.
 
 ## The checks (2026-12-03)
 

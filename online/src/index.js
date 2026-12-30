@@ -40,6 +40,8 @@
 //   GET  /v1/relay                                                 -> {server, username, credential, ttl} | 404 (the relay: below)
 //   POST /v1/report              {game, version, role, os, strict, forward, relay, links: [{way, peer, told, directHeard, ms}]}
 //                                                                  -> {} (how a match connected, 10 seconds in: the stats page)
+//   POST /v1/trouble             {the same, and match, seconds, relayedMs, waitedMs, held, heldBy, ...}
+//                                                                  -> {} (a relayed or held-up match, how it has gone)
 //
 // A host that asks for it (`listed`, with a `name` and its `protocol`) is in the lobby, a Durable Object (Lobby) that
 // keeps every game's: there while it has room and the host is asking (seen in the last 25 seconds), or while the
@@ -132,6 +134,50 @@ export function cleanReport(body) {
       offRelayMs: Math.max(0, Math.min(3600000, Math.round(Number(l && l.offRelayMs) || 0))),
     })),
   };
+}
+
+// ... and a troubled match's (Netplay::TroubleBody): the same with how it has gone, numbers only. Both sides' have the
+// same `match`, made from the code: with the two together it can be said why a match needed the relay, or which of
+// the two computers held it up
+export function cleanTrouble(body) {
+  const report = cleanReport(body);
+  if (!report) return null;
+  const number = (value, most) => Math.max(0, Math.min(most, Math.round(Number(value) || 0)));
+  const numbers = (list, count) => Array.from({ length: count }, (_, i) => number(Array.isArray(list) ? list[i] : 0, 1e6));
+  const out = { ...report, addresses: numbers(body.addresses, 4), heldBy: numbers(body.heldBy, 5) };
+  for (const name of ["match", "part", "seconds", "relayedMs", "ping", "jitter", "delay", "rollbacks", "waitedMs", "waitedMost", "held", "heldMs",
+    "heldMost", "padsLost", "padsAdded"]) {
+    out[name] = number(body[name], name === "match" ? 0xffffffff : 1e8);
+  }
+  return out;
+}
+
+// Why a match was not direct, or what held it up, from the reports of the sides that sent one
+export function troubleWhy(sides) {
+  const why = [];
+  const relayed = sides.some((s) => s.relayedMs > 0 || s.links.some((l) => l.way !== "direct"));
+  if (relayed) {
+    const strict = sides.filter((s) => s.strict === 1).length;
+    const open = sides.some((s) => s.forward === "UPnP" || s.forward === "NAT-PMP");
+    const heard = sides.some((s) => s.links.some((l) => l.directHeard));
+    if (sides.some((s) => s.relay === "only")) why.push("a player chose Relay only");
+    else if (heard) why.push("still on the relay though a side heard the direct way (look into this one)");
+    else if (strict === 2) why.push("both routers strict: no direct way");
+    else if (strict === 1) why.push("one router strict, the other lets in only who it wrote to");
+    else if (sides.some((s) => !s.stun)) why.push("a side with no STUN answer: a firewall?");
+    else if (sides.some((s) => s.role === "join" && !s.addresses[1] && !s.addresses[2])) // (a host keeps none once it has met the other)
+      why.push("a side was told no internet address");
+    else if (open) why.push("a port was forwarded and still nothing came: a firewall?");
+    else why.push("neither strict, nothing heard direct: a firewall, or a router that needs longer");
+    if (sides.length < 2) why.push("(one side's report only)");
+  }
+  const parts = ["events and controllers", "the game", "sound", "the picture", "waking up"];
+  for (const s of sides) {
+    if (s.heldMs >= 500) why.push(`the ${s.role}'s computer held up ${s.held} times, ${s.heldMs} ms, mostly by ${parts[s.heldBy.indexOf(Math.max(...s.heldBy))]}`);
+    if (s.padsLost) why.push(`the ${s.role}'s controller went ${s.padsLost} times`);
+  }
+  if (!sides.some((s) => s.heldMs >= 500) && sides.some((s) => s.waitedMs >= 500)) why.push("packets late or lost on the way");
+  return why;
 }
 
 function cleanText(text) {
@@ -236,6 +282,17 @@ export default {
       report.country = cleanText(request.cf?.country || "").slice(0, 2);
       report.network = cleanText(request.cf?.asOrganization || "").slice(0, 48);
       count("connected", report);
+      return json({});
+    }
+    if (request.method === "POST" && parts[0] === "v1" && parts[1] === "trouble" && parts.length === 2) {
+      let body;
+      try { body = JSON.parse(await request.text()); }
+      catch { return json({ error: "not JSON" }, 400); }
+      const report = cleanTrouble(body);
+      if (!report) return json({ error: "not a report" }, 400);
+      report.country = cleanText(request.cf?.country || "").slice(0, 2);
+      report.network = cleanText(request.cf?.asOrganization || "").slice(0, 48);
+      count("trouble", report);
       return json({});
     }
     if (request.method === "GET" && parts[1] === "stats" && parts.length === 2) {
@@ -940,7 +997,8 @@ export class Stats {
         listed += w.listed ? 1 : 0;
       }
       const connections = (await this.state.storage.get("connections")) || [];
-      return json({ days, waiting, listed, connections });
+      const troubles = (await this.state.storage.get("troubles")) || [];
+      return json({ days, waiting, listed, connections, troubles });
     }
     const body = JSON.parse(await request.text());
     const game = typeof body.game === "string" && body.game ? body.game.slice(0, 32) : "?";
@@ -961,6 +1019,17 @@ export class Stats {
       const connections = (await this.state.storage.get("connections")) || [];
       connections.push({ ...body, at: now });
       await this.state.storage.put("connections", connections.slice(-200));
+      return json({});
+    }
+    if (url.pathname === "/trouble") {
+      // (each side's last of a match in the place of the one before; the last 400 sides. A side in its first report
+      // again is another match under the same code: a rematch)
+      const troubles = (await this.state.storage.get("troubles")) || [];
+      const before = body.part > 1 && body.match
+        ? troubles.findLastIndex((t) => t.match === body.match && t.role === body.role && t.game === body.game && t.part < body.part && now - t.at < 1000000) : -1;
+      if (before >= 0) troubles.splice(before, 1);
+      troubles.push({ ...body, at: now });
+      await this.state.storage.put("troubles", troubles.slice(-400));
       return json({});
     }
     if (url.pathname === "/hosted" || url.pathname === "/joined") {
@@ -1026,6 +1095,17 @@ async function relay(request, env) {
   return json({ server: udpServers[0], servers: udpServers, username: turn.username, credential: turn.credential, ttl: kRelayTtl });
 }
 
+// The troubled sides put together by match (the same number, within a few minutes), newest first
+export function troubledMatches(troubles) {
+  const matches = [];
+  for (const side of [...troubles].reverse()) {
+    const other = side.match && matches.find((m) => m[0].match === side.match && m[0].game === side.game && Math.abs(m[0].at - side.at) < 300000 && !m.some((s) => s.role === side.role));
+    if (other) other.push(side);
+    else matches.push([side]);
+  }
+  return matches;
+}
+
 async function statsPage(env, key) {
   if (!env.STATS_KEY || key !== env.STATS_KEY) {
     return json({ error: "not here" }, 404);
@@ -1054,6 +1134,13 @@ th:first-child,td:first-child{text-align:left}.big{font-size:28px;font-weight:60
 <table><tr><th>Day</th><th>Direct</th><th>Through this side's relay</th><th>Through the other's</th></tr>${days
   .map((d) => { const w = stats.days[d].ways || {}; return `<tr><td>${d}</td><td>${w.direct || 0}</td><td>${w["relay-here"] || 0}</td><td>${w["relay-there"] || 0}</td></tr>`; })
   .join("")}</table>
+<h2>Matches in trouble</h2>
+<p><small>Relayed, or held up for half a second or more: each side tells the service again 30 seconds in, then every two minutes. Waited: for the
+other's controls. Held up: that side's own computer, by its part. The last 40 matches.</small></p>
+<table><tr><th>When</th><th>Game</th><th>Why</th><th>Sides</th></tr>${troubledMatches(stats.troubles || []).slice(0, 40)
+  .map((sides) => `<tr><td>${new Date(sides[0].at).toISOString().slice(5, 16).replace("T", " ")}</td><td>${escape(sides[0].game)}</td><td>${troubleWhy(sides).map(escape).join("<br>")}</td><td>${sides
+    .map((s) => `${s.role} ${escape(s.version)} ${s.os}, ${escape(s.country || "")} ${escape(s.network || "")}: ${s.links.map((l) => l.way).join("+")}, relay ${s.relay} ${Math.round(s.relayedMs / 1000)} of ${s.seconds} s, strict ${s.strict === 1 ? "yes" : s.strict === 0 ? "no" : "?"}, forward ${escape(s.forward)}, ping ${s.ping} jitter ${s.jitter}, waited ${s.waitedMs} ms (most ${s.waitedMost}), held up ${s.held}x ${s.heldMs} ms (most ${s.heldMost})`)
+    .join("<br>")}</td></tr>`).join("") || '<tr><td colspan="4">Nothing yet.</td></tr>'}</table>
 <h2>The last 50 reports</h2>
 <p><small>One a machine, 10 seconds into its match. Strict: the router gave two STUN servers two ports (symmetric or carrier-grade NAT). Peer: the
 kind of address the other side's packets come from (lan, internet, ipv6, shared = 100.64/10). Told: one it gave the service (or else a port its

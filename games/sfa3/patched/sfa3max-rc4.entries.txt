@@ -1,0 +1,10 @@
+# Places the game's code was seen to reach in ways the translator cannot follow
+# (and the places the port's sources hook in this set's own code: each has to start a block)
+0F918E
+B28F8A
+B29110
+B29410
+B29484
+B297E6
+B29D1E
+B9A66C

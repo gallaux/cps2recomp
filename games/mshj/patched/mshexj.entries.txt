@@ -1,0 +1,2 @@
+# Places the game's code was seen to reach in ways the translator cannot follow
+039464

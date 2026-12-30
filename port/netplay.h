@@ -23,6 +23,7 @@
 // its own (the hashes and the chat go the same way). A match of two is two machines, one player at each.
 #pragma once
 
+#include "loop_watch.h"
 #include "first_to.h"
 
 #include "portmap.h"
@@ -205,6 +206,8 @@ public:
     static constexpr int kMostSeats = 2;    // players at one machine
     static constexpr int kMostMachines = 4; // machines in a match: the host's, and up to three joining
     static constexpr int kMostAhead = 8;    // frames run on guessed controls at most
+    static constexpr uint64_t kStarvedWaitNs = 14000000; // (Ready's wait for another machine's controls: most of a frame)
+    static constexpr uint64_t kWaitApart = 5; // frames between the waits that keep the machines' time together
     static constexpr int kKept = 16;        // states kept (more than the most a rollback goes back)
     static constexpr int kInputs = 128;     // controls kept, each machine's
     static constexpr int kHashEvery = 60;   // frames between the hashes compared
@@ -406,6 +409,11 @@ public:
     // Each tick: what has come in, sent again what has not been taken; false if the next frame must wait (another
     // machine's controls are too far behind, or this machine is ahead of another in time)
     bool Ready(uint64_t frame);
+    // How many frames another machine is past this one's, as last heard: what one held up has to make up
+    double Behind(uint64_t frame) const;
+    bool Starved() const { return starved; } // (the last Ready had no controls to go on with)
+    LoopWatch loop;                               // (the window's: what held this machine up)
+    int controllersAdded = 0, controllersLost = 0; // (while the match was on)
     // The frame, with this machine's players' controls (People(Local()) of them, its first player's first): rollback
     // first if a guess was wrong, then the frame itself
     // (`hold`, Early frame's: its controls are not sent until SendHeld, Amend may change them until then)
@@ -587,6 +595,10 @@ private:
     std::future<HttpAnswer> asking, watchAsking, reportAsking;
     uint64_t reportAt = 0;
     bool reported = false;
+    std::string ConnectionBody(uint64_t now) const;
+    std::string TroubleBody(uint64_t now) const;
+    uint64_t relayedMs = 0, relayedLook = 0, troubleTold = 0; // (how long it has gone through a relay; the trouble last told)
+    int troublesSent = 0;
     uint64_t askedAt = 0;
     uint64_t codeAt = 0; // (hosting: when the code was had, for how often it is asked about: Introduce)
     std::string secret;
@@ -665,6 +677,9 @@ private:
     std::array<std::array<Controls, kInputs>, kMostMachines> inputs{};
     std::array<uint64_t, kMostMachines> upTo{}; // each machine's controls are known for the frames before this
     bool holding = false;     // (Frame's `hold`: upTo[local] a frame short of the controls there are)
+    void Receive();
+    bool starved = false;                                  // (the last Ready: no controls to go on with)
+    uint64_t starvedNs = 0, starvedRun = 0, starvedMost = 0; // (time spent so: all, this one, the longest)
     uint64_t Slowest() const; // (the least of the other machines')
     // A machine this one talks to: for the host, each joining machine; for a joining machine, the host
     struct Link {

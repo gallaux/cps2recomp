@@ -106,9 +106,9 @@ jobs:
         run: |
           app="build/release/CPS-2 Recomp.app/Contents/MacOS"
           for game in $(cd games && ls); do
-            "$app/$game" --list-features | grep -q free_play
+            "$app/$game" --list-features | grep -q rewind
             if [ "$MAC_ARCHS" != arm64 ]; then
-              arch -x86_64 "$app/$game" --list-features | grep -q free_play
+              arch -x86_64 "$app/$game" --list-features | grep -q rewind
             fi
           done
           mkdir -p "$RUNNER_TEMP/home"
@@ -154,7 +154,7 @@ jobs:
         run: |
           tar -xzf build/release/CPS2Recomp-${{ matrix.system }}.tar.gz -C "$RUNNER_TEMP"
           for game in $(cd games && ls); do
-            "$RUNNER_TEMP/CPS2Recomp/$game" --list-features | grep -q free_play
+            "$RUNNER_TEMP/CPS2Recomp/$game" --list-features | grep -q rewind
           done
           mkdir -p "$RUNNER_TEMP/home"
           SDL_VIDEO_DRIVER=dummy SDL_RENDER_DRIVER=software CPS2RECOMP_HOME="$RUNNER_TEMP/home" \
@@ -267,7 +267,7 @@ jobs:
           # (7z: the windows-2025 images from 20261207 have no unzip)
           7z x -y -bso0 -bsp0 CPS2Recomp-windows-x64.zip -o"$RUNNER_TEMP"
           for game in $(cd games && ls); do
-            "$RUNNER_TEMP/CPS2Recomp/$game.exe" --list-features | grep -q free_play
+            "$RUNNER_TEMP/CPS2Recomp/$game.exe" --list-features | grep -q rewind
           done
           mkdir -p "$RUNNER_TEMP/home"
           SDL_VIDEO_DRIVER=dummy SDL_RENDER_DRIVER=software CPS2RECOMP_HOME="$RUNNER_TEMP/home" \

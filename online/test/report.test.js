@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import test from "node:test";
-import worker, { cleanReport } from "../src/index.js";
+import worker, { cleanReport, cleanTrouble, Stats, troubledMatches, troubleWhy } from "../src/index.js";
 
 test("a report keeps only its known words, and no digits in the router's answer", () => {
   const r = cleanReport({ game: "sf2hf", version: "2.4.0", role: "join", os: "windows", strict: 1, stun: true, forward: "failed",
@@ -30,4 +30,42 @@ test("the route hands the stats the report with the network's country and owner"
   assert.equal(sent[0].body.country, "US");
   assert.equal(sent[0].body.network, "Example Fiber");
   assert.equal(sent[0].body.links[0].way, "direct");
+});
+
+const side = (more) => ({ game: "sf2hf", version: "2.9.0", role: "host", os: "windows", strict: 0, stun: true, forward: "none", relay: "ready", match: 77, part: 1,
+  seconds: 30, relayedMs: 20000, addresses: [1, 1, 0, 0], heldBy: [0, 0, 0, 0, 0], links: [{ way: "relay-here", peer: "internet" }], ...more });
+
+test("a troubled match's report keeps its numbers and nothing else", () => {
+  const r = cleanTrouble(side({ waitedMs: 812.4, held: -3, heldBy: "x", name: "Kevin", address: "198.51.100.2:5000", match: 4294967295 }));
+  assert.equal(r.waitedMs, 812);
+  assert.equal(r.held, 0);
+  assert.equal(r.match, 4294967295);
+  assert.deepEqual(r.heldBy, [0, 0, 0, 0, 0]);
+  assert.ok(!JSON.stringify(r).includes("Kevin") && !JSON.stringify(r).includes("198.51"));
+  assert.equal(cleanTrouble({ links: [] }), null);
+});
+
+test("the two sides together say why", () => {
+  const why = (a, b) => troubleWhy([cleanTrouble(side(a)), cleanTrouble(side({ role: "join", ...b }))]).join("; ");
+  assert.match(why({ relay: "only" }, {}), /chose Relay only/);
+  assert.match(why({ strict: 1 }, { strict: 1 }), /both routers strict/);
+  assert.match(why({ links: [{ way: "relay-here", directHeard: true }] }, {}), /a side heard the direct way/);
+  const direct = { relayedMs: 0, links: [{ way: "direct" }] };
+  assert.match(why(direct, { ...direct, held: 3, heldMs: 900, heldBy: [3, 0, 0, 0, 0], padsLost: 1 }), /^the join's computer held up 3 times, 900 ms, mostly by events and controllers; the join's controller went 1 times$/);
+  assert.equal(why({ ...direct, waitedMs: 700 }, direct), "packets late or lost on the way");
+});
+
+test("the stats keep each side's last report of a match, put together on the page", async () => {
+  const kept = new Map();
+  const stats = new Stats({ storage: { get: async (k) => structuredClone(kept.get(k)), put: async (k, v) => void kept.set(k, structuredClone(v)) } }, {});
+  const tell = (more) => stats.fetch(new Request("https://stats/trouble", { method: "POST", body: JSON.stringify(cleanTrouble(side(more))) }));
+  await tell({});
+  await tell({ role: "join" });
+  await tell({ part: 2, seconds: 150 });
+  await tell({ match: 78 });
+  const { troubles } = await (await stats.fetch(new Request("https://stats/report"))).json();
+  assert.equal(troubles.length, 3);
+  const matches = troubledMatches(troubles);
+  assert.deepEqual(matches.map((m) => m.length), [1, 2]);
+  assert.ok(matches[1].some((s) => s.seconds === 150));
 });

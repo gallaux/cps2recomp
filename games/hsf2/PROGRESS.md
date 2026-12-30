@@ -133,6 +133,18 @@ All in `src/hsf2.h` with the routine or the experiment each came from. A5 is FF8
 - Checked 2026-12-04: `--cpu native` and `--cpu blocks` the same over versus (12,000 frames) and the ladder (40,000);
   `--video check` over versus; online's rollback.
 
+## Hyper Street Fighter II EX (`patched/`)
+
+- `hsf2ex` (USA) and `hsf2exj` (Japan), rc2 (2026-12-27), of `hsf2j`: a CPS+ set (`board = cpsplus`), with 4 MB of its own code and data
+  at A00000. 2,308 and 2,199 of the game's translated instructions are changed. Both are translated, the second ROM's code too.
+- Console mode: the test menu's EX CONFIGURATION, GAME MODE, then Start on EXIT. It is the game's free play flag (FF82C0) set by the patch
+  (02043A) with the coin mode as it was, so the port's Free play, off, leaves it (`FreePlayLeftOn`).
+- The versions, characters, colours, stun and guard tables are the game's own, at the game's places. The Ultra version is Super Turbo's to
+  the game (`kVersion` 0) with a byte a side of the patch's (FFFA5E); Evil Ryu and Violent Ken are Ryu and Ken with a record a side
+  (FF1DB0, `NotEx` and `FighterName` in hsf2.h). The modes that choose the fighters, and a tag, clear both.
+- Its select has steps of its own (a player's +82: character, version, colours, done), which training's one set of controls follows.
+- Ten of the places in game.cfg's `video_writes` are changed by the patch; the machine tells the native video there.
+
 ## Checks
 
 Run on 2026-11-03, macOS (Apple silicon), each alone:

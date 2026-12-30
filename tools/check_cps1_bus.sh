@@ -12,6 +12,6 @@ ${CXX:-c++} $CPPFLAGS ${CXXFLAGS:--O2} -std=c++20 -w -Imachine -Ivideo -Isound -
 	sound/z80.cpp sound/qsound.cpp sound/driver.cpp sound/okim6295.cpp third_party/ymfm_opm.cpp \
 	machine/m68k.cpp machine/machine.cpp machine/cps1_sound.cpp machine/sound_board.cpp machine/soundtrack.cpp \
 	machine/eeprom.cpp machine/romset.cpp machine/cps2crypt.cpp machine/kabuki.cpp \
-	runtime/recomp.cpp runtime/recomp_z80.cpp runtime/no_blocks.cpp runtime/no_z80_blocks.cpp \
+	runtime/recomp.cpp runtime/recomp_z80.cpp runtime/no_blocks.cpp runtime/no_z80_blocks.cpp runtime/no_patched_blocks.cpp \
 	-lz -o build/checks/cps1-bus
 build/checks/cps1-bus "$@"

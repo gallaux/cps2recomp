@@ -172,8 +172,9 @@ adds. Version rc3 is the one supported.
 [Vampire Savior 2 Arrange](https://arcadepatches.com/vsav2-arrange/) by Steve Gordon (strygo) is the arranged Vampire Savior 2
 of the PlayStation 2 collection as an arcade set: Gallon, Aulbath, Sasquatch and Dee join the character screen, in English. The patch is not included: its kit makes the set from your own
 *Vampire: Darkstalkers Collection* disc (Japan) and your `vhunt2.zip`, `vsav2.zip` and `vsavj.zip`, as its readme says. Show
-the launcher the `vsav2s05.zip` it makes in `out/hbmame` (`vsav2s06.zip` is the same in Japanese). It is then in the launcher's
-Version list on this game, with everything this port adds. Version rc5 is the one supported. The music is the arcade
+the launcher the `vsav2aru.zip` it makes in `out/hbmame` (`vsav2arj.zip` is the same in Japanese). It is then in the launcher's
+Version list on this game, with everything this port adds. Version rc7 is the one supported; the
+`vsav2s05.zip` and `vsav2s06.zip` of the rc5 and rc6 kits still play. The music is the arcade
 game's (the disc's plays on MiSTer only).
 
 ![Vampire Savior 2 Arrange's character screen](../../docs/screenshots/vsav2/arrange-select.png)
@@ -186,7 +187,7 @@ Darkstalkers, Night Warriors, Vampire Savior, Vampire Savior 2 and Vampire Hunte
 `vsav.zip`, `vhunt2.zip`, `vhuntj.zip` and `vampj.zip`, *Vampire: Darkstalkers Collection* disc (PlayStation 2, Japan) and
 *Vampire Chronicle: The Chaos Tower* disc (PSP, Japan), as its readme says. Show the launcher the `dstlkcex.zip` it makes in
 `hbmame` (`dstlkcexj.zip` is *Vampire Chronicle EX*, the same in Japanese). It is then in the launcher's Version list on this
-game. Version rc1 is the one supported. The music is the arcade game's (the kit's music pack plays on MiSTer only), and One
+game. Version rc2 is the one supported, and rc1's zips still play. The music is the arcade game's (the kit's music pack plays on MiSTer only), and One
 frame less is not offered with it.
 
 ![Darkstalkers Chronicle EX's character screen, with each fighter's five versions](../../docs/screenshots/vsav2/chronicle-select.png)

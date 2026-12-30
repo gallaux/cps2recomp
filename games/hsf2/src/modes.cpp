@@ -83,6 +83,7 @@ namespace {
             if (wanted.characters[n] >= 0 && wanted.characters[n] < kCharacters) {
                 SetRam8(Player(n) + kCharacter, static_cast<uint8_t>(wanted.characters[n]));
                 SetRam8(Player(n) + kVersion, kSuperTurbo);
+                NotEx(n);
             }
             if (wanted.colours[n] >= 0) {
                 SetRam8(Player(n) + kColourChoice, static_cast<uint8_t>(wanted.colours[n]));

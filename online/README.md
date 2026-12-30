@@ -125,3 +125,11 @@ Older two- and four-player rooms retain their missing-protocol behavior when bot
 
 These are serial service tests. They do not establish Cloudflare scheduling/storage behavior, UDP hole punching,
 or a match between separate networks. The game's retry queue and online rollback need their own checks too.
+
+## A match in trouble
+
+`POST /v1/trouble`: a match that goes through a relay, or that stood still for half a second or more, is told again by each side 30 seconds in
+and then every two minutes (six at most): the connection report, with a number both sides make from the match's code, how long it was
+relayed, the ping, the time spent waiting for the other's controls, what held that computer up, and controllers lost. Numbers and known words only,
+no names or addresses. The stats page puts the two sides together and says why, as far as they show it. The last 400 sides are kept.
+Deploy the service before a release that sends them; an older service answers 404 and nothing else happens.

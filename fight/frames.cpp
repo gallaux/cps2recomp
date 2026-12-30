@@ -72,6 +72,56 @@ void Frames::Step(int n, const StepView &view) {
     Track &t = m_g.track[n];
     const Doing before = t.doing;
     t.doing = Classify(n, view);
+    // Reversal timing & frame-trap gap tracking
+    ExtraTrack &ex = m_extra.track[n];
+    const bool reeling = t.doing == Doing::HitStun || t.doing == Doing::GuardStun || t.doing == Doing::Held;
+    if (reeling || t.doing == Doing::Air) {
+        ex.revArmed = true;
+        ex.revGap = 0;
+        if (t.doing == Doing::Air) {
+            ex.revFrom = 2; // landing
+            ex.stunSteps = 0;
+        } else {
+            ex.stunSteps++;
+            if (view.knockedDown || t.doing == Doing::Held || (t.doing == Doing::HitStun && ex.stunSteps > 28)) {
+                ex.revFrom = 1; // wakeup
+            } else if (ex.stunSteps == 1) {
+                ex.revFrom = 0; // stun
+            }
+        }
+        ex.gapArmed = false;
+        ex.gapCount = 0;
+    } else if (ex.revArmed) {
+        if (t.doing == Doing::Startup || t.doing == Doing::Active) {
+            ex.revShownGap = ex.revGap;
+            ex.revShownFrom = ex.revFrom;
+            ex.revShownAt = m_g.step;
+            ex.revArmed = false;
+            ex.stunSteps = 0;
+        } else if (t.doing == Doing::Free) {
+            ex.revGap++;
+            if (ex.revGap > 12) {
+                ex.revArmed = false;
+                ex.stunSteps = 0;
+            }
+        } else {
+            ex.revArmed = false;
+            ex.stunSteps = 0;
+        }
+    }
+    if (t.doing == Doing::Free) {
+        if (before == Doing::HitStun || before == Doing::GuardStun || before == Doing::Held) {
+            ex.gapArmed = true;
+            ex.gapCount = 1;
+        } else if (ex.gapArmed) {
+            ex.gapCount++;
+            if (ex.gapCount > 30) {
+                ex.gapArmed = false;
+            }
+        }
+    } else if (t.doing != Doing::HitStun && t.doing != Doing::GuardStun && t.doing != Doing::Held) {
+        ex.gapArmed = false;
+    }
     if (t.doing == Doing::Free && before != Doing::Free && t.shownAt == m_g.step && print) {
         fprintf(stderr, "frames: player %d startup %u active %u recovery %u\n", n + 1, t.shownStartup, t.shownActive, t.shownRecovery);
     }
@@ -135,11 +185,55 @@ void Frames::BothStepped() {
 void Frames::Contact(int victim, bool guarded) {
     m_g.track[victim].guarded = guarded;
     m_g.track[victim].wasHit = true;
+    ExtraTrack &ex = m_extra.track[victim];
+    if (ex.gapArmed) {
+        ex.gapShown = ex.gapCount;
+        ex.gapShownAt = m_g.step;
+        ex.gapArmed = false;
+    }
 }
 
 void Frames::Serialize(Archive &ar) {
     ar.Mark(0x4652414D);
     ar.Pod(m_g);
+    if (ar.version == 0 || ar.version >= 24) {
+        ar.Pod(m_extra);
+    } else {
+        m_extra = Extra();
+    }
+}
+
+void Frames::ReversalHud(std::vector<HudLine> &lines, float y) const {
+    static constexpr const char *kFrom[] = {"stun", "wakeup", "landing"};
+    for (int n = 0; n < 2; n++) {
+        const ExtraTrack &ex = m_extra.track[n];
+        if (ex.revShownGap < 0 || !ex.revShownAt || m_g.step - ex.revShownAt >= 90) {
+            continue;
+        }
+        const float x = n == 0 ? 0.03f : 0.97f;
+        const int align = n == 0 ? -1 : 1;
+        const char *from = kFrom[ex.revShownFrom < 3 ? ex.revShownFrom : 0];
+        char text[48];
+        if (ex.revShownGap <= 1) {
+            snprintf(text, sizeof(text), "REVERSAL! (%s)", from);
+            lines.push_back({x, y, align, text, 90, 240, 120});
+        } else {
+            snprintf(text, sizeof(text), "late by %d (%s)", static_cast<int>(ex.revShownGap - 1), from);
+            lines.push_back({x, y, align, text, 255, 170, 60});
+        }
+    }
+}
+
+void Frames::GapHud(std::vector<HudLine> &lines, float y) const {
+    for (int n = 0; n < 2; n++) {
+        const ExtraTrack &ex = m_extra.track[n];
+        if (ex.gapShown < 0 || !ex.gapShownAt || m_g.step - ex.gapShownAt >= 120) {
+            continue;
+        }
+        char text[32];
+        snprintf(text, sizeof(text), "P%d gap: %d f", n + 1, static_cast<int>(ex.gapShown));
+        lines.push_back({0.5f, y, 0, text, 255, 220, 90});
+    }
 }
 
 void Frames::Hud(bool numbers, bool meter, std::vector<HudLine> &lines, std::vector<HudBox> &boxes, float y, int top, int width, int left) const {

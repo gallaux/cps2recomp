@@ -83,8 +83,7 @@ void RegisterStages() {
         if (!RoundShown()) {
             return nullptr;
         }
-        const uint8_t who = Ram8(Player(player) + kCharacter);
-        return who == kAkuma ? "Akuma" : who < kCharacters ? kCharacterNames[who] : nullptr;
+        return FighterName(player);
     };
     // (on the Stage page, after its Stage choice; it changes nothing of the game's play: online, each player sees
     // the stage of their own choice, port/netplay.cpp)

@@ -15,15 +15,16 @@
 namespace cps2recomp {
 
 namespace {
+    const Z80Code *g_code = &kZ80Code;
     struct Tables {
         Z80Fn fn[0x10000] = {};
         uint8_t covered[0x10000] = {};
         Tables() {
-            for (size_t n = 0; n < kZ80Code.entryCount; n++) {
-                fn[kZ80Code.entries[n].address] = kZ80Code.entries[n].fn;
+            for (size_t n = 0; n < g_code->entryCount; n++) {
+                fn[g_code->entries[n].address] = g_code->entries[n].fn;
             }
-            for (size_t n = 0; n < kZ80Code.rangeCount; n++) {
-                for (unsigned at = kZ80Code.ranges[n].start; at < kZ80Code.ranges[n].end; at++) {
+            for (size_t n = 0; n < g_code->rangeCount; n++) {
+                for (unsigned at = g_code->ranges[n].start; at < g_code->ranges[n].end; at++) {
                     covered[at] = 1;
                 }
             }
@@ -37,6 +38,10 @@ namespace {
         return *tables;
     }
 } // namespace
+
+void SelectZ80Code(const Z80Code *code) {
+    g_code = code ? code : &kZ80Code;
+}
 
 bool HasZ80Code() {
     return kZ80Code.entryCount != 0;

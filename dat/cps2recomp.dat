@@ -5,7 +5,7 @@
 	<header>
 		<name>CPS-2 Recomp</name>
 		<description>CPS-2 Recomp: the ROM sets its games play, and the files it reads of each</description>
-		<version>2.8.0</version>
+		<version>2.9.0</version>
 		<author>tmcleroy</author>
 		<homepage>https://github.com/tmcleroy/cps2recomp</homepage>
 		<url>https://github.com/tmcleroy/cps2recomp</url>
@@ -418,6 +418,8 @@
 	</game>
 	<game name="choko">
 		<description>Janpai Puzzle Choukou (Japan 010820)</description>
+		<year>2001</year>
+		<manufacturer>Mitchell (Capcom license)</manufacturer>
 		<rom name="tkoj.03" size="524288" crc="11f5452f" sha1="1575729cdbb857a3a780df6e3e0efd6968926fb8"/>
 		<rom name="tkoj.04" size="524288" crc="68655378" sha1="a2d82996394cc28622e93f6c338f9b78aa798775"/>
 		<rom name="tkoj1_d.simm1" size="2097152" crc="6933377d" sha1="a79e129e5faaadd401379905ac76a24fa616d736"/>
@@ -470,7 +472,9 @@
 		<rom name="csclub.key" size="20" crc="903907d7" sha1="d70384b64637dbbcc064d39f984f73fc48bbac44"/>
 	</game>
 	<game name="cworld2j">
-		<description>Adventure Quiz: Capcom World 2 (Japan 920611)</description>
+		<description>Adventure Quiz Capcom World 2 (Japan 920611)</description>
+		<year>1992</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="q5_36.12f" size="131072" crc="38a08099" sha1="961f733baa2bbf8419e4de70f18660098dba7d52"/>
 		<rom name="q5_42.12h" size="131072" crc="4d29b3a4" sha1="bf40fc22c0161fe131ca69100b2a4d102e86bde6"/>
 		<rom name="q5_37.13f" size="131072" crc="eb547ebc" sha1="fce470b05ce095badd180c3740677146f52f6080"/>
@@ -526,17 +530,17 @@
 		<rom name="cybots.key" size="20" crc="9bbcbef3" sha1="ec7a322c8dceb16c98f7c2837679e91b738fdd0a"/>
 	</game>
 	<game name="cybotsex" cloneof="cybotsj" romof="cybotsj">
-		<description>Cyberbots: Fullmetal Madness (USA 950420) [EX rc1]</description>
+		<description>Cyberbots: Fullmetal Madness (USA 950420) [EX rc2]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="cybex.03" size="524288" crc="62af0d50" sha1="b7293a1ae2eb8c33f1161b10cb30daa5678a8e5a"/>
-		<rom name="cybex.04" size="524288" crc="d4109373" sha1="21c329b10cdc1991606495b5765200f6d1305b09"/>
+		<rom name="cybex.03" size="524288" crc="509918ca" sha1="e8bb8c977840e2b14b97233b49359bdc3099bf6e"/>
+		<rom name="cybex.04" size="524288" crc="11dfc606" sha1="4f3433aa5b59364ed4935ad35018029c2f6c6fa9"/>
 		<rom name="cyb.05" merge="cyb.05" size="524288" crc="ec40408e" sha1="dd611c1708e7ef86e4f7cac4b7b0dff7baaee5ed"/>
 		<rom name="cyb.06" merge="cyb.06" size="524288" crc="1ad0bed2" sha1="2ea005f3e73b05f8f0ec006cd9e95f7731a73897"/>
 		<rom name="cyb.07" merge="cyb.07" size="524288" crc="6245a39a" sha1="4f607e733e2dea80211497522be6d0f09571928d"/>
 		<rom name="cyb.08" merge="cyb.08" size="524288" crc="4b48e223" sha1="9714579a7a78b9716e44bca6c18bf1a93aa4e482"/>
 		<rom name="cyb.09" merge="cyb.09" size="524288" crc="e15238f6" sha1="16abd92ebed921a6a7e8eac4b098dc61f7e5485c"/>
 		<rom name="cybex.10" size="524288" crc="8cfbcc27" sha1="0b7fde6a1181ef1e34feffd7c3c04e4ef265a792"/>
-		<rom name="cybex.prg" size="4194304" crc="769dc981" sha1="997a483e1077ca51857d159b28484678aa313b8f"/>
+		<rom name="cybex.prg" size="4194304" crc="adfc2c6a" sha1="1edc65155f59db0cf0034b76fb0f300664778c03"/>
 		<rom name="cybex.13m" size="4194304" crc="c0e53c31" sha1="606378cad5f5b33291e9639e4e1fbacbdda84052"/>
 		<rom name="cybex.15m" size="4194304" crc="28437e3f" sha1="fc5f56182cba2dfea435b4a32ecd1cdf320cb5ee"/>
 		<rom name="cybex.17m" size="4194304" crc="b1c5db8c" sha1="e75c5263415a1315638f9b7154fe1cd1200b9b2f"/>
@@ -561,17 +565,17 @@
 		<rom name="cybotsj.key" merge="cybotsj.key" size="20" crc="d4d560b7" sha1="66f2d85a25140ab9071a0e192ee40e750381bffc"/>
 	</game>
 	<game name="cybotsexj" cloneof="cybotsj" romof="cybotsj">
-		<description>Cyberbots: Fullmetal Madness (Japan 950420) [EX rc1]</description>
+		<description>Cyberbots: Fullmetal Madness (Japan 950420) [EX rc2]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="cybexj.03" size="524288" crc="f842b1d1" sha1="9d84244cf635c46b86b1f073a0338ca686ca4e55"/>
-		<rom name="cybexj.04" size="524288" crc="43771c4d" sha1="804f269665c7e33402ad2850401e2457fb9b0f54"/>
+		<rom name="cybexj.03" size="524288" crc="ca74a44b" sha1="ec1fd27bcfacd67aef7f06c3098be7ecf14f1cca"/>
+		<rom name="cybexj.04" size="524288" crc="86b84938" sha1="7b4e1d8f88185018c0e2b6499fc5f2aacd7b0aeb"/>
 		<rom name="cyb.05" merge="cyb.05" size="524288" crc="ec40408e" sha1="dd611c1708e7ef86e4f7cac4b7b0dff7baaee5ed"/>
 		<rom name="cyb.06" merge="cyb.06" size="524288" crc="1ad0bed2" sha1="2ea005f3e73b05f8f0ec006cd9e95f7731a73897"/>
 		<rom name="cyb.07" merge="cyb.07" size="524288" crc="6245a39a" sha1="4f607e733e2dea80211497522be6d0f09571928d"/>
 		<rom name="cyb.08" merge="cyb.08" size="524288" crc="4b48e223" sha1="9714579a7a78b9716e44bca6c18bf1a93aa4e482"/>
 		<rom name="cyb.09" merge="cyb.09" size="524288" crc="e15238f6" sha1="16abd92ebed921a6a7e8eac4b098dc61f7e5485c"/>
 		<rom name="cyb.10" merge="cyb.10" size="524288" crc="75f4003b" sha1="8a65026ae35247cda016ce85a34034c62b3aa1a6"/>
-		<rom name="cybex.prg" size="4194304" crc="769dc981" sha1="997a483e1077ca51857d159b28484678aa313b8f"/>
+		<rom name="cybex.prg" size="4194304" crc="adfc2c6a" sha1="1edc65155f59db0cf0034b76fb0f300664778c03"/>
 		<rom name="cyb.13m" merge="cyb.13m" size="4194304" crc="f0dce192" sha1="b743938dc8e772dc3f63ed88a4a54c34fffdba21"/>
 		<rom name="cyb.15m" merge="cyb.15m" size="4194304" crc="187aa39c" sha1="80e3cf5c69f13343de667e1476bb716d45d3ff63"/>
 		<rom name="cyb.17m" merge="cyb.17m" size="4194304" crc="8a0e4b12" sha1="40132f3cc79b0a74460ebd4e0d4ddbe240efc06f"/>
@@ -622,10 +626,10 @@
 		<rom name="cybotsj.key" size="20" crc="d4d560b7" sha1="66f2d85a25140ab9071a0e192ee40e750381bffc"/>
 	</game>
 	<game name="cybotsru" cloneof="cybotsj" romof="cybotsj">
-		<description>Cyberbots: Fullmetal Madness (USA 950420) [English Restoration rc1]</description>
+		<description>Cyberbots: Fullmetal Madness (USA 950420) [English Restoration rc2]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="cybre.03" size="524288" crc="f3e24a5f" sha1="665fe74350f8405f8a374512b75192ddf6c02542"/>
-		<rom name="cybre.04" size="524288" crc="58ffcf73" sha1="443cbc961725bf9d662fbd95e5db0e79be627ce1"/>
+		<rom name="cybre.03" size="524288" crc="028c5299" sha1="4c2e08c90cd4bfb9867cc01fd47ee12977a44308"/>
+		<rom name="cybre.04" size="524288" crc="105592c5" sha1="ea82cb37fc921bdad0b0513d7cb4091feca708fc"/>
 		<rom name="cyb.05" merge="cyb.05" size="524288" crc="ec40408e" sha1="dd611c1708e7ef86e4f7cac4b7b0dff7baaee5ed"/>
 		<rom name="cyb.06" merge="cyb.06" size="524288" crc="1ad0bed2" sha1="2ea005f3e73b05f8f0ec006cd9e95f7731a73897"/>
 		<rom name="cyb.07" merge="cyb.07" size="524288" crc="6245a39a" sha1="4f607e733e2dea80211497522be6d0f09571928d"/>
@@ -910,92 +914,92 @@
 		<rom name="dstlk.key" size="20" crc="cfa46dec" sha1="ce57b3d53557f04ac53dac97d67374c288d85866"/>
 	</game>
 	<game name="dstlkcex" cloneof="vsav2" romof="vsav2">
-		<description>Darkstalkers Chronicle EX (USA) [Enhanced rc1]</description>
+		<description>Darkstalkers Chronicle EX (USA) [Enhanced rc2]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="dcex.03" size="524288" crc="1c7c587a" sha1="2d39720392ac1a06e0a4b86887f698ce3e570907"/>
-		<rom name="dcex.04" size="524288" crc="e810d693" sha1="9b87eb9fb6cfb1def03d8aadc68866604e79430b"/>
+		<rom name="dcex.03" size="524288" crc="c97cfbfe" sha1="e90d622f2cfc8f68bdd17d66c21d88660f7105b3"/>
+		<rom name="dcex.04" size="524288" crc="84d341f8" sha1="0665370baabece104b533487bcb558278bd84b51"/>
 		<rom name="dcex.05" size="524288" crc="5fbed75f" sha1="d3a2e9b8524d1e2d8ddd7df6cdc674b913278eab"/>
 		<rom name="dcex.06" size="524288" crc="253b76ef" sha1="8ae803037f6036eec7628b5e903bba0ed38eda20"/>
 		<rom name="vs2j.07" merge="vs2j.07" size="524288" crc="8f885809" sha1="69dac07e1f483b6478f792d20a137d6a081fbea3"/>
 		<rom name="dcex.08" size="524288" crc="44f0ac2a" sha1="e40efa88923ed1ae96b79da25cd7f2ccc5a194b0"/>
 		<rom name="vs2j.09" merge="vs2j.09" size="524288" crc="fac3c217" sha1="0e9dd54e401e6d7c4fe81107ffd27e42ca810fcb"/>
-		<rom name="dcex.10" size="524288" crc="72a6633d" sha1="46b4d125772dd2809229f756a4559a4aaca9d3dd"/>
-		<rom name="dcex.prg" size="4194304" crc="7cc9243c" sha1="90b28f7882cc2d5aa64ac889a69df46b131e2c17"/>
-		<rom name="dcex.prg2" size="4194304" crc="8bc90260" sha1="f436031e6abc95f5af688f0cffd9c0d53e97e19b"/>
-		<rom name="dcex.13m" size="4194304" crc="f5b6f397" sha1="d5b41da3cd73c5c87242a650557edee48a05b321"/>
-		<rom name="dcex.15m" size="4194304" crc="5316b665" sha1="8f9e8e97f80f101c30b6b12c704157ecf54f9a4b"/>
-		<rom name="dcex.17m" size="4194304" crc="d8a5efcf" sha1="a34839d3d93d8e2ab2dd2474008ad5308440da83"/>
-		<rom name="dcex.19m" size="4194304" crc="da9ea8ec" sha1="957ee8aa8aadf81fb9624e3679ce287fa92cc40f"/>
+		<rom name="dcex.10" size="524288" crc="3cdaeb38" sha1="6839102ca37b2a33d44ac5598561497420a00040"/>
+		<rom name="dcex.prg" size="4194304" crc="a93e3e65" sha1="0fe553c4b225f490700589935ef3b00aeb2d759b"/>
+		<rom name="dcex.prg2" size="4194304" crc="794365d8" sha1="40cb1d042afca52415eee17a50560bca676abbb1"/>
+		<rom name="dcex.13m" size="4194304" crc="7260dc0f" sha1="f112921f8574991226da8d237b0630af86c03fa6"/>
+		<rom name="dcex.15m" size="4194304" crc="5911bf1f" sha1="e6eb34b8576db54f42dabbb74575c66321e87aed"/>
+		<rom name="dcex.17m" size="4194304" crc="93493112" sha1="dfdb54a81aa6db65703f8a1b5b2dbe20a35bf470"/>
+		<rom name="dcex.19m" size="4194304" crc="b8d47549" sha1="5eb17cb4490644cae5a83339e948f16f6c5d72e4"/>
 		<rom name="vs2.14m" merge="vs2.14m" size="4194304" crc="cd09bd63" sha1="e582b20a948ae54f52590496051688dbfae2bc9c"/>
 		<rom name="vs2.16m" merge="vs2.16m" size="4194304" crc="e0182c15" sha1="a924d53ab39f4d85173bdb92a197dde2db0dc3f7"/>
 		<rom name="vs2.18m" merge="vs2.18m" size="4194304" crc="778dc4f6" sha1="8d0cd1c387b4b6ac7f92bb2e5a25983856328cdc"/>
 		<rom name="vs2.20m" merge="vs2.20m" size="4194304" crc="605d9d1d" sha1="99bc27557741527ca678d7b6307164bc04ebedc6"/>
-		<rom name="dcex.21m" size="4194304" crc="7d31389e" sha1="0fc49566bdbc7c5bfae98a7df787e934d001f54a"/>
-		<rom name="dcex.23m" size="4194304" crc="1ff174db" sha1="7b9ea9fd6d4e2deed4fa10bb4deccc1bc1fa09fe"/>
-		<rom name="dcex.25m" size="4194304" crc="ffe84eb4" sha1="62a278c23e9238c0d1190d48a2c072f69b5a17db"/>
-		<rom name="dcex.27m" size="4194304" crc="805ac4c9" sha1="f1e1a00de4729064147bb918f28c88c5fe230b39"/>
-		<rom name="dcex.22m" size="4194304" crc="9166ff28" sha1="78d7471a84823b37368ff3dbbe488e6cc80a4815"/>
-		<rom name="dcex.24m" size="4194304" crc="cc0bd4fa" sha1="84a4376d1f6e52466db9d69ee6aad0d5c9dc2267"/>
-		<rom name="dcex.26m" size="4194304" crc="f0290a6d" sha1="fb61cbfac4244fee3445d7de03fee6159b2f4b58"/>
-		<rom name="dcex.28m" size="4194304" crc="9903a59a" sha1="18ad3e8c8c379c2044aa80d2e539b3d76eacd6ea"/>
-		<rom name="dcex.01" size="131072" crc="3e720d8d" sha1="d146bf79d5526cff0b6ccfdeea53a384f56891d2"/>
-		<rom name="dcex.02" size="131072" crc="4d6c54ef" sha1="18d594dcb2224260f2d640802d976cc8225ef2c8"/>
-		<rom name="dcex.z80" size="262144" crc="9556da49" sha1="4c0101f303988b17176b53700ed43f7ddd6b5d12"/>
+		<rom name="dcex.21m" size="4194304" crc="79c60eeb" sha1="6af781e84c9d32fe726b8b99694f7bff56500577"/>
+		<rom name="dcex.23m" size="4194304" crc="b881ae8f" sha1="bd5116b00f9c778e549f888f14b98b7ecfb18f09"/>
+		<rom name="dcex.25m" size="4194304" crc="86239a83" sha1="cc21d19f9f3d8d4ff05ed6de823700499132daf7"/>
+		<rom name="dcex.27m" size="4194304" crc="6e3c0c09" sha1="4fd5392ca3c6a7c1b21c237a6b48e3918a3dbd43"/>
+		<rom name="dcex.22m" size="4194304" crc="a6f7163a" sha1="1e5a03927d8b407f0ec7958b82c1a2c0b435412d"/>
+		<rom name="dcex.24m" size="4194304" crc="1a3345cb" sha1="72ee7891a823eaf615f5365d1c29771d3564f1d6"/>
+		<rom name="dcex.26m" size="4194304" crc="1251bf0d" sha1="3e13c2d56e54adf2b199d53c8c5b9dfbf634cc78"/>
+		<rom name="dcex.28m" size="4194304" crc="340cb873" sha1="f09b55126676c605485219234801dd3a47468254"/>
+		<rom name="dcex.01" size="131072" crc="0210d14a" sha1="56e5bff706a5d367274b93bf6d5f0ed2a084190b"/>
+		<rom name="dcex.02" size="131072" crc="d5538518" sha1="7d9490bb54993a2fb39edd38d75bd48eaa1ab4e6"/>
+		<rom name="dcex.z80" size="262144" crc="da599d57" sha1="14d0be5517ac8cddd7df280e7bb4fc2e866ed4c5"/>
 		<rom name="dcex.z80b" size="524288" crc="0f966daa" sha1="905b49f5639d610739f35f218b9ea62b671e323d"/>
 		<rom name="vs2.11m" merge="vs2.11m" size="4194304" crc="d67e47b7" sha1="15a3f6779eccb10551ed94edf7e6e406a79b3de7"/>
 		<rom name="vs2.12m" merge="vs2.12m" size="4194304" crc="6d020a14" sha1="e98f862fac1e357c90949768bb2646263d9981a0"/>
-		<rom name="dcex.q3" size="8388608" crc="c86b11c6" sha1="76b56cf2c415ed48de7c3edc8e98433df37b5b64"/>
+		<rom name="dcex.q3" size="8388608" crc="dd1394a2" sha1="cc7bad01dba4c3d766233debb9ce6883e3b3b7b1"/>
 		<rom name="vsav2.key" merge="vsav2.key" size="20" crc="289028ce" sha1="35779f0284dc15591493c8ec75ecda801148f3e0"/>
 	</game>
 	<game name="dstlkcexj" cloneof="vsav2" romof="vsav2">
-		<description>Vampire Chronicle EX (Japan) [Enhanced rc1]</description>
+		<description>Vampire Chronicle EX (Japan) [Enhanced rc2]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="dcexj.03" size="524288" crc="2094ba6f" sha1="dddb346ddc6c8a08966e6cd67f39e52400e24272"/>
-		<rom name="dcexj.04" size="524288" crc="db658406" sha1="b998cfba45e5e3323e22628553d6b6c963102b06"/>
+		<rom name="dcexj.03" size="524288" crc="7a6be374" sha1="15c8e7467b4c21c0b1afa4ed9dd71cec36e904e2"/>
+		<rom name="dcexj.04" size="524288" crc="24296cdb" sha1="eb09028d47a85cfda9b5de59801f6c48e3f2e4a3"/>
 		<rom name="dcex.05" size="524288" crc="5fbed75f" sha1="d3a2e9b8524d1e2d8ddd7df6cdc674b913278eab"/>
 		<rom name="dcex.06" size="524288" crc="253b76ef" sha1="8ae803037f6036eec7628b5e903bba0ed38eda20"/>
 		<rom name="vs2j.07" merge="vs2j.07" size="524288" crc="8f885809" sha1="69dac07e1f483b6478f792d20a137d6a081fbea3"/>
 		<rom name="dcexj.08" size="524288" crc="712cb746" sha1="d6d3ef34a1b61152f51889797f81ac905a226786"/>
 		<rom name="vs2j.09" merge="vs2j.09" size="524288" crc="fac3c217" sha1="0e9dd54e401e6d7c4fe81107ffd27e42ca810fcb"/>
-		<rom name="dcex.10" size="524288" crc="72a6633d" sha1="46b4d125772dd2809229f756a4559a4aaca9d3dd"/>
-		<rom name="dcexj.prg" size="4194304" crc="94d3b122" sha1="4b8eca1101782a2439ac41b1dd4b9925b465c9e6"/>
-		<rom name="dcexj.prg2" size="4194304" crc="d2404efc" sha1="818f547ffe2393196b1ab06df26c429b6b3e2b4a"/>
-		<rom name="dcexj.13m" size="4194304" crc="4a34d7eb" sha1="8c3a986b6eec972aae981c54be23975bf1ad4bb2"/>
-		<rom name="dcexj.15m" size="4194304" crc="af283590" sha1="9216bcdab08b209f970a88900614797c2903fc0a"/>
-		<rom name="dcexj.17m" size="4194304" crc="8d4c7967" sha1="320a97543f5fe388b2e35c6ac593bba3751d4545"/>
-		<rom name="dcexj.19m" size="4194304" crc="a910d1af" sha1="9d23653d078c9d711fa591a6d385d9dc71c12cfd"/>
+		<rom name="dcex.10" size="524288" crc="3cdaeb38" sha1="6839102ca37b2a33d44ac5598561497420a00040"/>
+		<rom name="dcexj.prg" size="4194304" crc="99fcc336" sha1="d93b8491e59cbfc0a63355b7e94b7a73baaeae72"/>
+		<rom name="dcexj.prg2" size="4194304" crc="b2db4bc8" sha1="c9c5f7a406c1d317f9def5b595612e48d7f8719d"/>
+		<rom name="dcexj.13m" size="4194304" crc="cde2f873" sha1="90da6a9488d915f2255f00f4f469504079dc3bf9"/>
+		<rom name="dcexj.15m" size="4194304" crc="a52f3cea" sha1="6a63546eda9a5fd3593a4d37a2183e66fdf5be23"/>
+		<rom name="dcexj.17m" size="4194304" crc="c6a0a7ba" sha1="1e2431ffb57b09bb092bf75f738b39ad191c74bb"/>
+		<rom name="dcexj.19m" size="4194304" crc="cb5a0c0a" sha1="81a8c67ca8416aadd15c13db8e434573c04dc7a6"/>
 		<rom name="vs2.14m" merge="vs2.14m" size="4194304" crc="cd09bd63" sha1="e582b20a948ae54f52590496051688dbfae2bc9c"/>
 		<rom name="vs2.16m" merge="vs2.16m" size="4194304" crc="e0182c15" sha1="a924d53ab39f4d85173bdb92a197dde2db0dc3f7"/>
 		<rom name="vs2.18m" merge="vs2.18m" size="4194304" crc="778dc4f6" sha1="8d0cd1c387b4b6ac7f92bb2e5a25983856328cdc"/>
 		<rom name="vs2.20m" merge="vs2.20m" size="4194304" crc="605d9d1d" sha1="99bc27557741527ca678d7b6307164bc04ebedc6"/>
-		<rom name="dcex.21m" size="4194304" crc="7d31389e" sha1="0fc49566bdbc7c5bfae98a7df787e934d001f54a"/>
-		<rom name="dcex.23m" size="4194304" crc="1ff174db" sha1="7b9ea9fd6d4e2deed4fa10bb4deccc1bc1fa09fe"/>
-		<rom name="dcex.25m" size="4194304" crc="ffe84eb4" sha1="62a278c23e9238c0d1190d48a2c072f69b5a17db"/>
-		<rom name="dcex.27m" size="4194304" crc="805ac4c9" sha1="f1e1a00de4729064147bb918f28c88c5fe230b39"/>
-		<rom name="dcexj.22m" size="4194304" crc="8696b3fb" sha1="766c7485db51d2e94527cae73b64d46f011f7b47"/>
-		<rom name="dcexj.24m" size="4194304" crc="6744ec27" sha1="51d4ab357f2b7fa401db2dec2c7fe20c2c8add12"/>
-		<rom name="dcexj.26m" size="4194304" crc="da77a04e" sha1="c94566782696f844e5b83e240b5f11d7ec03ddd7"/>
-		<rom name="dcexj.28m" size="4194304" crc="400a8f87" sha1="f2c32eefb254f689417a2a666c21b60db17e5c11"/>
-		<rom name="dcex.01" size="131072" crc="3e720d8d" sha1="d146bf79d5526cff0b6ccfdeea53a384f56891d2"/>
-		<rom name="dcex.02" size="131072" crc="4d6c54ef" sha1="18d594dcb2224260f2d640802d976cc8225ef2c8"/>
-		<rom name="dcex.z80" size="262144" crc="9556da49" sha1="4c0101f303988b17176b53700ed43f7ddd6b5d12"/>
+		<rom name="dcex.21m" size="4194304" crc="79c60eeb" sha1="6af781e84c9d32fe726b8b99694f7bff56500577"/>
+		<rom name="dcex.23m" size="4194304" crc="b881ae8f" sha1="bd5116b00f9c778e549f888f14b98b7ecfb18f09"/>
+		<rom name="dcex.25m" size="4194304" crc="86239a83" sha1="cc21d19f9f3d8d4ff05ed6de823700499132daf7"/>
+		<rom name="dcex.27m" size="4194304" crc="6e3c0c09" sha1="4fd5392ca3c6a7c1b21c237a6b48e3918a3dbd43"/>
+		<rom name="dcexj.22m" size="4194304" crc="b1075ae9" sha1="a42eddbd9d129ea2d79369f134d5e2a041fb9652"/>
+		<rom name="dcexj.24m" size="4194304" crc="b17c7d16" sha1="954014c6768b48ab2defdc56ed534b6ec8fc6f12"/>
+		<rom name="dcexj.26m" size="4194304" crc="380f152e" sha1="2d3a8c1cd0abd1161f26e972a07553e0ba863d29"/>
+		<rom name="dcexj.28m" size="4194304" crc="ed05926e" sha1="5332e84a0cc7909845b50b8e1c12acdaff9f5461"/>
+		<rom name="dcex.01" size="131072" crc="0210d14a" sha1="56e5bff706a5d367274b93bf6d5f0ed2a084190b"/>
+		<rom name="dcex.02" size="131072" crc="d5538518" sha1="7d9490bb54993a2fb39edd38d75bd48eaa1ab4e6"/>
+		<rom name="dcex.z80" size="262144" crc="da599d57" sha1="14d0be5517ac8cddd7df280e7bb4fc2e866ed4c5"/>
 		<rom name="dcex.z80b" size="524288" crc="0f966daa" sha1="905b49f5639d610739f35f218b9ea62b671e323d"/>
 		<rom name="vs2.11m" merge="vs2.11m" size="4194304" crc="d67e47b7" sha1="15a3f6779eccb10551ed94edf7e6e406a79b3de7"/>
 		<rom name="vs2.12m" merge="vs2.12m" size="4194304" crc="6d020a14" sha1="e98f862fac1e357c90949768bb2646263d9981a0"/>
-		<rom name="dcex.q3" size="8388608" crc="c86b11c6" sha1="76b56cf2c415ed48de7c3edc8e98433df37b5b64"/>
+		<rom name="dcex.q3" size="8388608" crc="dd1394a2" sha1="cc7bad01dba4c3d766233debb9ce6883e3b3b7b1"/>
 		<rom name="vsav2.key" merge="vsav2.key" size="20" crc="289028ce" sha1="35779f0284dc15591493c8ec75ecda801148f3e0"/>
 	</game>
 	<game name="dstlkex" cloneof="vampj" romof="vampj">
-		<description>Darkstalkers: The Night Warriors (USA 940705) [EX rc1]</description>
+		<description>Darkstalkers: The Night Warriors (USA 940705) [EX rc2]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="vamex.03a" size="524288" crc="4632ccd9" sha1="8393bf8f7e690a7fe2ac48bfdb6b597b5ce4c186"/>
-		<rom name="vamex.04b" size="524288" crc="02ff804f" sha1="f8941b57529f16ad309eeb346d8afe2902cdf70a"/>
+		<rom name="vamex.03a" size="524288" crc="24f95fc3" sha1="99f8d9e7130d8a35e85b72cf102c0a122e6739f3"/>
+		<rom name="vamex.04b" size="524288" crc="413deabe" sha1="06b1eab183054c7f3c4f2a7beb4093dfd439700f"/>
 		<rom name="vamex.05a" size="524288" crc="45304bd3" sha1="8eed8d4ed7efac8ca7c8de9596cb5134372ce4f2"/>
 		<rom name="vamex.06a" size="524288" crc="23afa78b" sha1="75fd2bd1b7d15ac51e2fa60c94b08463c47449b6"/>
 		<rom name="vamex.07a" size="524288" crc="cc6f6d00" sha1="feaa3f14959e6e6bdb0928cf0b2eb1ca897cba77"/>
 		<rom name="vamj.08a" merge="vamj.08a" size="524288" crc="4b89f41f" sha1="bd78f33a6d448655eecf7448921d282b302fa4cb"/>
 		<rom name="vamex.09a" size="524288" crc="30b930f3" sha1="348c7f37a1b47620d1b5372a084d09cd97b578bc"/>
-		<rom name="vamex.10a" size="524288" crc="74d3dcc8" sha1="bbb1e3c95b6d030bc391e56604f6617225b95176"/>
+		<rom name="vamex.10a" size="524288" crc="e3ff152a" sha1="d0899266b6f46de0c24b5ab4165b44e89121a70d"/>
 		<rom name="vamex.13m" size="4194304" crc="a0d67452" sha1="9de5d95a63e9d19425a8b9d3321544d6a2b6ac1e"/>
 		<rom name="vamex.15m" size="4194304" crc="91ad50c9" sha1="b5b190cee62ca80319bcdbfc82c28b934142b987"/>
 		<rom name="vamex.17m" size="4194304" crc="2e9e821a" sha1="6355cc1cc3222b111bcb395a888e3fc62a10de0d"/>
@@ -1011,16 +1015,16 @@
 		<rom name="vampj.key" merge="vampj.key" size="20" crc="8418cc6f" sha1="e7128ac94fc7c37a64e4640db08f1769215769e5"/>
 	</game>
 	<game name="dstlkexj" cloneof="vampj" romof="vampj">
-		<description>Vampire: The Night Warriors (Japan 940705) [EX rc1]</description>
+		<description>Vampire: The Night Warriors (Japan 940705) [EX rc2]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="vamexj.03a" size="524288" crc="390fc7b4" sha1="78e6cf2c5d4d15c5168d5b6bf55cd4cad21c3549"/>
-		<rom name="vamexj.04b" size="524288" crc="88689ec0" sha1="b8c3311bd4d71616ed29069a0e212881d6b16796"/>
+		<rom name="vamexj.03a" size="524288" crc="a5ca9907" sha1="7020dc908d9842f0900d24176b5cb0530c763243"/>
+		<rom name="vamexj.04b" size="524288" crc="cbaaf431" sha1="1f6612f860b6678d05870ae841b75bfabcf5dcd9"/>
 		<rom name="vamex.05a" size="524288" crc="45304bd3" sha1="8eed8d4ed7efac8ca7c8de9596cb5134372ce4f2"/>
 		<rom name="vamex.06a" size="524288" crc="23afa78b" sha1="75fd2bd1b7d15ac51e2fa60c94b08463c47449b6"/>
 		<rom name="vamex.07a" size="524288" crc="cc6f6d00" sha1="feaa3f14959e6e6bdb0928cf0b2eb1ca897cba77"/>
 		<rom name="vamj.08a" merge="vamj.08a" size="524288" crc="4b89f41f" sha1="bd78f33a6d448655eecf7448921d282b302fa4cb"/>
 		<rom name="vamexj.09a" size="524288" crc="188d6ef0" sha1="6f73c6c68e67dfe6caac0206e45f0e23f36d18df"/>
-		<rom name="vamexj.10a" size="524288" crc="69246ff0" sha1="f2baabc74f0fbdf5f7eb76fca19413a985327a92"/>
+		<rom name="vamexj.10a" size="524288" crc="fe08a612" sha1="3a46b5dd1785426630fa88b330cb92632e5a12be"/>
 		<rom name="vamexj.13m" size="4194304" crc="58da88f7" sha1="6dae5e6c251d59686eb5ee93da922e49ed81a9f8"/>
 		<rom name="vamexj.15m" size="4194304" crc="804baee1" sha1="144df67c6376f31a9370b4f68f33e246862cf2d4"/>
 		<rom name="vamexj.17m" size="4194304" crc="02c74fd2" sha1="e58061614662cc44f23cabd27bf9a1877b48ab51"/>
@@ -1327,6 +1331,8 @@
 	</game>
 	<game name="ganbare">
 		<description>Ganbare! Marine Kun (Japan 2K0411)</description>
+		<year>2000</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="mrnj_23d.8f" size="524288" crc="f929be72" sha1="d175bdcace469277479ef85bf4e1b9d5a63cffde"/>
 		<rom name="mrnj_01.3a" size="524288" crc="3f878020" sha1="b18faa50d88c76d19db1af73cf4b3095e928f51f"/>
 		<rom name="mrnj_02.4a" size="524288" crc="3e5624d8" sha1="502e4897916af1c9e121b096de1369d06f1ffe87"/>
@@ -1470,7 +1476,9 @@
 		<rom name="gmahou.key" size="20" crc="76a5e659" sha1="7babf076dee618ec9f88d8ca0eaef6af29c43a3b"/>
 	</game>
 	<game name="gulunpa">
-		<description>Gulun.Pa! (Japan 931220 L, prototype)</description>
+		<description>Gulun.Pa! (Japan 931220 L) (prototype)</description>
+		<year>1993</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="26" size="131072" crc="f30ffa29" sha1="9e70daf4229485dc5700b074dba55839c7357351"/>
 		<rom name="30" size="131072" crc="5d35f737" sha1="47b6bfa6eaa512684e12c23162243d1a21cb1a7a"/>
 		<rom name="1" size="524288" crc="b55e648f" sha1="e22eec707b3b1ad8fb93c0f2df41ccf72cd03440"/>
@@ -1523,6 +1531,58 @@
 		<rom name="hs2.11m" merge="hs2.11m" size="8388608" crc="0e15c359" sha1="176108b0d76d821a849324680aba0cd04b5016c1"/>
 		<rom name="hsf2a.key" size="20" crc="2cd9eb99" sha1="65f999569d8479bb8d27ba8c3e3c92f880b69195"/>
 	</game>
+	<game name="hsf2ex" cloneof="hsf2" romof="hsf2">
+		<description>Hyper Street Fighter II: The Anniversary Edition (USA) [EX rc2]</description>
+		<manufacturer>Steve Gordon (strygo)</manufacturer>
+		<rom name="hs2ex.03c" size="524288" crc="63fffa26" sha1="d4e0311d0e675d82d0b87c46f906db0badac6693"/>
+		<rom name="hs2ex.04b" size="524288" crc="b51f64a8" sha1="6d0e57713e678475bf0e674959f4a3e3def22ce8"/>
+		<rom name="hs2ex.05" size="524288" crc="1d79426d" sha1="625099ddc5c44f398e5ff6e2c4b4190c7054aecf"/>
+		<rom name="hs2ex.06" size="524288" crc="2e89d519" sha1="85bb653c6190201ca6dc15cd21fbc6d2f08ce2b2"/>
+		<rom name="hs2ex.07" size="524288" crc="02a90db1" sha1="17ffc8fad55c238b045fae861ef908a79d0425ed"/>
+		<rom name="hs2ex.08" size="524288" crc="ae2986bf" sha1="8dfdf1d822774546e6f375d137b91922252c4e93"/>
+		<rom name="hs2ex.09" size="524288" crc="fb4b83ee" sha1="e68151eff023682eaffa9926bfcc8ce7a672b256"/>
+		<rom name="hs2ex.10" size="524288" crc="232fc42b" sha1="11a545238ef8e843ca5f719a9677d1fb7c2351ee"/>
+		<rom name="hs2ex.full.prg" size="4194304" crc="730bc48f" sha1="2ad6c61c87881281e02a30b1b607ab22b0d822a5"/>
+		<rom name="hs2ex.13m" size="8388608" crc="95048463" sha1="9c3904d5f08fb676ef12a354b95341361b536afd"/>
+		<rom name="hs2ex.15m" size="8388608" crc="e4f0f320" sha1="9b2adc258484497b2741264b8d199d1c7a96af7f"/>
+		<rom name="hs2ex.17m" size="8388608" crc="8c717b1c" sha1="c97b770601e3d4411917cb10e1b46ac92b29e171"/>
+		<rom name="hs2ex.19m" size="8388608" crc="ba25ff1a" sha1="37f0cdda1627cc7661966b9bca28d5e79558c720"/>
+		<rom name="hs2ex.14m" size="8388608" crc="300d1b51" sha1="371e153065e3506a5b4883d3646107f93d21a47d"/>
+		<rom name="hs2ex.16m" size="8388608" crc="9c752993" sha1="1d887e9fdbe5e7b31e40a48cfbe9baef109178b7"/>
+		<rom name="hs2ex.18m" size="8388608" crc="ba84afc6" sha1="c7b19c175676891517064e7ae2452f9436b1d1b4"/>
+		<rom name="hs2ex.20m" size="8388608" crc="b9013450" sha1="59eb95b815eb4dfef5cbfb24f804c4fbac0d4858"/>
+		<rom name="hs2ex.01" size="131072" crc="f25eb6dc" sha1="050e963d9fae79acccb0bbef2454337fe1c5edcd"/>
+		<rom name="hs2ex.02" size="131072" crc="2062b482" sha1="f80bd7414dca54eb6bddef105d8ba8c565e189db"/>
+		<rom name="hs2ex.11m" size="8388608" crc="7a0d0285" sha1="76d63aed07037bd50495ae648f75187671d2da36"/>
+		<rom name="hs2ex.q3" size="8388608" crc="bfc7a971" sha1="7045c6534ab8375c02ea5c6d533eb061cf5a7c29"/>
+		<rom name="hsf2j.key" size="20" crc="19455a93" sha1="925cee29b37cb7a4048383ac715ad96f83280d37"/>
+	</game>
+	<game name="hsf2exj" cloneof="hsf2" romof="hsf2">
+		<description>Hyper Street Fighter II: The Anniversary Edition (Japan) [EX rc2]</description>
+		<manufacturer>Steve Gordon (strygo)</manufacturer>
+		<rom name="hs2exj.03c" size="524288" crc="068c827e" sha1="86fe74a16736bb33096ceb8a64f9e3c2f5c8acca"/>
+		<rom name="hs2exj.04b" size="524288" crc="72af19cc" sha1="43a6336988d54a7da6b07130a90820f1eadf052a"/>
+		<rom name="hs2exj.05" size="524288" crc="c0747bd2" sha1="8207e1d5eff60cc16cc1fc84ad3f4605c507679b"/>
+		<rom name="hs2exj.06" size="524288" crc="a0966882" sha1="850adc7c403f7c3cb7c8aee0037de4036ae3d20f"/>
+		<rom name="hs2exj.07" size="524288" crc="0c1d0d7a" sha1="532073fd7be1d87726fa4e299e72d63a7ab4f4ae"/>
+		<rom name="hs2exj.08" size="524288" crc="c7fd1976" sha1="15e7ca86f2b34ccfb77267b823ca13235b8ce78e"/>
+		<rom name="hs2exj.09" size="524288" crc="2e0ea32e" sha1="a0789419c9ec7124f00b5df015b3f7e3c9f4da9f"/>
+		<rom name="hs2exj.10" size="524288" crc="a1918d2f" sha1="18079a5372da9bda0530b1de3d50a7d2a651de94"/>
+		<rom name="hs2exj.full.prg" size="4194304" crc="231ae675" sha1="2ed07bcbf8687c61742d126a22cf8183b15e25a5"/>
+		<rom name="hs2exj.13m" size="8388608" crc="96d0902e" sha1="88a7ffb958f94fcde6270b456e8d5dfe85c42c77"/>
+		<rom name="hs2exj.15m" size="8388608" crc="f9b16b5b" sha1="1e6bb4e72ce4e0c75c24b14ad12cd97e1c7309bc"/>
+		<rom name="hs2exj.17m" size="8388608" crc="0d34540f" sha1="ed9427a61ce742edc1149b4e4be062a6b11c93da"/>
+		<rom name="hs2exj.19m" size="8388608" crc="1e378ffb" sha1="4f049757e7c8b6ce1a782fe7b9168e3ae419a645"/>
+		<rom name="hs2exj.14m" size="8388608" crc="9c7a716a" sha1="2381c31d4497931b850dd35436fbf7dde9bbf617"/>
+		<rom name="hs2exj.16m" size="8388608" crc="c45f274d" sha1="05829d38800e66ef54f219bfc2b9a47836dd06b9"/>
+		<rom name="hs2exj.18m" size="8388608" crc="84692acd" sha1="08f2370f53c9b4265319b57f068dc59f19c39025"/>
+		<rom name="hs2exj.20m" size="8388608" crc="4fd8def7" sha1="950ca5a153591b0751c5dd9f3e5097bd71110807"/>
+		<rom name="hs2exj.01" size="131072" crc="aa05b0cc" sha1="c5c2c951e40fc3bfa8c866718cfa842652a3b0c3"/>
+		<rom name="hs2exj.02" size="131072" crc="8ddddd60" sha1="6c9e4119e83dd4ffd3a53711d2142fe635a51f12"/>
+		<rom name="hs2ex.11m" size="8388608" crc="7a0d0285" sha1="76d63aed07037bd50495ae648f75187671d2da36"/>
+		<rom name="hs2exj.q3" size="8388608" crc="cdd9e6a2" sha1="85ad6883eb2fe920f661bc9ebaaf2f45ea8241b1"/>
+		<rom name="hsf2j.key" size="20" crc="19455a93" sha1="925cee29b37cb7a4048383ac715ad96f83280d37"/>
+	</game>
 	<game name="hsf2j" cloneof="hsf2" romof="hsf2">
 		<description>Hyper Street Fighter II: The Anniversary Edition (Japan 040202)</description>
 		<year>2004</year>
@@ -1566,6 +1626,8 @@
 	</game>
 	<game name="jyangoku">
 		<description>Jyangokushi: Haoh no Saihai (Japan 990527)</description>
+		<year>1999</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="majj.03" size="524288" crc="4614a3b2" sha1="f7226006feafaf561046ae7fce18bf62289d41df"/>
 		<rom name="maj1_d.simm1" size="2097152" crc="ba0fe27b" sha1="60a4fdee8da663777af1e126a1aa6308c9d9a5a9"/>
 		<rom name="maj1_c.simm1" size="2097152" crc="2cd141bf" sha1="57ec73ea24d594fc1e4d2d194a3c548a7043666e"/>
@@ -1877,6 +1939,8 @@
 	</game>
 	<game name="mmancp2u" cloneof="megaman" romof="megaman">
 		<description>Mega Man: The Power Battle (CPS2, USA 951006, SAMPLE Version)</description>
+		<year>1995</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="rcmu.03b" size="524288" crc="c39f037f" sha1="eefc5aa0fde322c6f895a37399424060c702a459"/>
 		<rom name="rcmu.04b" size="524288" crc="cd6f5e99" sha1="46d5298bdf7dd3ccfe5d491c61f3c2e2da011e3b"/>
 		<rom name="rcm.05b" merge="rcmu_21a.6f" size="524288" crc="4376ea95" sha1="7370ceffca513aa9f68a74f6869d561476589200"/>
@@ -1988,6 +2052,8 @@
 	</game>
 	<game name="mpumpkin">
 		<description>Magical Pumpkin: Puroland de Daibouken (Japan 960712)</description>
+		<year>1996</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="mpa_23.8f" size="524288" crc="38b9883a" sha1="94a89a360a502f209aa905e7eb2f1d472960850f"/>
 		<rom name="mpa_01.3a" size="524288" crc="7c8c0c22" sha1="29659c37a519470452afcd553a501788ad56dc1e"/>
 		<rom name="mpa_02.4a" size="524288" crc="23f95339" sha1="09227f55ecdf86265e85ea3d09e0a829a1220f3a"/>
@@ -2804,16 +2870,16 @@
 		<rom name="nwarr.key" size="20" crc="618a13ca" sha1="b22762b9e85f0e70e0ec4833bcca7c5b6b902c4c"/>
 	</game>
 	<game name="nwarrex" cloneof="vhuntj" romof="vhuntj">
-		<description>Night Warriors: Darkstalkers' Revenge (USA 950316) [EX rc1]</description>
+		<description>Night Warriors: Darkstalkers' Revenge (USA 950316) [EX rc2]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="vphex.03f" size="524288" crc="4c672835" sha1="f591b6ccc958bf8ba506e020602d0607371a3a21"/>
+		<rom name="vphex.03f" size="524288" crc="d896fb4d" sha1="200c1d08d69632f37177a377b2a15afc35fa6e4a"/>
 		<rom name="vphex.04c" size="524288" crc="53f8f199" sha1="2c31fa9e5e0169603dc8689d0a0136e4bc45a0ff"/>
 		<rom name="vphex.05d" size="524288" crc="7a4c77c7" sha1="4dfcdce39710130a844c8ff99ef9406a43c8f8d6"/>
 		<rom name="vphj.06c" merge="vphj.06c" size="524288" crc="ac3bd3d5" sha1="c0aa04c43dba2876d97d95fffd4766a28193b300"/>
 		<rom name="vphj.07b" merge="vphj.07b" size="524288" crc="0761309f" sha1="7c6f9ec4d93ea9dbd634142558baaaf170cd4c76"/>
 		<rom name="vphj.08b" merge="vphj.08b" size="524288" crc="5a5c2bf5" sha1="296c6a5a0062b58bc71a297bc8b27eea099c8518"/>
 		<rom name="vphex.09b" size="524288" crc="d39f8352" sha1="3826a81e83fb6ee2f62a632dc84e0ed6ef8dde5a"/>
-		<rom name="vphex.10b" size="524288" crc="b2b30682" sha1="3b02eb6846a9f630c386eb221f37ac475fce7fd3"/>
+		<rom name="vphex.10b" size="524288" crc="b2f96cb6" sha1="9a89b2d552f61ddc15e142197e2a37bae6ee4b94"/>
 		<rom name="vphex.13m" size="4194304" crc="da6e5f0d" sha1="9a6b6ab7d4409e8e682e6d09a8b9fbc13cc0b40c"/>
 		<rom name="vphex.15m" size="4194304" crc="82fe8661" sha1="593b0b3bb8e950204d04ff65791aeb9e7f46d027"/>
 		<rom name="vph.17m" merge="vph.17m" size="4194304" crc="4f2408e0" sha1="cd49c6b3c7e6470c6058f98ccc5210b052bb13e2"/>
@@ -2829,9 +2895,9 @@
 		<rom name="vhuntj.key" merge="vhuntj.key" size="20" crc="72854f68" sha1="657a4484c40a8b583abd74a8c7f0524ec6199dd2"/>
 	</game>
 	<game name="nwarrexj" cloneof="vhuntj" romof="vhuntj">
-		<description>Vampire Hunter: Darkstalkers' Revenge (Japan 950316) [EX rc1]</description>
+		<description>Vampire Hunter: Darkstalkers' Revenge (Japan 950316) [EX rc2]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="vphexj.03f" size="524288" crc="dfe33ad6" sha1="71d61bf5c6da9546a5874cbcd10ac3f45dcf04b0"/>
+		<rom name="vphexj.03f" size="524288" crc="8c6951cc" sha1="09a02ad94cc1f4552f6e655b9aba6d02e76445a0"/>
 		<rom name="vphexj.04c" size="524288" crc="6c6ce49c" sha1="878e3d3307390f36580fe20ff85d234016ce4426"/>
 		<rom name="vphexj.05d" size="524288" crc="53fd4b31" sha1="442bfbd57f352778a476761298cb79de788532ef"/>
 		<rom name="vphj.06c" merge="vphj.06c" size="524288" crc="ac3bd3d5" sha1="c0aa04c43dba2876d97d95fffd4766a28193b300"/>
@@ -2854,16 +2920,16 @@
 		<rom name="vhuntj.key" merge="vhuntj.key" size="20" crc="72854f68" sha1="657a4484c40a8b583abd74a8c7f0524ec6199dd2"/>
 	</game>
 	<game name="nwarrru" cloneof="vhuntj" romof="vhuntj">
-		<description>Night Warriors: Darkstalkers' Revenge (USA 950316) [English Restoration rc2]</description>
+		<description>Night Warriors: Darkstalkers' Revenge (USA 950316) [English Restoration rc3]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="vphj.03f" size="524288" crc="6b0dc5c2" sha1="167ccc93125e6b4c90b68ebdeeab813f9228d866"/>
+		<rom name="vphj.03f" size="524288" crc="5403b5ba" sha1="bed0d2787fee4d57fb68d56c3d366be0af66d756"/>
 		<rom name="vphj.04c" size="524288" crc="949779aa" sha1="7ae416dd770ac769694fa62a9f0fbee322291fcc"/>
 		<rom name="vphj.05d" size="524288" crc="ca91a84e" sha1="6360414c2703c01c1a81d9505cce7867dc968059"/>
 		<rom name="vphj.06c" merge="vphj.06c" size="524288" crc="ac3bd3d5" sha1="c0aa04c43dba2876d97d95fffd4766a28193b300"/>
 		<rom name="vphj.07b" merge="vphj.07b" size="524288" crc="0761309f" sha1="7c6f9ec4d93ea9dbd634142558baaaf170cd4c76"/>
 		<rom name="vphj.08b" merge="vphj.08b" size="524288" crc="5a5c2bf5" sha1="296c6a5a0062b58bc71a297bc8b27eea099c8518"/>
 		<rom name="vphj.09b" size="524288" crc="d39f8352" sha1="3826a81e83fb6ee2f62a632dc84e0ed6ef8dde5a"/>
-		<rom name="vphj.10b" size="524288" crc="36e38766" sha1="61386e053b5fa6e5fe58e84048c0c70705f8a479"/>
+		<rom name="vphj.10b" size="524288" crc="36a9ed52" sha1="2d0d36b61125784a8a6224e896690e9ea5d2ceda"/>
 		<rom name="vph.13m" size="4194304" crc="da6e5f0d" sha1="9a6b6ab7d4409e8e682e6d09a8b9fbc13cc0b40c"/>
 		<rom name="vph.15m" size="4194304" crc="82fe8661" sha1="593b0b3bb8e950204d04ff65791aeb9e7f46d027"/>
 		<rom name="vph.17m" merge="vph.17m" size="4194304" crc="4f2408e0" sha1="cd49c6b3c7e6470c6058f98ccc5210b052bb13e2"/>
@@ -2915,6 +2981,8 @@
 	</game>
 	<game name="pmonster">
 		<description>Gamushara Battle! Puchi Monster (Japan 990519)</description>
+		<year>1999</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="gbpj_23a.8f" size="524288" crc="52ef2d85" sha1="e6ec80159474e974987c6057a989d71ccb9b1b89"/>
 		<rom name="gbpj_01.3a" size="524288" crc="a7bea5bb" sha1="57b594afcc4b42d7c61bab90574d45a53c2a4237"/>
 		<rom name="gbpj_02.4a" size="524288" crc="357b76ec" sha1="247e18e0a289d833d6c0268265f775148c498378"/>
@@ -2930,6 +2998,8 @@
 	</game>
 	<game name="pnickj">
 		<description>Pnickies (Japan 940608)</description>
+		<year>1994</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="pnij_36.12f" size="131072" crc="2d4ffb2b" sha1="6e49cf89a36834fd1de8b4b860fe66f3d7d67a84"/>
 		<rom name="pnij_42.12h" size="131072" crc="c085dfaf" sha1="a31ededc3413ec4f3f5e3a1fb615b60c6197f4a5"/>
 		<rom name="pnij_09.4b" size="131072" crc="48177b0a" sha1="eba5de6cd9bb0c4ad76a13bddc9cdeb2e4380122"/>
@@ -2954,6 +3024,8 @@
 	</game>
 	<game name="pokonyan">
 		<description>Pokonyan! Balloon (Japan 940322)</description>
+		<year>1994</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="xmqq-12f.bin" size="131072" crc="196297bf" sha1="4724c4ccb755d3d457f5224d4c4ea860664d3b10"/>
 		<rom name="xmqq-12h.bin" size="131072" crc="2d7ee2e9" sha1="af9f8c346e36b4bd6284913129782187e242aa3f"/>
 		<rom name="xmqq-13f.bin" size="131072" crc="8f6abf26" sha1="e9918abc5ca02c8b3f3b5b2410aedc350dc12ec2"/>
@@ -3172,6 +3244,8 @@
 	</game>
 	<game name="qndream">
 		<description>Quiz Nanairo Dreams: Nijiirochou no Kiseki (Japan 960826)</description>
+		<year>1996</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="tqzj.03a" size="524288" crc="7acf3e30" sha1="5e2a697f98185731afc4130286a2699033dd02af"/>
 		<rom name="tqzj.04" size="524288" crc="f1044a87" sha1="3fd6e5dd6be8c037c8a77cb840bf7d387497a98b"/>
 		<rom name="tqzj.05" size="524288" crc="4105ba0e" sha1="73aacdf4176029f8e21506319e41ce03ed480122"/>
@@ -3187,6 +3261,8 @@
 	</game>
 	<game name="qtono2j">
 		<description>Quiz Tonosama no Yabou 2: Zenkoku-ban (Japan 950123)</description>
+		<year>1995</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="tn2j_30.11e" size="131072" crc="9226eb5e" sha1="91649974f9652caed90eb28ec6caf4fe61f5d279"/>
 		<rom name="tn2j_37.11f" size="131072" crc="d1d30da1" sha1="7ca1695ed804b5860d4c15964cdbb922db3918ee"/>
 		<rom name="tn2j_31.12e" size="131072" crc="015e6a8a" sha1="0835bec4867438a167bd01e3550090c88e7ae779"/>
@@ -3603,14 +3679,14 @@
 		<rom name="sz2.12m" size="2097152" crc="2237bc53" sha1="96d5693047e4cf1ed10a8ee1905cea267a278e92"/>
 	</game>
 	<game name="sfa2ex" cloneof="sfz2al" romof="sfz2al">
-		<description>Street Fighter Alpha 2 EX (USA) [Enhanced rc6]</description>
+		<description>Street Fighter Alpha 2 EX (USA) [Enhanced rc7]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="szaa.03" size="524288" crc="364acc47" sha1="7a32cba9888bc35709e528a9337e653941165768"/>
-		<rom name="szaa.04" size="524288" crc="2dd78ce9" sha1="17fd32b998a2c8df876f5c699fdb5b3030ea4e66"/>
-		<rom name="szaa.05" size="524288" crc="cce081ef" sha1="6e193cc061ac7b2cdb7ea42f74cff2ae028268c2"/>
+		<rom name="szaa.03" size="524288" crc="7dd08c89" sha1="c1c428e459eaa20b1c80aa0bcbe38cbe4def65c6"/>
+		<rom name="szaa.04" size="524288" crc="72d52cff" sha1="127aa3ac1da101cc9b14671567bca23c31e78335"/>
+		<rom name="szaa.05" size="524288" crc="6b45a015" sha1="b4cccb517e52ac4bbb517ad176b31e32b1603ac1"/>
 		<rom name="szaa.06" merge="szaa.06" size="524288" crc="cfc0e7a8" sha1="31ed58451c7a6ac88a8fccab369167694698f044"/>
-		<rom name="szaa.07" size="524288" crc="3871316e" sha1="8d4bf23de933705c42a39949db0c136a4f2b9a87"/>
-		<rom name="szaa.08" size="524288" crc="21bed5de" sha1="cd9876250122f6f8a59b5329cfbef87b7e8e8d2c"/>
+		<rom name="szaa.07" size="524288" crc="dadb758b" sha1="1a6179ccb8c5934852deb98575c169ea26199281"/>
+		<rom name="szaa.08" size="524288" crc="8f407d51" sha1="4889a3bbe7b4bada90968b8c2d99b203a13a1479"/>
 		<rom name="sza.13m" size="4194304" crc="e6916bd4" sha1="650977dcafea9456784c76a29a23fc6ab99573ad"/>
 		<rom name="sza.15m" size="4194304" crc="5318d916" sha1="66e96e3a0e1296b02684b0cd1f7264b0c962c06a"/>
 		<rom name="sza.17m" size="4194304" crc="d8913c84" sha1="4caf0bb53874ab84c20a166730348c9c074c402b"/>
@@ -3748,22 +3824,22 @@
 		<rom name="sfa3h.key" size="20" crc="1b34998c" sha1="d20e2b1bb2b90278a7667d525a022c6c05b8c778"/>
 	</game>
 	<game name="sfa3max" cloneof="sfa3" romof="sfa3">
-		<description>Street Fighter Alpha 3 MAX (USA) [Backport rc4]</description>
+		<description>Street Fighter Alpha 3 MAX (USA) [Backport rc5]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="sz3max.03c" size="524288" crc="b7884652" sha1="4bdfc8488083ec5831e3749e2ca82a764b30134e"/>
-		<rom name="sz3max.04c" size="524288" crc="8b09bdef" sha1="feda38356010d797a3e5ae7c060767198604ee0e"/>
-		<rom name="sz3max.05c" size="524288" crc="49e2fce9" sha1="1e3b5e33d6d507f43fe8a77257ddd7bcb643505a"/>
+		<rom name="sz3max.03c" size="524288" crc="dbd41e74" sha1="bdf8ebbc08c611baeeab28941ce00a61c1c23a46"/>
+		<rom name="sz3max.04c" size="524288" crc="09dd5086" sha1="d93be35d95db699feadb86f811d4fc4aadc5c241"/>
+		<rom name="sz3max.05c" size="524288" crc="d3bcaac1" sha1="f1b7e1abb436cacae9ffb752b1f2af285228b82b"/>
 		<rom name="sz3up.06c" size="524288" crc="5d665555" sha1="6ac1d1ce37c27c24e7d381928ed4cac871d27695"/>
 		<rom name="sz3up.07c" size="524288" crc="1c11e502" sha1="cb453a18f47c7bddba4d70b4982de388be5ce592"/>
 		<rom name="sz3upu.08c" size="524288" crc="5b028e0b" sha1="e65bb66431578508276d04cb0e526fa60cbe00c8"/>
-		<rom name="sz3max.09c" size="524288" crc="47403a26" sha1="46998d0f2331d54dfa80b9f909c1b90519a75cc5"/>
-		<rom name="sz3max.10b" size="524288" crc="30f386d5" sha1="f2c0c94ecb0c96512ff031a5ba52e846b359933d"/>
-		<rom name="sz3max.prg" size="4194304" crc="fbdef53a" sha1="4d985fa30d34f85a62c606916878ed60479a80ff"/>
-		<rom name="sz3max.win" size="4194304" crc="0370c96c" sha1="1e463c98641a7dd67fc65796db0cf9f0a5bcafaa"/>
-		<rom name="sz3max.13m" size="4194304" crc="2d5ed1b2" sha1="23ee99934acb0c8a40ad2cf47c419aec09413c59"/>
-		<rom name="sz3max.15m" size="4194304" crc="eb4a5ad4" sha1="08709fe966e0710af6930c21c790eb6c0d1bc501"/>
-		<rom name="sz3max.17m" size="4194304" crc="19176778" sha1="db382f99274721e00eba0820c6b9ab1498ec0ede"/>
-		<rom name="sz3max.19m" size="4194304" crc="79852579" sha1="2cb3eab6cef02ad3d460d4e6e673d523cd5ba9b2"/>
+		<rom name="sz3max.09c" size="524288" crc="206bebef" sha1="71c54033aec4cfab8a5c4146d4eb18822327f832"/>
+		<rom name="sz3max.10b" size="524288" crc="abb35617" sha1="4f4a25f12ed0a45629d0f873493a09a7069fdda9"/>
+		<rom name="sz3max.prg" size="4194304" crc="f7b70aa0" sha1="f8a34e039af1786d9e651a84840130b637adf569"/>
+		<rom name="sz3max.win" size="4194304" crc="a9f04d2b" sha1="58a23ae29ee062a599d73fb0271499679f7d5306"/>
+		<rom name="sz3max.13m" size="4194304" crc="d7ef4631" sha1="f829445a6a400fec55613a85395cdb71cdc657a7"/>
+		<rom name="sz3max.15m" size="4194304" crc="e924f92f" sha1="3b7e29f8ef0d180e210c9a709dd5460aff795828"/>
+		<rom name="sz3max.17m" size="4194304" crc="96f02be7" sha1="228c2636407582c29986643a4e3693090ffd4aaf"/>
+		<rom name="sz3max.19m" size="4194304" crc="9b2e2ecc" sha1="817484e6d2f505bf1665b6f9684842a7ab35e029"/>
 		<rom name="sz3upu.14m" size="4194304" crc="a464b71e" sha1="6f5575b75320142d522e11234c85ba90c156d58a"/>
 		<rom name="sz3upu.16m" size="4194304" crc="9c27b2d3" sha1="e1c0ac01de3dce80f8465de708c910e35ceaca9c"/>
 		<rom name="sz3upu.18m" size="4194304" crc="a9b270ee" sha1="5153feb9b4ee81a19d381a9ad5c5c017a1633de9"/>
@@ -3772,10 +3848,10 @@
 		<rom name="sz3max.23m" size="4194304" crc="23ae1095" sha1="55b4620cd23c74d109951fa49cf391219efe700c"/>
 		<rom name="sz3max.25m" size="4194304" crc="c43d6378" sha1="48c605e6c4dc712173de3a537c807a13266b72ba"/>
 		<rom name="sz3max.27m" size="4194304" crc="420e7ed2" sha1="879a5367bef86e959294f37688d1881332eb5c41"/>
-		<rom name="sz3max.22m" size="4194304" crc="f5bf8e13" sha1="f1b95fc5b19b2b2d54295c1ea1183fe85f824610"/>
-		<rom name="sz3max.24m" size="4194304" crc="7ea40f8e" sha1="6e88225a65e7635cf45c9ad07d409eeec4942211"/>
-		<rom name="sz3max.26m" size="4194304" crc="7ed7e691" sha1="ab18c491613fe090be8e94c232d809a204a6f133"/>
-		<rom name="sz3max.28m" size="4194304" crc="2d00379f" sha1="b0136085a989d7b5c46b156de03c50523d01b9b3"/>
+		<rom name="sz3max.22m" size="4194304" crc="82b4de4c" sha1="acb75d43a5caf77ea36f89519979bb9d88ee875e"/>
+		<rom name="sz3max.24m" size="4194304" crc="c52e6282" sha1="2c7bc71216c8e5290d4d24c5386ff15c8a98fbe9"/>
+		<rom name="sz3max.26m" size="4194304" crc="69eee1fc" sha1="1d2d3cd70a4dc745514f25a26ee064df17f44d79"/>
+		<rom name="sz3max.28m" size="4194304" crc="2638ad74" sha1="e63486f8769eb18adda7fe2fa1a2f7a3a27cf2ac"/>
 		<rom name="sz3max.01" size="131072" crc="96aaa9db" sha1="ea0022bf816544909e6aa5380c1ff15ba269ac46"/>
 		<rom name="sz3up.02" size="131072" crc="fed1a62c" sha1="54d055ccd3879c6d39936e6369ea01030c5962cb"/>
 		<rom name="sz3max.z80" size="262144" crc="ede3db47" sha1="1f7d4c386a9b36419e9902629144b3b95245b1c8"/>
@@ -3785,10 +3861,10 @@
 		<rom name="sfz3j.key" size="20" crc="d30cca8d" sha1="b05869902d4d5968d5f79ed6165eb4b78e1ddcdd"/>
 	</game>
 	<game name="sfa3ru" cloneof="sfa3" romof="sfa3">
-		<description>Street Fighter Alpha 3 (USA 980904) [English Restoration rc8]</description>
+		<description>Street Fighter Alpha 3 (USA 980904) [English Restoration rc9]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="sz3j.03c" size="524288" crc="38da4992" sha1="c420eb9bb49ca413c82aad896ec1852c5f937769"/>
-		<rom name="sz3j.04c" size="524288" crc="7033f13d" sha1="21aafa502ba48bc0d2fd62e66e7168757a8cc096"/>
+		<rom name="sz3j.03c" size="524288" crc="33de0069" sha1="085924f012a90f05a73e55a302390c6576ad9189"/>
+		<rom name="sz3j.04c" size="524288" crc="9e919e7c" sha1="3d95fea5fc1488f678978e14dabdb26caf4d9573"/>
 		<rom name="sz3.05c" merge="sz3.05c" size="524288" crc="57fd0a40" sha1="bc2d5f4d57117bbf58b1adb088e00424ef489e92"/>
 		<rom name="sz3.06c" merge="sz3.06c" size="524288" crc="f6305f8b" sha1="3fd1ebdbad96103aca604e950b488e52460a71ec"/>
 		<rom name="sz3.07c" merge="sz3.07c" size="524288" crc="6eab0f6f" sha1="f8d093dda65cf4e8a3000dc1b96355bb03dcb495"/>
@@ -3836,21 +3912,21 @@
 		<rom name="sfa3u.key" size="20" crc="4a8f98c1" sha1="11953de12ed8fbb6f60ad03b1ba5e22a429b7cfa"/>
 	</game>
 	<game name="sfa3up" cloneof="sfa3" romof="sfa3">
-		<description>Street Fighter Alpha 3 Upper (USA) [Backport rc7]</description>
+		<description>Street Fighter Alpha 3 Upper (USA) [Backport rc8]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="sz3upu.03c" size="524288" crc="40262829" sha1="32c94d97aad246bdb9c7728e4926aed978453d8b"/>
-		<rom name="sz3upu.04c" size="524288" crc="e5505514" sha1="709037217b3ec338802e591df81417a8ee34e050"/>
+		<rom name="sz3upu.03c" size="524288" crc="0d8e2d99" sha1="f39156b6c8b9d4869cdc1d760a763732edf17cb8"/>
+		<rom name="sz3upu.04c" size="524288" crc="d06abbf3" sha1="3518be732d2ee4c80822bf6dc8cc8207ca8a0230"/>
 		<rom name="sz3up.05c" size="524288" crc="e88579d0" sha1="4fe08059aabf8f6526eb3090cc63caddf70181e0"/>
 		<rom name="sz3up.06c" size="524288" crc="5d665555" sha1="6ac1d1ce37c27c24e7d381928ed4cac871d27695"/>
 		<rom name="sz3up.07c" size="524288" crc="1c11e502" sha1="cb453a18f47c7bddba4d70b4982de388be5ce592"/>
 		<rom name="sz3upu.08c" size="524288" crc="5b028e0b" sha1="e65bb66431578508276d04cb0e526fa60cbe00c8"/>
-		<rom name="sz3upu.09c" size="524288" crc="509f3e83" sha1="e9ce72b75f19b0f8cf8c789b5bc06585acaf5b9d"/>
-		<rom name="sz3upu.10b" size="524288" crc="4f89947b" sha1="b08f5224ede66ad9403247d709775c74e67accef"/>
-		<rom name="sz3upu.prg" size="4194304" crc="cbe65e62" sha1="258118d4a314783d031c8566102758a5724bf13b"/>
-		<rom name="sz3upu.13m" size="4194304" crc="d3cbe69c" sha1="898c737cbe57d44040eb21348732329e42309814"/>
-		<rom name="sz3upu.15m" size="4194304" crc="778c5719" sha1="cfcefdf37e1f04ef7d9d9cb8d0a7be3bd48e0e7f"/>
-		<rom name="sz3upu.17m" size="4194304" crc="fc86e7c5" sha1="a0646d7b99c82fdaf9376c8b9d885cce73b868e7"/>
-		<rom name="sz3upu.19m" size="4194304" crc="6b7eccee" sha1="a6d16405d51940aa0a4b58ad1d673e62926b01d1"/>
+		<rom name="sz3upu.09c" size="524288" crc="9451b8ac" sha1="4bc309dd94a3c055b938eeba53f5ad83aba6c0bc"/>
+		<rom name="sz3upu.10b" size="524288" crc="5b57ca09" sha1="2f037b0ddd18d6a306dcf0b04a734caca7eda1d2"/>
+		<rom name="sz3upu.prg" size="4194304" crc="b1681587" sha1="72d75410cbb1247f9d9092a97dec14cd1cfbb079"/>
+		<rom name="sz3upu.13m" size="4194304" crc="b4f2e975" sha1="68b8d7537f089a5c42db0396e9eca3a41d629b41"/>
+		<rom name="sz3upu.15m" size="4194304" crc="0943aa0a" sha1="9ba3ba60d0efb21d29f9702c99669e19eb7a6cf7"/>
+		<rom name="sz3upu.17m" size="4194304" crc="370019cd" sha1="e4f533158f64f2abeb651567643012b658fc157c"/>
+		<rom name="sz3upu.19m" size="4194304" crc="cdb475cc" sha1="d38724b6bebeacb52677d6708bb48f2c18b8fcab"/>
 		<rom name="sz3upu.14m" size="4194304" crc="a464b71e" sha1="6f5575b75320142d522e11234c85ba90c156d58a"/>
 		<rom name="sz3upu.16m" size="4194304" crc="9c27b2d3" sha1="e1c0ac01de3dce80f8465de708c910e35ceaca9c"/>
 		<rom name="sz3upu.18m" size="4194304" crc="a9b270ee" sha1="5153feb9b4ee81a19d381a9ad5c5c017a1633de9"/>
@@ -3859,10 +3935,10 @@
 		<rom name="sz3upu.23m" size="4194304" crc="14dac2a3" sha1="e1e0932491ccf9091931edec84ffbfd9770b344a"/>
 		<rom name="sz3upu.25m" size="4194304" crc="3db41faa" sha1="f4f6cd3b89a96e85ca9535a69c8a1dd0e7fd9fe7"/>
 		<rom name="sz3upu.27m" size="4194304" crc="591b75f7" sha1="836828541673198d1b062ac12cb28501913280cb"/>
-		<rom name="sz3upu.22m" size="4194304" crc="f975df46" sha1="b6796ba06a332a716433a7132edd56e0a92fb1d9"/>
-		<rom name="sz3upu.24m" size="4194304" crc="2574fc48" sha1="921d65f6464fb79aa89341ce249dd298242b3fb8"/>
-		<rom name="sz3upu.26m" size="4194304" crc="af231ea1" sha1="a05d5a38e6b511c8578e670161fd414e869a3f9f"/>
-		<rom name="sz3upu.28m" size="4194304" crc="9adfd997" sha1="a07aba92c236449a19f121a1434f85ff908bd68a"/>
+		<rom name="sz3upu.22m" size="4194304" crc="9cfd5639" sha1="88cf781c5000962f8322e21a0d16d788d25b946f"/>
+		<rom name="sz3upu.24m" size="4194304" crc="a9d674f7" sha1="f2a09a0bb4c565b3fe8075f8037ae97d1e23dda8"/>
+		<rom name="sz3upu.26m" size="4194304" crc="ecaf2840" sha1="f992422bbb804c6a6b0d7cc95054dc2336de7c7f"/>
+		<rom name="sz3upu.28m" size="4194304" crc="439f6e17" sha1="a09809f56a2a1e5a49e0c6f555b5992fdeafe533"/>
 		<rom name="sz3up.01" size="131072" crc="4fee2b31" sha1="1c382585244ae91d0d4b91deb1be44b52e1b4abe"/>
 		<rom name="sz3up.02" size="131072" crc="fed1a62c" sha1="54d055ccd3879c6d39936e6369ea01030c5962cb"/>
 		<rom name="sz3up.z80" size="262144" crc="53c78b7b" sha1="3a88b938c1cbd19024df2aa8f7943deb401d0fb2"/>
@@ -3873,37 +3949,39 @@
 	</game>
 	<game name="sfach" cloneof="sfzch" romof="sfzch">
 		<description>Street Fighter Alpha: Warriors' Dreams (CPS Changer, Publicity USA 950727)</description>
+		<year>1995</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="sfach23" size="524288" crc="02a1a853" sha1="d92b9e774844fdcc9d9946b3e892b021e672d876"/>
 		<rom name="sfza22" merge="sfza22" size="524288" crc="8d9b2480" sha1="405305c1572908d00eab735f28676fbbadb4fac6"/>
 		<rom name="sfzch21" merge="sfzch21" size="524288" crc="5435225d" sha1="6b1156fd82d0710e244ede39faaae0847c598376"/>
 		<rom name="sfza20" merge="sfza20" size="524288" crc="806e8f38" sha1="b6d6912aa8f2f590335d7ff9a8214648e7131ebb"/>
-		<rom name="sfz_01.3a" merge="sfz_01.3a" size="524288" crc="0dd53e62" sha1="5f3bcf5ca0fd564d115fe5075a4163d3ee3226df"/>
-		<rom name="sfz_02.4a" merge="sfz_02.4a" size="524288" crc="94c31e3f" sha1="2187b3d4977514f2ae486eb33ed76c86121d5745"/>
-		<rom name="sfz_03.5a" merge="sfz_03.5a" size="524288" crc="9584ac85" sha1="bbd62d66b0f6909630e801ce5d6331d43f44d741"/>
-		<rom name="sfz_04.6a" merge="sfz_04.6a" size="524288" crc="b983624c" sha1="841106bb9453e3dfb7869c4b0e9149cc610d515a"/>
-		<rom name="sfz_05.7a" merge="sfz_05.7a" size="524288" crc="2b47b645" sha1="bc6426eff5df9417f32666586744626fa544f7b5"/>
-		<rom name="sfz_06.8a" merge="sfz_06.8a" size="524288" crc="74fd9fb1" sha1="7945472591f3c06970e96611a0363ed8f3d52c36"/>
-		<rom name="sfz_07.9a" merge="sfz_07.9a" size="524288" crc="bb2c734d" sha1="97a06935f86f31755d2ffdc5b56bef53944bdecd"/>
-		<rom name="sfz_08.10a" merge="sfz_08.10a" size="524288" crc="454f7868" sha1="eecccba7542d893bc41676246a20aa4914b79bbc"/>
-		<rom name="sfz_10.3c" merge="sfz_10.3c" size="524288" crc="2a7d675e" sha1="0144ba34a29fb08b41c780ce65bb06d25724e88f"/>
-		<rom name="sfz_11.4c" merge="sfz_11.4c" size="524288" crc="e35546c8" sha1="7b08aa3413494d12c5c550263a5f00b64b98e6ab"/>
-		<rom name="sfz_12.5c" merge="sfz_12.5c" size="524288" crc="f122693a" sha1="71ce901d8d30207e506b6a8d6a4e0fcf3a1b0eac"/>
-		<rom name="sfz_13.6c" merge="sfz_13.6c" size="524288" crc="7cf942c8" sha1="a7109facb97a8a11ddf1b4e07de6ff3164d713a1"/>
-		<rom name="sfz_14.7c" merge="sfz_14.7c" size="524288" crc="09038c81" sha1="3461d70902fbfb92ce40f804be6388276a01d153"/>
-		<rom name="sfz_15.8c" merge="sfz_15.8c" size="524288" crc="1aa17391" sha1="b4d0f760a430b7fc4443b6c94da2659315c5b926"/>
-		<rom name="sfz_16.9c" merge="sfz_16.9c" size="524288" crc="19a5abd6" sha1="73ba1de15c883fdc69fd7dccdb58d00ca512d4ea"/>
-		<rom name="sfz_17.10c" merge="sfz_17.10c" size="524288" crc="248b3b73" sha1="95810a17b1caf6372b33ed3e4ee8a7e51482c70d"/>
-		<rom name="sfz_09.12a" merge="sfz_09.12a" size="65536" crc="c772628b" sha1="ebc5b7c173caf1e151f733f23c1b20abec24e16d"/>
-		<rom name="sfz_18.11c" merge="sfz_18.11c" size="131072" crc="61022b2d" sha1="6369d0c1d08a30ee19b94e52ab1463a7784b9de5"/>
-		<rom name="sfz_19.12c" merge="sfz_19.12c" size="131072" crc="3b5886d5" sha1="7e1b7d40ef77b5df628dd663d45a9a13c742cf58"/>
+		<rom name="sfz01" merge="sfz_01.3a" size="524288" crc="0dd53e62" sha1="5f3bcf5ca0fd564d115fe5075a4163d3ee3226df"/>
+		<rom name="sfz02" merge="sfz_02.4a" size="524288" crc="94c31e3f" sha1="2187b3d4977514f2ae486eb33ed76c86121d5745"/>
+		<rom name="sfz03" merge="sfz_03.5a" size="524288" crc="9584ac85" sha1="bbd62d66b0f6909630e801ce5d6331d43f44d741"/>
+		<rom name="sfz04" merge="sfz_04.6a" size="524288" crc="b983624c" sha1="841106bb9453e3dfb7869c4b0e9149cc610d515a"/>
+		<rom name="sfz05" merge="sfz_05.7a" size="524288" crc="2b47b645" sha1="bc6426eff5df9417f32666586744626fa544f7b5"/>
+		<rom name="sfz06" merge="sfz_06.8a" size="524288" crc="74fd9fb1" sha1="7945472591f3c06970e96611a0363ed8f3d52c36"/>
+		<rom name="sfz07" merge="sfz_07.9a" size="524288" crc="bb2c734d" sha1="97a06935f86f31755d2ffdc5b56bef53944bdecd"/>
+		<rom name="sfz08" merge="sfz_08.10a" size="524288" crc="454f7868" sha1="eecccba7542d893bc41676246a20aa4914b79bbc"/>
+		<rom name="sfz10" merge="sfz_10.3c" size="524288" crc="2a7d675e" sha1="0144ba34a29fb08b41c780ce65bb06d25724e88f"/>
+		<rom name="sfz11" merge="sfz_11.4c" size="524288" crc="e35546c8" sha1="7b08aa3413494d12c5c550263a5f00b64b98e6ab"/>
+		<rom name="sfz12" merge="sfz_12.5c" size="524288" crc="f122693a" sha1="71ce901d8d30207e506b6a8d6a4e0fcf3a1b0eac"/>
+		<rom name="sfz13" merge="sfz_13.6c" size="524288" crc="7cf942c8" sha1="a7109facb97a8a11ddf1b4e07de6ff3164d713a1"/>
+		<rom name="sfz14" merge="sfz_14.7c" size="524288" crc="09038c81" sha1="3461d70902fbfb92ce40f804be6388276a01d153"/>
+		<rom name="sfz15" merge="sfz_15.8c" size="524288" crc="1aa17391" sha1="b4d0f760a430b7fc4443b6c94da2659315c5b926"/>
+		<rom name="sfz16" merge="sfz_16.9c" size="524288" crc="19a5abd6" sha1="73ba1de15c883fdc69fd7dccdb58d00ca512d4ea"/>
+		<rom name="sfz17" merge="sfz_17.10c" size="524288" crc="248b3b73" sha1="95810a17b1caf6372b33ed3e4ee8a7e51482c70d"/>
+		<rom name="sfz09" merge="sfz_09.12a" size="65536" crc="c772628b" sha1="ebc5b7c173caf1e151f733f23c1b20abec24e16d"/>
+		<rom name="sfz18" merge="sfz_18.11c" size="131072" crc="61022b2d" sha1="6369d0c1d08a30ee19b94e52ab1463a7784b9de5"/>
+		<rom name="sfz19" merge="sfz_19.12c" size="131072" crc="3b5886d5" sha1="7e1b7d40ef77b5df628dd663d45a9a13c742cf58"/>
 	</game>
 	<game name="sfaexu" cloneof="sfa" romof="sfa">
-		<description>Street Fighter Alpha EX (USA) [Enhanced rc5]</description>
+		<description>Street Fighter Alpha EX (USA) [Enhanced rc6]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="sfzj.03c" size="524288" crc="ab214870" sha1="075d5b74e3f46c2b60b2818f26520b5bbb386d04"/>
+		<rom name="sfzj.03c" size="524288" crc="431d0d35" sha1="f29e57b8d7f0ba6a86a27bab52d5bea5925c9957"/>
 		<rom name="sfz.04b" size="524288" crc="8d9b2480" sha1="405305c1572908d00eab735f28676fbbadb4fac6"/>
 		<rom name="sfz.05a" size="524288" crc="850f4a9e" sha1="ba5a1918f4bb0f9ccb048b573edbac2e2f7e0fcc"/>
-		<rom name="sfz.06" size="524288" crc="0619f32d" sha1="366a91813942a83fe85b9b673585d7ce199dc4b7"/>
+		<rom name="sfz.06" size="524288" crc="de47c37d" sha1="a96d94e86383b9161b988f677380a243123dfce2"/>
 		<rom name="sfz.14m" size="2097152" crc="ff2ac658" sha1="a1fbc5936789069008ed826486356adbe5fe20e6"/>
 		<rom name="sfz.16m" size="2097152" crc="9dfe65e1" sha1="106cf7b7c457475cb65842adecf7e9b5fbd2b06e"/>
 		<rom name="sfz.18m" size="2097152" crc="890afdc6" sha1="8464f1508238a263b286a4cc1af760dc86eafd4e"/>
@@ -4099,22 +4177,22 @@
 		<rom name="sfz3a.key" size="20" crc="09045d61" sha1="0cfeb0b53973fff08b673a10b1f7e6e3b46aa214"/>
 	</game>
 	<game name="sfz3dup" cloneof="sfa3" romof="sfa3">
-		<description>Street Fighter Zero 3 Double Upper (Japan) [Backport rc4]</description>
+		<description>Street Fighter Zero 3 Double Upper (Japan) [Backport rc5]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="sz3dup.03c" size="524288" crc="281fb0f7" sha1="49adf42da9228b4b661d125616f7fe78b872b80d"/>
-		<rom name="sz3dup.04c" size="524288" crc="b3831004" sha1="31a1ddd671d5197ec76da7d6b3b063adab739cb1"/>
-		<rom name="sz3max.05c" size="524288" crc="49e2fce9" sha1="1e3b5e33d6d507f43fe8a77257ddd7bcb643505a"/>
+		<rom name="sz3dup.03c" size="524288" crc="4443e8d1" sha1="1900a4d03471ee6ce2b87f95ad7eb4aa04505d6f"/>
+		<rom name="sz3dup.04c" size="524288" crc="e562bf20" sha1="8dcfe56c4d3d4f55a284b5c0c23701e9e8874192"/>
+		<rom name="sz3max.05c" size="524288" crc="d3bcaac1" sha1="f1b7e1abb436cacae9ffb752b1f2af285228b82b"/>
 		<rom name="sz3up.06c" size="524288" crc="5d665555" sha1="6ac1d1ce37c27c24e7d381928ed4cac871d27695"/>
 		<rom name="sz3up.07c" size="524288" crc="1c11e502" sha1="cb453a18f47c7bddba4d70b4982de388be5ce592"/>
 		<rom name="sz3upj.08c" size="524288" crc="9cb37289" sha1="2684b739a307614ddc712fb6d5ba59bb598a3b29"/>
-		<rom name="sz3dup.09c" size="524288" crc="5872a0b9" sha1="1a49877df1ac3a6066b8a1fe6725b34c657b3d9d"/>
-		<rom name="sz3dup.10b" size="524288" crc="2f77fd4f" sha1="bc6bbdb9b98f8a4a9746210dbc52484d00171ebb"/>
-		<rom name="sz3dup.prg" size="4194304" crc="da0d3f20" sha1="f978b0536f8808b0555e54a100d19084af53975d"/>
-		<rom name="sz3dup.win" size="4194304" crc="d022de43" sha1="b8df5d3040353cf1b9d9578baa4ce70aaca3e866"/>
-		<rom name="sz3dup.13m" size="4194304" crc="67a8f4ce" sha1="341ad4828899a40b7c3ddce23836f85b5c4def06"/>
-		<rom name="sz3dup.15m" size="4194304" crc="a0d73278" sha1="9a48e1d9dfb7f468970ff5fdd532af7da09fcce9"/>
-		<rom name="sz3dup.17m" size="4194304" crc="2c87427a" sha1="2644ff90e4986ca5f5dc44261ac7882a155a2543"/>
-		<rom name="sz3dup.19m" size="4194304" crc="1b2c97ea" sha1="3804c9ab1be60e44d456631310a0a658d898c3aa"/>
+		<rom name="sz3dup.09c" size="524288" crc="3f597170" sha1="748dec4d7b13c6042d729dc02ecc7c536a78ba6b"/>
+		<rom name="sz3dup.10b" size="524288" crc="0f2af522" sha1="5ab283a763cd42c65bb687771f13a57a51d7fd9a"/>
+		<rom name="sz3dup.prg" size="4194304" crc="191989a0" sha1="b3d9e30b6523d93efa77d2206e1079b3df146f7b"/>
+		<rom name="sz3dup.win" size="4194304" crc="c332a020" sha1="7e25499de8f45410d6c5cfb4a9f95269a748aa59"/>
+		<rom name="sz3dup.13m" size="4194304" crc="9d19634d" sha1="d98a76e79db732e95e75d678415decd92203f808"/>
+		<rom name="sz3dup.15m" size="4194304" crc="a2b99183" sha1="3554699e6e6b6a1bee862232e551dd381b2b51fe"/>
+		<rom name="sz3dup.17m" size="4194304" crc="a3600ee5" sha1="c237aed829cc0299e724606bd314257f298e9335"/>
+		<rom name="sz3dup.19m" size="4194304" crc="f9879c5f" sha1="35aaccf4bb6d972738ea1d644b00fe6ae82a6112"/>
 		<rom name="sz3upj.14m" size="4194304" crc="6847af51" sha1="a8c22b311f7d200bb56384db518755ea46715ff4"/>
 		<rom name="sz3upj.16m" size="4194304" crc="30aebde8" sha1="0d85903abc3218cdd8ee17d052e6bb146a7998e6"/>
 		<rom name="sz3upj.18m" size="4194304" crc="4baa5f38" sha1="3fbb4226d63d391f990cc6d8dd889cdb142ab3e9"/>
@@ -4123,10 +4201,10 @@
 		<rom name="sz3dup.23m" size="4194304" crc="235c8109" sha1="62e9a45f56b57f9059f5a7255257188161be5472"/>
 		<rom name="sz3dup.25m" size="4194304" crc="977022db" sha1="44b00481347c028a62ac5154327ae18e1d434f3c"/>
 		<rom name="sz3dup.27m" size="4194304" crc="95bb97e1" sha1="93372eb9c5be2cce0d9304739a27b9cc91f896de"/>
-		<rom name="sz3dup.22m" size="4194304" crc="9da6b3ea" sha1="6d4ae8f6bb587374582aae6d6aaea3eb0da424be"/>
-		<rom name="sz3dup.24m" size="4194304" crc="e6f80654" sha1="6bbbe5d7b2b2943ef860683ee8e3fc760252484b"/>
-		<rom name="sz3dup.26m" size="4194304" crc="1329066b" sha1="53d0b46c15267d3aa5a8597c8257cb090a99535a"/>
-		<rom name="sz3dup.28m" size="4194304" crc="52fc98f7" sha1="f5fdeab95def102758b8bfe69c226bb68ca3982f"/>
+		<rom name="sz3dup.22m" size="4194304" crc="2a5cb689" sha1="8cb39d1e6efb9831fdd5080656e32aefb5bc96ef"/>
+		<rom name="sz3dup.24m" size="4194304" crc="7e853230" sha1="b80c2d8dc6a55ae0c3c9572202266cfae566fea7"/>
+		<rom name="sz3dup.26m" size="4194304" crc="2cbfd02c" sha1="8efcf9cd851289783200261e63fdfef2d569bdd7"/>
+		<rom name="sz3dup.28m" size="4194304" crc="82e91a74" sha1="42cc86471e62fe4c35cd0502c5d89e6ef17c8b33"/>
 		<rom name="sz3max.01" size="131072" crc="96aaa9db" sha1="ea0022bf816544909e6aa5380c1ff15ba269ac46"/>
 		<rom name="sz3up.02" size="131072" crc="fed1a62c" sha1="54d055ccd3879c6d39936e6369ea01030c5962cb"/>
 		<rom name="sz3max.z80" size="262144" crc="ede3db47" sha1="1f7d4c386a9b36419e9902629144b3b95245b1c8"/>
@@ -4162,9 +4240,9 @@
 		<rom name="sfz3j.key" size="20" crc="d30cca8d" sha1="b05869902d4d5968d5f79ed6165eb4b78e1ddcdd"/>
 	</game>
 	<game name="sfz3rj" cloneof="sfa3" romof="sfa3">
-		<description>Street Fighter Zero 3 (Japan 980904) [Restoration rc8]</description>
+		<description>Street Fighter Zero 3 (Japan 980904) [Restoration rc9]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="sz3j.03c" size="524288" crc="8fd34f02" sha1="f1a8a5488682a0c458afcb2be6ca65137a64a426"/>
+		<rom name="sz3j.03c" size="524288" crc="c452baa9" sha1="f9cdfd35e6a067ecd580a1bd809b80b67f089186"/>
 		<rom name="sz3j.04c" size="524288" crc="44c06332" sha1="944ac05b566314dab1becfdc507483654b1180a4"/>
 		<rom name="sz3.05c" merge="sz3.05c" size="524288" crc="57fd0a40" sha1="bc2d5f4d57117bbf58b1adb088e00424ef489e92"/>
 		<rom name="sz3.06c" merge="sz3.06c" size="524288" crc="f6305f8b" sha1="3fd1ebdbad96103aca604e950b488e52460a71ec"/>
@@ -4187,21 +4265,21 @@
 		<rom name="sfz3j.key" size="20" crc="d30cca8d" sha1="b05869902d4d5968d5f79ed6165eb4b78e1ddcdd"/>
 	</game>
 	<game name="sfz3up" cloneof="sfa3" romof="sfa3">
-		<description>Street Fighter Zero 3 Upper (Japan) [Backport rc7]</description>
+		<description>Street Fighter Zero 3 Upper (Japan) [Backport rc8]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="sz3upj.03c" size="524288" crc="a6389bd9" sha1="70f0031aa6203362563af91656150a4bc35ea9dd"/>
-		<rom name="sz3upj.04c" size="524288" crc="3379caf7" sha1="86234463d96e85795ed6999462016e69d820a7b4"/>
+		<rom name="sz3upj.03c" size="524288" crc="eb909e69" sha1="a257a3ae4dff32591b896b725d79224f3942f5d9"/>
+		<rom name="sz3upj.04c" size="524288" crc="74ebcfce" sha1="231463768d8d6848fbb38f9723e83592abedabd7"/>
 		<rom name="sz3up.05c" size="524288" crc="e88579d0" sha1="4fe08059aabf8f6526eb3090cc63caddf70181e0"/>
 		<rom name="sz3up.06c" size="524288" crc="5d665555" sha1="6ac1d1ce37c27c24e7d381928ed4cac871d27695"/>
 		<rom name="sz3up.07c" size="524288" crc="1c11e502" sha1="cb453a18f47c7bddba4d70b4982de388be5ce592"/>
 		<rom name="sz3upj.08c" size="524288" crc="9cb37289" sha1="2684b739a307614ddc712fb6d5ba59bb598a3b29"/>
-		<rom name="sz3upj.09c" size="524288" crc="faab6c16" sha1="f437b22596b858dca164d4f0d482eb2596ed70f4"/>
-		<rom name="sz3upj.10b" size="524288" crc="05739d80" sha1="ecca66c41e6dbeaa9f560b2cf8947c3d1f1289e4"/>
-		<rom name="sz3upj.prg" size="4194304" crc="6b0da07a" sha1="6a6d48c4d323ca9f58e7f5ffc26ef62a9137b200"/>
-		<rom name="sz3upj.13m" size="4194304" crc="ed5e62fb" sha1="a8187cf0c60dbfa2362f3a64f673ecd570c792c9"/>
-		<rom name="sz3upj.15m" size="4194304" crc="89251b96" sha1="963324570455c3ebaba5da48e49513c8a97f07d5"/>
-		<rom name="sz3upj.17m" size="4194304" crc="8bb3e155" sha1="69e6e399e9b322516a52e138f8eecb9ac07a5a7d"/>
-		<rom name="sz3upj.19m" size="4194304" crc="9361f582" sha1="a88019a87efc3f92fe8fc9c685fe4341d7fddc8e"/>
+		<rom name="sz3upj.09c" size="524288" crc="3e65ea39" sha1="e6e03ed2421c774f6caedbef3c3c07434dd3a032"/>
+		<rom name="sz3upj.10b" size="524288" crc="6d112c7e" sha1="b0b268647b9585181d5893936fc86c05b757f882"/>
+		<rom name="sz3upj.prg" size="4194304" crc="1e9d4726" sha1="c51f65c61c46413a97391b908177a21c9388dd1c"/>
+		<rom name="sz3upj.13m" size="4194304" crc="8a676d12" sha1="772f6c4a3fd9e71ead83fc59de72a2e84af51beb"/>
+		<rom name="sz3upj.15m" size="4194304" crc="f7eae685" sha1="7434073984b36496b2154803c6618917bd10238a"/>
+		<rom name="sz3upj.17m" size="4194304" crc="40351f5d" sha1="33f26c3d58268d196ec5950d03599b74a0e05cc9"/>
+		<rom name="sz3upj.19m" size="4194304" crc="35ab4ca0" sha1="7bafb26ea23c2f72dc5111417bb83f4d7c2746ab"/>
 		<rom name="sz3upj.14m" size="4194304" crc="6847af51" sha1="a8c22b311f7d200bb56384db518755ea46715ff4"/>
 		<rom name="sz3upj.16m" size="4194304" crc="30aebde8" sha1="0d85903abc3218cdd8ee17d052e6bb146a7998e6"/>
 		<rom name="sz3upj.18m" size="4194304" crc="4baa5f38" sha1="3fbb4226d63d391f990cc6d8dd889cdb142ab3e9"/>
@@ -4210,10 +4288,10 @@
 		<rom name="sz3upj.23m" size="4194304" crc="ddf07824" sha1="b9573bf4771f9315ac5dd455f2b3eb0e05f1ea11"/>
 		<rom name="sz3upj.25m" size="4194304" crc="9b26e0e9" sha1="af207f58102bbd2d8c9d7e03ff4b92a75753f97b"/>
 		<rom name="sz3upj.27m" size="4194304" crc="24bf2852" sha1="3b370b49b4277f8b41b27bff059b1a0a09aa0198"/>
-		<rom name="sz3upj.22m" size="4194304" crc="f55d1427" sha1="c1d234f037a3914a1468e50d90854300515b48a6"/>
-		<rom name="sz3upj.24m" size="4194304" crc="99bab603" sha1="c0c3e265890c96c00012122991b75cb1ec1e6188"/>
-		<rom name="sz3upj.26m" size="4194304" crc="aec99853" sha1="fd8622041789c25173bc26b8fa9f502629c8c9a1"/>
-		<rom name="sz3upj.28m" size="4194304" crc="8fe87501" sha1="0283f8ae6ce0ecf69764757035453feb4eb0acf9"/>
+		<rom name="sz3upj.22m" size="4194304" crc="90d59d58" sha1="183bc21027baedc8712bd67d3a22ed14b86c7e72"/>
+		<rom name="sz3upj.24m" size="4194304" crc="15183ebc" sha1="9e680216edefda349af7fff4e37bbce7df5bdf87"/>
+		<rom name="sz3upj.26m" size="4194304" crc="ed45aeb2" sha1="a31d72f054b58977107eb649d81e70bc40378c67"/>
+		<rom name="sz3upj.28m" size="4194304" crc="56a8c281" sha1="0c1b6810713d56070b969678bc4f19e1b2ad87ce"/>
 		<rom name="sz3up.01" size="131072" crc="4fee2b31" sha1="1c382585244ae91d0d4b91deb1be44b52e1b4abe"/>
 		<rom name="sz3up.02" size="131072" crc="fed1a62c" sha1="54d055ccd3879c6d39936e6369ea01030c5962cb"/>
 		<rom name="sz3up.z80" size="262144" crc="53c78b7b" sha1="3a88b938c1cbd19024df2aa8f7943deb401d0fb2"/>
@@ -4224,6 +4302,8 @@
 	</game>
 	<game name="sfzbch" cloneof="sfzch" romof="sfzch">
 		<description>Street Fighter Zero (CPS Changer, Brazil 950727)</description>
+		<year>1995</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="sfzbch23" size="524288" crc="53699f68" sha1="d7f132faf8c31b5e79c32e6b0cce45377ec8d474"/>
 		<rom name="sfza22" merge="sfza22" size="524288" crc="8d9b2480" sha1="405305c1572908d00eab735f28676fbbadb4fac6"/>
 		<rom name="sfzch21" merge="sfzch21" size="524288" crc="5435225d" sha1="6b1156fd82d0710e244ede39faaae0847c598376"/>
@@ -4268,6 +4348,8 @@
 	</game>
 	<game name="sfzch">
 		<description>Street Fighter Zero (CPS Changer, Japan 951020)</description>
+		<year>1995</year>
+		<manufacturer>Capcom</manufacturer>
 		<rom name="sfzch23" size="524288" crc="1140743f" sha1="10bcedb5cca266f2aa3ed99ede6f9a64fc877539"/>
 		<rom name="sfza22" size="524288" crc="8d9b2480" sha1="405305c1572908d00eab735f28676fbbadb4fac6"/>
 		<rom name="sfzch21" size="524288" crc="5435225d" sha1="6b1156fd82d0710e244ede39faaae0847c598376"/>
@@ -4666,13 +4748,13 @@
 		<rom name="ssf2xj.key" size="20" crc="160d1424" sha1="187baff83b54acfdcedd9b9222a4cc768040c622"/>
 	</game>
 	<game name="ssf2tuc" cloneof="ssf2t" romof="ssf2t">
-		<description>Super Street Fighter II EX (USA) [rc16]</description>
+		<description>Super Street Fighter II EX (USA) [rc17]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="sfxj.03d" size="524288" crc="daed2584" sha1="e05cabb3df6b216998b2a1cdc880326fe2118b10"/>
-		<rom name="sfxj.04a" size="524288" crc="3542cb34" sha1="4dab7a52dee4064be1dbfbbfdef643930e5c975c"/>
+		<rom name="sfxj.03d" size="524288" crc="edc97c13" sha1="d578f2e305bb66042bec632226575892ae1536a3"/>
+		<rom name="sfxj.04a" size="524288" crc="b11fa3f6" sha1="79f35b06432c35c223a20216229d8fcc9aae480b"/>
 		<rom name="sfxj.05" size="524288" crc="477b0a5e" sha1="30e2981dafa13bf169dcb244dbadeaaa8e4f9539"/>
-		<rom name="sfxj.06b" size="524288" crc="d82480c6" sha1="e7eeaf1e205d9d8eeb21698378147539edc386ab"/>
-		<rom name="sfxj.07a" size="524288" crc="214661b4" sha1="68d0a98bab6254d822ee68d7314c1b2a9766a6ce"/>
+		<rom name="sfxj.06b" size="524288" crc="326cba7d" sha1="9c8a52dd7b0f3aecdb03fd10264b26595a8802d5"/>
+		<rom name="sfxj.07a" size="524288" crc="ffab195e" sha1="e82fbbcbf462863949e42609574741271a874e74"/>
 		<rom name="sfxj.08" size="524288" crc="f7587a54" sha1="72aa33ec06f196ae97671e2910fd5ad145686476"/>
 		<rom name="sfx.09" size="524288" crc="acf110a7" sha1="3ef69256236a0712a458ae76db8fcb1e0fc33190"/>
 		<rom name="sfx.13m" size="2097152" crc="e4add659" sha1="66409d414820728abfec207b7cb42fb85f501c75"/>
@@ -4685,11 +4767,11 @@
 		<rom name="sfx.20m" size="1048576" crc="2380f43c" sha1="cf62bd37c5365aff2b8ba6f634c1dbcbee023bac"/>
 		<rom name="sfx.21m" size="1048576" crc="325b3cbe" sha1="2048d078478fc84bcf44bc9c095d47baefcb4a09"/>
 		<rom name="sfx.23m" size="1048576" crc="28ef0016" sha1="d21e4e3f01f7dcf6b85fdcb08b3791451b8c1610"/>
-		<rom name="sfx.25m" size="1048576" crc="cf4b60d7" sha1="2fdee6f5ea46bbfa4e9c721af838eac7cd9cc50c"/>
-		<rom name="sfx.27m" size="1048576" crc="194efa52" sha1="6b9f9b54eb679938ceb935b19e755ee5403a7e1f"/>
-		<rom name="sfx.01" size="131072" crc="f5b8c12c" sha1="f11d1672623800c1db48ea2aee33940a135755fe"/>
-		<rom name="sfx.02" size="131072" crc="0328f08c" sha1="08be688329cdaa1bb223dac3b0660b28211de516"/>
-		<rom name="sfx.11m" size="2097152" crc="e33ef750" sha1="dfe9cbde7d4681852d764eda8ec8704e5acf5cc6"/>
+		<rom name="sfx.25m" size="1048576" crc="506c177a" sha1="b104f39648e55056993961492b2bc9b4d5b417c5"/>
+		<rom name="sfx.27m" size="1048576" crc="86698dff" sha1="c39854a64e15358189508f6d63fb8d074abb4cbe"/>
+		<rom name="sfx.01" size="131072" crc="8f2a48e8" sha1="2a6ba3fd0c9b3167585da263bc1f32c6fecc5497"/>
+		<rom name="sfx.02" size="131072" crc="02cd863d" sha1="74a7c671d146e6d9eec323a668e13c2ab1d60742"/>
+		<rom name="sfx.11m" size="2097152" crc="75b39290" sha1="862ccb88fbf2f116cedd939f172c1e7ea6dbca02"/>
 		<rom name="sfx.12m" merge="sfx.12m" size="2097152" crc="a05e3aab" sha1="d4eb9cae66c74e956569fea8b815156fbd420f83"/>
 		<rom name="ssf2xj.key" size="20" crc="160d1424" sha1="187baff83b54acfdcedd9b9222a4cc768040c622"/>
 	</game>
@@ -4781,13 +4863,13 @@
 		<rom name="ssf2xj.key" size="20" crc="160d1424" sha1="187baff83b54acfdcedd9b9222a4cc768040c622"/>
 	</game>
 	<game name="ssf2xuc" cloneof="ssf2t" romof="ssf2t">
-		<description>Super Street Fighter II EX (Japan) [rc16]</description>
+		<description>Super Street Fighter II EX (Japan) [rc17]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="sfxj.03d" size="524288" crc="78fb0e53" sha1="eb92ade43aa19981e729bcb1dfd786a6f256f09c"/>
-		<rom name="sfxj.04a" size="524288" crc="1c25e0ba" sha1="1dc20534dddb226898345acb1694f4020ae2c56f"/>
+		<rom name="sfxj.03d" size="524288" crc="ab2c7259" sha1="7ce64141ed83e1fd234a683cfbd1a2503f7c6617"/>
+		<rom name="sfxj.04a" size="524288" crc="98788878" sha1="e2946a0080bc151745cdf9c7e844e01f20d802b5"/>
 		<rom name="sfxj.05" size="524288" crc="477b0a5e" sha1="30e2981dafa13bf169dcb244dbadeaaa8e4f9539"/>
-		<rom name="sfxj.06b" size="524288" crc="c7875314" sha1="4bbe6d7bbdf54431d9d8ab5a8abfb7d7daef1b19"/>
-		<rom name="sfxj.07a" size="524288" crc="a26ea41c" sha1="614759d87d8de704d9cad3456f75c6b1487ade95"/>
+		<rom name="sfxj.06b" size="524288" crc="2dcf69af" sha1="3d20fe31132a47c926f527b3f8eba0177ec220f2"/>
+		<rom name="sfxj.07a" size="524288" crc="09f9f27e" sha1="af0189f70efe3e7d3942ea252bcd2534a1127082"/>
 		<rom name="sfxj.08" size="524288" crc="f7587a54" sha1="72aa33ec06f196ae97671e2910fd5ad145686476"/>
 		<rom name="sfx.09" size="524288" crc="e06f41f4" sha1="6af6b00f8e7e50f1836afab72fc8f2a01bfe0478"/>
 		<rom name="sfx.13m" size="2097152" crc="5ee3c4c7" sha1="fc74fead110a66bd6cd814d04bb68b0a531ef392"/>
@@ -4800,11 +4882,11 @@
 		<rom name="sfx.20m" size="1048576" crc="c1595c87" sha1="17365e57ea07473bbcdffc5f79ba191f67e48c23"/>
 		<rom name="sfx.21m" size="1048576" crc="325b3cbe" sha1="2048d078478fc84bcf44bc9c095d47baefcb4a09"/>
 		<rom name="sfx.23m" size="1048576" crc="28ef0016" sha1="d21e4e3f01f7dcf6b85fdcb08b3791451b8c1610"/>
-		<rom name="sfx.25m" size="1048576" crc="cf4b60d7" sha1="2fdee6f5ea46bbfa4e9c721af838eac7cd9cc50c"/>
-		<rom name="sfx.27m" size="1048576" crc="194efa52" sha1="6b9f9b54eb679938ceb935b19e755ee5403a7e1f"/>
-		<rom name="sfx.01" size="131072" crc="dfeb7a6d" sha1="0b915e91c9bd9f4ec3feadf16c69c03c23ebf4d9"/>
-		<rom name="sfx.02" size="131072" crc="0328f08c" sha1="08be688329cdaa1bb223dac3b0660b28211de516"/>
-		<rom name="sfx.11m" size="2097152" crc="e33ef750" sha1="dfe9cbde7d4681852d764eda8ec8704e5acf5cc6"/>
+		<rom name="sfx.25m" size="1048576" crc="506c177a" sha1="b104f39648e55056993961492b2bc9b4d5b417c5"/>
+		<rom name="sfx.27m" size="1048576" crc="86698dff" sha1="c39854a64e15358189508f6d63fb8d074abb4cbe"/>
+		<rom name="sfx.01" size="131072" crc="a579f3a9" sha1="28ac6ee1018583072463ddeeb1495a66c6d61731"/>
+		<rom name="sfx.02" size="131072" crc="02cd863d" sha1="74a7c671d146e6d9eec323a668e13c2ab1d60742"/>
+		<rom name="sfx.11m" size="2097152" crc="75b39290" sha1="862ccb88fbf2f116cedd939f172c1e7ea6dbca02"/>
 		<rom name="sfx.12m" merge="sfx.12m" size="2097152" crc="a05e3aab" sha1="d4eb9cae66c74e956569fea8b815156fbd420f83"/>
 		<rom name="ssf2xj.key" size="20" crc="160d1424" sha1="187baff83b54acfdcedd9b9222a4cc768040c622"/>
 	</game>
@@ -4846,16 +4928,16 @@
 		<rom name="aru_18.11c" size="131072" crc="584b43a9" sha1="7820815c8c67d484baf2fdad7e55d8c14b98b860"/>
 	</game>
 	<game name="usf2j" cloneof="ssf2t" romof="ssf2t">
-		<description>Ultra Street Fighter II: The Final Challengers (Japan) [Backport rc9]</description>
+		<description>Ultra Street Fighter II: The Final Challengers (Japan) [Backport rc10]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="sfxj.03d" size="524288" crc="5f573653" sha1="82ff4bef73209b9f175c3d9291ed3d1c81541146"/>
-		<rom name="sfxj.04a" size="524288" crc="ac47b1aa" sha1="dafb22585e812ef049c43858691230025a2a1de7"/>
+		<rom name="sfxj.03d" size="524288" crc="ba5220bd" sha1="481570cd12688c7fc6e97a0801e1240dcfc11cd5"/>
+		<rom name="sfxj.04a" size="524288" crc="232ab2ce" sha1="3a0a433ef27d9f7d968b8f74c75c7a9202305324"/>
 		<rom name="sfxj.05" size="524288" crc="f4ff18f5" sha1="aa713c9e1a2eba35bf1c9b40bb262ff7e46b9ce4"/>
 		<rom name="sfxj.06b" size="524288" crc="413477c2" sha1="63bf120566db0c23cc726e7cdbf78428582c694f"/>
-		<rom name="sfxj.07a" size="524288" crc="906ac61c" sha1="b3714b490160e36fcbbd91d52bdb68a125df1bcb"/>
+		<rom name="sfxj.07a" size="524288" crc="ed289281" sha1="aa0b24b7a124127b4c5bf00c9d9d984e17db79e0"/>
 		<rom name="sfxj.08" size="524288" crc="5859ada7" sha1="3ad980092da969d7d96a03ebf601dd0dd21dbf10"/>
 		<rom name="sfx.09" size="524288" crc="419f1593" sha1="0a2bc664588b7a178f477d2ec9cd65e577fa1b21"/>
-		<rom name="usf2.10" size="524288" crc="b8cde0b6" sha1="dfb3e39d3674dfb3d1504b546290715da50c0c78"/>
+		<rom name="usf2.10" size="524288" crc="2507420c" sha1="537a10c837cfaf93e7f2959689b8a6db6f90c0d9"/>
 		<rom name="sfx.13m" size="2097152" crc="503aaf69" sha1="2578ea22fdbb595d1951bdb7756e33f67378f34f"/>
 		<rom name="sfx.15m" size="2097152" crc="18411df5" sha1="b1efb1b3267eb05dfd1828713118b6dc5e7e1063"/>
 		<rom name="sfx.17m" size="2097152" crc="172e5175" sha1="b84708543d9220f113faeb132d3c0befb7466507"/>
@@ -4866,31 +4948,31 @@
 		<rom name="sfx.20m" size="1048576" crc="d884f1f4" sha1="dcfa7af42d79fc03eb66be84ad885a30a5b915fa"/>
 		<rom name="sfx.21m" size="1048576" crc="000feaa0" sha1="c4797a05922751636f5f5c26a4a164a31beb8b07"/>
 		<rom name="sfx.23m" size="1048576" crc="b7d45c8a" sha1="e169afde9cf08f3dc9b9436dae081b5699719e6f"/>
-		<rom name="sfx.25m" size="1048576" crc="e5f137a8" sha1="5c541413c429e0903a860bfde1ae5c2d5d0dcc51"/>
-		<rom name="sfx.27m" size="1048576" crc="73c7f518" sha1="d7ffbca15b86ef786e24f025d5db4b1c0d701532"/>
-		<rom name="usf2.29m" size="4194304" crc="df4878c9" sha1="ef1ea80f37f428947f2c8348f178a3be656cbfc1"/>
-		<rom name="usf2.31m" size="4194304" crc="e65785ab" sha1="7c19fc381f8403e17003a2134784613d61af93c5"/>
-		<rom name="usf2.33m" size="4194304" crc="a6b1f2ff" sha1="9fc6ab7cceaf6058a067fd969fa4661f0198df0b"/>
-		<rom name="usf2.35m" size="4194304" crc="db0c8c47" sha1="9ef1b7a0b59e49ac3bb9b42eb9f16f3a6eccd711"/>
-		<rom name="sfx.01" size="131072" crc="f22edf64" sha1="c2cdc2503f106bb64f28118eccdca925009f6007"/>
-		<rom name="sfx.02" size="131072" crc="b4e1e182" sha1="da5727ba50da538cf17195ef0df46f94029f07b0"/>
-		<rom name="sfx.11m" size="2097152" crc="12b4418e" sha1="f1fda0ae73c28c04b0ecdab61536f403f391bcd1"/>
-		<rom name="sfx.12m" size="2097152" crc="445a1c88" sha1="3903390c8690f510c6ee276c612d1e4f46c2de8c"/>
-		<rom name="usf2.13m" size="2097152" crc="b81b4e4f" sha1="a25798ab7488f804315ec88cfd6b78b12f9b92e3"/>
-		<rom name="usf2.14m" size="2097152" crc="d834ec9d" sha1="6b05f22c094119b9d16d246f88190a68b96b89bf"/>
+		<rom name="sfx.25m" size="1048576" crc="7ad64005" sha1="6e8ca2ef0e5b54cd827b71733e2a960ead04fc3a"/>
+		<rom name="sfx.27m" size="1048576" crc="ece082b5" sha1="9034f09c9ddd18f28573d08e2776c964890994fa"/>
+		<rom name="usf2.29m" size="4194304" crc="92366640" sha1="b97139334aca21b09c87222fadef7f25bf396d2e"/>
+		<rom name="usf2.31m" size="4194304" crc="19799231" sha1="9b383c3e4015f22240706981b7b46ca59f49384c"/>
+		<rom name="usf2.33m" size="4194304" crc="2b56ca8f" sha1="c26f540e8c5fa2e7b64dab59c6c2a6429de2a6b2"/>
+		<rom name="usf2.35m" size="4194304" crc="80109dac" sha1="2c0f1dc1ada224868dbb2c22efe8ccf14c596cc4"/>
+		<rom name="sfx.01" size="131072" crc="1f87810e" sha1="7ae0f9e71b9e2817b28f42d86a8b77c30d852d80"/>
+		<rom name="sfx.02" size="131072" crc="d8e295fd" sha1="780760abc6fe1398f4e3d2f5e349c125742ddcf7"/>
+		<rom name="sfx.11m" size="2097152" crc="b976b389" sha1="5bda2a4729b001ec1891dfdff927889f63d34d06"/>
+		<rom name="sfx.12m" size="2097152" crc="d08f67d3" sha1="fc4b8e00f54bc1d0721160caec43861a6744dc74"/>
+		<rom name="usf2.13m" size="2097152" crc="754bbe4f" sha1="1b808c35f51c2e98995e4e0405d0c71ce6e17fa8"/>
+		<rom name="usf2.14m" size="2097152" crc="13c259b3" sha1="d83e3a9bc8705896d6221a188187d994896c6fbf"/>
 		<rom name="ssf2xj.key" size="20" crc="160d1424" sha1="187baff83b54acfdcedd9b9222a4cc768040c622"/>
 	</game>
 	<game name="usf2u" cloneof="ssf2t" romof="ssf2t">
-		<description>Ultra Street Fighter II: The Final Challengers (USA) [Backport rc9]</description>
+		<description>Ultra Street Fighter II: The Final Challengers (USA) [Backport rc10]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="sfxj.03d" size="524288" crc="0484ebc0" sha1="acad511c2d221af62650f7e6733f2a8a71e2d716"/>
-		<rom name="sfxj.04a" size="524288" crc="d3ea474f" sha1="ede64058924e4d36227ae55fe1fc7c09b6e71c00"/>
+		<rom name="sfxj.03d" size="524288" crc="ee572685" sha1="5dc2391776f82d92ca93ac1e705286619ef767e2"/>
+		<rom name="sfxj.04a" size="524288" crc="5c87442b" sha1="30e1e826e0b41d9a5d405386160d207d67eaf870"/>
 		<rom name="sfxj.05" size="524288" crc="f4ff18f5" sha1="aa713c9e1a2eba35bf1c9b40bb262ff7e46b9ce4"/>
 		<rom name="sfxj.06b" size="524288" crc="413477c2" sha1="63bf120566db0c23cc726e7cdbf78428582c694f"/>
-		<rom name="sfxj.07a" size="524288" crc="931ab32b" sha1="9eb10944610981eef0ec2469cf113b0ef5335a4c"/>
+		<rom name="sfxj.07a" size="524288" crc="ee58e7b6" sha1="6da85621fa1dcc338fc938337a1f9dfe2f6e2bb3"/>
 		<rom name="sfxj.08" size="524288" crc="5859ada7" sha1="3ad980092da969d7d96a03ebf601dd0dd21dbf10"/>
 		<rom name="sfx.09" size="524288" crc="0f9231da" sha1="f07b920bc2ae44cc12b3fded9711103d827d53b7"/>
-		<rom name="usf2.10" size="524288" crc="b519821c" sha1="e9cc44a1ffaca5de40ab79cdf461eb172f77648f"/>
+		<rom name="usf2.10" size="524288" crc="ee180086" sha1="1c107bb1c5b24c87082adcadb682ee5ea0877632"/>
 		<rom name="sfx.13m" size="2097152" crc="ea74bdf7" sha1="98c565d2d895ee0a3ea533e854eedd965ee219e8"/>
 		<rom name="sfx.15m" size="2097152" crc="c22ade63" sha1="d90dddc2b85b96ae361357ca15345ad57a3e4737"/>
 		<rom name="sfx.17m" size="2097152" crc="5742ad7c" sha1="88db512ac3f57c14f371f518fc0caadc845106c0"/>
@@ -4901,18 +4983,18 @@
 		<rom name="sfx.20m" size="1048576" crc="07b445e9" sha1="f37c15019a1126691ef7f7eae79f8aef7b0bfe9d"/>
 		<rom name="sfx.21m" size="1048576" crc="35b3fc1c" sha1="dd4f85be1c13105b6c1d93d40b9a86ea163ff876"/>
 		<rom name="sfx.23m" size="1048576" crc="b923ba85" sha1="635f6cb1c7a5a8e53d78c699fd4320b7d21826fc"/>
-		<rom name="sfx.25m" size="1048576" crc="c0b524f2" sha1="c9f348f76558db5a383482dd133524238f0518ac"/>
-		<rom name="sfx.27m" size="1048576" crc="05276b2d" sha1="6e276fcac6ab9f1a48aa16cd782aa199f63d83c8"/>
-		<rom name="usf2.29m" size="4194304" crc="58250b69" sha1="4a4ce8c1c0847cf5d7b8398223058bb626f6f1b0"/>
-		<rom name="usf2.31m" size="4194304" crc="485095f5" sha1="113afbaaec361601bf4ed96e0c236e17d7018557"/>
-		<rom name="usf2.33m" size="4194304" crc="cbae458d" sha1="2704707166d7feb639453f95595fa4abe314933d"/>
-		<rom name="usf2.35m" size="4194304" crc="5627adb7" sha1="0c91de79dc3f49aa42103cdb25a9ee547bbadfbd"/>
-		<rom name="sfx.01" size="131072" crc="708508f9" sha1="3fd345c50eec9d2ac31155e0f4ab4c7f9a970cb4"/>
-		<rom name="sfx.02" size="131072" crc="98507e11" sha1="873609602b2da55405c52a8fbca4c7b91ee62021"/>
-		<rom name="sfx.11m" size="2097152" crc="57d6a63d" sha1="f9c7fe9ede1f0220c0d0129b34b5b1cbeee68081"/>
-		<rom name="sfx.12m" size="2097152" crc="b3bacd29" sha1="bdcbd97fd6fa7607a11c72742525f17243b2bbda"/>
-		<rom name="usf2.13m" size="2097152" crc="2a2c99d2" sha1="3477c399d66fd8cd66aa442958603f0daea2b330"/>
-		<rom name="usf2.14m" size="2097152" crc="a4d5c052" sha1="1950acb395fdbdf347e9bc0e038be8daab3478eb"/>
+		<rom name="sfx.25m" size="1048576" crc="5f92535f" sha1="5d2cf6953cadb615bbee5ee72f757636a9d2ec0f"/>
+		<rom name="sfx.27m" size="1048576" crc="9a001c80" sha1="50ee13f4178b24c45168a73ca4a78756bef34f00"/>
+		<rom name="usf2.29m" size="4194304" crc="155b15e0" sha1="86f9ee7ef842327416d604fa2fe3d2797a979ce2"/>
+		<rom name="usf2.31m" size="4194304" crc="b77e826f" sha1="16859c8d5e83156285fe34cefb70a46878ca96e6"/>
+		<rom name="usf2.33m" size="4194304" crc="46497dfd" sha1="d98496dbef9a8241a34f8e0d1763e421a8a234b8"/>
+		<rom name="usf2.35m" size="4194304" crc="0d3bbc5c" sha1="2326f44413e3519059a010855e9504c5563c6617"/>
+		<rom name="sfx.01" size="131072" crc="b1bfda42" sha1="5445c8bb79665a3e7272809a2e71e1eadfaf8ed4"/>
+		<rom name="sfx.02" size="131072" crc="07193ccd" sha1="b034f5fc65680d2b00ed255f3accc8268ddea93e"/>
+		<rom name="sfx.11m" size="2097152" crc="41d36e5e" sha1="683d5f41d35f339d0ee5d2e383aa427fcf1c0379"/>
+		<rom name="sfx.12m" size="2097152" crc="44b25f73" sha1="11c7f4a32b4e46a0c0005ce8960e73a4e80e9b0c"/>
+		<rom name="usf2.13m" size="2097152" crc="d67cfa0f" sha1="851bb77083512e62b32d1db9f6decb51949506ef"/>
+		<rom name="usf2.14m" size="2097152" crc="cda8ccba" sha1="9d5a4e0cb64e56e4717fc6b4c2477ddd0e1eb3a6"/>
 		<rom name="ssf2xj.key" size="20" crc="160d1424" sha1="187baff83b54acfdcedd9b9222a4cc768040c622"/>
 	</game>
 	<game name="vampj" cloneof="dstlk" romof="dstlk">
@@ -5038,17 +5120,17 @@
 		<rom name="vhunt2.key" merge="vhunt2.key" size="20" crc="61306b20" sha1="f72cf44837f6d934dd6bc877c3c98db388e72a67"/>
 	</game>
 	<game name="vhunt2s02" cloneof="vhunt2" romof="vhunt2">
-		<description>Night Warriors 2 Arrange (USA) [Backport rc6]</description>
+		<description>Night Warriors 2 Arrange (USA) [Backport rc7]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="c75s02.p1" size="524288" crc="0f0b1d71" sha1="28d30c4b5e17dac4b3d047260488760c8ceac7e0"/>
-		<rom name="c75s02.p2" size="524288" crc="c57e024e" sha1="1b9d1f051adfc24b15f3059a7db9f05530bcdb3a"/>
+		<rom name="c75s02.p1" size="524288" crc="176b31c6" sha1="8616c2da83cc216e777dc0b55f62996de04e9424"/>
+		<rom name="c75s02.p2" size="524288" crc="f4be9788" sha1="433694a11d755263202c9cf3cc97da929074a503"/>
 		<rom name="c75s02.p3" size="524288" crc="87edf306" sha1="4ad190abe8d7f24dd6ffc0e270b738f0c88d10bc"/>
 		<rom name="c75s02.p4" size="524288" crc="94118a84" sha1="6350de4c75e257cb8c078788029119833b78de79"/>
 		<rom name="c75s02.p5" size="524288" crc="a324ffeb" sha1="9732792cc601f304e84f25539b3f4d0dfe8b4a9a"/>
 		<rom name="c75s02.p6" size="524288" crc="72f7271d" sha1="ef43cfeb0548f0df712d259ace3951870e271986"/>
 		<rom name="c75s02.p7" size="524288" crc="f3159a3a" sha1="7c2ffb325aeee514971ace282b8cfff0739ccc20"/>
-		<rom name="c75s02.p8" size="524288" crc="ecd2d939" sha1="80721e15f49a6a02d216c1018e9ba158135006b5"/>
-		<rom name="c75s02.p9" size="4194304" crc="d3b5ce53" sha1="a8d252d6b4ac845c008630b082219353f94f0baf"/>
+		<rom name="c75s02.p8" size="524288" crc="4876ee9c" sha1="9e7c38f5d92d2a0e14f44eef97edebfa4fd69849"/>
+		<rom name="c75s02.p9" size="4194304" crc="474142cd" sha1="6bfc757824bd13789c82e61d8338a965e049e7d1"/>
 		<rom name="c75s02.c1" size="4194304" crc="ac0ce4f6" sha1="97414d743a84635b9655350220fc3081518223ff"/>
 		<rom name="c75s02.c2" size="4194304" crc="e9a55721" sha1="50cf9df6df40f857f4644008630be982ab30d1c1"/>
 		<rom name="c75s02.c3" size="4194304" crc="e089ed6a" sha1="7ba7d8a7ed35b8575beef66dc25d55725a10e420"/>
@@ -5070,17 +5152,17 @@
 		<rom name="vhunt2.key" merge="vhunt2.key" size="20" crc="61306b20" sha1="f72cf44837f6d934dd6bc877c3c98db388e72a67"/>
 	</game>
 	<game name="vhunt2s03" cloneof="vhunt2" romof="vhunt2">
-		<description>Vampire Hunter 2 Arrange (Japan) [Backport rc6]</description>
+		<description>Vampire Hunter 2 Arrange (Japan) [Backport rc7]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
-		<rom name="c75s03.p1" size="524288" crc="8ba248c5" sha1="99bebbe92e9f6e2428f921425b1d6cc9b36a6cab"/>
-		<rom name="c75s03.p2" size="524288" crc="1f354b44" sha1="999cadb1f7c604f830712e7e70c8323030794e7a"/>
+		<rom name="c75s03.p1" size="524288" crc="93c26472" sha1="19c3ca4860ee9382d1def33cd5a49a67be8a8a53"/>
+		<rom name="c75s03.p2" size="524288" crc="2ef5de82" sha1="d56f1f9a8d90dae26c3fbb7bd57d6024773af1e3"/>
 		<rom name="c75s03.p3" size="524288" crc="87edf306" sha1="4ad190abe8d7f24dd6ffc0e270b738f0c88d10bc"/>
 		<rom name="c75s03.p4" size="524288" crc="94118a84" sha1="6350de4c75e257cb8c078788029119833b78de79"/>
 		<rom name="c75s03.p5" size="524288" crc="a324ffeb" sha1="9732792cc601f304e84f25539b3f4d0dfe8b4a9a"/>
 		<rom name="c75s03.p6" size="524288" crc="1c9f891b" sha1="6b1ddab6f38b60429307393d2dabd5c686438a1f"/>
 		<rom name="c75s03.p7" size="524288" crc="f3159a3a" sha1="7c2ffb325aeee514971ace282b8cfff0739ccc20"/>
-		<rom name="c75s03.p8" size="524288" crc="ecd2d939" sha1="80721e15f49a6a02d216c1018e9ba158135006b5"/>
-		<rom name="c75s03.p9" size="4194304" crc="b36a212c" sha1="81d4501e5684a46702bae67d7548727d85584f74"/>
+		<rom name="c75s03.p8" size="524288" crc="4876ee9c" sha1="9e7c38f5d92d2a0e14f44eef97edebfa4fd69849"/>
+		<rom name="c75s03.p9" size="4194304" crc="279eadb2" sha1="998490df2881d5dbb2cd320b8f4f79f9bb602a4c"/>
 		<rom name="c75s03.c1" size="4194304" crc="44d9ba5a" sha1="06ae29b080397f5512cdd4e22280f880d048b44b"/>
 		<rom name="c75s03.c2" size="4194304" crc="65e1ad49" sha1="25fa719c7fcd75cd84f9c964796e69620ae879f2"/>
 		<rom name="c75s03.c3" size="4194304" crc="83e4da46" sha1="3612d04ee640904c5dfb5268c2dc65bc1e9ee19b"/>
@@ -5205,7 +5287,7 @@
 		<rom name="vsav2.key" merge="vsav2.key" size="20" crc="289028ce" sha1="35779f0284dc15591493c8ec75ecda801148f3e0"/>
 	</game>
 	<game name="vsav2s05" cloneof="vsav2" romof="vsav2">
-		<description>Vampire Savior 2 Arrange (USA) [Backport rc6]</description>
+		<description>Vampire Savior 2 Arrange (USA) [Backport rc7]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
 		<rom name="c76s05.p1" size="524288" crc="1a7bf990" sha1="5724efddabc6fc77307c422512d6215b616cc03d"/>
 		<rom name="c76s05.p2" size="524288" crc="040899b2" sha1="932a47517e42caba5ee87482a896dc681009b676"/>
@@ -5214,8 +5296,8 @@
 		<rom name="vs2j.07" merge="vs2j.07" size="524288" crc="8f885809" sha1="69dac07e1f483b6478f792d20a137d6a081fbea3"/>
 		<rom name="c76s05.p6" size="524288" crc="44f0ac2a" sha1="e40efa88923ed1ae96b79da25cd7f2ccc5a194b0"/>
 		<rom name="vs2j.09" merge="vs2j.09" size="524288" crc="fac3c217" sha1="0e9dd54e401e6d7c4fe81107ffd27e42ca810fcb"/>
-		<rom name="c76s05.p8" size="524288" crc="1e8a3df5" sha1="86236ed9447ed5fb5c252c026f6a5028e6d9de4a"/>
-		<rom name="c76s05.p9" size="4194304" crc="2677dc31" sha1="ca053846b4ba7b4999b20dd2b9686ac7bb8fb46d"/>
+		<rom name="c76s05.p8" size="524288" crc="50f6b5f0" sha1="6b8671c8cf918c538e630a3d43aaaca9a6edf059"/>
+		<rom name="c76s05.p9" size="4194304" crc="d5669927" sha1="c7f4e16f76b8b1e9d3effc2b963c6d925df8ff65"/>
 		<rom name="c76s05.c1" size="4194304" crc="9e21a76b" sha1="ecaeadee6af05f97ef3a140d14766761e6e0299d"/>
 		<rom name="c76s05.c2" size="4194304" crc="4b9cb90c" sha1="476586483ecbdb4391a740ba409fc4740cf64c0f"/>
 		<rom name="c76s05.c3" size="4194304" crc="ff2cae80" sha1="79ca6722eb5bb78f5280b9046152311555c9615a"/>
@@ -5240,7 +5322,7 @@
 		<rom name="vsav2.key" merge="vsav2.key" size="20" crc="289028ce" sha1="35779f0284dc15591493c8ec75ecda801148f3e0"/>
 	</game>
 	<game name="vsav2s06" cloneof="vsav2" romof="vsav2">
-		<description>Vampire Savior 2 Arrange (Japan) [Backport rc6]</description>
+		<description>Vampire Savior 2 Arrange (Japan) [Backport rc7]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
 		<rom name="c76s06.p1" size="524288" crc="dac2f7a6" sha1="0ffb96b6d5db9e76d51f67f1bf7440100f54690a"/>
 		<rom name="c76s06.p2" size="524288" crc="6710ef3f" sha1="15c56a353842ece81cdc627022122c539d3646f7"/>
@@ -5249,8 +5331,8 @@
 		<rom name="vs2j.07" merge="vs2j.07" size="524288" crc="8f885809" sha1="69dac07e1f483b6478f792d20a137d6a081fbea3"/>
 		<rom name="c76s06.p6" size="524288" crc="712cb746" sha1="d6d3ef34a1b61152f51889797f81ac905a226786"/>
 		<rom name="vs2j.09" merge="vs2j.09" size="524288" crc="fac3c217" sha1="0e9dd54e401e6d7c4fe81107ffd27e42ca810fcb"/>
-		<rom name="c76s06.p8" size="524288" crc="1e8a3df5" sha1="86236ed9447ed5fb5c252c026f6a5028e6d9de4a"/>
-		<rom name="c76s06.p9" size="4194304" crc="03db5a26" sha1="3e5ef9184a9a7d1ae5c1ce91144bbfa569074660"/>
+		<rom name="c76s06.p8" size="524288" crc="50f6b5f0" sha1="6b8671c8cf918c538e630a3d43aaaca9a6edf059"/>
+		<rom name="c76s06.p9" size="4194304" crc="f0ca1f30" sha1="8051c13e805540e415ecc15218743f225fc57378"/>
 		<rom name="c76s06.c1" size="4194304" crc="9991dcde" sha1="30ef8445b602b02f40418f030d56709aee67d842"/>
 		<rom name="c76s06.c2" size="4194304" crc="28f657f0" sha1="f79bf06aa34ed6f247cf72667e274e9900188439"/>
 		<rom name="c76s06.c3" size="4194304" crc="cfe6c822" sha1="41db8e23878ee0621af7595fe789a7752fb3066e"/>
@@ -5404,7 +5486,7 @@
 		<rom name="vsavj.key" merge="vsavj.key" size="20" crc="36d28ab8" sha1="7de11dbe4a7ea0e8b68ab332f80e32cb6c1bf48e"/>
 	</game>
 	<game name="vsavs01" cloneof="vsav" romof="vsav">
-		<description>Vampire Savior Arrange (USA) [Backport rc7]</description>
+		<description>Vampire Savior Arrange (USA) [Backport rc8]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
 		<rom name="c71s01.p1" size="524288" crc="33aaf198" sha1="6bbfe3c3c31b267751253b51f8846244f316702f"/>
 		<rom name="c71s01.p2" size="524288" crc="2ac53b27" sha1="b179017c422be8f5ceaef4350ce0d61762afdb80"/>
@@ -5414,7 +5496,7 @@
 		<rom name="vm3j.08a" size="524288" crc="5773e5c9" sha1="551afc5d921f9ef1fe928ca83d072b6a6105ab0e"/>
 		<rom name="c71s01.p7" size="524288" crc="6428a025" sha1="1b683535e6d5f4ff81f66bbdf770e32a681d00cb"/>
 		<rom name="c71s01.p8" size="524288" crc="4a292380" sha1="27b0c5bd3d3c7bd257c603743378a5ebe911d2eb"/>
-		<rom name="c71s01.p9" size="4194304" crc="e216e8fe" sha1="41f8b48f69bd0363ec5375ca67cea29ab230924b"/>
+		<rom name="c71s01.p9" size="4194304" crc="f0cd0c7f" sha1="6628062bc8a1f049e290d1dcf03839598479e006"/>
 		<rom name="c71s01.c1" size="4194304" crc="a877a9ac" sha1="f03764e33bb51a6e27afdefd17dac27cd5a3aa28"/>
 		<rom name="c71s01.c2" size="4194304" crc="3ef0220f" sha1="a04a23c00fdf094b62d01e6b36f586dae5bb6b38"/>
 		<rom name="c71s01.c3" size="4194304" crc="350d3eac" sha1="ba2e7e1b79522d06a0a293b3d415a8eb1c9194c8"/>
@@ -5436,7 +5518,7 @@
 		<rom name="vsavj.key" size="20" crc="36d28ab8" sha1="7de11dbe4a7ea0e8b68ab332f80e32cb6c1bf48e"/>
 	</game>
 	<game name="vsavs02" cloneof="vsav" romof="vsav">
-		<description>Vampire Savior Arrange (Japan) [Backport rc7]</description>
+		<description>Vampire Savior Arrange (Japan) [Backport rc8]</description>
 		<manufacturer>Steve Gordon (strygo)</manufacturer>
 		<rom name="c71s02.p1" size="524288" crc="05a12c78" sha1="671d563428b6071d6681801f58e43ee4f8b4a6b3"/>
 		<rom name="c71s02.p2" size="524288" crc="2ac3ba3d" sha1="66deb68427bfe6a6815101a9c798d24a16df9ee9"/>
@@ -5446,7 +5528,7 @@
 		<rom name="vm3j.08a" size="524288" crc="5773e5c9" sha1="551afc5d921f9ef1fe928ca83d072b6a6105ab0e"/>
 		<rom name="c71s02.p7" size="524288" crc="6428a025" sha1="1b683535e6d5f4ff81f66bbdf770e32a681d00cb"/>
 		<rom name="c71s02.p8" size="524288" crc="4a292380" sha1="27b0c5bd3d3c7bd257c603743378a5ebe911d2eb"/>
-		<rom name="c71s02.p9" size="4194304" crc="a7ff20c0" sha1="0524ca707dd68fe3a58ecb2fe6da8e057857a284"/>
+		<rom name="c71s02.p9" size="4194304" crc="b524c441" sha1="fef7d0f1df2ea64155deb922306039e590f988fa"/>
 		<rom name="c71s02.c1" size="4194304" crc="a877a9ac" sha1="f03764e33bb51a6e27afdefd17dac27cd5a3aa28"/>
 		<rom name="c71s02.c2" size="4194304" crc="3ef0220f" sha1="a04a23c00fdf094b62d01e6b36f586dae5bb6b38"/>
 		<rom name="c71s02.c3" size="4194304" crc="350d3eac" sha1="ba2e7e1b79522d06a0a293b3d415a8eb1c9194c8"/>
@@ -5993,6 +6075,30 @@
 		<rom name="xvs.11m" merge="xvs.11m" size="2097152" crc="9cadcdbc" sha1="64d3bd53b04daec84c9af4aa3ff010867b3d306d"/>
 		<rom name="xvs.12m" merge="xvs.12m" size="2097152" crc="7b11e460" sha1="a581c84acaaf0ce056841c15a6f36889e88be68d"/>
 		<rom name="xmvsfj.key" size="20" crc="87576cda" sha1="65905400f4462c175baa93b43e015e8596def31b"/>
+	</game>
+	<game name="xmvsfplus" cloneof="xmvsf" romof="xmvsf">
+		<description>X-Men Vs. Street Fighter (Europe 961004) [PLUS 1.5]</description>
+		<manufacturer>rob2d</manufacturer>
+		<rom name="xvsplus.03f" size="524288" crc="387a5855" sha1="5afe946cf3b7f6ccdacc16cc932e6203b8d18c60"/>
+		<rom name="xvsplus.04f" size="524288" crc="2cdf254d" sha1="8211c55baec617bb3f3aefb028936ef1ece8b3d9"/>
+		<rom name="xvsplus.05a" size="524288" crc="e167fd0c" sha1="4b4606a92adc59880a5f8d9610d3df2ab2f10383"/>
+		<rom name="xvs.06a" size="524288" crc="ce2f9ed1" sha1="c9b805693e2203cac04f4d5732f932bae34adc62"/>
+		<rom name="xvs.07" merge="xvs.07" size="524288" crc="08f0abed" sha1="ef16c376232dba63b0b9bc3aa0640f9001ccb68a"/>
+		<rom name="xvsplus.08" size="524288" crc="5654270f" sha1="26075802bbe20d15e560783d0cde7ddd29135539"/>
+		<rom name="xvsplus.09" size="524288" crc="157e452a" sha1="83dceb629a640de61c73eeb358d2fb42ef59a77a"/>
+		<rom name="xvsplus.13m" size="4194304" crc="655125e8" sha1="71e1814bc3ed0a7b6273aaba27ce4cb1f53a6e76"/>
+		<rom name="xvsplus.15m" size="4194304" crc="bd3562d2" sha1="50bc5429252bba21f01d4671ce786b14960f393a"/>
+		<rom name="xvsplus.17m" size="4194304" crc="dcaf0ec4" sha1="1552bd5186e1dd11835aee9418d69363e78f5b7f"/>
+		<rom name="xvsplus.19m" size="4194304" crc="ee89c22c" sha1="b4d6bbd68e5922ef36a082518212d9fba9bcfbdb"/>
+		<rom name="xvs.14m" merge="xvs.14m" size="4194304" crc="bcac2e41" sha1="838ff24f7e8543a787a55a5d592c9517ce3b8b93"/>
+		<rom name="xvs.16m" merge="xvs.16m" size="4194304" crc="ea04a272" sha1="cd7c79037b5b4a39bef5156433e984dc4dc2c081"/>
+		<rom name="xvs.18m" merge="xvs.18m" size="4194304" crc="b0def86a" sha1="da3a6705ea7050fc5c2c10d33400ed67be9f455d"/>
+		<rom name="xvs.20m" merge="xvs.20m" size="4194304" crc="4b40ff9f" sha1="9a981d442132efff09a27408d74646ba357c7357"/>
+		<rom name="xvsplus.01" size="131072" crc="dfcaf174" sha1="e46ba3db1411bf58ab254cd1d21cd844f60eb479"/>
+		<rom name="xvs.02" merge="xvs.02" size="131072" crc="101bdee9" sha1="75920e88bf46fcd33a7957777a1d799818ffb0d6"/>
+		<rom name="xvs.11m" merge="xvs.11m" size="2097152" crc="9cadcdbc" sha1="64d3bd53b04daec84c9af4aa3ff010867b3d306d"/>
+		<rom name="xvs.12m" merge="xvs.12m" size="2097152" crc="7b11e460" sha1="a581c84acaaf0ce056841c15a6f36889e88be68d"/>
+		<rom name="xmvsf.key" merge="xmvsf.key" size="20" crc="d5c07311" sha1="1b401ffc241436c4869486c174774b67e3bf3df8"/>
 	</game>
 	<game name="xmvsfr1" cloneof="xmvsf" romof="xmvsf">
 		<description>X-Men Vs. Street Fighter (Europe 960910)</description>

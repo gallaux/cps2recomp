@@ -135,7 +135,7 @@ inline const char *CharacterName(int number) {
 constexpr uint32_t kMaxHitCopy = 0xB0533E;
 inline void MaxHook(uint32_t address, const char *name, cps2recomp::HookFn fn) {
     if (MaxSet()) {
-        cps2recomp::AddHook(address + kMaxHitCopy, name, fn); // (interpreted code: the translator needs no block there)
+        cps2recomp::AddHook(address + kMaxHitCopy, name, fn); // (its block: patched/<set>.entries.txt)
     }
 }
 inline int CharacterSpan() {

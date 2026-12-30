@@ -120,6 +120,30 @@ def scan(folder, wanted):
         if crc in wanted and crc not in out:
             out[crc] = (str(len(data)), hashlib.sha1(data).hexdigest())
 
+    # The files a wanted one is packed in, by their CRCs (docs/TOOLKIT.md, "Patched sets": NAME:CRC/gfx.N=FILE=CRC, the Nth
+    # of eight files: four woven a word each into its first half, four into its second; NAME:CRC/snd=FILE=CRC, its bytes swapped in pairs)
+    packed = {}
+    for cfg in glob.glob("games/*/patched/*.cfg"):
+        for crc, how, inside in re.findall(r":([0-9a-f]{8})/(gfx\.[0-7]|snd)=[^=\s]+=([0-9a-f]{8})", open(cfg).read()):
+            if crc in wanted:
+                packed.setdefault(inside, set()).add(how)
+
+    def unpack(crc, read):
+        """The files wanted that are packed in the one with that CRC, which `read` reads"""
+        if crc not in packed:
+            return
+        data = read()
+        for how in sorted(packed.pop(crc)):
+            if how == "snd":
+                part = bytearray(len(data))
+                part[0::2], part[1::2] = data[1::2], data[0::2]
+            else:
+                place, half = int(how[-1]), len(data) // 2
+                woven = data[half:] if place >= 4 else data[:half]
+                part = bytearray(half // 4)
+                part[0::2], part[1::2] = woven[place % 4 * 2::8], woven[place % 4 * 2 + 1::8]
+            take(bytes(part))
+
     for top, dirs, names in os.walk(folder):
         dirs[:] = [d for d in dirs if not d.startswith(".")]
         for name in names:
@@ -130,6 +154,7 @@ def scan(folder, wanted):
                         for info in z.infolist():
                             if "%08x" % info.CRC in wanted and "%08x" % info.CRC not in out:
                                 take(z.read(info))
+                            unpack("%08x" % info.CRC, lambda: z.read(info))
                 except (zipfile.BadZipFile, OSError):
                     pass
             elif os.path.getsize(path) <= 64 << 20 and not name.endswith((".7z", ".chd", ".txt", ".md")):

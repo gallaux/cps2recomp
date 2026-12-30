@@ -49,7 +49,8 @@ namespace {
             return false;
         }
         g_punches[n] = false;
-        if (!FeatureOn("hidden_characters") || Ram8(player + kVersion) != kSuperTurbo) {
+        // (EX's select has Akuma on it, and the versions' choice after the character)
+        if (IsEx() || !FeatureOn("hidden_characters") || Ram8(player + kVersion) != kSuperTurbo) {
             return false;
         }
         SetRam8(player + kColourChoice, 0);

@@ -247,6 +247,7 @@ public:
     // not yet the start of a translated block; kept when recording is on
     bool recording = false;
     std::vector<uint32_t> newEntries;
+    void Record(uint32_t address, bool inside = false);
     // (for --stats: instructions the interpreter ran while translated code was meant to, and all it ran)
     uint64_t interpreted = 0;
     // ... of which code the game runs in RAM (Champion Edition calls small routines it writes into video RAM): never
@@ -483,7 +484,6 @@ public:
     void CallGuest(uint32_t address);
 
 private:
-    void Record(uint32_t address);
     void RunChecked(uint64_t until);
 };
 

@@ -188,6 +188,22 @@ in the Version list on this game, with everything this port adds. Version rc3 is
 
 ![A win quote in the English Restoration](../../docs/screenshots/hsf2/restoration.png)
 
+## Hyper Street Fighter II EX
+
+[Hyper Street Fighter II EX](https://arcadepatches.com/hsf2-ex/) by Steve Gordon (strygo) adds an Arcade mode for each game of the
+series, from *The World Warrior* to *Ultra*, the Ultra version of every fighter, Evil Ryu and Violent Ken, Ultra's stages, and a console
+mode with a title menu (Arcade, Versus, Training, Gallery and Options). It plays on strygo's CPS+ board, which the port has.
+
+![EX's character screen, with Evil Ryu chosen](../../docs/screenshots/hsf2/ex-select.png)
+
+![Violent Ken against Akuma in EX](../../docs/screenshots/hsf2/ex-fight.png)
+
+The patch is not included: its kit makes the sets from your own `hsf2j.zip` and Switch *Ultra Street Fighter II*, as its readme says.
+Show the launcher the `hsf2ex.zip` (USA) or `hsf2exj.zip` (Japan) it makes for HBMAME. Each is then in the Version list on this game,
+with everything this port adds; the port's hidden characters switch gives way to EX's own place for Akuma. To have the console mode,
+open the game's own test menu from the in-game menu, set GAME MODE to CONSOLE under EX CONFIGURATION, and press Start on EXIT. Version
+rc2 is the one supported.
+
 ## What you need
 
 - The ROM set `hsf2` (*Hyper Street Fighter II: The Anniversary Edition*, USA 040202): `hsf2.zip` or a folder with

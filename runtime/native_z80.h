@@ -29,6 +29,8 @@ struct Z80Code {
 };
 // The sound driver's translated code (generated; an empty set when there is none)
 extern const Z80Code kZ80Code;
+// Before anything runs: a patched set's own sound program, translated (nullptr: the game's)
+void SelectZ80Code(const Z80Code *code);
 bool HasZ80Code();
 
 namespace z80native {

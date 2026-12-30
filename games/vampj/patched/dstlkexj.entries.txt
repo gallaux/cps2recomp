@@ -1,0 +1,14 @@
+# Places the game's code was seen to reach in ways the translator cannot follow
+038E3C
+03A972
+03ABFC
+03AC02
+03AC06
+03DED6
+0492C6
+049DA2
+0B98CE
+0B99B6
+0B99B8
+0B99BA
+0B99BC

@@ -144,6 +144,7 @@ Pending g_pending[2];
 void Swap(int player, int character, int colours) {
     const uint32_t record = Player(player);
     GiveBack(record);
+    NotEx(player);
     // (a character the player's version has not got is taken in the Super Turbo version, which has them all; the old
     // versions have two sets of colours, a punch's and a kick's)
     const uint8_t version = Ram8(record + kVersion);

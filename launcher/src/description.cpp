@@ -602,7 +602,7 @@ launcher::Description describe_game(const GameInfo& game) {
                   "Your own music, played in place of the board's music while the Custom soundtrack feature is on: a folder of music "
                   "plays as a playlist, or files named as the songs.txt the game writes there replace those songs. None chosen: the "
                   "soundtrack folder in the game's own folder. CPS+ soundtrack packs (.cpk files) go here too, or in the soundtracks "
-                  "folder beside settings.ini, where the kits put them: choose one on the game's Sound page.",
+                  "folder beside launcher.ini, for every game: choose one on the game's Sound page.",
                   "--soundtrack"}};
     // (Android: the activity has no folder picker, and a game reads no folder outside the app's: files are copied in)
     d.folders[0].add_button = "Add music…";

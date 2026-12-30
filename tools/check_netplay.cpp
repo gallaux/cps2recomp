@@ -613,6 +613,81 @@ struct NetplayTest {
                 "simulator hid reordering behind the oldest queued packet");
     }
 
+    // The reports: numbers and known words only, both sides' under the same number, and no address in either
+    static void ReportBodies() {
+        Netplay host(Settings(true)), guest(Settings(false));
+        host.code = "ABC-234";
+        guest.joinCode = "ABC234";
+        std::string error;
+        for (Netplay *peer : {&host, &guest}) {
+            peer->links.resize(1);
+            peer->links[0].machine = peer == &host;
+            for (const char *ip : {"172.16.2.3", "198.51.100.7", "100.64.3.2", "2001:db8::5"}) {
+                NetAddress to;
+                Require(UdpSocket::Resolve(ip, 7001, to, error), "report address: " + error);
+                peer->candidates.push_back(to);
+            }
+            peer->links[0].address = peer->candidates[1];
+            peer->links[0].ping = -1; // (no sample yet: 0, not a negative number)
+            peer->starvedNs = 1234000000;
+        }
+        guest.loop.times = 2;
+        guest.loop.by[LoopWatch::Events] = 2;
+        const std::string a = host.ConnectionBody(5000) + host.TroubleBody(5000) + "}", b = guest.ConnectionBody(5000) + guest.TroubleBody(5000) + "}";
+        const auto match = [](const std::string &body) {
+            const size_t at = body.find("\"match\":");
+            return body.substr(at, body.find(',', at) - at);
+        };
+        Require(match(a) == match(b) && match(a) != "\"match\":0", "the two sides' reports have different numbers");
+        Require(a.find("\"addresses\":[1,1,1,1]") != std::string::npos && a.find("\"waitedMs\":1234") != std::string::npos &&
+                    a.find("\"ping\":0,") != std::string::npos && b.find("\"heldBy\":[2,0,0,0,0]") != std::string::npos, "the report is missing a number: " + a);
+        for (const char *never : {"172.16", "198.51", "100.64", "2001", "7001", "ABC"}) {
+            Require(a.find(never) == std::string::npos && b.find(never) == std::string::npos, std::string("the report gives away ") + never);
+        }
+    }
+
+    // Controls that come in the middle of a wait are taken there and then, in the same call; and what holds the
+    // window's loop up is told by its part
+    static void PromptRelease() {
+        Netplay peer(Settings(false)), other(Settings(true));
+        std::string error;
+        Require(peer.socket.Open(0, error) && other.socket.Open(0, error), "release sockets: " + error);
+        peer.machines = other.machines = 2;
+        peer.local = 1;
+        peer.links.resize(1);
+        other.links.resize(1);
+        other.links[0].machine = 1;
+        Require(UdpSocket::Resolve("127.0.0.1", other.socket.LocalPort(), peer.links[0].address, error) &&
+                    UdpSocket::Resolve("127.0.0.1", peer.socket.LocalPort(), other.links[0].address, error), "release addresses: " + error);
+        peer.links[0].lastHeard = NowMs();
+        peer.upTo = {1, 20};
+        other.upTo = {2, 0};
+        std::thread late([&] {
+            SDL_Delay(4);
+            other.SendInputs(other.links[0]);
+        });
+        const uint64_t from = SDL_GetTicksNS();
+        const bool ready = peer.Ready(1 + Netplay::kMostAhead);
+        const uint64_t took = SDL_GetTicksNS() - from;
+        late.join();
+        Require(ready && !peer.Starved() && peer.predictionWaits == 0, "controls a few milliseconds late cost a whole frame");
+        Require(took >= 3000000 && took < Netplay::kStarvedWaitNs + 5000000 && peer.starvedNs > 0, "the wait was not timed");
+
+        LoopWatch watch;
+        watch.Turn(1000);
+        watch.Did(LoopWatch::Events, 2000000);
+        watch.Did(LoopWatch::Game, 5000000);
+        watch.Slept(17000000, 17100000);
+        Require(watch.Done(1).empty() && watch.times == 0, "an ordinary frame was called held up");
+        watch.Turn(0);
+        watch.Did(LoopWatch::Events, 300000000);
+        watch.Did(LoopWatch::Game, 303000000);
+        watch.Slept(303000000, 303000000);
+        const std::string line = watch.Done(77);
+        Require(line.find("303 ms at frame 77, by events and controllers (300 ms)") != std::string::npos && watch.times == 1 &&
+                    watch.by[LoopWatch::Events] == 1, "a held-up loop was not told by its part: " + line);
+    }
+
     static void FourPeerPacing() {
         Netplay host(Settings(true)), guest(Settings(false));
         host.needed = guest.needed = host.machines = guest.machines = 4;
@@ -659,19 +734,29 @@ struct NetplayTest {
         // Stop spending the eight-tick budget as soon as the latest peer frame catches up. A fresh
         // lead in the same second gets a new budget only at the following 60-frame boundary.
         const uint64_t recovery = start + 960;
+        // (The waits come kWaitApart frames apart; the peer level for two frames between two of them is catch-up too.)
+        const int apart = static_cast<int>(Netplay::kWaitApart), level = 2 * apart + 1;
         for (int i = 0; i <= 60; ++i) {
-            const int latest = i < 3 || i >= 8 ? 8 : 0;
+            const int latest = i < level || i >= level + 2 ? 8 : 0;
             const int waited = tick(host, recovery + i, 8, latest);
-            Require(waited == (i < 3 || i == 60), "fixed budget failed to stop at catch-up or refilled too soon");
+            Require(waited == ((i < level && i % apart == 0) || i == 60), "fixed budget failed to stop at catch-up or refilled too soon");
         }
         // Prediction uses the actual remote input, independently of the softer clock correction.
         const uint64_t boundary = recovery + 61;
         host.upTo.fill(boundary + 1);
         host.upTo[3] = boundary - Netplay::kMostAhead;
         Require(!host.Ready(boundary) && host.predictionWaits == 1, "timing bypassed the hard prediction limit");
+        Require(host.Starved() && host.starvedNs >= Netplay::kStarvedWaitNs, "a wait for controls was not counted as one");
         ++host.upTo[3];
         host.links[2].frame = boundary;
         Require(host.Ready(boundary), "new real input failed to release the prediction stall");
+        Require(!host.Starved(), "a frame with its controls still counted as waiting for them");
+        // How far back a machine held up has to catch up from: to the furthest other machine, no further than the
+        // guesses let that one get
+        host.links[0].frame = boundary + 3;
+        Require(host.Behind(boundary) == 3 && host.Behind(boundary + 5) == 0, "a held-up machine's distance is wrong");
+        host.links[0].frame = boundary + 500;
+        Require(host.Behind(boundary) == Netplay::kMostAhead + 2, "a held-up machine would run away with the match");
     }
 
     // (the overlay's text: nothing drawn outside its line's box but an accent, lines broken to fit, and no two of a match
@@ -1807,6 +1892,8 @@ struct NetplayTest {
                  {"both three-human formats across all three machine layouts", AsymmetricRosters},
                  {"alternate four-player teams, paired seats and spectator protocol", AlternateTeamOrder},
                  {"four input streams, retransmission, relay and bounded prediction", FourStreamControls},
+                 {"controls taken in the middle of a wait; a held-up loop told by its part", PromptRelease},
+                 {"connection and trouble reports", ReportBodies},
                  {"reordered timing samples, clock wrap and simulated delivery order", TimingSamples},
                  {"four-peer clock correction across lag and recovery", FourPeerPacing},
                  {"top name, streak and first-to layout bounds", TopHudNames},

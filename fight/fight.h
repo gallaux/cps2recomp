@@ -43,6 +43,7 @@ struct StepView {
     bool attacking = false; // the game's flag for an attack being out (or a move being done)
     bool jumping = false;   // in the air
     bool attackOut = false; // its attack box is out this step
+    bool knockedDown = false; // knocked down (for wakeup reversal indicator)
 };
 
 // --- frame data ---
@@ -65,12 +66,16 @@ public:
     }
     void Reset() {
         m_g = State();
+        m_extra = Extra();
     }
     void Serialize(Archive &ar);
     // The numbers as lines of text, at the players' sides (y: the first line's height, a part of the picture);
     // the meter as boxes, two rows of cells `top` pixels down, in the middle of a picture `width` wide
     void Hud(bool numbers, bool meter, std::vector<HudLine> &lines, std::vector<HudBox> &boxes, float y = 0.72f, int top = 193,
              int width = 384, int left = 0) const;
+    // Reversal timing ("REVERSAL!" / "late by N") and frame-trap gap ("gap: N f") readouts
+    void ReversalHud(std::vector<HudLine> &lines, float y = 0.56f) const;
+    void GapHud(std::vector<HudLine> &lines, float y = 0.23f) const;
     // Every move's numbers as they are known, to stderr (for tests)
     bool print = false;
     // The last move a player finished: its startup, active and recovery, and the step it ended on (0: none)
@@ -120,6 +125,23 @@ private:
         uint8_t meter[2][kMeterCells] = {};
         int meterLength = 0, idle = 0;
     } m_g;
+    // Reversal timing and frame-trap gap tracking (serialized in save states from version 24 on)
+    struct ExtraTrack {
+        bool revArmed = false;
+        uint8_t revFrom = 0; // 0 stun, 1 wakeup, 2 landing
+        int16_t revGap = 0;
+        uint16_t stunSteps = 0;
+        int16_t revShownGap = -1;
+        uint8_t revShownFrom = 0;
+        uint32_t revShownAt = 0;
+        bool gapArmed = false;
+        int16_t gapCount = 0;
+        int16_t gapShown = -1;
+        uint32_t gapShownAt = 0;
+    };
+    struct Extra {
+        ExtraTrack track[2];
+    } m_extra;
     Doing Classify(int player, const StepView &view);
     void BothStepped();
 };
@@ -294,6 +316,12 @@ public:
     bool Recording() const {
         return m_g.recording;
     }
+    bool Replaying() const {
+        return m_g.replaying || m_g.reversal;
+    }
+    bool HasRecording() const;
+    // Start a one-shot replay of the current recording slot (or any non-empty slot) as a reversal
+    bool TriggerRecordedReversal(bool any = false);
 
     static constexpr int kSlots = 3;
     static constexpr size_t kRecordingMost = 20 * 60;
@@ -319,6 +347,7 @@ private:
     } m_g;
     std::vector<uint16_t> m_recordings[kSlots];
     int32_t m_countdown = 0; // frames before Record keeps anything ("Recording starts"; in save states from 17 on)
+    bool m_roundStartPending = false; // play round-start action once when the round begins (save states from 24 on)
     uint32_t Random();
     uint32_t First(const std::vector<uint16_t> &recording) const;
     std::vector<uint16_t> &Slot();
@@ -356,5 +385,9 @@ inline int8_t Whose(uint32_t record, uint32_t player1, uint32_t player2) {
 // The HUD's box for one in the stage, with the camera's place (the picture's left edge and bottom in the stage)
 // and the picture's line that the floor is on with the camera at the bottom
 HudBox ToPicture(const StageBox &box, int cameraX, int cameraY, int floorLine);
+
+// A horizontal progress bar drawn with HudBoxes (dark background + coloured fill), for stun/charge meters
+void DrawMeter(std::vector<HudBox> &boxes, int x, int y, int width, int height, int value, int max, uint8_t r, uint8_t g, uint8_t b,
+               bool rightAligned = false);
 
 } // namespace cps2recomp::fight

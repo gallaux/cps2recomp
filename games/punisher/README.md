@@ -35,6 +35,9 @@ out from your own ROM when it loads, as for that game; no key is in this reposit
   Widescreen starts off in every preset.
 - **Two players at once**, each with a keyboard layout or a gamepad of their own: player 1 is the Punisher, player 2
   Nick Fury.
+- **Character select** (Board page, off unless you choose it): after Start each player picks the Punisher or Nick Fury, and
+  both can be the same one, the second in other colours. The panels, the story's words and the continue screen go by who was
+  picked.
 - Plays with a keyboard, a gamepad or an arcade stick; every key and button can be changed, for each player, in the
   launcher, where the buttons are called what the game calls them: **Attack** and **Jump** (both together: the special
   attack). In the collection it can have a layout of its own, apart from the other games'.

@@ -76,6 +76,18 @@ variables before every frame but while the test switch is held, and in at 006848
 the rest; the coin set-up run again as a game begins when any is chosen), the alternative modes (attract mode, score
 attack, the stage and model viewers: the toolkit's `beat/`), and the music's names.
 
+## The character select (`src/pick.cpp`, `src/select.cpp`)
+
+- Who a player is and where he sits are one number, his record's +2. What wants the character (animations, voice, reach, holds:
+  the list in `RegisterPick`) is given it at that one instruction; everything else goes on reading the seat. A scene's
+  places are by seat, its words by who is there (A5-2249: 1 the Punisher alone, 2 Nick Fury alone, 3 both; `Cast`).
+- The picks and all that goes with them are in work RAM the program names nothing in (FF1900-FF4DFF), so save states have them.
+- The second of a character: his sprites are changed in each frame's finished list to a palette nothing else is drawn in, and
+  so is his flash (the game's is palette 4 for both players: 017656).
+- A player who joins later is whoever nobody is; he is not asked.
+- With both players down the continue screen has the board's two pictures, the Punisher and Nick Fury, whoever they were.
+- The endings have not been reached with it.
+
 The stage viewer shows each stage's first stretch: the stage's own code moves the camera from one part to the next,
 and the viewer cannot begin a game at a later part. The model viewer's game is begun with the character's own Start
 (the Punisher player 1's, Nick Fury player 2's, with two credits).

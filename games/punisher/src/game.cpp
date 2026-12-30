@@ -16,6 +16,9 @@ void RegisterBoard(); // board.cpp
 void BoardFrame(Machine &machine);
 void RegisterMusic(); // music.cpp
 void RegisterModes(); // modes.cpp
+void RegisterPick();   // pick.cpp
+void RegisterSelect(); // select.cpp
+void PickFrame(bool wanted);
 bool ChoicesLeftOut();
 bool TitleReached();
 void ModesBeforeFrame(Machine &machine);
@@ -113,6 +116,7 @@ namespace {
 
     void Frame(Machine &machine) {
         BoardFrame(machine);
+        PickFrame(!ChoicesLeftOut() && FeatureOn("board_character_select"));
         ModesFrame(machine);
         ViewerFrame(machine);
         FreePlay();
@@ -138,6 +142,8 @@ void RegisterGame() {
     RegisterMusic();
     RegisterBoard();
     RegisterModes();
+    RegisterPick();
+    RegisterSelect();
     game.features.push_back({"free_play", "Game", "Free play", "Start works without a coin (the board's own free play).", kFeatureEnhanced});
     game.features.push_back({"skip_intro", "Game", "Straight to the title",
                              "Goes straight to the title when the game starts or resets.",

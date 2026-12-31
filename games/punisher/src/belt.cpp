@@ -7,7 +7,8 @@
 //
 // After them the 3 of the third player's arrow, and of his sight in the bonus round, drawn as the game's own 1 and 2 are; and
 // the big 1, 2, 3 and P of the text as sprites' tiles, for the players' marks on the character select (select.cpp), which
-// stand where the text's 8-pixel steps do not.
+// stand where the text's 8-pixel steps do not. Last, the tiles of Nick Fury's picture there that have
+// two things in the same colours, for the second one: his neck and his collar, and his shoulder and his cigar's smoke.
 #include "game.h"
 #include "pick.h"
 
@@ -134,13 +135,39 @@ namespace {
                                          ".....AAAAAAA...."};
     constexpr uint16_t kTwos[] = {0x4C8D, 0x4C8C, 0x4C7A}; // (the game's 2, in the three lights it blinks in)
     constexpr uint16_t kBig[] = {0x0E00, 0x0E02, 0x0E04, 0x0DAE}; // (the text's, four of 8 by 8 each: two, and two 0x10 on)
+    // The tiles of the picture that have two things in the same colours: the points of each row that are the one, and what
+    // their colours become (his collar, from his neck; the end of his cigar's smoke, from his shoulder)
+    struct Mixed {
+        uint16_t tile, points[16];
+        uint8_t colours[16];
+    };
+    constexpr Mixed kMixed[] = {
+        {0x6C3F, {0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x007F, 0x007F, 0x007F, 0x00FF, 0x003F, 0x00FF, 0x01FF, 0x03FF, 0x07FF, 0x1FFF, 0x7FFF}, {0, 0, 8, 10, 12, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}},
+        {0x6B23, {0xFFFF, 0xFFFF, 0xFFFF}, {0, 0, 0, 10, 11, 12, 6, 7, 8, 10, 10, 11, 12, 13, 14, 15}},
+        {0x6B24, {0xFFFF, 0xFFFF, 0xFFFF}, {0, 0, 0, 10, 11, 12, 6, 7, 8, 10, 10, 11, 12, 13, 14, 15}},
+    };
+    constexpr size_t kMixedAt = kBoardTiles + kTiles + std::size(kTwos) + std::size(kBig);
     bool g_made = false;
+
+    // A point's colour, a bit of it in each of four bytes
+    int Point(const uint8_t *planes, int bit) {
+        int colour = 0;
+        for (int plane = 0; plane < 4; plane++) {
+            colour |= (planes[plane] >> bit & 1) << plane;
+        }
+        return colour;
+    }
+    void SetPoint(uint8_t *planes, int bit, int colour) {
+        for (int plane = 0; plane < 4; plane++) {
+            planes[plane] = static_cast<uint8_t>((planes[plane] & ~(1 << bit)) | (colour >> plane & 1) << bit);
+        }
+    }
 
     void MakeTiles(std::vector<uint8_t> &graphics) {
         if (graphics.size() != kBoardTiles * kBytes) {
             return;
         }
-        graphics.resize((kBoardTiles + kTiles + std::size(kTwos) + std::size(kBig)) * kBytes);
+        graphics.resize((kMixedAt + std::size(kMixed)) * kBytes);
         size_t made = kBoardTiles - 1;
         for (size_t n = 0; n < std::size(kPouches); n++) {
             const Row &row = kPouches[n];
@@ -156,16 +183,9 @@ namespace {
                 // (eight points are four bytes, a bit of each point's colour in each)
                 uint8_t *planes = &graphics[made * kBytes + row.row * 8u + (x < 8 ? 0 : 4)];
                 const int bit = 7 - x % 8;
-                int colour = 0;
-                for (int plane = 0; plane < 4; plane++) {
-                    colour |= (planes[plane] >> bit & 1) << plane;
-                }
-                if (colour < kSkin || colour >= kSkin + 4) {
-                    continue;
-                }
-                colour += kCloth - kSkin;
-                for (int plane = 0; plane < 4; plane++) {
-                    planes[plane] = static_cast<uint8_t>((planes[plane] & ~(1 << bit)) | (colour >> plane & 1) << bit);
+                const int colour = Point(planes, bit);
+                if (colour >= kSkin && colour < kSkin + 4) {
+                    SetPoint(planes, bit, colour + kCloth - kSkin);
                 }
             }
         }
@@ -190,6 +210,19 @@ namespace {
                 }
             }
         }
+        for (size_t n = 0; n < std::size(kMixed); n++) {
+            const Mixed &mixed = kMixed[n];
+            const size_t to = (kMixedAt + n) * kBytes;
+            std::copy_n(graphics.begin() + mixed.tile * static_cast<std::ptrdiff_t>(kBytes), kBytes, graphics.begin() + static_cast<std::ptrdiff_t>(to));
+            for (size_t row = 0; row < 16; row++) {
+                for (int x = 0; x < 16; x++) {
+                    if ((mixed.points[row] >> (15 - x) & 1) != 0) {
+                        uint8_t *planes = &graphics[to + row * 8 + (x < 8 ? 0 : 4)];
+                        SetPoint(planes, 7 - x % 8, mixed.colours[Point(planes, 7 - x % 8)]);
+                    }
+                }
+            }
+        }
         g_made = true;
     }
     [[maybe_unused]] const bool kMade = SetGraphicsAdjust(MakeTiles);
@@ -206,6 +239,15 @@ uint16_t punisher::ThreesTile(uint16_t twos) {
 
 uint16_t punisher::MarkTile(int n) {
     return static_cast<uint16_t>(kBoardTiles + kTiles + std::size(kTwos) + static_cast<size_t>(n));
+}
+
+uint16_t punisher::PicturesTile(uint16_t tile) {
+    for (size_t n = 0; g_made && n < std::size(kMixed); n++) {
+        if (kMixed[n].tile == tile) {
+            return static_cast<uint16_t>(kMixedAt + n);
+        }
+    }
+    return tile;
 }
 
 uint16_t punisher::SecondsTile(uint16_t tile) {

@@ -90,6 +90,7 @@ and the viewer cannot begin a game at a later part. The model viewer's game is b
   so is his flash (the game's is palette 4 for both players: 017656).
 - Two pouches of Nick Fury's belt are drawn in his skin's colours: the second one's have tiles of the port's own, after the board's
   (`src/belt.cpp`: which tiles and points, from all his pictures).
+  So have three tiles of his picture on the select, where his neck meets his collar and his cigar's smoke his shoulder.
 - A player who joins later (`src/joins.cpp`) is held at the step where the program gives him his lives (00B620) while he chooses in
   his panel. In a bonus round he is not asked: he is whoever his box at the select has shown, or he was last.
 - The continue screen has each player's character (`src/goon.cpp`): its background, palettes and sprites are made again from the

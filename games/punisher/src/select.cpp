@@ -109,8 +109,10 @@ namespace {
     // The pictures' palettes: three for each seat, of scroll 2's that this screen has nothing in
     constexpr uint32_t kPalettes = 0x914800;
     constexpr int kFirstPalette = 0x10, kASeat = 3;
+    constexpr int kSmoke = kFirstPalette + 3 * kASeat; // (and one for the second Nick Fury's shoulder with smoke before it)
     constexpr uint32_t kGameColours = At(0x10182A); // (the game's own, 5 to 8: the Punisher's two, Nick Fury's two)
-    // ... which of them a tile of the picture is in. Nick Fury's jumper is in his skin's: here it has the second
+    // ... which of them a tile of the picture is in. Nick Fury's jumper is in his skin's: here it has the second (the one tile
+    // with both, his neck's, is in the skin's: PicturesTile)
     int WhichPalette(int who, int column, int row, int game) {
         if (who == 0) {
             return game == 6 ? 1 : 0;
@@ -118,7 +120,7 @@ namespace {
         if (game == 8) {
             return 2;
         }
-        return row >= 4 || (row == 3 && (column < 2 || column > 4)) || (row == 2 && column > 5) ? 1 : 0;
+        return row >= 4 || (row == 3 && column > 5) || (row == 2 && column > 5) ? 1 : 0;
     }
     uint16_t Colour(int who, bool second, int which, int pen) {
         // (the second one's: the Punisher's blues in black, and Nick Fury's jumper and his straps)
@@ -136,7 +138,16 @@ namespace {
         if (which == 1 && pen >= 1 && pen < 8) {
             return kJumper[pen - 1];
         }
-        return pen >= 8 && pen < 14 && !(which == 2 && pen == 8) ? kStraps[pen - 8] : own;
+        if (which == 0) { // (the collar's, in his neck's tile)
+            return pen == 8 ? kJumper[1] : pen == 10 ? kJumper[2] : pen == 12 ? kJumper[3] : own;
+        }
+        return which == 1 && pen >= 8 && pen < 14 ? kStraps[pen - 8] : own; // (2: his cigar and its smoke)
+    }
+
+    // ... the smoke's: the jumper and a strap, and from 6 on the smoke's colours that PicturesTile's have
+    uint16_t SmokesColour(int pen) {
+        const bool smoke = pen >= 6 && pen != 8 && pen != 9;
+        return Colour(1, !smoke, 1, pen >= 10 && pen < 13 ? pen - 7 : pen);
     }
 
     // Who is at a character, chosen or not (not `but`, nor a player who is out)
@@ -197,16 +208,20 @@ namespace {
                 SetRam16(cell, static_cast<uint16_t>((Ram16(cell) & ~31u) | colours));
             }
         }
+        const bool second = Ram8(Chooser(seat) + 2) != 0;
         const int columns = Third() ? 6 : kPicture, from = !Third() ? 0 : who ? 1 : 2, to = seat * (Third() ? 8 : 12);
         for (int row = 0; row < kPicture; row++) {
             for (int column = 0; column < columns; column++) {
-                const uint32_t kept = Ram32(KeptCell(who, from + column, row));
-                const int palette = kFirstPalette + seat * kASeat + WhichPalette(who, from + column, row, static_cast<int>(kept & 31));
+                uint32_t kept = Ram32(KeptCell(who, from + column, row));
+                if (second) {
+                    kept = (kept & 0xFFFF) | static_cast<uint32_t>(PicturesTile(static_cast<uint16_t>(kept >> 16))) << 16;
+                }
+                const bool smoke = second && who == 1 && row == 4 && (from + column == 1 || from + column == 2);
+                const int palette = smoke ? kSmoke : kFirstPalette + seat * kASeat + WhichPalette(who, from + column, row, static_cast<int>(kept & 31));
                 SetRam32(PictureCell(to + column, row), (kept & ~31u) | static_cast<uint32_t>(palette));
             }
         }
         // (the game darkens the picture behind who has come into it: his record's +1. As light as the box's ground is)
-        const bool second = Ram8(Chooser(seat) + 2) != 0;
         const bool dark = Ram8(Chooser(seat)) == kChosen && Ram8(Record(seat) + 1) != 0;
         const uint16_t light = Ram16(kGroundPalettes + kGround * 32 + 2) & 0xF000;
         for (int which = 0; which < kASeat; which++) {
@@ -215,8 +230,15 @@ namespace {
                          dark ? 0 : static_cast<uint16_t>(light | Colour(who, second, which, pen)));
             }
         }
+        for (int pen = 0; second && who == 1 && pen < 16; pen++) {
+            SetRam16(kPalettes + static_cast<uint32_t>(kSmoke * 32 + pen * 2), dark ? 0 : static_cast<uint16_t>(light | SmokesColour(pen)));
+        }
     }
     void KeepPalettes(bool put) {
+        for (uint32_t n = 0; n < 32; n += 4) {
+            const uint32_t at = kPalettes + kSmoke * 32 + n, kept = kPalettesKept + (3 * kASeat + 2) * 32 + n;
+            put ? SetRam32(at, Ram32(kept)) : SetRam32(kept, Ram32(at));
+        }
         for (uint32_t n = 0; n < 32; n += 4) {
             const uint32_t at = kGroundPalettes + (kGround + 2) * 32 + n, kept = kPalettesKept + 3 * kASeat * 32 + n;
             put ? SetRam32(at, Ram32(kept)) : SetRam32(kept, Ram32(at));

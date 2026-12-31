@@ -75,6 +75,8 @@ uint16_t SecondsTile(uint16_t tile);
 uint16_t ThreesTile(uint16_t twos);
 // The players' marks' tiles: 0 to 2 their numbers, 3 the P (belt.cpp); and their sprites put after the frame's (select.cpp)
 uint16_t MarkTile(int n);
+// The tile the second Nick Fury's picture on the character select has in place of one of Nick Fury's (belt.cpp)
+uint16_t PicturesTile(uint16_t tile);
 void DrawMarks(M68K &c);
 
 } // namespace cps2recomp::punisher

@@ -11,6 +11,8 @@ family.h, between the lines "// places: begin" and "// places: end"; this writes
   places.py --sources games/vampire_savior/src --from work/vampire_savior --to work/vsav2 \\
             --map work/vsav2/portmap.txt --family games/vsav2/family.h
 
+A place given to a template, Name<0x...>, counts as named too (six digits, the first argument only).
+
 Each place is looked for, in this order: as an instruction tools/portmap.py placed; between two placed
 instructions that moved alike; as a place two placed instructions name (with how many named it so, of how
 many); as the same bytes once only in the other program (a table); as a variable between two placed ones that

@@ -44,7 +44,10 @@ inline constexpr Place kPlaceList[] = {
     {0x007B90, 0x007B90}, // the same entry of a jump table, 24 on alike
     {0x007C30, 0x007C30}, // an instruction, 18 on alike
     {0x007C76, 0x007C76}, // an instruction, 2 on alike
+    {0x007C96, 0x007C96}, // an instruction, 18 on alike
     {0x007CEC, 0x007CEC}, // an instruction, 1 on alike
+    {0x007D90, 0x007D90}, // the same entry of a jump table, 17 on alike
+    {0x007E20, 0x007E20}, // the same bytes, once only
     {0x007E9A, 0x007E9A}, // the same bytes, once only
     {0x007FC4, 0x007FC4}, // an instruction, 6 on alike
     {0x007FDC, 0x007FDC}, // an instruction, 13 on alike
@@ -66,7 +69,11 @@ inline constexpr Place kPlaceList[] = {
     {0x00AF46, 0x00AF46}, // an instruction, 15 on alike
     {0x00AF88, 0x00AF88}, // an instruction, 8 on alike
     {0x00B0D2, 0x00B0D2}, // an instruction, 10 on alike
+    {0x00B176, 0x00B176}, // an instruction, 8 on alike
+    {0x00B17C, 0x00B17C}, // an instruction, 6 on alike
     {0x00B1BE, 0x00B1BE}, // the same entry of a jump table, 13 on alike
+    {0x00B4A0, 0x00B4A0}, // an instruction, 7 on alike
+    {0x00B620, 0x00B620}, // the same entry of a jump table, 23 on alike
     {0x00B8C4, 0x00B8C4}, // an instruction, 12 on alike
     {0x00B8CA, 0x00B8CA}, // an instruction, 10 on alike
     {0x00BA04, 0x00BA04}, // an instruction, 24 on alike
@@ -84,6 +91,7 @@ inline constexpr Place kPlaceList[] = {
     {0x01252E, 0x01252E}, // an instruction, 13 on alike
     {0x0125A0, 0x0125A0}, // the same bytes, once only
     {0x012C60, 0x012C60}, // the same bytes, once only
+    {0x012E3E, 0x012E3E}, // the same bytes, once only
     {0x012E44, 0x012E44}, // the same entry of a jump table, 15 on alike
     {0x0130B4, 0x0130B4}, // the same bytes, once only
     {0x0131B6, 0x0131B6}, // the same bytes, once only
@@ -92,6 +100,7 @@ inline constexpr Place kPlaceList[] = {
     {0x0132DC, 0x0132DC}, // the same bytes, once only
     {0x01333E, 0x01333E}, // the same bytes, once only
     {0x013342, 0x013342}, // the same bytes, once only
+    {0x013452, 0x013452}, // the same bytes, once only
     {0x0134A6, 0x0134A6}, // the same bytes, once only
     {0x0134BE, 0x0134BE}, // the same bytes, once only
     {0x013544, 0x013544}, // the same bytes, once only
@@ -218,6 +227,7 @@ inline constexpr Place kPlaceList[] = {
     {0x016DE0, 0x016DE0}, // an instruction, 24 on alike
     {0x016DE6, 0x016DE6}, // an instruction, 24 on alike
     {0x016E6E, 0x016E6E}, // an instruction, 4 on alike
+    {0x01709C, 0x01709C}, // an instruction, 6 on alike
     {0x017244, 0x017244}, // an instruction, 18 on alike
     {0x01726C, 0x01726C}, // an instruction, 11 on alike
     {0x01739A, 0x01739A}, // an instruction, 24 on alike
@@ -292,6 +302,8 @@ inline constexpr Place kPlaceList[] = {
     {0x01E406, 0x01E406}, // an instruction, 24 on alike
     {0x01E81E, 0x01E81E}, // an instruction, 5 on alike
     {0x01E824, 0x01E824}, // an instruction, 4 on alike
+    {0x01E832, 0x01E832}, // an instruction, 24 on alike
+    {0x01E876, 0x01E876}, // an instruction, 8 on alike
     {0x01FE0C, 0x01FE0C}, // an instruction, 24 on alike
     {0x01FE74, 0x01FE74}, // an instruction, 4 on alike
     {0x0203CE, 0x0203CE}, // an instruction, 23 on alike

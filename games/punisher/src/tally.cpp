@@ -70,6 +70,13 @@ namespace {
         }
         return false;
     }
+    // 013452: what each point of health is worth goes by the lives left, which are put by
+    bool LivesPutBy(M68K &) {
+        if (Counts()) {
+            SetRam8(HomeOf(kThings), Ram8(HomeOf(kVars - 0x245B)));
+        }
+        return false;
+    }
     // 0134BE: a tick of the health's count
     bool HealthTick(M68K &) {
         Next(kSecondRecord + kHealth, 2);
@@ -147,7 +154,7 @@ namespace {
         Next(kVars - 0x2044, 2);
         return false;
     }
-    // 0139D6: a bonus stage's: the best is named out of the first and the better of the other two. 013CC0: a tick of its count
+    // 0139D6: a bonus stage's: the best is named out of the first and the better of the other two. 013CF6, 013D26: a tick of its count
     bool HitsCompared(M68K &) {
         if (Counts() && Ram8(HomeOf(kVars - 0x1FE9)) > Ram8(kVars - 0x1FE9)) {
             SwapThird();
@@ -183,7 +190,7 @@ namespace {
         }
         return false;
     }
-    // 010AA8: its words are wiped (what is asked for at 010AA2)
+    // 010AB2: its words are wiped (as asked at 010AA2)
     bool Over(M68K &) {
         if (Third()) {
             SetRam8(kTally, 0);
@@ -198,6 +205,7 @@ void punisher::RegisterTally() {
     AddHook(HookAt(At(0x0132DC)), "TallyBoss", BossBeaten);
     AddHook(HookAt(At(0x01333E)), "TallyTableComes", TableComes);
     AddHook(HookAt(At(0x013342)), "TallyTable", TableThere);
+    AddHook(HookAt(At(0x013452)), "TallyLivesPutBy", LivesPutBy);
     AddHook(HookAt(At(0x0134A6)), "TallyHealthMarked", HealthMarked);
     AddHook(HookAt(At(0x0134BE)), "TallyHealth", HealthTick);
     AddHook(HookAt(At(0x013544)), "TallyPerfect", Perfect);

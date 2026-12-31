@@ -22,6 +22,7 @@
 #include <algorithm>
 #include <cstdlib>
 #include <cstring>
+#include <utility>
 
 namespace cps2recomp {
 
@@ -34,7 +35,7 @@ namespace {
     struct Range {
         uint32_t second, size;
     };
-    // (the record first, then his seat's: the two that pointers are to)
+    // (the record first: what pointers are to; then his seat's)
     constexpr Range kRanges[] = {
         {kSecond, 0x100},
         {kSeats + kSeatSize, kSeatSize},
@@ -89,6 +90,8 @@ namespace {
         }
         return at;
     }
+    // Where the second's place's player was as his last turn ended (TurnsBegin), and the other: words, across and deep
+    constexpr uint32_t kPlace = 0xFF23C0, kHomePlace = 0xFF23C4;
     // Words that name a player's record, out of the objects' memory: who beat the boss (-2266) and the like
     constexpr uint32_t kNames[] = {kVars - 0x2266, kVars - 0x78EC, kVars - 0x1FF2, kVars - 0x1FE8};
 
@@ -108,7 +111,7 @@ namespace {
     bool g_forOther = false;  // (... for the one who is not in the second's place)
     bool g_choosing = false, g_looking = false, g_camera = false; // (a choice, a look, the camera's code run so)
 
-    // Every short pointer to one of the two records, or to one of their seats', in the objects' memory
+    // Every short pointer to one of the two records in the objects' memory
     constexpr uint32_t kObjectsFrom = 0xFF8000, kObjectsTo = 0xFFFC68;
     void SwapPointers(uint32_t from, uint32_t to) {
         uint8_t *p = Ram(from), *const end = p + (to - from);
@@ -176,11 +179,11 @@ void SwapThird() {
         SetRam8(kBits[n].at, static_cast<uint8_t>((now & ~which) | (his & which)));
         SetRam8(home, static_cast<uint8_t>(now & which));
     }
-    // (the half's first columns have the end of the best score, over the panels in row 2, and on the screen all go on from the
-    // count's last digit: nobody's own)
+    // (nobody's own: the end of the best score, in the half's first three columns of row 2, and on the screen all go on from the
+    // count's last digit, in its first six)
     const bool counts = Ram8(kVars - 0x2439) != 0;
     EachPanelCell([counts](uint32_t cell, uint32_t home) {
-        if (cell < kText + 32 * 0x80 && (counts || (cell & 0x7F) == 2 * 4)) {
+        if (cell < kText + (counts ? 32 : 29) * 0x80 && (counts || (cell & 0x7F) == 2 * 4)) {
             return;
         }
         const uint32_t was = Ram32(cell);
@@ -197,6 +200,7 @@ void SwapThird() {
             std::swap_ranges(a, a + kTallyRows * 4, b);
         }
     }
+    std::swap_ranges(Ram(kPlace), Ram(kPlace) + 4, Ram(kHomePlace));
     SwapPointers(kObjectsFrom, kObjectsTo);
     for (const uint32_t name : kNames) {
         SwapPointers(name, name + 2);
@@ -259,9 +263,6 @@ bool OtherPlaysNow() {
 void RunForTheOther(M68K &c, uint32_t address) {
     ForTheOther(c, address);
 }
-bool ThirdPlays() {
-    return Swapped() ? HasBit(kVars - 0x2060, false) : OtherPlays();
-}
 
 } // namespace punisher
 
@@ -314,6 +315,10 @@ namespace {
             const uint32_t place = (c.a[4] & 0xFFFFFF) + 0x8E, points = Ram32((c.a[4] & 0xFFFFFF) + 0x82), list = kVars - 0x76A;
             while (Ram8(place) < 0x32 && Ram32(Ram32(list + (Ram8(place) - 1u) * 4) & 0xFFFFFF) > points) {
                 SetRam8(place, static_cast<uint8_t>(Ram8(place) + 1));
+            }
+            if (Ram32(Ram32(list + (Ram8(place) - 1u) * 4) & 0xFFFFFF) > points) { // (below the last)
+                c.pc = At(0x012E3E);
+                return true;
             }
         }
         return false;
@@ -484,7 +489,7 @@ namespace {
         const uint8_t thirds = pad & 0x3F;
         const uint32_t home = HomeOf(kVars - 0x24E0), start = kHomeBits + 6;
         SetRam8(home + 1, Ram8(home));
-        SetRam8(home, Swapped() ? seconds : thirds);
+        SetRam8(home, Swapped() ? seconds & 0x3F : thirds);
         SetRam8(kVars - 0x24E0, Swapped() ? thirds : seconds);
         // (Start: bit 1 of the byte, and of the frame before's)
         const uint8_t starts = Ram8(kVars - 0x24E4), secondStarts = starts & 2, thirdStarts = (pad & 0x80) ? 2 : 0;
@@ -492,21 +497,59 @@ namespace {
         SetRam8(start, Swapped() ? secondStarts : thirdStarts);
         SetRam8(kVars - 0x24E4, static_cast<uint8_t>((starts & ~2) | (Swapped() ? thirdStarts : secondStarts)));
         // (nobody is in the game: the third's Start begins one, as the second's does, from the second's place)
-        if (Ram8(kPlayersIn) == 0 && !g_inner && !Swapped() && thirdStarts && !secondStarts) {
+        const bool can = Ram8(kFreePlay) != 0 || Ram16(kCredits) != 0;
+        if (Ram8(kPlayersIn) == 0 && !g_inner && !Swapped() && can && thirdStarts && !secondStarts) {
             SwapThird();
         }
         return false;
     }
 
-    // The other's controls as his turn takes them (01709C has the second's)
-    void TakeControls() {
-        const uint32_t taken = HomeOf(kVars - 0x244C);
-        SetRam8(taken + 1, Ram8(taken));
-        SetRam8(taken, Ram8(HomeOf(kVars - 0x24E0)));
+    // 01709C: the players' turns are given their controls: the other's
+    bool ControlsTaken(M68K &) {
+        if (Third()) {
+            const uint32_t taken = HomeOf(kVars - 0x244C);
+            SetRam8(taken + 1, Ram8(taken));
+            SetRam8(taken, Ram8(HomeOf(kVars - 0x24E0)));
+        }
+        return false;
+    }
+    // 007C96, 007D90, 007E20, 010AEA: ... and are given none
+    bool ControlsLeft(M68K &) {
+        if (Third()) {
+            SetRam16(HomeOf(kVars - 0x244C), 0);
+        }
+        return false;
+    }
+    // 01E832: a player has lost his life. If he is not alone in the game (01E876) he counts as playing till he is back
+    bool LosesLife(M68K &c) {
+        constexpr uint32_t site = At(0x01E876), in = kPlayersIn - 1;
+        const uint8_t bits = Ram8(in);
+        if (!Third() || !HasBit(in, true) || (bits & 3) == 0) {
+            return false;
+        }
+        while (c.pc != site) {
+            c.Interpret(c.pc);
+        }
+        SetRam8(in, 3);
+        c.Interpret(site);
+        SetRam8(in, bits);
+        return true;
+    }
+    // 00B176: the count of the screen all go on from is hurried by a button of the first or the second (00B138): the other's
+    bool CountHurried(M68K &c) {
+        const uint32_t pad = HomeOf(kVars - 0x24E0);
+        if (!OtherHas(kPlayersIn) || (Ram8(pad) & 0x30) == 0) {
+            return false;
+        }
+        if ((Ram8(pad + 1) & 0x30) == 0) {
+            c.pc = At(0x00B17C); // (a second at once)
+            return true;
+        }
+        c.d[0] = (c.d[0] & ~0xFFu) | 8;
+        return false;
     }
 
     // 016DC4: the players' turns begin. A scene puts the two where it wants them, all at once; the other goes with the second
-    constexpr uint32_t kPlace = 0xFF23C0; // words: where the second's place's player was as his last turn ended: across, deep
     bool TurnsBegin(M68K &) {
         if (!Third() || g_inner) {
             return false;
@@ -547,7 +590,6 @@ namespace {
     // 016DE0: the second's turn is done (if nobody holds him: +55 kept at +FF); the other's
     bool OthersTurn(M68K &c) {
         if (Third() && !g_inner) {
-            TakeControls();
             OwnPlace();
             SetRam8(kHome + 0xFF, Ram8(kHome + 0x55));
             if (Ram8(kHome + 0xFF) == 0) {
@@ -574,8 +616,10 @@ namespace {
             if (Ram8(kHome + 0xFF) != 0) {
                 ForTheOther(c, At(0x017244));
             }
-            SetRam16(kPlace, Ram16(kSecond + 0x20));
-            SetRam16(kPlace + 2, Ram16(kSecond + 0x28));
+            for (const auto &[place, record] : {std::pair{kPlace, kSecond}, std::pair{kHomePlace, kHome}}) {
+                SetRam16(place, Ram16(record + 0x20));
+                SetRam16(place + 2, Ram16(record + 0x28));
+            }
         }
         return false;
     }
@@ -732,7 +776,7 @@ bool ThirdsCamera(M68K &c) {
 }
 
 void ThirdFrame(bool wanted) {
-    if (Ram8(kPlayersIn) == 0 && (wanted || Third())) {
+    if (Ram8(kPlayersIn) == 0 && Ram8(kVars - 0x2439) == 0 && (wanted || Third())) { // (nor as the screen to go on from ends)
         if (Swapped()) {
             SwapThird();
         }
@@ -779,6 +823,12 @@ void punisher::RegisterThird() {
     AddHook(HookAt(At(0x007832)), "OthersCleared", Cleared);
     AddHook(HookAt(At(0x007FC4)), "StageBegins", StageBegins);
     AddHook(HookAt(At(0x000CAC)), "ControlsRead", ControlsRead);
+    AddHook(HookAt(At(0x01709C)), "ControlsTaken", ControlsTaken);
+    for (const uint32_t left : {HookAt(At(0x007C96)), HookAt(At(0x007D90)), HookAt(At(0x007E20)), HookAt(At(0x010AEA))}) {
+        AddHook(left, "ControlsLeft", ControlsLeft);
+    }
+    AddHook(HookAt(At(0x01E832)), "LosesLife", LosesLife);
+    AddHook(HookAt(At(0x00B176)), "CountHurried", CountHurried);
     AddHook(HookAt(At(0x016DC4)), "TurnsBegin", TurnsBegin);
     AddHook(HookAt(At(0x016DE0)), "OthersTurn", OthersTurn);
     AddHook(HookAt(At(0x016DE6)), "Dealt", Dealt);

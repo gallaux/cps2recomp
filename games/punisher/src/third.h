@@ -19,8 +19,7 @@ uint32_t HomeOfCell(uint32_t cell);
 inline uint32_t Of(int seat, uint32_t firsts, uint32_t seconds) {
     return seat == 0 ? firsts : (seat == 2) != Swapped() ? HomeOf(seconds) : seconds;
 }
-// The third is playing: in the game, and with a life; and whether the one who is not in the second's place is in the game
-bool ThirdPlays();
+// Whether the one who is not in the second's place is in the game
 bool OtherPlaysIn();
 // The second player's and the third's everything exchanged, and exchanged back
 void SwapThird();
@@ -58,6 +57,7 @@ bool GoOnOver();
 void GoOnDrawn(M68K &c); // (one of its objects is about to be drawn)
 void RegisterGoOn();
 
+void RegisterJoins(); // joins.cpp
 void RegisterThird();
 
 } // namespace cps2recomp::punisher

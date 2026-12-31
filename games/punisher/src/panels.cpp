@@ -313,7 +313,7 @@ namespace {
                 const uint16_t there = TileOf(Theirs(seat, column, 3));
                 return there == 0x20 || there == 0 || there == tile(' ');
             };
-            int first = 1, last = 18;
+            int first = 1, last = seat == 0 ? 18 : 21; // (the count is beside the first's)
             while (first <= last && blank(first)) {
                 first++;
             }
@@ -323,13 +323,16 @@ namespace {
             // (in the middle under it: FREE PLAY and JOIN IN ! are 9 long, INSERT COIN 11; as it ends, the same for all)
             constexpr char kOver[] = "GAME OVER";
             const bool over = GoOnOver();
-            const int words = over ? 9 : std::min(last - first + 1, 11), at = left + (Ram8(kFreePlay) != 0 ? 1 : 0);
+            const int words = over ? 9 : std::min(last - first + 1, 14), at = left + (Ram8(kFreePlay) != 0 ? 1 : 0);
+            const int from = words > 11 ? left : at + 3; // (INSERT 2 COINS has all the room there is)
             for (int row = 0; row < 2; row++) { // (letters two tiles high)
                 const auto letter = [&](char c) { return (static_cast<uint32_t>(tile(c)) << 16 | 2) + static_cast<uint32_t>(row) * 0x100000; };
-                Put(at, 28 + row, letter(static_cast<char>('1' + seat)));
-                Put(at + 1, 28 + row, letter('P'));
+                if (words <= 11) {
+                    Put(at, 28 + row, letter(static_cast<char>('1' + seat)));
+                    Put(at + 1, 28 + row, letter('P'));
+                }
                 for (int n = 0; n < words; n++) {
-                    Put(at + 3 + n, 28 + row, over ? letter(kOver[n]) : Theirs(seat, first + n, 3 + row));
+                    Put(from + n, 28 + row, over ? letter(kOver[n]) : Theirs(seat, first + n, 3 + row));
                 }
             }
         }

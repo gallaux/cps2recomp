@@ -21,7 +21,6 @@ void RegisterPick();   // pick.cpp
 void RegisterSelect(); // select.cpp
 void RegisterPanels(); // panels.cpp
 void PickFrame(bool wanted);
-void ThirdFrame(bool wanted); // third.cpp
 bool ChoicesLeftOut();
 bool TitleReached();
 void ModesBeforeFrame(Machine &machine);
@@ -152,14 +151,15 @@ void RegisterGame() {
     RegisterBoard();
     RegisterModes();
     game.features.push_back({"board_player_mode", "Board", "Players",
-                             "How many can play at once. Three is the port's own: the game was made for two. The players choose who they "
-                             "are, and two of them can be the same character. Takes effect with the next game.",
+                             "How many can play at once. Three is the port's own: the game was made for two. With three the players choose "
+                             "who they are, and no more than two can be the same character. Takes effect with the next game.",
                              0, {"Two", "Three"}});
     // Players in the match, on the host's Online page (Game::coopMost), up to what the Board page's Players seats
     game.coopMost = 3;
     game.coopPlayers = [] { return ThreePlay() ? 3 : 2; };
     RegisterPick();
     RegisterSelect();
+    RegisterJoins();
     RegisterThird();
     RegisterPanels();
     game.features.push_back({"free_play", "Game", "Free play", "Start works without a coin (the board's own free play).", kFeatureEnhanced});

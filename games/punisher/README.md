@@ -34,10 +34,11 @@ out from your own ROM when it loads, as for that game; no key is in this reposit
   Stage transitions use the same wide view. Text and portraits retain their original proportions.
   Widescreen starts off in every preset.
 - **Two players at once**, each with a keyboard layout or a gamepad of their own: player 1 is the Punisher, player 2
-  Nick Fury.
+  Nick Fury, unless Character select is on.
 - **Character select** (Board page, off unless you choose it): after Start each player picks the Punisher or Nick Fury, and
   both can be the same one, the second in other colours. The panels, the story's words and the continue screen go by who was
-  picked.
+  picked. Whoever joins a game that is on chooses too, in his panel: left or right, then a button, in 8 seconds. One who
+  continues is who he was.
 - **Three players** (Board page, off unless you choose it): [below](#three-players).
 - Plays with a keyboard, a gamepad or an arcade stick; every key and button can be changed, for each player, in the
   launcher, where the buttons are called what the game calls them: **Attack** and **Jump** (both together: the special
@@ -58,7 +59,7 @@ out from your own ROM when it loads, as for that game; no key is in this reposit
     size to 25 times, moved with your controls or going through any of their animations, in slow motion if you like.
 - **Custom soundtrack**: your own music files in place of the board's music ([how](../../docs/SOUNDTRACK.md)); the
   game names its pieces in `songs.txt` (each stage's music and title, the bosses', the bonus round, continue).
-- **Cheats**: infinite health, infinite lives and infinite time (the stage's clock stands still), for both players.
+- **Cheats**: infinite health, infinite lives and infinite time (the stage's clock stands still), for every player.
 - The board's operator settings on the Board page (difficulty, lives, extend, continue, demo sound, player select),
   each as the board is set unless you choose; or the game's own test menu from the in-game menu.
 - **Straight to the title**: at a start or a reset, the board's start, its warning and the story run unseen.
@@ -80,8 +81,9 @@ Board page's **Players** set to "Three", from the next game on.
 - He is in the scenes between the stages, in the stage's results, in the barrel bonus with a sight and a count of his own, in
   the ending and in the ranking.
 - The continue screen has a picture for each.
-- Online too: three machines, one player at each ([docs/ONLINE.md](../../docs/ONLINE.md)).
+- Online too ([docs/ONLINE.md](../../docs/ONLINE.md)): three machines, or two with two players at one.
 - The enemies are as many and as strong as the board has them for two.
+- Score attack, the attract mode and the viewers are the board's, with neither the select nor a third player.
 
 ![The character select for three: the Punisher, Nick Fury and a second Punisher](../../docs/screenshots/punisher/three-select.png)
 

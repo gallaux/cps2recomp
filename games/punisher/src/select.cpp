@@ -23,7 +23,6 @@ namespace {
     using namespace punisher;
 
     constexpr uint16_t kTime = 10 * 60 - 1, kStay = 0xC7; // (frames: to choose in; the board's screen after)
-    constexpr int kMost = 2;                              // how many may be the same character
     constexpr uint32_t kPads = kVars - 0x24E2;            // each player's stick and buttons, and the frame before's after them
     constexpr uint8_t kRight = 0x01, kLeft = 0x02, kButtons = 0x30;
     constexpr uint32_t kFrames = kVars - 0x2522; // (word: it counts them)
@@ -58,6 +57,7 @@ namespace {
         return 2 + seat * (Third() ? 16 : 24);
     }
     // A player's mark, "1P", in his box's top left corner: drawn with the frame's sprites (DrawMarks)
+    constexpr uint32_t kTwoToStart = kVars - 0x24B9; // byte: a game takes two credits (09C942)
     constexpr uint32_t kMarks = 0xFF23CE; // byte: a bit for each seat, his mark is lit
     void Mark(int seat, bool shown) {
         const uint8_t marks = Ram8(kMarks), his = static_cast<uint8_t>(1 << seat);
@@ -121,7 +121,7 @@ namespace {
         return row >= 4 || (row == 3 && (column < 2 || column > 4)) || (row == 2 && column > 5) ? 1 : 0;
     }
     uint16_t Colour(int who, bool second, int which, int pen) {
-        // (the second one's: the Punisher's blues, and Nick Fury's jumper and his straps)
+        // (the second one's: the Punisher's blues in black, and Nick Fury's jumper and his straps)
         static constexpr uint16_t kBlacks[6] = {0x222, 0x333, 0x555, 0x888, 0xBBB, 0xDDD};
         static constexpr uint16_t kJumper[7] = {0x111, 0x222, 0x333, 0x444, 0x666, 0x888, 0xAAA};
         static constexpr uint16_t kStraps[6] = {0x333, 0x555, 0x777, 0x999, 0xBBB, 0xDDD};
@@ -171,12 +171,14 @@ namespace {
     // two are at that one
     void PlaceWhoIsOut() {
         bool own[2] = {};
+        int there[2] = {};
         for (int who = 0; who < 2; who++) {
-            EachAt(who, -1, [&](int seat) { own[who] = own[who] || Ram8(Chooser(seat) + 2) == 0; });
+            EachAt(who, -1, [&](int seat) { own[who] = own[who] || Ram8(Chooser(seat) + 2) == 0, there[who]++; });
         }
         for (int seat = 0; seat < Seats(); seat++) {
             if (Ram8(Chooser(seat)) == kOut) {
-                const int who = Full(seat & 1, seat) ? 1 - (seat & 1) : seat & 1;
+                const int who = there[seat & 1] >= kMost ? 1 - (seat & 1) : seat & 1;
+                there[who]++;
                 SetRam8(kPicked + static_cast<uint32_t>(seat), static_cast<uint8_t>(who));
                 SetRam8(Chooser(seat) + 2, own[who] ? 1 : 0);
                 own[who] = true;
@@ -327,7 +329,7 @@ namespace {
             const bool blink = (Ram16(kFrames) & 0x20) != 0;
             if (Ram8(Record(seat) + kInPlay) == 0) {
                 if (Third()) {
-                    const bool can = Ram8(kFreePlay) != 0 || Ram16(kVars - 0x24EC) != 0;
+                    const bool can = Ram8(kFreePlay) != 0 || Ram16(kCredits) >= (Ram8(kTwoToStart) != 0 ? 2 : 1);
                     Mark(seat, true);
                     Big(Inside(seat) + 1, 18, can ? "PRESS" : "ENTER", blink);
                     Big(Inside(seat) + 1, 21, can ? "START" : "COIN ", blink);
@@ -335,7 +337,7 @@ namespace {
                 continue;
             }
             if (Ram8(chooser) == kOut) {
-                Go(seat, CharacterOf(seat));
+                Go(seat, Full(CharacterOf(seat), seat) ? 1 - CharacterOf(seat) : CharacterOf(seat));
                 SetRam8(chooser, kAt);
                 if (Third()) {
                     Big(Inside(seat) + 1, 18, "PRESS", false);
@@ -453,12 +455,13 @@ void punisher::DrawMarks(M68K &c) {
 }
 
 void PickFrame(bool wanted) {
-    if (Ram8(kPlayersIn) == 0 && (wanted || Picking())) { // (never on: nothing of the game's memory is touched)
+    if (Ram8(kPlayersIn) == 0 && Ram8(kVars - 0x2439) == 0 && (wanted || Picking())) { // (never on: nothing of the game's memory is touched)
         SetRam8(kPickOn, wanted ? 1 : 0);
         SetRam8(kChoosing, 0);
         for (int seat = 0; seat < Seats(); seat++) { // (the demonstrations' players are the board's)
             SetRam8(kPicked + static_cast<uint32_t>(seat), wanted ? static_cast<uint8_t>(seat & 1) : 0);
             SetRam32(Chooser(seat), 0);
+            SetRam16(kJoins + static_cast<uint32_t>(seat) * 2, 0);
         }
     }
 }
@@ -466,7 +469,8 @@ void PickFrame(bool wanted) {
 void RegisterSelect() {
     TheGame().features.push_back({"board_character_select", "Board", "Character select",
                                   "The players choose who they are after Start: either can be the Punisher or Nick Fury, and both the "
-                                  "same one, the second in other colours. Always so with three players. Takes effect with the next game.",
+                                  "same one, the second in other colours. Always so with three players. The players' screen "
+                                  "is then shown whatever Player select says. Takes effect with the next game.",
                                   0});
     AddHook(HookAt(At(0x09BF90)), "SelectScreen", Screen);
     AddHook(HookAt(At(0x09C790)), "SelectBegins", Begins);

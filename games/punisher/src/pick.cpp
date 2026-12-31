@@ -118,7 +118,7 @@ namespace {
     constexpr uint32_t kTextPalettes = 0x914400;
     constexpr uint16_t kTwinFace[2][16] = {{0, 0, 0, 0, 0, 0, 0xAAA, 0x777, 0x555, 0x333, 0x222},
                                            {0, 0, 0x888, 0x555, 0x333, 0x222, 0xBBB, 0x999, 0x777, 0x555, 0x333}};
-    // ... and the second one's, by character: 0 those that are the game's
+    // The second one's flash, by character: 0 those that are the game's
     constexpr uint16_t kTwinFlash[2][16] = {{0, 0, 0, 0, 0, 0, 0xFCC, 0xE99, 0xC77, 0xA55, 0x722},
                                             {0, 0, 0xFCD, 0xD89, 0xB57, 0x724, 0xEEE, 0xCCC, 0xAAA, 0x666, 0x444}};
     // For each seat (kTwins on), for his suit, his flash and his portrait: byte 0 the palette (0: none), 2 the 16 words last written
@@ -284,6 +284,10 @@ namespace {
             for (uint32_t at = from; is && CharacterOf(seat) == 1 && at < to; at += 8) {
                 SetRam16(at + 4, SecondsTile(Ram16(at + 4)));
             }
+        }
+        for (int seat = 0; seat < Seats(); seat++) { // (who is not drawn in the next list has none in it)
+            SetRam16(Twin(seat) + 0x42, 0);
+            SetRam16(Twin(seat) + 0x44, 0);
         }
         return false;
     }

@@ -34,7 +34,7 @@
   plays by (A5-24BD lives, -24BC the difficulty's level...). The test menu edits a copy (A5-7C05 on), copied from the
   variables as it opens (006F9E) and back as it is left (006D10). Found by stepping each option with Right.
   Player select is the players' screen after Start (09BF90), which shows the Punisher for player 1 and Nick Fury for
-  player 2: the players are not chosen.
+  player 2: nobody chooses (the port's own select is below).
 - **A game**: A5-24C0 is set as soon as a credit is in (09C05A, before Start) and cleared at the game over (00AA0A);
   A5-24C2 has the players in a game (bits, from Start: 09C02C). The game's own task (007A8A) keeps its step at A5-2532
   (the table at 007B7C): 0 a game's start (007B90; 007C76 has set the stage), 4 a stage's title, 8 a stage played, 0C a
@@ -76,6 +76,10 @@ variables before every frame but while the test switch is held, and in at 006848
 the rest; the coin set-up run again as a game begins when any is chosen), the alternative modes (attract mode, score
 attack, the stage and model viewers: the toolkit's `beat/`), and the music's names.
 
+The stage viewer shows each stage's first stretch: the stage's own code moves the camera from one part to the next,
+and the viewer cannot begin a game at a later part. The model viewer's game is begun with the character's own Start
+(the Punisher player 1's, Nick Fury player 2's, with two credits).
+
 ## The character select (`src/pick.cpp`, `src/select.cpp`)
 
 - Who a player is and where he sits are one number, his record's +2. What wants the character (animations, voice, reach, holds:
@@ -86,7 +90,8 @@ attack, the stage and model viewers: the toolkit's `beat/`), and the music's nam
   so is his flash (the game's is palette 4 for both players: 017656).
 - Two pouches of Nick Fury's belt are drawn in his skin's colours: the second one's have tiles of the port's own, after the board's
   (`src/belt.cpp`: which tiles and points, from all his pictures).
-- A player who joins later is whoever his box at the select has shown; he is not asked.
+- A player who joins later (`src/joins.cpp`) is held at the step where the program gives him his lives (00B620) while he chooses in
+  his panel. In a bonus round he is not asked: he is whoever his box at the select has shown, or he was last.
 - The continue screen has each player's character (`src/goon.cpp`): its background, palettes and sprites are made again from the
   board's two pictures. The Punisher and Nick Fury, in this order, have the board's own. For one player alone only the
   colours and what the picture goes by are his.
@@ -102,11 +107,6 @@ attack, the stage and model viewers: the toolkit's `beat/`), and the music's nam
 - The results run in turn for the second and the third (`tally.cpp`). A bonus round's sights, hits and totals are three.
 - A scene walks each player to a mark by his number: the third has one a step behind the second's.
 - The ranking takes three names; the third writes his under the picture.
-
-
-The stage viewer shows each stage's first stretch: the stage's own code moves the camera from one part to the next,
-and the viewer cannot begin a game at a later part. The model viewer's game is begun with the character's own Start
-(the Punisher player 1's, Nick Fury player 2's, with two credits).
 
 ## Checks (2026-11-01)
 
@@ -133,16 +133,19 @@ three cheats, which take it through stage 1 and into stage 2 (at frame 22,556) b
 - Cadillacs and Dinosaurs, after the toolkit's two changes: 8,000 frames of a game the same as before them.
 - The launcher's three pages, with no window.
 
-## Checks of the third player (2026-12-30)
+## Checks of the select and the third player (2026-12-30)
 
 - Off: 12,000 frames of a game for two, the hash log byte for byte the same as before it was there; after the places three players
   reach were added to `entries.txt`, 2 of the frames are not (the timer's interrupt is taken where a block ends), and in the
   interpreter (`--cpu interp`, 10,700 frames) none.
 - Three made-up players, with the cheats: all six stages, their bosses, results, bonus round and scenes, the ending, the ranking.
   To pass where they were stuck, the enemies there were taken away; no stage was played through by hand.
-- `check` (7,000 to 9,600 frames a run: stages, the continue screen, a game over, widescreen): translated code as the interpreter.
+- `check` (7,000 to 9,600 frames a run: two and three players, stages, joining, the continue screen, a game over,
+  widescreen): translated code as the interpreter.
 - `check-rollback` (4,000 frames, 878 rollbacks) and the continue screen by itself: the same. `check-online` with three machines
   (3,600 frames), and the match's replay: the same.
+- Pads at random, Start too, with one life and the hardest setting (9,000 frames a run, all six stages, two and three players):
+  no crash, and with `--rollback-test` the same.
 
 ## Not done yet
 

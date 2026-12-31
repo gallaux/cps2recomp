@@ -15,17 +15,19 @@ namespace cps2recomp::punisher {
 // rest), so that a save state has it
 constexpr uint32_t kPickOn = 0xFF2010;    // byte: players choose who they are (changed only between games)
 constexpr uint32_t kPicked = 0xFF2012;    // byte for each seat: who he is, 0 the Punisher, 1 Nick Fury
-constexpr uint32_t kChoosing = 0xFF2015;  // byte: the players' screen is waiting for them to choose (select.cpp)
+constexpr uint32_t kChoosing = 0xFF2015;  // byte: 1 the players' screen is on, 2 it goes dark (select.cpp)
 constexpr uint32_t kChooseTime = 0xFF2016; // word: frames left to
 constexpr uint32_t kTwinOpen = 0xFF2018;  // byte: the seat whose sprites are being drawn, and 1 (pick.cpp, Drawn)
 constexpr uint32_t kTwins = 0xFF2A00;     // a second one of the same character: his palettes, for each seat (pick.cpp)
-// The select, for each seat: byte 0 what he does, 1 how far he has still to step aside for a twin, 2 whether he is
-// the second one of his character
+// The select, for each seat: byte 0 what he does, 2 whether he is the second one of his character
 constexpr uint32_t kChooses = 0xFF2100;
 enum Choice { kOut, kAt, kChosen };
+constexpr int kMost = 2; // (so many can be the same one)
 constexpr uint32_t Chooser(int seat) {
     return kChooses + static_cast<uint32_t>(seat) * 4;
 }
+
+constexpr uint32_t kJoins = 0xFF23D6; // word for each seat: frames left to choose in, as he joins a game that is on (joins.cpp)
 
 inline bool Picking() {
     return Ram8(kPickOn) != 0;

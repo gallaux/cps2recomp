@@ -3,7 +3,7 @@
 ## Unreleased
 
 - **The Punisher: a character select** (Board page, off by default): either player can be the Punisher or Nick Fury, and both the
-  same one, the second in other colours.
+  same one, the second in other colours. Whoever joins a game that is on chooses too.
 - **The Punisher: three players** (Board page: Players), the port's own: the third has his panel, his points and his place in the
   scenes, the results, the bonus round, the ranking and the ending. Off, the game is the board's.
 - **CRT output on Linux** (X11: a CRT on Batocera, say): the game makes its own mode at the board's exact rate as it starts, as on

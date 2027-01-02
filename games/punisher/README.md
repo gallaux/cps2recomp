@@ -90,7 +90,13 @@ Board page's **Players** set to "Three", from the next game on.
 
 ![Three players in the bar, stage 1](../../docs/screenshots/punisher/three-players.png)
 
+![Bone Breaker, the boss of stage 3: his bar over the middle player's grenades](../../docs/screenshots/punisher/three-boss.png)
+
+![A scene with the three](../../docs/screenshots/punisher/three-scene.png)
+
 ![The continue screen: the third player goes on](../../docs/screenshots/punisher/three-continue.png)
+
+![Bushwacker, the boss of stage 4, in widescreen](../../docs/screenshots/punisher/three-widescreen.png)
 
 ## What you need
 

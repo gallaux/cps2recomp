@@ -92,15 +92,6 @@ void RegisterColours() {
     d.animationStep = ModelAnimationStep;
     d.animationNames = ModelAnimationNames;
     d.animationForLine = ModelAnimationForLine;
-    static std::vector<std::string> stages;
-    for (int n = 1; n <= kStages; n++) {
-        stages.push_back("Stage " + std::to_string(n));
-    }
-    for (const std::string &stage : stages) {
-        d.backgrounds.push_back(stage.c_str());
-    }
-    d.backgrounds.push_back("White");
-    d.backgrounds.push_back("Black");
     colours::Register(d);
 }
 

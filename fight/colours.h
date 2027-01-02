@@ -10,10 +10,9 @@
 //   for any of its sets over the PalMod file's. They are written over the game's in the ROM image, where the
 //   game reads them each time it colours a player, so the game's code is the same with them as without.
 //   Commands write the game's own colours out as files to start from, and read the folder again.
-// - The colour editor (Alternative modes → Colour editor): the game's model viewer with a panel at the right of
-//   the picture, worked with player 1's controls. Its changes are saved to the character's file a little after
-//   the last one, and a set can be saved on its own to the character's library (palettes/library/<name>/) and
-//   loaded into any set.
+// - The colour editor (Alternative modes → Colour editor, colour_editor.cpp): the game's model viewer with a panel worked
+//   with player 1's controls. Its changes are saved to the character's file a little after the last one, and a set can be
+//   saved on its own to the character's library (palettes/library/<name>/) and loaded into any set.
 //
 // A character file: a section a set ([LP], by the description's names), each with up to a line a palette of up
 // to 16 colours (#RRGGBB or #RGB, rounded to the board's 16 levels; - keeps the game's); a "#" with no hex digit
@@ -96,11 +95,9 @@ struct Description {
     int (*animationStep)(Machine &machine, int choice, int by) = nullptr;
     const std::vector<const char *> &(*animationNames)() = nullptr;
     // The animation (a choice of the editor's "Animation") that best shows a line of the character's set, for
-    // the Line row to go to: 0 standing, -1 none found (the animation is left as it is), -2 not known yet (asked
-    // again next frame). Not given: the Line row leaves the animation alone.
+    // the Part row to go to: 0 standing, -1 none found (the animation is left as it is), -2 not known yet (asked
+    // again next frame). Not given: the Part row leaves the animation alone.
     int (*animationForLine)(Machine &machine, int line) = nullptr;
-    // The "Background" choice as short as the panel needs it (the menu's own names when not given)
-    std::vector<const char *> backgrounds;
 };
 
 // Adds the feature, its commands and the editor's page (a game's RegisterGame). The description is kept.
@@ -112,10 +109,6 @@ void BeforeFrame(Machine &machine);
 // The viewer's side of the editor (the viewer calls these while it runs):
 // before a frame, after the viewer's own round is on: player 1's controls are the panel's (it zeroes them)
 void EditorBeforeFrame(Machine &machine);
-// after the frame, with the viewer's picture made: the panel over its right
-void EditorFrame(Machine &machine);
-// how far left of where the viewer would put the character it is drawn, so that the panel does not cover it
-int EditorShift();
 // the editor's own "Animation" choice, used in place of the viewer's while it is on (nullptr: the editor is off)
 const char *EditorAnimation();
 void EndEditor();

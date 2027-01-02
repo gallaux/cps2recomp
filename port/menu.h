@@ -159,6 +159,8 @@ public:
             Configure(m_withStates);
         }
     }
+    // What the Soundtrack comes to with none chosen (runtime/soundtrack_choice.h): the row's default
+    std::function<int()> soundtrackAutomatic;
     // A row of the board's settings (the Board page) changed: they are taken when the board starts, so the player is told
     std::function<void()> boardChanged;
     int Slot() const {

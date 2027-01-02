@@ -92,6 +92,9 @@ public:
     // have their top byte set (0x80 and the object's colour set, 0-31), the others clear, so that a picture
     // of the objects alone can be laid over another picture, and one object's pixels told from another's.
     bool markObjects = false;
+    // For a game's own sources that must tell which colour a pixel is drawn in (the colour editor's pointing): the pixels
+    // are the pens' numbers (an object's: its colour set * 16 + the colour in it) in place of their colours
+    bool pensOnly = false;
     // ... and the pixels of these scroll screens too (layerMask's bits; 0: none): a game whose panel is a scroll
     // screen, not objects, has it laid over the other picture with its fighters
     unsigned markLayers = 0;

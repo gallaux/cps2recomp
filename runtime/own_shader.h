@@ -7,6 +7,6 @@
 
 namespace cps2recomp {
 
-constexpr int kYourOwnShader = 15;
+constexpr int kYourOwnShader = 16;
 
 } // namespace cps2recomp

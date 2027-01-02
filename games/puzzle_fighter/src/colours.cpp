@@ -182,8 +182,7 @@ void ColoursBeforeFrame(Machine &machine) {
 void ColoursFrame(Machine &machine) {
     if (ColourViewerReady()) {
         PlainBackground(machine); // (and again for the next frame's palette, should the game have written one)
-        colours::EditorFrame(machine);
-    }
+        }
 }
 
 void RegisterColours() {
@@ -223,7 +222,6 @@ void RegisterColours() {
     d.characterNumber = CharacterNumber;
     d.animationStep = AnimationStep;
     d.animationNames = AnimationNames;
-    d.backgrounds = {"Stage", "Black", "White"};
     colours::Register(d);
     // The viewer's choices the editor has rows for (in Vampire Savior's they are the model viewer's)
     Game &game = TheGame();

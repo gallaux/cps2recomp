@@ -10,7 +10,6 @@
 #include "model.h"
 #include "xmvsf.h"
 
-#include <iterator>
 #include <vector>
 
 namespace cps2recomp {
@@ -49,15 +48,6 @@ namespace {
         SetRam8(Player(0) + kColourChoice, static_cast<uint8_t>(set));
         lines = kPalettesInSet;
         return kPaletteBuffer + kPlayer1Set * 0x20u;
-    }
-
-    std::vector<const char *> Backgrounds() {
-        static const char *const names[kStages] = {"Lair", "Pond", "Cavern", "Waterfall", "Temple", "Tree",
-                                                   "Manhattan",    "Refinery", "Space base", "TV studio", "Mall"};
-        std::vector<const char *> list(std::begin(names), std::end(names));
-        list.push_back("White");
-        list.push_back("Black");
-        return list;
     }
 } // namespace
 
@@ -129,7 +119,6 @@ void RegisterColours() {
     d.animationStep = model::AnimationStep;
     d.animationNames = model::AnimationNames;
     d.animationForLine = [](Machine &, int line) { return model::AnimationForLine(line); };
-    d.backgrounds = Backgrounds();
     colours::Register(d);
 }
 

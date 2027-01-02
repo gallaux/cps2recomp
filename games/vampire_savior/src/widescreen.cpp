@@ -39,6 +39,7 @@
 #include "state.h"
 #include "vsav.h"
 #include "wide_ends.h"
+#include "../../nwarr/wide_stages.h"
 
 #include <algorithm>
 #include <iterator>
@@ -77,14 +78,33 @@ namespace {
     // start of the frame. (Not in a save state: after loading one the view can be a frame behind for a frame.)
     int g_cameraBefore = 0;
 
+    // Darkstalkers Chronicle EX's Darkstalkers and Night Warriors stages (their arcade fights) are run by code of its own, from
+    // its second ROM: the stage is Night Warriors' number for it (its first twelve are Darkstalkers'), and the camera's ends
+    // are words of its own (C4225A, C42294, C5D44A, C5D484 read them), both the usual ones. The camera's record has none
+    // then. Their planes are where they are in Night Warriors, whose facts for the wide picture are used.
+    constexpr uint32_t kOldStage = 0xFF9198, kOldCameraLeft = 0xFF91A8, kOldCameraRight = 0xFF91AA;
+    const wide::Stage *OldStage() {
+        if (!Chronicle() || Ram16((kCameraRecord & 0xFFFFFF) + kCameraEndRight) != 0 || Ram16(kOldCameraRight) == 0) {
+            return nullptr;
+        }
+        const unsigned stage = Ram16(kOldStage);
+        return stage < std::size(nwarr_wide::kWideStages) ? &nwarr_wide::kWideStages[stage] : nullptr;
+    }
+
     // The camera's ends on the board are 256 and 640 on every stage but the last, Fetus of God, which is
     // wider: 160 and 736 (seen in the camera's record).
     constexpr int kWideStage = 11, kWideStageLeft = 160, kWideStageRight = 736;
+    // (Darkstalkers Chronicle EX's older stages go by these numbers too, all of the usual width: there the camera's own right
+    // end says which this is, as no usual stage's is past kCameraRight)
+    bool WideStageHere() {
+        return Ram16(kStage) / 2 == kWideStage &&
+               (!Chronicle() || Ram16((kCameraRecord & 0xFFFFFF) + kCameraEndRight) > kCameraRight);
+    }
     int CameraLeftEnd() {
-        return Ram16(kStage) / 2 == kWideStage ? kWideStageLeft : kCameraLeft;
+        return WideStageHere() ? kWideStageLeft : kCameraLeft;
     }
     int CameraRightEnd() {
-        return Ram16(kStage) / 2 == kWideStage ? kWideStageRight : kCameraRight;
+        return WideStageHere() ? kWideStageRight : kCameraRight;
     }
     bool OnStage(int camera) {
         return camera >= CameraLeftEnd() && camera <= CameraRightEnd();
@@ -96,6 +116,9 @@ namespace {
     constexpr wide::Ends kEnds[] = {{0, 0}, {0, 0}, {0, 0}, {0, 0}, {18, 0}, {2, 0}, {8, 0},
                                     {2, 3}, {2, 0}, {3, 5}, {0, 0}, {0, 0}, {0, 0}};
     wide::Ends StageEnds() {
+        if (const wide::Stage *old = OldStage()) {
+            return old->ends;
+        }
         const unsigned stage = Ram16(kStage) / 2;
         return stage < std::size(kEnds) ? kEnds[stage] : wide::Ends{};
     }
@@ -232,6 +255,20 @@ void WideCameraEnds(uint32_t camera) {
     }
 }
 
+// ... and on Chronicle EX's older stages, whose camera's ends are elsewhere (OldStage)
+static void OldStageCameraEnds() {
+    const wide::Stage *old = OldStage();
+    if (!old) {
+        return;
+    }
+    const int left = Ram16(kOldCameraLeft), right = Ram16(kOldCameraRight);
+    const int wideLeft = kCameraLeft + kSide + old->ends.left, wideRight = kCameraRight - kSide - old->ends.right;
+    if ((left == kCameraLeft && right == kCameraRight) || (left == wideLeft && right == wideRight)) {
+        SetRam16(kOldCameraLeft, static_cast<uint16_t>(g_play ? wideLeft : kCameraLeft));
+        SetRam16(kOldCameraRight, static_cast<uint16_t>(g_play ? wideRight : kCameraRight));
+    }
+}
+
 int WideSide() {
     return g_side;
 }
@@ -256,6 +293,7 @@ void WidescreenBeforeFrame(Machine &machine) {
     const bool court = court::On();
     const bool shownWide = FeatureOn("widescreen") || court;
     g_play = shownWide && (!FeatureOn("widescreen_walls") || court);
+    OldStageCameraEnds();
     // (the modes that put their picture together from more than one machine's keep the board's)
     if (shownWide && OnStage(camera) && OnStage(shown) && !CurtainDrawn(machine)) {
         g_side = Side();
@@ -269,6 +307,11 @@ void WidescreenBeforeFrame(Machine &machine) {
     wide.side = g_side;
     wide.view = g_shift;
     wide.scroll[0] = wide.scroll[1] = wide.scroll[2] = g_shift;
+    const wide::Stage *old = g_side ? OldStage() : nullptr;
+    if (old) { // (its far planes kept inside their painting, as in Night Warriors)
+        wide::FarPlanes(wide.scroll, old->places, shown, kCameraLeft, kCameraRight, g_play, kSide, old->ends);
+    }
+    wide.fillHoles = old != nullptr;
     wide.object = g_side ? MoveObject : nullptr;
     // (a stage whose 8-pixel scroll screen is a whole picture in the map needs no help: it goes round)
     g_machine = &machine;
@@ -286,6 +329,7 @@ void WideForSpare(Machine &machine) {
     wide.side = g_side;
     wide.view = g_shift;
     wide.scroll[0] = wide.scroll[1] = wide.scroll[2] = g_shift;
+    wide.fillHoles = false;
     wide.object = g_side ? MoveObject : nullptr;
     wide.tile = g_side && Ram8(kBackLayer + kLayerDrawnAsItGoes) ? SideTile : nullptr;
 }

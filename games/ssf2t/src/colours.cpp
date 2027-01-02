@@ -49,24 +49,6 @@ namespace {
         lines = family::kPalettesOf ? family::kPalettesOf(who) : family::kPalettesInSet;
         return family::ColourShown(0, who, set);
     }
-
-    // The stages as short as the panel needs them: whose they are
-    std::vector<const char *> Backgrounds() {
-        static std::vector<std::string> names; // (the stage's name to its " (": "Ryu's")
-        if (names.empty()) {
-            for (const char *name : kStageNames) {
-                const std::string whole = name;
-                names.push_back(whole.substr(0, whole.find(" (")));
-            }
-        }
-        std::vector<const char *> list;
-        for (const std::string &name : names) {
-            list.push_back(name.c_str());
-        }
-        list.push_back("White");
-        list.push_back("Black");
-        return list;
-    }
 } // namespace
 
 void RegisterColours() {
@@ -102,7 +84,6 @@ void RegisterColours() {
     d.animationStep = model::AnimationStep;
     d.animationNames = model::AnimationNames;
     d.animationForLine = [](Machine &, int line) { return model::AnimationForLine(line); };
-    d.backgrounds = Backgrounds();
     colours::Register(d);
 }
 

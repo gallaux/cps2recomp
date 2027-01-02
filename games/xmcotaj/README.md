@@ -37,6 +37,19 @@ in `out/hbmame`; each is then in the Version list, with everything this port add
 
 ![A story scene in the English Restoration](../../docs/screenshots/xmcotaj/restoration.png)
 
+## X-Men: Children of the Atom EX
+
+[X-Men: Children of the Atom EX](https://arcadepatches.com/xmcota-ex/) by Steve Gordon (strygo) lets you choose Juggernaut, Magneto and
+Akuma from the start, gives them endings, and has a console mode with Versus, Survival, Group Battle, Training and a gallery. The kit makes
+`xmcotaex.zip` (USA, in English) and `xmcotaexj.zip` (Japan) from your own `xmcotaj.zip`. Show the launcher the one in `hbmame/roms`; it is then
+in the Version list, with everything this port adds but the hidden characters, which it has itself. Version rc1 is the one supported.
+
+- **Console mode**: open the board's test menu from the in-game menu, then Configuration, EX, and set Game mode to Console.
+- **Voices**: copy the kit's `xmcota_ex_voices.cpk` to the [soundtracks folder](../../docs/SOUNDTRACK.md#cps-soundtrack-packs), and win quotes and
+  endings are spoken in English. Like every pack, it is off in online play.
+
+![X-Men: Children of the Atom EX's character screen, Magneto chosen](../../docs/screenshots/xmcotaj/ex-select.png)
+
 ## What you need
 
 - The ROM set `xmcotaj` (*X-Men: Children of the Atom*, Japan 950105): `xmcotaj.zip` or a folder with its files,
@@ -46,7 +59,7 @@ in `out/hbmame`; each is then in the Version list, with everything this port add
   the older dates are refused.
 - One of: macOS 13 or later; Linux x86_64 or SteamOS; Windows 10 or 11, 64-bit.
 - A gamepad or stick with six buttons is recommended.
-- **Online**, both players need this version, and the same restoration if it is one.
+- **Online**, both players need this version, and the same restoration or EX if it is one.
 
 ## Building from source
 

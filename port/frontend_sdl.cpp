@@ -1952,10 +1952,10 @@ int RunWindowed(Port &port) {
             recorded = made;
         }
         // (CPS+ 2.0: the pack's recording made with that sound, taken with it; a frame run again made none to hear.
-        // While Custom soundtrack plays, Original chosen, its music is heard instead)
+        // While the player's own music plays, that is heard instead)
         const bool packMusic = port.PackMusic() && !port.soundtrackOn;
         if (port.PackMusic()) {
-            port.machine->TakeMusic(musicMade);
+            port.TakePackMusic(musicMade);
         }
         made.clear();
         bool musicFresh = false;

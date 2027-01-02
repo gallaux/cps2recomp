@@ -2,6 +2,7 @@
 // Copyright (C) 2026 Tommy McLeroy. Part of cps2recomp.
 
 #include "game.h"
+#include "soundtrack_choice.h"
 #include "../machine/romset.h"
 
 #include <algorithm>
@@ -275,9 +276,18 @@ void LoadFeatures(const std::string &settingsPath, const std::string &list) {
             settings.save();
         }
     }
-    const std::vector<int> values = recomp::FeatureValues(settings, FeatureList());
+    // (Custom soundtrack and CPS+ soundtrack were made one list, Soundtrack, with one volume: soundtrack_choice.h)
+    const std::vector<recomp::FeatureInfo> known = FeatureList();
+    const auto soundtrack = std::find_if(known.begin(), known.end(), [](const recomp::FeatureInfo &f) { return f.name == soundtrack_choice::kName; });
+    if (soundtrack != known.end() && soundtrack_choice::CarryOver(settings, known) && !settingsPath.empty()) {
+        settings.save();
+    }
+    const std::vector<int> values = recomp::FeatureValues(settings, known);
     for (size_t i = 0; i < values.size(); i++) {
         g_on[TheGame().features[i].name] = values[i];
+    }
+    if (soundtrack != known.end() && soundtrack_choice::PackMissing(settings, soundtrack->ids)) {
+        g_on[soundtrack_choice::kName] = soundtrack_choice::kAutomatic;
     }
     std::stringstream names(list);
     std::string name;
@@ -288,7 +298,9 @@ void LoadFeatures(const std::string &settingsPath, const std::string &list) {
             // (NAME, -NAME, or NAME=N for one of a feature's choices)
             const size_t eq = name.find('=');
             std::string key = eq == std::string::npos ? name.substr(off ? 1 : 0) : name.substr(0, eq);
-            int value = eq == std::string::npos ? !off : FeatureChoiceNamed(key, name.substr(eq + 1));
+            std::string text = eq == std::string::npos ? (off ? "0" : "1") : name.substr(eq + 1);
+            const bool oldSoundtrack = soundtrack_choice::OldOption(key, text, g_on[soundtrack_choice::kName]);
+            int value = eq == std::string::npos && !oldSoundtrack ? !off : FeatureChoiceNamed(key, text);
             if (IsOldDummySwitch(key)) {
                 // (an old dummy switch, NAME: "Dummy does" that way; -NAME: its own controls)
                 const int way = OldDummyWay(key);

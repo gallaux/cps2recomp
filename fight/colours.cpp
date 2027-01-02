@@ -549,6 +549,7 @@ bool RemoveSavedSet(int number, const std::string &saved) {
 }
 
 void EditorCheck(); // colour_editor.cpp
+void EditorBeforeReload();
 void RegisterEditor();
 
 void BeforeFrame(Machine &) {
@@ -567,7 +568,18 @@ void Register(const Description &description) {
     TheGame().commands.push_back({"colours_reload", "Colour editor", "Load colour files again",
                                   "Reads the palettes folder again, for files changed while the game runs. They are taken "
                                   "when a player is next coloured.",
-                                  [](Machine &) { Apply(); }});
+                                  [](Machine &) {
+                                      EditorBeforeReload();
+                                      Apply();
+                                  }});
+    TheGame().commands.push_back({"colours_folder", "Colour editor", "Show palettes folder", "Opens the folder your colors are saved in.",
+                                  [](Machine &) {
+                                      if (const std::string folder = FolderPath(); !folder.empty()) {
+                                          std::error_code error;
+                                          std::filesystem::create_directories(folder, error);
+                                          OpenFolder(folder);
+                                      }
+                                  }});
     TheGame().commands.push_back({"colours_write", "Colour editor", "Write the game's colours",
                                   "Writes every character's own colours as files in palettes/original, to copy into the "
                                   "palettes folder and change.",

@@ -16,7 +16,6 @@
 #include "model.h"
 #include "sfa.h"
 
-#include <iterator>
 #include <vector>
 
 namespace cps2recomp {
@@ -44,16 +43,6 @@ namespace {
         SetRam8(Player(0) + kColourChoice, static_cast<uint8_t>(set));
         lines = kPalettesInSet;
         return kPaletteBuffer + (Ram8(Player(0) + kColourSet) & 0x1F) * 0x20u;
-    }
-
-    // The stages as short as the panel needs them: whose they are
-    std::vector<const char *> Backgrounds() {
-        static const char *const names[kStages] = {"Ryu's",  "Ken's",  "Akuma's", "Charlie's", "Chun-Li's", "Adon's", "Sodom's",
-                                                   "Guy's",  "Birdie's", "Rose's", "M. Bison's", "Sagat's",  "Dan's"};
-        std::vector<const char *> list(std::begin(names), std::end(names));
-        list.push_back("White");
-        list.push_back("Black");
-        return list;
     }
 } // namespace
 
@@ -90,7 +79,6 @@ void RegisterColours() {
     d.animationStep = model::AnimationStep;
     d.animationNames = model::AnimationNames;
     d.animationForLine = [](Machine &, int line) { return model::AnimationForLine(line); };
-    d.backgrounds = Backgrounds();
     colours::Register(d);
 }
 

@@ -18,7 +18,6 @@
 #include "model.h"
 #include "hsf2.h"
 
-#include <iterator>
 #include <vector>
 
 namespace cps2recomp {
@@ -58,17 +57,6 @@ namespace {
         lines = kPalettesInSet;
         return kPaletteBuffer + kFirstPalette * 0x20u;
     }
-
-    // The stages as short as the panel needs them: whose they are
-    std::vector<const char *> Backgrounds() {
-        static const char *const names[kStages] = {"Ryu's",   "E. Honda's", "Blanka's", "Guile's",  "Ken's",    "Chun-Li's",
-                                                   "Zangief's", "Dhalsim's", "M. Bison's", "Sagat's", "Balrog's", "Vega's",
-                                                   "Cammy's", "T. Hawk's",  "Fei Long's", "Dee Jay's"};
-        std::vector<const char *> list(std::begin(names), std::end(names));
-        list.push_back("White");
-        list.push_back("Black");
-        return list;
-    }
 } // namespace
 
 void RegisterColours() {
@@ -104,7 +92,6 @@ void RegisterColours() {
     d.animationStep = model::AnimationStep;
     d.animationNames = model::AnimationNames;
     d.animationForLine = [](Machine &, int line) { return model::AnimationForLine(line); };
-    d.backgrounds = Backgrounds();
     colours::Register(d);
 }
 

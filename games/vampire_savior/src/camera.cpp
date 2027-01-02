@@ -206,6 +206,15 @@ void RegisterCamera() {
     AddRewrite(kCameraUpSet, "CameraSetUp", CameraSetUp, kFreeFlags, 86);
     AddRewrite(kCameraAcross, "CameraAcross", CameraAcross, kFreeFlags, 487);
     AddRewrite(kCameraUp, "CameraUp", CameraUp, kFreeFlags, 370);
+    if (Chronicle()) {
+        // (its own code runs here, CameraAcross left out (game.cpp): the wide picture's ends are all that is given to it.
+        // Without them the camera went to the board's ends while the players went to the wide picture's edges, past the
+        // stage: issue #767)
+        AddHook(kCameraAcross, "CameraEnds", [](M68K &c) {
+            WideCameraEnds(c.a[6] & 0xFFFFFF);
+            return false;
+        });
+    }
 }
 
 } // namespace cps2recomp

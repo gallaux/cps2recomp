@@ -13,6 +13,8 @@ mode, online play with rollback, widescreen and new modes.
 
 **[Get started →](#getting-started)** · **[The games](#the-games)** · **[Pictures](#pictures)**
 
+![The title screens of the games](docs/screenshots/titles.jpg)
+
 **No game files are included.** You need your own copy of each game: its arcade ROM set (a CPS-2 game's with its key
 file). Only the versions named below work for each game, and this project cannot help you get one.
 [`dat/cps2recomp.dat`](dat/cps2recomp.dat) (also included in every release download) lists every set and the files each
@@ -100,7 +102,7 @@ has all it does, with pictures.
 | <a href="games/mshj/README.md"><img src="docs/screenshots/mshj/title.png" width="160" alt="The title screen: Marvel Super Heroes (Japan)"></a> | [**Marvel Super Heroes (Japan)**](games/mshj/README.md) (1995) | `mshj` (Japan 951117) | The last release, and the [EX](games/mshj/README.md#marvel-super-heroes-ex) patch: Anita to play, a console mode, four colours a fighter |
 | <a href="games/mshvsf/README.md"><img src="docs/screenshots/mshvsf/title.png" width="160" alt="The title screen: Marvel Super Heroes vs. Street Fighter"></a> | [**Marvel Super Heroes vs. Street Fighter**](games/mshvsf/README.md) (1997) | `mshvsf` (Europe 970625) | Tag-team co-op, and 2 vs 2 for four players |
 | <a href="games/mshvsfj/README.md"><img src="docs/screenshots/mshvsfj/title.png" width="160" alt="The title screen: Marvel Super Heroes vs. Street Fighter (Japan)"></a> | [**Marvel Super Heroes vs. Street Fighter (Japan)**](games/mshvsfj/README.md) (1997) | `mshvsfj` (Japan 970707) | Norimaro, and the [EX](games/mshvsfj/README.md#marvel-super-heroes-vs-street-fighter-ex) patch: Cyber-Akuma and Apocalypse to play, a console mode, four colours a fighter |
-| <a href="games/mvsc/README.md"><img src="docs/screenshots/mvsc/title.png" width="160" alt="The title screen: Marvel vs. Capcom"></a> | [**Marvel vs. Capcom**](games/mvsc/README.md) (1998) | `mvsc` (Europe 980123) | Tag-team co-op, and 2 vs 2 for four players |
+| <a href="games/mvsc/README.md"><img src="docs/screenshots/mvsc/title.png" width="160" alt="The title screen: Marvel vs. Capcom"></a> | [**Marvel vs. Capcom**](games/mvsc/README.md) (1998) | `mvsc` (Europe 980123) | Tag-team co-op, and 2 vs 2 for four players; the [English Restoration](games/mvsc/README.md#marvel-vs-capcom-in-english) |
 | <a href="games/megaman2/README.md"><img src="docs/screenshots/megaman2/title.png" width="160" alt="The title screen: Mega Man 2: The Power Fighters"></a> | [**Mega Man 2: The Power Fighters**](games/megaman2/README.md) (1996, early) | `megaman2` (USA 960708), `megaman2a` (Asia), `rockman2j` (Japan) | Boss fights for two: three stories, a boss to start at, hit boxes, score attack, stage and model viewers, free play, cheats |
 | <a href="games/mpang/README.md"><img src="docs/screenshots/mpang/title.png" width="160" alt="The title screen: Mighty! Pang"></a> | [**Mighty! Pang**](games/mpang/README.md) (2000, early) | `mpang` (Europe 001010) | Mitchell's ball splitting, one or two hunters, in all three of its modes: a start at any stage of the Tour, hit boxes, score attack, stage and model viewers, cheats |
 | <a href="games/nwarr/README.md"><img src="docs/screenshots/nwarr/title.png" width="160" alt="The title screen: Night Warriors: Darkstalkers' Revenge"></a> | [**Night Warriors: Darkstalkers' Revenge**](games/nwarr/README.md) (1995) | `nwarr` (Europe 950316) | Huitzil and Pyron at a switch |
@@ -129,13 +131,13 @@ has all it does, with pictures.
 | <a href="games/xmvsf/README.md"><img src="docs/screenshots/xmvsf/title.png" width="160" alt="The title screen: X-Men vs. Street Fighter"></a> | [**X-Men vs. Street Fighter**](games/xmvsf/README.md) (1996) | `xmvsf` (Europe 961004), [`xmvsfjr3`](games/xmvsfjr3/README.md) (Japan 960910) | Tag-team co-op, and 2 vs 2 for four players |
 | <a href="games/xmvsfj/README.md"><img src="docs/screenshots/xmvsfj/title.png" width="160" alt="The title screen: X-Men vs. Street Fighter (Japan)"></a> | [**X-Men vs. Street Fighter (Japan)**](games/xmvsfj/README.md) (1996) | `xmvsfj` (Japan 970113) | The last release, and the [EX](games/xmvsfj/README.md#x-men-vs-street-fighter-ex) patch: Apocalypse to play, a console mode, four colours a fighter |
 | <a href="games/xmcota/README.md"><img src="docs/screenshots/xmcota/title.png" width="160" alt="The title screen: X-Men: Children of the Atom"></a> | [**X-Men: Children of the Atom**](games/xmcota/README.md) (1994) | `xmcota` (Euro 950331) | Juggernaut, Magneto and Akuma without codes |
-| <a href="games/xmcotaj/README.md"><img src="docs/screenshots/xmcotaj/title.png" width="160" alt="The title screen: X-Men: Children of the Atom (Japan)"></a> | [**X-Men: Children of the Atom (Japan)**](games/xmcotaj/README.md) (1994) | `xmcotaj` (Japan 950105) | The release before it, and the [English Restoration](games/xmcotaj/README.md#x-men-children-of-the-atom-in-english) |
+| <a href="games/xmcotaj/README.md"><img src="docs/screenshots/xmcotaj/title.png" width="160" alt="The title screen: X-Men: Children of the Atom (Japan)"></a> | [**X-Men: Children of the Atom (Japan)**](games/xmcotaj/README.md) (1994) | `xmcotaj` (Japan 950105) | The release before it, the [English Restoration](games/xmcotaj/README.md#x-men-children-of-the-atom-in-english), and [EX](games/xmcotaj/README.md#x-men-children-of-the-atom-ex) |
 
 ## Pictures
 
 ![The model viewer: Psylocke at 1.5x, going through her animations](docs/screenshots/msh/model-viewer-psylocke.gif)
 
-![The colour editor: Rogue's green suit turned purple and her yellows pink, colour by colour](docs/screenshots/xmvsf/colour-editor-rogue.gif)
+![The colour editor: Rogue's yellows picked and turned green, then her hair red, their shades going along](docs/screenshots/xmvsf/colour-editor-rogue.gif)
 
 ![Training mode in Street Fighter Alpha 2, in widescreen: hit boxes, input displays, the damage readout and the frame meter](docs/screenshots/sfa2/training.gif)
 
@@ -209,8 +211,8 @@ Linux, the Steam Deck and Windows can play each other.
 - **Training together online**: in every fighting game the host can start a **training session** for both players
   (Esc, **Training mode**, **Start**): no clock, no knock-outs, and the host drives it, its Training mode options (refills,
   hit boxes, frame data, the input display...) the same on both screens. Either player can start the round over for both.
-- **Your own input delay and run-ahead**: each player chooses their own, as on Fightcade (the launcher's Online page,
-  or the game's menu); the match is the same for everyone. The **input lag readout** (Display tab) shows what a
+- **Your own input delay and run-ahead**: each player chooses their own, as on Fightcade (the launcher's Online page;
+  run-ahead in the game's menu too); the match is the same for everyone. The **input lag readout** (Display tab) shows what a
   press takes to show, online too.
 - **On screen:** the players' **names** and the **score** at the top, the **win streak** of a player who keeps winning,
   and, if you like, the **ping**, on one line along the top as on Fightcade. Detailed **network stats** add jitter, rollbacks and
@@ -282,8 +284,8 @@ Linux, the Steam Deck and Windows can play each other.
 - **Your high scores kept**: the ranking stays from one play to the next (the board forgets it at power off).
 - **A custom soundtrack**: your own music files in place of the board's music ([how](docs/SOUNDTRACK.md)).
 - **CPS+ 2.0 soundtracks**. Put all your `.cpk` files in `soundtracks/` beside `launcher.ini`; each game finds its own
-  ([more](docs/SOUNDTRACK.md#cps-soundtrack-packs)). For a supported game, choose **CPS+ soundtrack** and **Pack volume** on the Sound page. **Original** lets
-  you use the board's music or your custom soundtrack. Packs are off during online play.
+  ([more](docs/SOUNDTRACK.md#cps-soundtrack-packs)). In Enhanced a game with a pack starts on it. The Sound page's **Soundtrack**
+  lists the board's music, your own and each pack, with one volume. Packs are off during online play.
 - **Multi game**: play several games one after another, such as an endless battle through every stage of each
   ([more](docs/MODES.md#multi-game)).
 - **A launcher in the in-game menu's look**: your games as a grid of their last screens, title screens or covers
@@ -376,6 +378,7 @@ from any game, ever, and never a key). Security reports go by [SECURITY.md](SECU
 
 | Project | What |
 | --- | --- |
+| [MARE](https://github.com/tmcleroy/mare) | Native ports of Sega NAOMI, Atomiswave, ST-V and Model 2, Sony ZN, Taito G-Net and Namco System 11 and 12 arcade games, in one launcher |
 | [satrecomp](https://github.com/tmcleroy/satrecomp) | The same kind of toolkit for Sega Saturn games |
 | [recomp-common](https://github.com/tmcleroy/recomp-common) | The in-game menu, settings and launcher this project and satrecomp share |
 

@@ -171,11 +171,11 @@ along the ladder).
 Give any character colours of your own: change them in the game's colour editor (Alternative modes), or bring files
 someone else made.
 
-- **The colour editor** shows the character with a panel at the right, worked with player 1's controls: the
-  character, background, size and animation; the **set** (by the button that chooses the character: a punch (P) or a
-  kick (K)); the **line** (the character's own colours, or one of two lines for its effects); each colour's red,
-  green and blue; random colours; saving a set to the character's library and loading it into any set. Changes show
-  at once and are saved as you go. To play in them, choose the character with the button of the set you changed.
+- **The colour editor** shows the character with a panel beside it, worked with player 1's controls. Point at a
+  color on the character and slide its hue, saturation and brightness: its shades go with it, so folds and shadows
+  stay. Undo, random colors, and presets to save and load. The sets are chosen on the Fighter page (by the button
+  that chooses the character: a punch (P) or a kick (K)). Changes show at once and are saved as you go. To play in
+  them, choose the character with the button of the set you changed.
 - **Files**: `palettes/<Character>.txt` in the game's data folder (one section a set, a line of 16 colours a
   palette), or an `mvs.06a` changed with PalMod. "Write the game's colours" writes the game's own to start from.
 

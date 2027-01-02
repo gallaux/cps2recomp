@@ -192,6 +192,8 @@ frame less is not offered with it.
 
 ![Darkstalkers Chronicle EX's character screen, with each fighter's five versions](../../docs/screenshots/vsav2/chronicle-select.png)
 
+![Darkstalkers Chronicle EX in widescreen](../../docs/screenshots/vsav2/chronicle-widescreen.png)
+
 ## Building from source
 
 With your own ROM set in `rom/vsav2/` (ignored by Git), from the repository's top:

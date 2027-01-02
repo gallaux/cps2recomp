@@ -193,9 +193,9 @@ stage's machines leave it out. Street Fighter Alpha's panel is its first scroll 
 `fight/colours.h` gives a game the players' own colours for its characters and an editor to make them, as
 Vampire Savior had them first. A game registers a `colours::Description` (in its `RegisterGame`) and calls
 `colours::BeforeFrame` before its viewer's own work each frame; its model viewer calls `EditorBeforeFrame`
-(after its round is on, before it shows its animation), `EditorFrame` (after its picture is made),
-`EditorShift` (the character drawn that far left) and `EditorAnimation` (the choice to use for "Animation"
-while the editor is on), and `EndEditor` when its own Start is chosen.
+(after its round is on, before it shows its animation) and `EditorAnimation` (the choice to use for "Animation"
+while the editor is on), and `EndEditor` when its own Start is chosen. The panel is the viewer's (`model/model_panel.h`),
+drawn by the port. A game with a viewer of its own, not `model/model.h`'s, has fewer rows and no pointing.
 
 | The game tells | What for |
 | --- | --- |
@@ -204,8 +204,8 @@ while the editor is on), and `EndEditor` when its own Start is chosen.
 | `romFile`, `romFileAt`, `romFileSize`, `same`, `romFileSwapped`, `romFileWhose` | The ROM file PalMod changes: only its words inside `ranges` are taken (the rest are counted and left), and the file is refused unless `same` is the game's |
 | `featureDescription`, `originalHelp` | The feature's words in the menu, and the remark at the head of each file "Write the game's colours" writes |
 | `showSet` | The editor's preview: player 1 made to use the set, and where its palettes are in the buffer the board shows from (each frame the set is written there, the brightness kept) |
-| `startViewer`, `viewerOn`, `viewerCharacter`, `characterNumber`, `animationStep`, `animationNames`, `backgrounds` | The model viewer the editor works in; it uses the viewer's `model_character`, `model_background` and `model_size` choices |
-| `animationForLine` (optional) | The animation that best shows a line of the set, for the Line row to go to (0 standing, -1 none, -2 not known yet: asked again the next frame). Vampire Savior finds them by showing every frame of every animation on a spare machine, a few a frame, and counting the objects in each of the player's palettes |
+| `startViewer`, `viewerOn`, `viewerCharacter`, `characterNumber`, `animationStep`, `animationNames` | The model viewer the editor works in; it uses the viewer's `model_character`, `model_background` and `model_size` choices |
+| `animationForLine` (optional) | The animation that best shows a line of the set, for the Part row to go to (0 standing, -1 none, -2 not known yet: asked again the next frame). Vampire Savior finds them by showing every frame of every animation on a spare machine, a few a frame, and counting the objects in each of the player's palettes |
 
 The files, the same in every game: `palettes/<Character>.txt` (a `[SET]` section a set, up to a line a palette
 of 16 `#RRGGBB` or `#RGB` colours, `-` for the game's own; a `#` with no hex digit after it starts a remark),

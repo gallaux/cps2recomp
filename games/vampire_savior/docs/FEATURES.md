@@ -23,24 +23,17 @@ board does not have. Each mode has a page there with a Start row and its choices
   panel beside it worked by player 1's controls: its animations (named by the game's three lists of them and a number:
   A34), played, stepped a frame at a time or all in turn, and saved as pictures. Start hands you the character, and gives
   the panel back.
-- **Colour editor**: the model viewer's character with a panel at the right, worked with player 1's
-  controls (up and down choose a row, left and right change it): the character, background and size,
-  what it does (its own Animation choice: standing in the game's idle unless changed, or any of its
-  animations, as in the viewer; the viewer's choice is left as it was),
-  the set of colours (LP to HK, PP, KK, AUTO1, AUTO2), its line (the character's own colours or its
-  effects'; choosing one shows the animation that uses it most, for the characters whose four lines
-  are always on show, found by running each animation on a copy of the machine in the first seconds), the colour (one of 15; it blinks on the character when chosen), and its red, green and
-  blue (the board's 16 levels each). Changes are seen at once. LP copies the colour, MP pastes it, HP
-  puts back the game's, the panel's Random colours row, pressed twice (LK, left or right), gives every colour of the set a random one (a row of
-  the page too), and HK puts back the colours from before it, until the next change; the page has rows to put back the game's colours for the whole set or the
-  whole character. What is changed is saved to the character's file in the `palettes` folder (only
-  the sets and lines that are not the game's) a moment after the last change and when the editor
-  ends. "Save set" keeps the set in the character's library (`palettes/library/<Character>/`,
-  named `Lilith 1`, `Lilith 2`... one file a set, its four lines of colours), and "Load" puts a saved
-  one into the set being edited: left and right try each on the character, LP loads it, MK twice
-  deletes the file, and leaving the row without loading puts the set's colours back. Files put in
-  that folder by hand are listed too, and Custom colours is switched on, so that it is used in play. The hidden characters are not
-  in it (the viewer has not got them).
+- **Colour editor**: the model viewer's character with a panel beside it, worked with player 1's controls. Its three
+  pages (LK) are the fighter (who, which of the ten sets, the background, the size, and an Animation choice of its own),
+  the colors, and the set. LP points at a color on the character. The sliders are hue, saturation, brightness and the
+  board's 16 levels each of red, green and blue, and a change takes the color's shades with it unless "Change" says
+  otherwise. **Part** goes from the character's own colours to its effects', and shows the animation that uses them most,
+  for the characters whose four lines are always on show (found by running each animation on a copy of the machine in the
+  first seconds). MP undoes, HP held shows the game's own colours, MP held with the stick moves the view, and Start lets
+  you play as the character. What is changed is saved to the character's file in the `palettes` folder (only the sets and
+  lines that are not the game's) a moment after the last change and when the editor ends. "Save as a preset" keeps the
+  set in the character's library (`palettes/library/<Character>/`, named `Lilith 1`, `Lilith 2`... one file a set, its
+  four lines of colours), and "Preset" loads a saved one, or one of the game's own sets, into the set being edited.
 
 - **Survival**: choose a character, then one opponent after another, each beaten by one
   knock-down. Your health is what the last fight left you, and a little back. Over the first time

@@ -125,7 +125,8 @@ to 16x, the board's pixels kept square). The animated PNG and GIF play at the vi
 
 ### Colour editor
 
-Change a character's colours while you watch, and keep them for that character.
+Point at a color on the character and slide it to another: its shades go with it, so folds and shadows stay. Undo, random
+colors, presets, and the game's own colors at a button to compare. What you make is kept for that character and used in every fight.
 
 ![The colour editor in Street Fighter Alpha 2](screenshots/sfa2/colour-editor.png)
 

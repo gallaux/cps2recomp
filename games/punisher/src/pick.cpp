@@ -168,8 +168,8 @@ namespace {
         }
         SetRam8(twin, 0);
     }
-    // 004C6A, 004CC2: a stage's palettes are put in; 033C32, 06CEB6, 07975A: an object's own, over some of the last ones (Guardroid's
-    // and other bosses'). What the twins have is given back first (they take others as the frame's list is done)
+    // 004C6A, 004CC2: a stage's palettes are put in; 033C32, 06CEB6, 07975A: an object's own, over some of the last ones
+    // (Bushwacker's among them). What the twins have is given back first (they take others as the frame's list is done)
     bool PalettesPut(M68K &) {
         for (int seat = 0; Picking() && seat < Seats(); seat++) {
             for (const Kind kind : {kSuit, kFlashing, kFace}) {

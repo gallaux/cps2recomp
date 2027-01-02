@@ -309,6 +309,9 @@ void ChoosingBeforeFrame(Machine &machine) {
 }
 
 void RegisterChoosing() {
+    if (IsEx()) { // (it has the three on its own character screen)
+        return;
+    }
     AddHook(HookAt(At(0x05064E)), "Chosen", Chosen);
     AddHook(HookAt(At(0x0506A2)), "CursorMoves", CursorMoves);
     AddHook(HookAt(At(0x050758)), "Cursor1Shown", Cursor1Shown);

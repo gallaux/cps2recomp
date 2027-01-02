@@ -13,12 +13,20 @@
 #include "places.h"
 
 #include <cstdint>
+#include <string>
 
 namespace xmcota {
 
 using cps2recomp::M68K;
 
 // --- where the game is ---
+
+// EX, USA or Japan, is played (games/xmcotaj/patched): Juggernaut, Magneto and Akuma have a row of their own on its
+// character screen, with its own code for it
+inline bool IsEx() {
+    const std::string &set = cps2recomp::PatchedSet();
+    return set == "xmcotaex" || set == "xmcotaexj";
+}
 
 // A byte: 4 while a round is being fought (the damage routines test it before taking health: 00D35E, 00D8A0), 6 once
 // it is decided (RAM traces through a one-player game)

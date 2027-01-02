@@ -27,6 +27,7 @@
 #include "machine.h"
 
 #include <cstdint>
+#include <string>
 #include <vector>
 
 namespace cps2recomp::model {
@@ -85,8 +86,6 @@ struct Description {
     // Of the objects isModel takes, only those that touch the character where it stands are its own (isModel can
     // take others: things of the same colours, say)
     bool nearestOnly = false;
-    // How far left the character is moved for a panel at the picture's right (the colour editor's; none: 0)
-    int (*shift)() = nullptr;
 
     // --- the colour editor's lines (none: no scan) ---
     // How many palettes a character's set has; the first one's slot, from its record; characters the scan is not
@@ -138,7 +137,39 @@ void Scan(Machine &machine);
 // stands for the next
 void Frame(Machine &machine);
 
-// For the colour editor: the animation after `choice` (by 1) or before it (by -1) that the character has, with
+// For the colour editor (fight/colour_editor.cpp), which works in the viewer with a panel of its own while
+// Description::animationChoice names its choice: the viewer then leaves the controls and the panel to it.
+// What the panel's controls are: the game's own buttons by their names (no bit: the game has not got it)
+struct Button {
+    uint32_t bit = 0;
+    std::string name;
+};
+struct Buttons {
+    Button pause, move, centre, hide;
+};
+const Buttons &PanelButtons();
+// The viewer's rows as they are now (and the animation's frames), and one of them changed
+enum PanelRow { kRowCharacter, kRowBackground, kRowSize, kRowAnimation, kRowFrame, kRowAll, kRowSpeed, kRowRepeat, kRowPicture, kRowSaveAll,
+                kRowCentre, kRowHide, kPanelRows }; // (the last two for a game with no buttons for them)
+void FillRows(Panel &panel);
+void ChangeRow(int row, int by);
+// The panel shown (the viewer need not be on), and what was saved, to say on it ("": nothing; `named`: or the animation's
+// name for a while after it changes)
+void SetPanel(Panel panel);
+std::string Note(bool named);
+bool Paused();
+void Pause(bool on);
+bool HasAnimation(); // one is chosen, not standing
+void Play(Machine &machine, bool on); // the controls given to the character, or taken back (and it to the stage's middle)
+void MoveView(uint32_t stick);
+void SavePicture();
+// Pointing at the character: where its middle is in the picture, the mark drawn there (or none), and what is drawn at a
+// place: the palette of the character's (from firstLine) * 16 + the colour in it, -1: none of its own
+void Middle(int &x, int &y);
+void Mark(bool on, int x = 0, int y = 0);
+int EntryAt(Machine &machine, int x, int y);
+
+// ... the animation after `choice` (by 1) or before it (by -1) that the character has, with
 // standing (0) before the first and after the last; the animation that shows a line best (0: standing; -1: none;
 // -2: not known yet); and the choices' names
 int AnimationStep(Machine &machine, int choice, int by);

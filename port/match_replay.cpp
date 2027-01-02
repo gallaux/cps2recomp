@@ -98,7 +98,7 @@ namespace {
             return false;
         }
         static const char *const kOwn[] = {"run_ahead", "early_frame", "one_frame_less", "rewind", "rewind_countdown", "practice_point", "rapid_fire", "socd", "keyboard_only", "right_stick_click",
-                                           "custom_soundtrack", "match_replays"};
+                                           "match_replays"};
         return std::none_of(std::begin(kOwn), std::end(kOwn), [&name](const char *own) { return name == own; });
     }
     std::string Upper(std::string text) {

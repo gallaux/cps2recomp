@@ -229,7 +229,6 @@ void ModelFrame(Machine &machine) {
     }
     machine.video.hideObject = NotTheStage;
     model::Frame(machine);
-    colours::EditorFrame(machine);
 }
 
 // (Nothing of the viewer is kept in a save state: a state loaded while viewing ends the viewer, and what is loaded is
@@ -271,7 +270,6 @@ void RegisterModel() {
         x = static_cast<int16_t>(Ram16(Player(0) + kX)) - static_cast<int16_t>(Ram16(kCameraX));
         y = kPictureFloor - (static_cast<int16_t>(Ram16(Player(0) + kY)) - static_cast<int16_t>(Ram16(kCameraY)));
     };
-    d.shift = colours::EditorShift;
     d.linesInSet = kPalettesInSet;
     d.firstLine = [](Machine &) { return 1; };
     d.spareFrame = [](Machine &) { SetRam8(kRoundClock, 0x99); };

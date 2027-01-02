@@ -42,6 +42,7 @@
 #include "../recomp-common/own_shaders.h"
 #include "../recomp-common/settings.h"
 #include "../runtime/own_shader.h"
+#include "../runtime/soundtrack_choice.h"
 #include "../recomp-common/state_slots.h"
 #include "../recomp-common/text.h"
 
@@ -1047,6 +1048,7 @@ void RegisterPortFeatures() {
         std::string(recomp::Tr("The picture drawn through one of RetroArch's shaders. CRT Geom: a curved arcade monitor. CRT "
                                   "Lottes and CRT Guest: flat monitors, sharp and bright. CRT Royale: the closest to a real "
                                   "monitor's glass and the slowest. CRT Light: lines and a faint mask, for a slow computer. "
+                                  "Cathode (by Jeffrey Wilbur): a good slot-mask TV, which blends dithered shadows as one did. "
                                   "CRT DOS (by Retro Crisis, for a 4K screen): a sharp computer monitor, "
                                   "clean, dirty (softer, the colours bleeding) or with scanlines. "
                                   "Scanlines: the lines alone, light, strong, as an OSSC draws them, or dark (a black line "
@@ -1059,11 +1061,11 @@ void RegisterPortFeatures() {
     TheGame().features.push_back({"display_shader", "Display", "Shader", shaderDescription.c_str(),
                                   kFeatureMenuChoices,
                                   {"Off", "CRT Geom", "CRT Lottes", "CRT Royale", "CRT Guest", "CRT Light",
-                                   "CRT DOS: clean", "CRT DOS: dirty", "CRT DOS: scanlines", "Scanlines: light",
+                                   "Cathode", "CRT DOS: clean", "CRT DOS: dirty", "CRT DOS: scanlines", "Scanlines: light",
                                    "Scanlines: strong", "Scanlines: OSSC", "Scanlines: dark", "xBRZ", "ScaleFX", "Your own"},
                                   // (kept by name since the CRT DOS presets came in among them: a saved number means what it did)
                                   {"off", "crt", "crt-lottes", "crt-royale", "crt-guest", "crt-light",
-                                   "crt-dos-clean", "crt-dos-dirty", "crt-dos-scanlines",
+                                   "cathode", "crt-dos-clean", "crt-dos-dirty", "crt-dos-scanlines",
                                    "scanlines-light", "scanlines-strong", "scanlines-ossc", "scanlines-dark", "xbrz", "scalefx", "your-own"},
                                   {"off", "crt", "crt-lottes", "crt-royale", "crt-guest", "crt-light",
                                    "scanlines-light", "scanlines-strong", "scanlines-ossc", "scanlines-dark", "xbrz", "scalefx", "your-own"}});
@@ -1232,11 +1234,6 @@ void RegisterPortFeatures() {
                                   "While the connection catches up. Retain short taps: quick presses still count, in "
                                   "order. Current state: only what you hold counts.",
                                   0, {"Retain short taps", "Current state"}});
-    TheGame().features.push_back({"online_host_delay", "Online", "Your input delay",
-                                  "Frames your controls wait in every match you host or join. Fewer feel quicker, but "
-                                  "on a slow connection more of your moves get corrected.",
-                                  0, {"Use launcher setting", "0 frames", "1 frame", "2 frames", "3 frames", "4 frames",
-                                      "5 frames", "6 frames", "7 frames", "8 frames"}});
     // (each player's own, said in the hello; the host gives the sides from both: Netplay::Assign)
     TheGame().features.push_back({"online_side", "Online", "Preferred side",
                                   "The side you play in a match of two, hosting or joining. If only one player picks a "
@@ -1324,19 +1321,22 @@ void RegisterPortFeatures() {
                                   "Left and right played together, the same in both ears, so that with one earbud in you hear everything (many "
                                   "games send some sounds to one side only). Off: stereo, as the board plays it.",
                                   0, {}});
-    // (custom_soundtrack: soundtrack.h; for a game whose sources say where its sound program's songs are)
-    if (TheGame().songCount) {
-        TheGame().features.push_back({"custom_soundtrack", "Sound", "Custom soundtrack",
-                                      "Plays your own music files in place of the board's music; the sound effects and voices are "
-                                      "the board's. Files named for the game's songs (songs.txt in the folder lists them) replace "
-                                      "those songs; a folder of any other music plays as a playlist, one file after another. The "
-                                      "folder is chosen on the launcher's game page. Shuffled: the playlist in a random order.",
-                                      kFeatureEnhanced, {"Off", "On", "On, shuffled"}});
-        TheGame().features.push_back({"custom_soundtrack_volume", "Sound", "Custom music volume",
-                                      "How loud your own music plays beside the game's sound effects and voices, on top of any volume in "
-                                      "soundtrack.ini.",
-                                      recomp::kFeatureSlider, {"100%", "90%", "80%", "70%", "60%", "50%", "40%", "30%", "20%", "10%", "Off"}});
+    // (the soundtrack, and how loud: runtime/soundtrack_choice.h. Every game has both, so that the launcher writes them down
+    // with the rest when it leaves a preset; CpsPlusFeatures adds the packs, and hides them where there is nothing to choose)
+    TheGame().features.push_back({soundtrack_choice::kName, "Sound", "Soundtrack",
+                                  "The board's music, your own files, or a CPS+ pack. Effects and voices stay the board's. Until you "
+                                  "choose, your own music plays, or else the first pack.",
+                                  kFeatureEnhanced, {std::begin(soundtrack_choice::kTitles), std::end(soundtrack_choice::kTitles)},
+                                  {std::begin(soundtrack_choice::kIds), std::end(soundtrack_choice::kIds)},
+                                  {std::begin(soundtrack_choice::kIds), std::end(soundtrack_choice::kIds)}});
+    Feature volume{soundtrack_choice::kVolume, "Sound", "Soundtrack volume",
+                   "How loud your own music or a CPS+ pack plays beside the game's sound effects and voices. The board's own music "
+                   "stays as it is."};
+    for (const soundtrack_choice::Volume &each : soundtrack_choice::kVolumes) {
+        volume.choices.push_back(each.title);
+        volume.ids.push_back(each.id);
     }
+    TheGame().features.push_back(volume);
 }
 
 Scaling DisplayScaling() {
@@ -1630,6 +1630,7 @@ bool Port::Init(std::string &error) {
     RegisterPortFeatures();
     CpsPlusFeatures();
     LoadFeatures(opt.settingsPath, opt.features);
+    menu.soundtrackAutomatic = [this] { return SoundtrackAutomatic(); };
     // (the menu's colours, its cog: one choice for the collection's games, kept beside the launcher's settings)
 #ifdef __ANDROID__
     recomp::KeepTheme(opt.settingsPath); // (no desktop to show the themes' folder on)
@@ -1873,7 +1874,7 @@ bool Port::Init(std::string &error) {
                                             TheGame().songAddresses, TheGame().songEntry);
     }
     CpsPlusFollow();
-    SoundtrackFollow(); // (after the pack's choice: Custom soundtrack plays while Original is chosen)
+    SoundtrackFollow();
     machine->SetBoardTiming(BoardTimingWanted());
     return true;
 }
@@ -1885,7 +1886,7 @@ namespace {
     const char *const kShaderPresets[] = {
         "crt/crt-geom-mini.slangp", "crt/crt-lottes.slangp", "crt/crt-royale.slangp", "crt/crt-guest-advanced-fast.slangp",
         "crt/zfast-crt.slangp",
-        "retro-crisis/crt-dos-clean.slangp", "retro-crisis/crt-dos-dirty.slangp",
+        "cathode/cathode.slangp", "retro-crisis/crt-dos-clean.slangp", "retro-crisis/crt-dos-dirty.slangp",
         "retro-crisis/crt-dos-scanlines.slangp",
         "scanlines/scanline-fract.slangp", "pixel-art-scaling/sharp-bilinear-scanlines.slangp",
         "scanlines/ossc.slangp", "scanlines/integer-scaling-scanlines.slangp",
@@ -1999,25 +2000,7 @@ std::string Port::SoundtrackFolder() const {
     return PathText(TextPath(opt.settingsPath).parent_path() / "soundtrack");
 }
 
-void Port::SoundtrackFollow() {
-    soundtrack.percent = TheGame().songCount ? 100 - 10 * std::clamp(FeatureValue("custom_soundtrack_volume"), 0, 10) : 100;
-    const int value = TheGame().songCount && !PackChosen() ? FeatureValue("custom_soundtrack") : 0;
-    const bool on = value > 0;
-    if (value == soundtrackValue) {
-        return;
-    }
-    soundtrackValue = value;
-    soundtrackOn = on;
-    if (!on) {
-        machine->soundtrack.Replace({});
-        machine->soundtrack.state.song = -1; // (the board's music again from the next piece the game asks for)
-        return;
-    }
-    const std::string folder = SoundtrackFolder();
-    if (folder.empty()) {
-        return;
-    }
-    // (the folder that is the game's own is made, with the list of the songs' names in it)
+void Port::SoundtrackFolderMade(const std::string &folder) {
     std::error_code error;
     const std::filesystem::path dir = TextPath(folder);
     if (opt.soundtrack.empty()) {
@@ -2033,6 +2016,51 @@ void Port::SoundtrackFollow() {
             WriteFile(PathText(dir / "songs.txt"), list.data(), list.size());
         }
     }
+}
+
+int Port::SoundtrackAutomatic() {
+    bool own = false;
+    if (const std::string folder = SoundtrackFolder(); TheGame().songCount && !folder.empty()) {
+        // (looked for as they are played, on copies: what plays now goes on)
+        SoundtrackPlayer player;
+        cps2recomp::Soundtrack tap = machine->soundtrack;
+        own = player.Open(folder, tap) > 0;
+    }
+    return soundtrack_choice::Automatic(own, !cpsplusKeys.empty());
+}
+
+void Port::SoundtrackSettle() {
+    if (FeatureValue(soundtrack_choice::kName) != soundtrack_choice::kAutomatic) {
+        return;
+    }
+    if (const std::string folder = SoundtrackFolder(); TheGame().songCount && !folder.empty()) {
+        SoundtrackFolderMade(folder); // (there to put music in, before there is any)
+    }
+    SetFeatureForNow(soundtrack_choice::kName, SoundtrackAutomatic());
+}
+
+void Port::SoundtrackFollow() {
+    SoundtrackSettle();
+    soundtrack.percent = soundtrack_choice::VolumePercent(FeatureValue(soundtrack_choice::kVolume));
+    // (a pack that starts by itself goes before anything chosen)
+    const int choice = TheGame().songCount && !(PackMusic() && cpsplus->automatic()) ? FeatureValue(soundtrack_choice::kName) : 0;
+    const int value = choice == soundtrack_choice::kMine ? 1 : choice == soundtrack_choice::kMineShuffled ? 2 : 0;
+    const bool on = value > 0;
+    if (value == soundtrackValue) {
+        return;
+    }
+    soundtrackValue = value;
+    soundtrackOn = on;
+    if (!on) {
+        machine->soundtrack.Replace({});
+        machine->soundtrack.state.song = -1; // (the board's music again from the next piece the game asks for)
+        return;
+    }
+    const std::string folder = SoundtrackFolder();
+    if (folder.empty()) {
+        return;
+    }
+    SoundtrackFolderMade(folder);
     const int found = soundtrack.Open(folder, machine->soundtrack, value == 2);
     if (opt.stats || getenv("CPS2RECOMP_SOUNDTRACK_LOG")) {
         fprintf(stderr, "soundtrack: %d %s from %s\n", found, soundtrack.IsPlaylist() ? "files as a playlist" : "songs", folder.c_str());
@@ -2105,7 +2133,7 @@ void Port::CpsPlusOpen(const std::string &set) {
     add(SoundtrackFolder());
     if (!opt.settingsPath.empty()) {
         const std::filesystem::path own = TextPath(opt.settingsPath).parent_path();
-        add(PathText(own / "soundtrack")); // (where the kits' recomp folder goes, whatever folder Custom soundtrack has)
+        add(PathText(own / "soundtrack")); // (where the kits' recomp folder goes, whatever folder the player's own music has)
         add(PathText(own / "soundtracks"));
         // (the shared one, made here so that it is there to put packs in; CPS2RECOMP_SOUNDTRACKS for another. A run with no
         // window, a check, has only that one: what it plays is not the player's packs' to change)
@@ -2153,78 +2181,86 @@ void Port::CpsPlusOpen(const std::string &set) {
     cpsplus = std::move(session);
 }
 
-// The Sound page's rows for the packs (before the settings are read: kept by the recording's id and the percentage);
-// when there is no pack at all; the soundtrack's row alone, with the reason, when none of those there can be played. The
-// Custom soundtrack row stays: it plays while Original is chosen.
+// The packs in the Sound page's Soundtrack (before the settings are read: kept by the recording's id), and the reason in its
+// description when some there can't be played. The rows are hidden with neither packs nor the player's own music to choose,
+// and the list where a pack starts by itself: the volume alone then.
 void Port::CpsPlusFeatures() {
-    if (!PackMusic() && cpsplusRefused.empty()) {
-        return;
-    }
-    std::vector<Feature> &features = TheGame().features;
-    if (!PackMusic() || !cpsplus->automatic()) {
+    const bool automatic = PackMusic() && cpsplus->automatic();
+    cpsplusTitles.clear();
+    cpsplusIds.clear();
+    cpsplusKeys.clear();
+    if (PackMusic() && !automatic) {
         // (in menu order; an id names the recording, so installing another pack does not move the choice)
-        cpsplusTitles.clear();
-        cpsplusIds = {"original"};
-        cpsplusKeys = {0};
-        for (const cpsplus2::Choice &c : PackMusic() ? cpsplus->choices : std::vector<cpsplus2::Choice>()) {
+        for (const cpsplus2::Choice &c : cpsplus->choices) {
             cpsplusTitles.push_back(c.title.empty() ? "Pack " + std::to_string(c.recording) : c.title);
-            cpsplusIds.push_back("r" + std::to_string(c.recording));
+            cpsplusIds.push_back(soundtrack_choice::PackId(c.recording));
             cpsplusKeys.push_back(c.key);
         }
-        const char *description = "The board's music, or an installed CPS+ soundtrack pack in its place. The sound effects and "
-                                  "voices are the board's. A game with its own music menu can change it too.";
+    }
+    for (Feature &feature : TheGame().features) {
+        if (!strcmp(feature.name, soundtrack_choice::kVolume) && !PackMusic() && !TheGame().songCount) {
+            feature.flags |= kFeatureHidden;
+        }
+        if (strcmp(feature.name, soundtrack_choice::kName)) {
+            continue;
+        }
+        for (size_t i = 0; i < cpsplusKeys.size(); i++) {
+            feature.choices.push_back(cpsplusTitles[i].c_str());
+            feature.ids.push_back(cpsplusIds[i].c_str());
+        }
+        if (automatic || (cpsplusKeys.empty() && cpsplusRefused.empty() && !TheGame().songCount)) {
+            feature.flags |= kFeatureHidden;
+        }
         if (!cpsplusRefused.empty()) { // (translated here: the menu has no translation of a file's name)
-            cpsplusDescription = std::string(recomp::Tr(description)) + " " +
+            cpsplusDescription = std::string(recomp::Tr(feature.description)) + " " +
                                  recomp::i18n::TrFormat("Can't be played (damaged, a duplicate, or made by another version of the kit): {}.",
                                                         {cpsplusRefused});
-            description = cpsplusDescription.c_str();
+            feature.description = cpsplusDescription.c_str();
         }
-        Feature soundtrackRow{"cpsplus_soundtrack", "Sound", "CPS+ soundtrack", description,
-                              0, {"Original"}, {cpsplusIds[0].c_str()}};
-        for (size_t i = 1; i < cpsplusKeys.size(); i++) {
-            soundtrackRow.choices.push_back(cpsplusTitles[i - 1].c_str());
-            soundtrackRow.ids.push_back(cpsplusIds[i].c_str());
-        }
-        features.push_back(soundtrackRow);
     }
-    if (!PackMusic()) {
-        return;
-    }
-    features.push_back({"cpsplus_volume", "Sound", "Pack volume", "How loud a CPS+ soundtrack pack plays beside the board's sound.",
-                        0, {"100%", "125%", "150%", "75%"}, {"100", "125", "150", "75"}});
 }
 
 void Port::CpsPlusFollow() {
     if (!PackMusic()) {
         return;
     }
-    const int volume = FeatureValue("cpsplus_volume");
-    if (volume != cpsplusVolume) {
-        cpsplusVolume = volume;
-        cpsplus->pack_volume_step = volume >= 0 && volume < 4 ? static_cast<unsigned>(volume) : 0;
-    }
+    // (the session has steps of its own for these three; the rest TakePackMusic does)
+    const int percent = soundtrack_choice::VolumePercent(FeatureValue(soundtrack_choice::kVolume));
+    cpsplus->pack_volume_step = percent == 125 ? 1 : percent == 150 ? 2 : percent == 75 ? 3 : 0;
+    cpsplusPercent = cpsplus->pack_volume_step ? 100 : percent;
     // (a choice is made on the frames that count: those run ahead are put back)
     if (cpsplus->automatic() || RunningAhead()) {
         return;
     }
-    const int value = FeatureValue("cpsplus_soundtrack");
-    if (value != cpsplusChoice) {
+    SoundtrackSettle();
+    const int key = CpsPlusKey(FeatureValue(soundtrack_choice::kName));
+    if (key != cpsplusChoice) {
         // (the menu's or the settings' choice: applied at the frame's end, D8)
-        cpsplusChoice = value;
-        cpsplus->select(CpsPlusKey(value));
+        cpsplusChoice = key;
+        cpsplus->select(key);
     }
     CpsPlusKeep();
 }
 
 int Port::CpsPlusKey(int choice) const {
-    return choice >= 0 && choice < static_cast<int>(cpsplusKeys.size()) ? cpsplusKeys[static_cast<size_t>(choice)] : 0;
+    const int pack = choice - soundtrack_choice::kPacks;
+    return pack >= 0 && pack < static_cast<int>(cpsplusKeys.size()) ? cpsplusKeys[static_cast<size_t>(pack)] : 0;
+}
+
+void Port::TakePackMusic(std::vector<float> &out) {
+    machine->TakeMusic(out);
+    if (cpsplusPercent != 100) {
+        for (float &sample : out) {
+            sample *= static_cast<float>(cpsplusPercent) / 100.0f;
+        }
+    }
 }
 
 // A state holds the choice it was made with. The player's own, made since, stays: a save state, rewind, a training
 // session's start over or another machine's state taken over is not a choice of soundtrack.
 void Port::CpsPlusKeep() {
-    if (PackMusic() && !cpsplus->automatic() && !RunningAhead() && cpsplusChoice >= 0 && cpsplus->shown_key() != CpsPlusKey(cpsplusChoice)) {
-        cpsplus->select(CpsPlusKey(cpsplusChoice));
+    if (PackMusic() && !cpsplus->automatic() && !RunningAhead() && cpsplusChoice >= 0 && cpsplus->shown_key() != cpsplusChoice) {
+        cpsplus->select(cpsplusChoice);
     }
 }
 
@@ -2234,12 +2270,12 @@ void Port::CpsPlusSeen() {
     }
     // (the game's own choice through the device, or a pack that failed: the row shows it, for this run)
     const int key = cpsplus->shown_key();
-    for (int i = 0; i < static_cast<int>(cpsplusKeys.size()); i++) {
-        if (cpsplusKeys[static_cast<size_t>(i)] == key && i != cpsplusChoice) {
-            cpsplusChoice = i;
-            SetFeatureForNow("cpsplus_soundtrack", i);
-        }
+    const auto pack = std::find(cpsplusKeys.begin(), cpsplusKeys.end(), key);
+    if (key == cpsplusChoice || (key && pack == cpsplusKeys.end())) {
+        return; // (the same: with no pack chosen, the player's own music may be)
     }
+    cpsplusChoice = key;
+    SetFeatureForNow(soundtrack_choice::kName, key ? soundtrack_choice::kPacks + static_cast<int>(pack - cpsplusKeys.begin()) : +soundtrack_choice::kOriginal);
 }
 
 void Port::CpsPlusOff(const char *why) {
@@ -2334,6 +2370,7 @@ void Port::MenuAct(Menu::Action action) {
         return;
     case Menu::Action::ResetOptions:
         ResetFeatures();
+        SoundtrackSettle();
         menu.SetFullSpeed();
         menu.Note("Every option is back as it first was.");
         return;
@@ -3008,6 +3045,9 @@ void Port::DrawModelPanel(uint32_t *px, int W, int H, bool crt) const {
     panel.title = recomp::Tr(panel.title);
     for (model::Panel::Row &row : panel.rows) {
         row.name = recomp::Tr(row.name);
+    }
+    for (std::string &tab : panel.tabs) {
+        tab = recomp::Tr(tab);
     }
     for (model::Panel::Hint &hint : panel.hints) {
         hint.what = recomp::Tr(hint.what);
@@ -5619,17 +5659,16 @@ std::filesystem::path LauncherFolder() {
 }
 
 namespace {
-    // The online settings of a match this machine hosts or joins: its own input delay (the in-game menu's Your input
-    // delay, else the launcher's, as said with --launcher-net-delay or kept in launcher.ini; --net-delay over both), and,
+    // The online settings of a match this machine hosts or joins: its own input delay (the launcher's Input
+    // delay, as said with --launcher-net-delay or kept in launcher.ini; --net-delay over it), and,
     // hosting, whether it is in the lobby and lets viewers watch (from the in-game menu: the launcher's name and choices)
     void ApplyOnlineSettings(Netplay::Settings &settings, const Options &options, bool fromMenu, int ahead) {
-        const int chosen = FeatureSetting("online_host_delay");
         int global = options.launcherNetDelay;
         const bool hosting = settings.hosting || fromMenu; // (from the in-game menu: hosting, always)
         if (hosting) {
             settings.spectators = options.netSpectatorsRequested;
         }
-        if (fromMenu || (global < 0 && chosen == 0 && options.netDelayOverride < 0)) {
+        if (fromMenu || (global < 0 && options.netDelayOverride < 0)) {
             const std::filesystem::path folder = LauncherFolder();
             if (!folder.empty()) {
                 recomp::Ini prefs(folder / "launcher.ini");
@@ -5644,7 +5683,6 @@ namespace {
         }
         if (fromMenu) settings.listed = !settings.name.empty();
         settings.delay = global >= 0 ? global : Netplay::kDefaultDelay;
-        if (chosen > 0) settings.delay = chosen - 1;
         if (options.netDelayOverride >= 0) settings.delay = options.netDelayOverride;
         settings.runAhead = ahead; // (said to the others, for their network readout)
         settings.earlyFrame = FeatureOn("early_frame"); // (... and Early frame)
@@ -7321,7 +7359,7 @@ std::string LauncherFeatureList() {
     static const char *const kInLauncher[] = {
         "window_size", "display_drawn", "display_vsync", "display_borderless", "overlay_opacity", "overlay_text", "overlay_font", // the window and how it is drawn
         "crt_output", "crt_display",                                                 // the arcade monitor's mode
-        "online_first_to", "online_unlisted", "online_host_delay", "online_people", "online_side", // set before hosting or joining
+        "online_first_to", "online_unlisted", "online_people", "online_side", // set before hosting or joining
         "online_chat_private", "online_mute_spectators", "online_hide_spectators", // the spectators' chat and count (and the match's menu)
         "online_show_address", // (the launcher's own addresses too)
         "online_hide_names", "online_hide_streak", "online_chat_letters", // how a match shows (port/menu.cpp: launcher only)
@@ -7338,6 +7376,7 @@ std::string LauncherFeatureList() {
             f.flags |= recomp::kFeatureLauncher;
         }
     }
+    soundtrack_choice::KeepPerGame(list);
     // (a game's Advanced options last, under their own heading at the end of its features)
     std::stable_partition(list.begin(), list.end(), [](const recomp::FeatureInfo &f) { return f.category != kAdvanced; });
     return recomp::FeatureListText(list);
@@ -8211,7 +8250,7 @@ int main(int argc, char **argv) {
             }
             bool musicFresh = false;
             if (p.PackMusic()) {
-                p.machine->TakeMusic(musicMade); // (CPS+ 2.0: the recording made with this sound; Custom soundtrack's instead while it plays)
+                p.TakePackMusic(musicMade); // (CPS+ 2.0: the recording made with this sound; the player's own music instead while it plays)
                 musicFresh = !p.soundtrackOn;
             }
             if ((!p.opt.soundtrackDump.empty() || p.recorder.Recording()) && p.soundtrackOn) {

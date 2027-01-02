@@ -274,7 +274,6 @@ void ModelFrame(Machine &machine) {
     }
     machine.video.hideObject = NotTheStage;
     model::Frame(machine);
-    colours::EditorFrame(machine);
 }
 
 // (Nothing of the viewer is kept in a save state, so that the states made before there was one still load:
@@ -316,7 +315,6 @@ void RegisterModel() {
         x = static_cast<int16_t>(Ram16(Player(0) + kX)) - static_cast<int16_t>(Ram16(kCameraX)) + WideStage();
         y = 239 - (static_cast<int16_t>(Ram16(Player(0) + kY)) - static_cast<int16_t>(Ram16(kCameraY)));
     };
-    d.shift = colours::EditorShift;
     d.linesInSet = kPalettesInSet;
     d.firstLine = [](Machine &) { return static_cast<int>(Ram8(Player(0) + kPaletteSlot)); };
     d.noScan = [](int character) { return ((FirstLineOnly() >> (character & 31)) & 1) != 0; };

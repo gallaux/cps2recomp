@@ -884,7 +884,7 @@ Sizes: S a session, M a few, L a week or more. Done:
 - **The GPU picture on the Display page** (**Picture drawn by**: the CPU unless the GPU is chosen, `display_drawn`;
   `--video gpu`, or `native`/`cpu` and `board` for the CPU's). It was the default for a while (`display_picture`); the
   CPU's is again, as the GPU's shows the same picture and is the less tried on players' machines. Frames it cannot draw are the
-  CPU's: those put together on the CPU (`MarkPictureMade`: the spares, the endless battle, the colour editor), a shader
+  CPU's: those put together on the CPU (`MarkPictureMade`: the spares, the endless battle), a shader
   preset's (OpenGL), and every frame where the window is not drawn with SDL_GPU (no usable device: SDL's renderer; a
   GLES window on Android) or the GPU's picture cannot be made there (it says so and goes on with the CPU's).
 - **The palette commit's moves watched** as well as rewritten: when the board's timing has the rewrite stand aside,
@@ -899,7 +899,7 @@ Left:
 1. **The fighting modes' pictures** (`fight/battle.cpp`: endless battle, ring out): the fighters over stages spare
    machines of the same game draw, with fades between stages and darkening. Spare machines as producers, as guest
    boards are, and the fades as a pass. M-L. Until then a frame whose picture was put together or changed after the
-   machine drew it (a spare ran, `Give`, `Darken`, the infinite stage, the colour editor: `MarkPictureMade`,
+   machine drew it (a spare ran, `Give`, `Darken`, the infinite stage: `MarkPictureMade`,
    runtime/spare.h) is shown from the CPU's picture: the GPU had kept the last spare's frame (the fighters and HUD
    missing, seen in the window in endless battle). `--video gpu-check` compares only the frames the window shows from
    the GPU.

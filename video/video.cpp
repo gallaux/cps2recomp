@@ -435,6 +435,9 @@ void Video::RenderLineCps1(int line, uint32_t *out) {
     for (int x = 0; x < width; x++) {
         out[x] = m_palette[pens[x]];
     }
+    if (pensOnly) {
+        std::copy_n(pens, width, out);
+    }
     if (markObjects) {
         // (an object's pixel where nothing in front of it has drawn since: as RenderLineAs marks them; and a marked
         // scroll screen's, told by its pen's page: page n is scroll screen n's)
@@ -606,6 +609,9 @@ void Video::RenderLineAs(int line, uint32_t *out) {
     }
     for (int x = 0; x < width; x++) {
         out[x] = m_palette[pens[x]];
+    }
+    if (pensOnly) {
+        std::copy_n(pens, width, out);
     }
     if (markFront) {
         // (in front: an object marked so, or a scroll screen's pixel an object of the fighters' level is behind)

@@ -15,6 +15,7 @@
 #include "../machine/machine.h"
 #include "../runtime/game.h"
 #include "../runtime/own_shader.h"
+#include "../runtime/soundtrack_choice.h"
 
 #include <algorithm>
 #include <functional>
@@ -63,7 +64,7 @@ namespace {
         static const char *const kOrder[] = {
             "free_play", "run_ahead", "early_frame", "one_frame_less", "rewind", "rewind_countdown", "practice_point", "rapid_fire",                                   // Game
             "display_shader", "display_shape", "display_scaling", "overlay_opacity", "overlay_text", "overlay_font", "custom_colours", "widescreen_walls", "input_lag", "fps_counter", "frame_time_graph", "speedrun_timer", // Display
-            "cpsplus_soundtrack", "cpsplus_volume", "custom_soundtrack", "custom_soundtrack_volume", "mono_sound", "sound_filter",                                                                  // Sound
+            "soundtrack", "soundtrack_volume", "mono_sound", "sound_filter",                                                                  // Sound
             "hit_boxes", "frame_data", "frame_meter", "input_display", "damage_readout", "health_refill", "gauge_refill",
             "restart_at", "frame_log",                                                                            // Training
         };
@@ -268,6 +269,7 @@ void Menu::Configure(bool withStates) {
             of->insert(shader + 1, SIZE_MAX);
         }
     }
+    size_t volumeAt = SIZE_MAX - 1; // (the Soundtrack volume's row)
     for (const size_t i : *of) {
         if (i == SIZE_MAX) {
             const auto [own, shared] = ownShaderFolders();
@@ -292,6 +294,15 @@ void Menu::Configure(bool withStates) {
         }
         config.features.push_back({feature.category, feature.title, description, {feature.choices.begin(), feature.choices.end()},
                                    (feature.flags & cps2recomp::kFeatureFavourites) != 0, (feature.flags & recomp::kFeatureSlider) != 0});
+        if (!strcmp(feature.name, cps2recomp::soundtrack_choice::kVolume)) {
+            // (a slider from the loudest down: its usual setting, a feature's first choice, is not at an end)
+            volumeAt = config.features.size() - 1;
+            recomp::MenuFeature &row = config.features.back();
+            row.slider = true;
+            for (size_t place = 0; place < row.choices.size(); place++) {
+                row.choices[place] = feature.choices[static_cast<size_t>(cps2recomp::soundtrack_choice::VolumeAt(static_cast<int>(place)))];
+            }
+        }
     }
     // (the Shader settings page's rows, after the game's: `config.value` and the rest take a row from `base + of->size()` on
     // for one of them, and a row that is none of the game's features is no feature of it)
@@ -397,7 +408,7 @@ void Menu::Configure(bool withStates) {
     }
     // (a row's feature, by its place in the game's: SIZE_MAX for a row that is none)
     const auto featureOf = [of, base](size_t row) { return row >= base && row - base < of->size() ? (*of)[row - base] : SIZE_MAX; };
-    config.value = [this, featureOf, shaderAt, ownAt](size_t row) {
+    config.value = [this, featureOf, shaderAt, ownAt, volumeAt](size_t row) {
         if (row == ownAt) {
             return m_ownShaders.IndexOf(m_ownShader);
         }
@@ -405,10 +416,13 @@ void Menu::Configure(bool withStates) {
             const size_t k = row - shaderAt;
             return k < m_shaderRows.size() ? m_shaderRows[k].steps.IndexOf(shaderValues[k]) : 0;
         }
+        if (row == volumeAt) {
+            return cps2recomp::soundtrack_choice::VolumePlace(cps2recomp::FeatureSetting(cps2recomp::soundtrack_choice::kVolume));
+        }
         const size_t feature = featureOf(row);
         return feature == SIZE_MAX ? 0 : cps2recomp::FeatureSetting(cps2recomp::TheGame().features[feature].name);
     };
-    config.setValue = [this, decided, featureOf, shaderAt, ownAt](size_t row, int value) {
+    config.setValue = [this, decided, featureOf, shaderAt, ownAt, volumeAt](size_t row, int value) {
         if (row == ownAt) {
             // (choosing one chooses Your own; the frontend draws with it from the next frame)
             m_ownShader = m_ownShaders.NameAt(value);
@@ -437,6 +451,9 @@ void Menu::Configure(bool withStates) {
         if (feature == SIZE_MAX || (decided && decided(feature)) || ReadOnly(cps2recomp::TheGame().features[feature].name)) {
             return;
         }
+        if (row == volumeAt) {
+            value = cps2recomp::soundtrack_choice::VolumeAt(value);
+        }
         const cps2recomp::Feature &f = cps2recomp::TheGame().features[feature];
         const bool changed = cps2recomp::FeatureSetting(f.name) != value;
         cps2recomp::SetFeatureValue(f.name, value);
@@ -458,6 +475,11 @@ void Menu::Configure(bool withStates) {
                         offered.back()[choice] = false;
                     }
                 }
+            }
+            if (info.name == cps2recomp::soundtrack_choice::kName) {
+                // (Automatic is none chosen, and shows as what it came to; the player's own music where the songs are known)
+                offered.back()[cps2recomp::soundtrack_choice::kAutomatic] = false;
+                offered.back()[cps2recomp::soundtrack_choice::kMine] = offered.back()[cps2recomp::soundtrack_choice::kMineShuffled] = cps2recomp::TheGame().songCount != 0;
             }
             if (info.flags & cps2recomp::kFeatureLauncherOnly) {
                 // (none but the one chosen and off, which the menu always offers: the row can only be put back to off)
@@ -485,7 +507,15 @@ void Menu::Configure(bool withStates) {
         recomp::Ini preset("");
         recomp::SetPreset(preset, list, "enhanced");
         std::vector<int> defaults = recomp::FeatureValues(preset, list);
-        config.defaultValue = [this, defaults = std::move(defaults), featureOf, shaderAt](size_t row) {
+        for (size_t i = 0; i < list.size(); i++) {
+            if (list[i].name == cps2recomp::soundtrack_choice::kName && soundtrackAutomatic) {
+                defaults[i] = soundtrackAutomatic();
+            }
+        }
+        config.defaultValue = [this, defaults = std::move(defaults), featureOf, shaderAt, volumeAt](size_t row) {
+            if (row == volumeAt) {
+                return cps2recomp::soundtrack_choice::VolumePlace(0);
+            }
             if (row >= shaderAt) {
                 // (a Shader settings row: the preset's own value)
                 return row - shaderAt < m_shaderRows.size() ? m_shaderRows[row - shaderAt].steps.initial : 0;

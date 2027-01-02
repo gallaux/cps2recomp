@@ -180,7 +180,7 @@ made.
 
 | | |
 | --- | --- |
-| ![The colour editor: Sakura with red hair, a purple top and a green skirt, the panel at the right](../../docs/screenshots/sfa2/colour-editor.png) | ![Sakura and Chun-Li in a fight in colours made with the editor](../../docs/screenshots/sfa2/custom-colours-fight.png) |
+| ![The colour editor: Sakura with another skirt, the panel beside her](../../docs/screenshots/sfa2/colour-editor.png) | ![Sakura and Chun-Li in a fight in colours made with the editor](../../docs/screenshots/sfa2/custom-colours-fight.png) |
 
 Sakura in eighteen sets of colours made with the editor:
 
@@ -188,27 +188,23 @@ Sakura in eighteen sets of colours made with the editor:
 | --- | --- |
 | ![Sakura in nine colour schemes made with the colour editor](../../docs/screenshots/sfa2/sakura-colours-1.png) | ![Sakura in nine more colour schemes made with the colour editor](../../docs/screenshots/sfa2/sakura-colours-2.png) |
 
-**The colour editor** is on the in-game menu's "Alternative modes" page. It shows the character with a panel at
-the right, worked with player 1's controls: up and down choose a row, left and right change it.
+**The colour editor** is on the in-game menu's "Alternative modes" page. It shows the character, with a panel worked
+with player 1's controls: up and down choose a row, left and right change it, and LK goes through its three pages.
 
-- **Character, background, size, animation**: who you are dressing, on what, how large, standing or going
-  through one of their animations.
-- **Set**: which of the character's six colour sets, by how it is chosen at the character choice: a punch (P),
-  a kick (K), two punches together (PP), two kicks together (KK), and the two used with auto guard (AUTOP,
+- **Fighter**: who you are dressing, on what, how large, and standing or going through an animation. **Colors**
+  there is the set: which of the character's six colour sets, by how it is chosen at the character choice: a punch
+  (P), a kick (K), two punches together (PP), two kicks together (KK), and the two used with auto guard (AUTOP,
   AUTOK).
-- **Line**: the character's own colours, or one of four lines for their effects (fireballs, the super combo's
-  trail). Choosing a line shows an animation that uses it, found in the first seconds the editor shows a
-  character.
-- **Colour, Red, Green, Blue**: one of the line's 15 colours (it blinks on the character when you choose it),
-  and its red, green and blue in the board's 16 levels each.
-- **Random colours**: every colour of the set at random, at a second press on its row (LK, left or right,
-  twice), so that one press by mistake loses nothing. HK puts back the colours from before the random ones,
-  until the next change.
-- **Save set** and **Load**: keep a set you like in the character's library and put it back later, into this
-  set or any other. Left and right on Load try each saved one on the character; LP loads it, MK twice deletes
-  it, and moving off the row without loading puts your colours back.
-- LP copies a colour, MP pastes it, HP gives back the game's; the menu page puts back the game's colours for the
-  whole set or the whole character.
+- **Colors**: LP lets you point at a color on the character with the stick, and LP again takes it. Slide its hue,
+  saturation, brightness, red, green or blue. **Part** goes through the character's own colours and its effects',
+  and shows an animation that uses them where there is one.
+- **Change** says what goes with the color: only itself, its shades (so a jacket goes from red to blue with its
+  folds as they were), the whole part, or everything. What it reaches blinks on the character. **Locked** colors
+  never change.
+- **Set**: save the set as a preset, and load any preset or any of the game's own sets into it; random colors; undo
+  and redo; copy and paste a color; back to the game's; save a picture.
+- MP undoes, and HP held shows the game's own colours. MP held with the stick moves the view, and Start lets you
+  play as the character.
 
 Changes show at once and are saved as you go. **To play in them, choose the character with the button of the
 set you changed** (Sakura with a punch, say), anywhere: arcade, versus, training.

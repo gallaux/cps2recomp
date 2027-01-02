@@ -9,10 +9,38 @@
 - **The Punisher's widescreen**: no more black strip beside the bar and the pool as their last scenes begin, the school bus is no longer cut
   off at the street's end, the water goes all the way in the swim to the castle, rooms no longer slide into place as they come up, and a
   shake at a room's left end no longer shows what is past it.
+- **Set up buttons asks whose controller first**: it shows the player and the controller's name before the buttons, and waits
+  for a button on it again. A button on another controller chooses that one.
+- **Menu button can be Off** (Controllers page): no gamepad button opens the in-game menu, Start and Select together included. Esc, F1 and
+  a key or button given to Open the menu still do.
+- **CRT launcher**: with CRT output on, the launcher opens on the CRT as a 240p list of the games, for a stick and buttons alone. Start up's
+  CRT launcher switch turns it off.
+- **A new color editor** in every fighting game (Alternative modes), neogecomp's: point at a color on the character and slide its hue,
+  saturation or brightness, and its shades go with it. Undo and redo, colors locked, random colors that keep the shading, any set or preset
+  loaded into another, the game's own at a button, and Start to try it in play. Your colors and saved sets carry over.
+- **Cathode shader** (Shader): Jeffrey Wilbur's slot-mask TV from [nativeshvc](https://github.com/jeff-strutb/nativeshvc). Scanlines
+  widen as they brighten, colors keep their brightness, and dithered shadows turn see-through.
+- **X-Men: Children of the Atom EX** (sets `xmcotaex` and `xmcotaexj`, rc1, by strygo): every fighter to choose from the start, new endings,
+  and a console mode (Versus, Survival, Group Battle, Training and a gallery), in the Japanese X-Men's Version list, with everything this
+  port adds. Its spoken win quotes and endings play too: put the kit's `xmcota_ex_voices.cpk` in the `soundtracks` folder. (Issue #938.)
+- **Marvel vs. Capcom's English Restoration** (set `mvscre`, rc1, by strygo): the Japanese game in English, in Marvel vs. Capcom's Version
+  list. (Issue #938.)
+- **Widescreen in Darkstalkers Chronicle EX**: fighters could walk past the stage's ends and out of the picture. They now stay in it in all five
+  modes, and the stages' backgrounds reach the picture's sides. (Issue #767.)
+- **One Soundtrack list** on the Sound page: the board's music, your own, and each CPS+ pack, with one volume (150% to Off), in place of Custom
+  soundtrack and CPS+ soundtrack and a volume each. With nothing chosen, Enhanced now starts on your own music or else the first pack; Pure
+  stays on the board's. What you had chosen is carried over.
 - **CRT output on Linux** (X11: a CRT on Batocera, say): the game makes its own mode at the board's exact rate as it starts, as on
   Windows, and puts the desktop back at the end. CRT picture works there too. Before, it only took a mode the system listed.
+- **Several covers of your own for a game**: beside `sf2.png` in the covers folder (Tools > Covers), add `sf2-2.png` to `sf2-9.png` and
+  choose one with Cover in the game's pane, the downloaded ones among them. Yours still come first.
 - **How the computer player works** ([docs/COMPUTER_PLAYER.md](docs/COMPUTER_PLAYER.md)): the design the Vampire Savior and Alpha games share,
   where each game's notes are, and how to teach it a new mode.
+- **One Input delay on the Online page**: it was there twice, and Your input delay, under In a match, won over the other. A delay chosen
+  there is kept.
+- **Street Fighter II training: the dummy's reversals after a throw**: it did nothing when it got up from a normal throw. It now answers as it
+  does after any other knockdown, and no longer attacks by itself when it only jumps. The throw boxes and the safe jump hint had the same
+  fault: they took a jumping player for one knocked down.
 
 ## 2.9.0
 

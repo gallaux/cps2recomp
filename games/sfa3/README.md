@@ -180,23 +180,22 @@ The first of each is the default, and how it has always been drawn.
 
 Give any character colours of your own: change them in the game's colour editor, or bring files someone else made.
 
-**The colour editor** is on the in-game menu's "Alternative modes" page. It shows the character with a panel at the
-right, worked with player 1's controls: up and down choose a row, left and right change it.
+**The colour editor** is on the in-game menu's "Alternative modes" page. It shows the character, with a panel worked
+with player 1's controls: up and down choose a row, left and right change it, and LK goes through its three pages.
 
-- **Character, background, size, animation**: who you are dressing, on what, how large, standing or going through one
-  of their animations.
-- **Set**: which of the character's six colour sets, by how it is chosen: each ism (X, A, V) chosen with a punch (P) or
-  a kick (K): XP, XK, AP, AK, VP, VK.
-- **Line**: the character's own colours, or one of four lines for their effects.
-- **Colour, Red, Green, Blue**: one of the line's 15 colours (it blinks on the character when you choose it), and its
-  red, green and blue in the board's 16 levels each.
-- **Random colours**: every colour of the set at random, at a second press on its row (LK, left or right, twice), so
-  that one press by mistake loses nothing. HK puts back the colours from before the random ones, until the next change.
-- **Save set** and **Load**: keep a set you like in the character's library and put it back later, into this set or
-  any other. Left and right on Load try each saved one on the character; LP loads it, MK twice deletes it, and moving
-  off the row without loading puts your colours back.
-- LP copies a colour, MP pastes it, HP gives back the game's; the menu page puts back the game's colours for the whole
-  set or the whole character.
+- **Fighter**: who you are dressing, on what, how large, and standing or going through an animation. **Colors**
+  there is the set: which of the character's six colour sets, by how it is chosen: each ism (X, A, V) chosen with a
+  punch (P) or a kick (K): XP, XK, AP, AK, VP, VK.
+- **Colors**: LP lets you point at a color on the character with the stick, and LP again takes it. Slide its hue,
+  saturation, brightness, red, green or blue. **Part** goes through the character's own colours and its effects',
+  and shows an animation that uses them where there is one.
+- **Change** says what goes with the color: only itself, its shades (so a jacket goes from red to blue with its
+  folds as they were), the whole part, or everything. What it reaches blinks on the character. **Locked** colors
+  never change.
+- **Set**: save the set as a preset, and load any preset or any of the game's own sets into it; random colors; undo
+  and redo; copy and paste a color; back to the game's; save a picture.
+- MP undoes, and HP held shows the game's own colours. MP held with the stick moves the view, and Start lets you
+  play as the character.
 
 Changes show at once and are saved as you go. **To play in them, choose the character's ism with the button of the
 set you changed** (Sakura's A-ism with a punch, say), anywhere: arcade, versus, training.

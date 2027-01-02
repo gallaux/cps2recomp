@@ -331,8 +331,9 @@ movies, so each player's choice is their own.
 
 ## A custom soundtrack
 
-Every game whose sources say where its sound program keeps its songs gets the port's `custom_soundtrack` feature:
-the player's own music files in place of the board's music (`port/soundtrack.h` has the folder's rules).
+Every game whose sources say where its sound program keeps its songs has **My music** in the port's `soundtrack` feature
+(`runtime/soundtrack_choice.h`), beside the board's music and the CPS+ packs installed: the player's own music files in
+place of the board's music (`port/soundtrack.h` has the folder's rules).
 
 ```cpp
 TheGame().songTable = 0x9006;  // song 0's entry in the sound program's table (four bytes a song)

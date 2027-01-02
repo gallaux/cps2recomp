@@ -43,13 +43,6 @@ namespace {
         lines = kPalettesInSet;
         return 0x91C000 + (Ram8(Player(0) + kColourSet) & 0x1F) * 0x20u;
     }
-
-    std::vector<const char *> Backgrounds() {
-        std::vector<const char *> list(std::begin(kStageNames), std::end(kStageNames));
-        list.push_back("White");
-        list.push_back("Black");
-        return list;
-    }
 } // namespace
 
 void RegisterColours() {
@@ -84,7 +77,6 @@ void RegisterColours() {
     d.animationStep = model::AnimationStep;
     d.animationNames = model::AnimationNames;
     d.animationForLine = [](Machine &, int line) { return model::AnimationForLine(line); };
-    d.backgrounds = Backgrounds();
     colours::Register(d);
 }
 

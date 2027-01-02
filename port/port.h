@@ -476,10 +476,10 @@ struct Port {
     std::string PlayerFolder() const; // (the one settings.ini and the saves are in, with a slash; "" if none)
 
     bool Init(std::string &error);
-    // The custom soundtrack (soundtrack.h): its files, played while the port's custom_soundtrack feature is on
+    // The player's own music (soundtrack.h): its files, played while the Sound page's Soundtrack is My music
     SoundtrackPlayer soundtrack;
     bool soundtrackOn = false;
-    int soundtrackValue = 0; // (the feature's choice: 1 on, 2 on with the playlist shuffled)
+    int soundtrackValue = 0; // (1 on, 2 on with the playlist shuffled)
     std::string SoundtrackFolder() const;
     // The shader preset to draw with (shading.h): --shader's, or the Display page's Shader's; "" for none
     // ("" with why it cannot be drawn, for Your own; or a preset, with the file of it that was not found)
@@ -494,17 +494,22 @@ struct Port {
     // What the preset's own settings (the menu's Shader settings page) are kept under, the same in every game: the built-in
     // shader's name ("crt-lottes"), "own:" and the preset's name for Your own, "file:" and the file's for --shader
     std::string ShaderKey(const std::string &preset) const;
-    void SoundtrackFollow(); // (each frame: the feature switched on or off in the menu)
+    void SoundtrackFollow(); // (each frame: chosen or not in the menu)
+    void SoundtrackFolderMade(const std::string &folder); // (the game's own, with the list of its songs' names)
+    // The Sound page's Soundtrack (runtime/soundtrack_choice.h): what Automatic comes to here, and Automatic made that for this
+    // run (once the settings are read, and after Reset all options)
+    int SoundtrackAutomatic();
+    void SoundtrackSettle();
     // CPS+ 2.0 soundtrack packs (third_party/cpsplus2_audio.h): the loose .cpk files in the soundtrack folders and in
-    // the soundtracks folder every game shares, whose directories name this set (or its stand-in: game.cfg's pack_sets). The Sound page's CPS+ soundtrack
-    // (Original, then each admitted pack in menu order) and Pack volume are kept in settings.ini by the recording and
-    // the percentage. Custom soundtrack plays while Original is chosen. Packs are disabled online because
-    // both machines would need the same packs and choice.
+    // the soundtracks folder every game shares, whose directories name this set (or its stand-in: game.cfg's pack_sets). Each admitted
+    // one is a choice of the Sound page's Soundtrack, in menu order after the player's own music, kept in settings.ini by the
+    // recording. Packs are disabled online because both machines would need the same packs and choice.
     std::unique_ptr<cpsplus2::Session> cpsplus;
     std::string cpsplusRefused, cpsplusDescription; // (the files that can't be played; the row's description with them)
-    std::vector<std::string> cpsplusTitles, cpsplusIds; // (cpsplusIds: "original", then "r" and the recording ID)
-    std::vector<int> cpsplusKeys; // (the menu's choices' slots: 0 Original)
-    int cpsplusChoice = -1, cpsplusVolume = -1;
+    std::vector<std::string> cpsplusTitles, cpsplusIds; // (each pack's, in menu order)
+    std::vector<int> cpsplusKeys; // (... and its slot)
+    int cpsplusChoice = -1; // (the slot chosen: 0 none, the board's music or the player's own)
+    int cpsplusPercent = 100; // (the volume, but for what the session's own steps do)
     void CpsPlusOpen(const std::string &set);
     void CpsPlusFeatures();
     void CpsPlusFollow(); // (before each frame: the menu's choice)
@@ -512,11 +517,9 @@ struct Port {
     void CpsPlusSeen();   // (right after: the game's own choice through the device, shown in the menu)
     void CpsPlusOff(const char *why);
     int CpsPlusKey(int choice) const; // (the menu's choice as the pack's slot)
+    void TakePackMusic(std::vector<float> &out); // (what the pack played since the last time, at the volume chosen)
     bool PackMusic() const {
         return machine && machine->HasPackMusic();
-    }
-    bool PackChosen() const { // (a pack plays or is chosen, so Custom soundtrack is off)
-        return PackMusic() && (cpsplus->automatic() || cpsplus->shown_key() != 0);
     }
     int MusicRate() const {
         return PackMusic() && !soundtrackOn ? cps2recomp::Machine::kMusicRate : soundtrack.Rate();

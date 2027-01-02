@@ -801,7 +801,6 @@ void ModelFrame(Machine &machine) {
     }
     machine.video.hideObject = e.notTheStage;
     model::Frame(machine);
-    colours::EditorFrame(machine);
 }
 
 // (Nothing of the viewer is kept in a save state: a state loaded while viewing ends the viewer, and what is loaded is
@@ -852,7 +851,6 @@ void RegisterModel(uint32_t cameraWayAt, int largeLift, uint32_t cameraWayDownAt
         x = Word(Player(0) + e.x) - Word(camera + e.cameraX) - e.pictureLeft;
         y = -1; // (its feet found from its picture)
     };
-    d.shift = colours::EditorShift;
     d.linesInSet = e.palettes;
     d.firstLine = [](Machine &) { return static_cast<int>(e.player1Set); };
     d.spareFrame = [](Machine &) { SetRam8(e.clock, 0x99); };

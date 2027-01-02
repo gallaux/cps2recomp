@@ -1,0 +1,13 @@
+# Places the game's code was seen to reach in ways the translator cannot follow
+0832A8
+0832AE
+0832B6
+0832BE
+0832C2
+0832C4
+0832C6
+0832C8
+0F5010
+0F5094
+0F509C
+0F50B6

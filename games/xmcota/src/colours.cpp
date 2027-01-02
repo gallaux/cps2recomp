@@ -10,7 +10,6 @@
 #include "model.h"
 #include "xmcota.h"
 
-#include <iterator>
 #include <string>
 #include <vector>
 
@@ -38,15 +37,6 @@ namespace {
         lines = kPalettesInSet;
         return kPaletteBuffer + kPlayer1Set * 0x20u;
     }
-
-    std::vector<const char *> Backgrounds() {
-        static const char *const names[kStages] = {"Savage Land", "Pipeworks", "Street",  "Danger Room", "Sunset",       "Frozen sea",
-                                                   "Bones",       "Temple",    "Station", "Factory",     "Building site", "Avalon"};
-        std::vector<const char *> list(std::begin(names), std::end(names));
-        list.push_back("White");
-        list.push_back("Black");
-        return list;
-    }
 } // namespace
 
 void RegisterColours() {
@@ -59,7 +49,8 @@ void RegisterColours() {
     d.setAddress = SetAddress;
     d.ranges = Ranges;
     // The third of the set's program files has every character's colours; PalMod never changes its first 4 KB
-    d.romFile = family::kColourFile;
+    // (not with EX, whose colors are partly its own: a PalMod file of the game's would undo them)
+    d.romFile = IsEx() ? nullptr : family::kColourFile;
     d.romFileAt = 0x100000;
     d.romFileSize = 0x80000;
     d.same = {0x100000, 0x101000};
@@ -83,7 +74,6 @@ void RegisterColours() {
     d.animationStep = model::AnimationStep;
     d.animationNames = model::AnimationNames;
     d.animationForLine = [](Machine &, int line) { return model::AnimationForLine(line); };
-    d.backgrounds = Backgrounds();
     colours::Register(d);
 }
 

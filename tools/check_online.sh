@@ -157,7 +157,7 @@ for name in host $joiners watch; do
 done
 # (the features that change play, as tools/check_rollback.sh has them, but for the custom colours: each player's own)
 play=$("build/$GAME/$GAME" --list-features 2>&1 | awk -F'\t' '($2=="Game"||$2=="Cheats"||$2=="Display") && NF==5 &&
-    $1 !~ /^(display_|window_size|run_ahead|custom_soundtrack|widescreen_walls|custom_colours)/ {print $1}' | paste -sd, -)
+    $1 !~ /^(display_|window_size|run_ahead|widescreen_walls|custom_colours)/ {print $1}' | paste -sd, -)
 # (WIDESCREEN=H:J, each 0 or 1: the host's and the joining side's own widescreen; the match has it when
 # both do, and the host's alone in a match of more than two of a game that says so: Game::hostsWidescreen)
 wide=${WIDESCREEN:-$([ -n "${BALL:-}" ] && echo 1:0 || echo 1:1)}

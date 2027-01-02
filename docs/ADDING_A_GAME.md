@@ -302,6 +302,7 @@ Say in the pull request which checks were run, with their numbers, and which wer
   frame in the monitor's 4:3 shape.
 - The main `README.md`: the games table, the trademark line, "What you need", the zip names in "Playing" and the
   list of ids. `docs/BUILDING.md`'s table of games. `CHANGELOG.md` under Unreleased.
+- The README's picture of every title screen: `tools/make_titles.py`, once the game's row is in the games table.
 - `tools/versions.py` and `tools/romdat.py`: CI runs each with `--check`, and it fails when the game's sets are
   not in `docs/VERSIONS.md` and `dat/cps2recomp.dat`. Run them without `--check` to regenerate. `romdat.py` needs
   MAME and the sets' own files.

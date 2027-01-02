@@ -32,7 +32,7 @@ save. The gems can be recoloured too. Then play in them. [More →](#custom-colo
 
 | | |
 | --- | --- |
-| ![The colour editor: Ryu with a blue gi and a gold headband, the panel at the right](../../docs/screenshots/puzzle_fighter/colour-editor.png) | ![A match in custom colours: Ryu in blue against Felicia](../../docs/screenshots/puzzle_fighter/custom-colours-match.png) |
+| ![The colour editor: Chun-Li in another dress, the panel at the right](../../docs/screenshots/puzzle_fighter/colour-editor.png) | ![A match in custom colours: Ryu in blue against Felicia](../../docs/screenshots/puzzle_fighter/custom-colours-match.png) |
 
 ## What it is
 
@@ -189,28 +189,22 @@ the cabinet does.
 Give any character, and the gems, colours of your own: change them in the game's colour editor, or bring
 files someone else made.
 
-**The colour editor** is on the in-game menu's "Alternative modes" page. It shows the character in a
-match that nobody plays, with a panel at the right worked with player 1's controls: up and down choose a
-row, left and right change it. (On the keyboard the six buttons are A S D for the punches and Z X C for
-the kicks, light to hard.)
+**The colour editor** is on the in-game menu's "Alternative modes" page. It shows the character in a match that
+nobody plays, with a panel worked with player 1's controls: up and down choose a row, left and right change it, and
+LK goes through its three pages.
 
-- **Character, background, size, animation**: who you are dressing (any of the eleven, the hidden three
-  too, or the gems), on the match's stage or plain black or white, standing or going through one of their
-  attacks over and over (the attacks show their other lines' colours).
-- **Set**: A or B, by how the character is chosen at the character choice (the first button or the
-  other). For the gems, A is a match's and B the attract mode's demonstration and dojo.
-- **Line**: the character's own colours, or one of three lines for their attacks. For the gems, red,
-  blue, yellow or green: player 1's field holds a gem, a crash gem and a counter gem of each.
-- **Colour, Red, Green, Blue**: one of the line's 15 colours, and its red, green and blue in the board's
-  16 levels each.
-- **Random colours**: every colour of the set at random, at a second press of light kick on its row, so
-  that one press by mistake loses nothing. Hard kick puts back the colours from before, until the next
-  change.
-- **Save set** and **Load**: keep a set you like in the character's library and put it back later.
-  Left and right on Load try each saved one on the character; light punch loads it, medium kick twice
-  deletes it, and moving off the row without loading puts your colours back.
-- Light punch copies a colour, medium punch pastes it, hard punch gives back the game's; the menu page
-  puts back the game's colours for the whole set or the whole character, or gives the set random ones.
+- **Fighter**: who you are dressing (any of the eleven, the hidden three too, or the gems), on what, and standing or
+  attacking. **Colors** there is the set: A or B, by how the character is chosen at the character choice (the first
+  button or the other). For the gems, A is a match's and B the attract mode's demonstration and dojo.
+- **Colors**: the part (the character's own colours, or one of three lines for their attacks; for the gems, red,
+  blue, yellow or green), and one of its 15 colors, with sliders for hue, saturation, brightness, red, green and
+  blue.
+- **Change** says what goes with the color: only itself, its shades (so a jacket goes from red to blue with its
+  folds as they were), the whole part, or everything. What it reaches blinks on the character. **Locked** colors
+  never change.
+- **Set**: save the set as a preset, and load any preset or any of the game's own sets into it; random colors; undo
+  and redo; copy and paste a color; back to the game's.
+- MP undoes, and HP held shows the game's own colours.
 
 Changes show at once and are saved as you go. **To play in them, choose the character with the button of
 the set you changed**, anywhere: arcade, versus, training. Your gem colours are in every match.

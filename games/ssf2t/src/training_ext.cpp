@@ -31,6 +31,8 @@ namespace {
     using namespace ssf2t;
 
     constexpr bool kClassic = (kPlayerSize == 0x300);
+    // (kState's: kDown by itself is the stick's down here, machine.h's, which is the number of the jumping state)
+    constexpr uint8_t kKnockedDown = ssf2t::kDown;
     // Super Street Fighter II and Super Turbo do a reversal by a flag (+0x169, cleared as a player's step begins: 06AE80 and 0782A2)
     // with the move's number and strength beside it (+0x16A, +0x16B); the classic games have none of it
     constexpr bool kReversalFlag = !kClassic;
@@ -874,8 +876,11 @@ void TrainingExtAfterDummy(Machine &machine, const fight::DummyView &view) {
 
     const uint8_t st = Ram8(p2 + kState);
     const uint8_t sub = Ram8(p2 + kStateStep);
-    const bool inStun = (st == kReeling || st == kDown || Ram8(p2 + kHeldBy) == 0xFF);
-    const bool curKd = (st == kDown || Ram8(p2 + kHeldBy) == 0xFF || (st == kReeling && sub >= 4));
+    // (after a throw the player gets up for six steps more, in a state of its own. A special move done as a reversal comes out in place of
+    // them; a throw or a recording has to wait until they are over, so they are part of the knockdown still. A hit's knockdown has none)
+    const bool gettingUp = st == kGettingUp && (g_ext.revPhase == RevPhase::Stun || g_ext.revPhase == RevPhase::StunWait);
+    const bool inStun = (st == kReeling || st == kKnockedDown || Ram8(p2 + kHeldBy) == 0xFF || gettingUp);
+    const bool curKd = (st == kKnockedDown || Ram8(p2 + kHeldBy) == 0xFF || (st == kReeling && sub >= 4));
     const bool contact = (st == kReeling && sub == 0 && (g_ext.prevState[1] != kReeling || g_ext.prevSub[1] != 0));
     g_ext.prevState[1] = st;
     g_ext.prevSub[1] = sub;
@@ -970,7 +975,7 @@ void TrainingExtThrowBoxes(std::vector<fight::StageBox> &boxes) {
         const uint32_t p = Player(n);
         const uint8_t st = Ram8(p + kState);
         // Not throwable when thrown, hitstun without dizzy, invuln flags, or no hurtbox
-        if (st == kDown || (st == kReeling && !Ram8(p + kStunned)) || Ram8(p + kHeldBy) == 0xFF) {
+        if (st == kKnockedDown || (st == kReeling && !Ram8(p + kStunned)) || Ram8(p + kHeldBy) == 0xFF) {
             return;
         }
         int place = static_cast<int16_t>(Ram16(p + kX));
@@ -1135,7 +1140,7 @@ void TrainingExtHud(Machine &, std::vector<HudLine> &lines, std::vector<HudBox> 
                 g_ext.p1Jumping = g_ext.p1JumpAttacked = false;
             }
         }
-        const bool p2Kd = (s2 == kDown || Ram8(p2 + kHeldBy) == 0xFF);
+        const bool p2Kd = (s2 == kKnockedDown || Ram8(p2 + kHeldBy) == 0xFF);
         if (g_ext.p2WasKd && !p2Kd && CanAct(p2)) {
             g_ext.p2WakeAt = static_cast<int16_t>(g_ext.frameCount & 0x7FFF);
             if (g_ext.p1LandAt >= 0) {

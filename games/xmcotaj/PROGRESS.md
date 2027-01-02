@@ -26,6 +26,19 @@ are made for it: the [European port](../xmcota/PROGRESS.md)'s sources (`sources 
   changed and run by the interpreter; none is at a place a feature hooks. The characters and colours are the game's own.
 - Their pictures leave the hidden characters' tiles alone.
 
+## EX (`patched/`, 2026-12-29)
+
+- `xmcotaex` (USA) and `xmcotaexj` (Japan), rc1: a plain CPS-2 set with this set's key; program, graphics, a sound program (01a) and samples changed.
+- **Its own boss row**: Juggernaut, Akuma and Magneto have places on the character screen, so this port's hidden characters are left out with
+  it (`IsEx()`, `../xmcota/src/choosing.cpp`): the hook on the cursor's moves took those places over even with the feature off. Its pictures
+  are its own too, so Akuma's borrowed ones are not made, and a PalMod file is not offered (`colours.cpp`).
+- **Voices**: a CPS+ 2.0 pack, `xmcota_ex_voices.cpk`, found in the soundtracks folder; it plays with nothing chosen in the menu.
+- **Checked**: `--cpu native` and `--cpu blocks` the same in both over the test menu, the attract show, versus, two and one players' made-up play and
+  the ladder (61,000 frames a set); rollback the same over 6,000; `--video check` with no difference; each mode of the USA set's console menu opened,
+  and the boss row; training in widescreen at both ends of a stage. In the runs of `tools/explore_patched.sh` 42 instructions of the test menu
+  were interpreted on the 68000, now in `xmcotaex.entries.txt`, and none on the Z80; in 42 seeded
+  runs of 14,000 frames (survival, endless, two players, the console modes) none at all. **Nobody has played it by hand.**
+
 ## The checks (2026-12-22)
 
 - This set and both restorations: `--cpu native` and `--cpu blocks` the same over the ladder (40,000 frames, its ending too), versus

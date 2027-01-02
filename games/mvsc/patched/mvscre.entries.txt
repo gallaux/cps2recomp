@@ -1,0 +1,10 @@
+# Places the game's code was seen to reach in ways the translator cannot follow
+019DCC
+019DD0
+019DD2
+019DEA
+06FFD6
+06FFDC
+06FFE2
+06FFE8
+070010

@@ -158,11 +158,11 @@ the ladder).
 Give any character colours of your own: change them in the game's colour editor (Alternative modes), or bring files
 someone else made.
 
-- **The colour editor** shows the character with a panel at the right, worked with player 1's controls: the
-  character, background, size and animation; the **set** (by what chooses a Super Turbo character: each of the six
-  buttons, Start, a button held); the **line** (one of the set's five palettes); each colour's red,
-  green and blue; random colours; saving a set to the character's library and loading it into any set. Changes show
-  at once and are saved as you go. To play in them, choose the character the way of the set you changed.
+- **The colour editor** shows the character with a panel beside it, worked with player 1's controls. Point at a
+  color on the character and slide its hue, saturation and brightness: its shades go with it, so folds and shadows
+  stay. Undo, random colors, and presets to save and load. The sets are chosen on the Fighter page (by what chooses
+  a Super Turbo character: each of the six buttons, Start, a button held). Changes show at once and are saved as you
+  go. To play in them, choose the character the way of the set you changed.
 - **Files**: `palettes/<Character>.txt` in the game's data folder (one section a set, a line of 16 colours a
   palette), or a `hs2u.04` changed with PalMod. They are the Super Turbo version's colours. "Write the game's colours" writes the game's own to start from.
 

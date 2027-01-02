@@ -10,7 +10,6 @@
 #include "model.h"
 #include "cybots.h"
 
-#include <iterator>
 #include <vector>
 
 namespace cps2recomp {
@@ -38,16 +37,6 @@ namespace {
         lines = kPalettesInSet;
         return kPalettes;
     }
-
-    // The stages as short as the panel needs them
-    std::vector<const char *> Backgrounds() {
-        static const char *const names[kStages] = {"City", "Desert", "Station", "Town 3", "Forest", "Fortress", "Ice cave",
-                                                   "Jungle",  "Volcano", "Space", "Sunset", "Ice night", "Ruins", "Burning"};
-        std::vector<const char *> list(std::begin(names), std::end(names));
-        list.push_back("White");
-        list.push_back("Black");
-        return list;
-    }
 } // namespace
 
 void RegisterColours() {
@@ -57,6 +46,7 @@ void RegisterColours() {
     }
     d.setNames = {"1", "2"};
     d.palettesInSet = kPalettesInSet;
+    d.lineNames.assign(kPalettesInSet, "Machine"); // (the machine is drawn with several of them)
     d.lineAddress = LineAddress;
     d.ranges = Ranges;
     // The second of the set's program files has every machine's colours; PalMod never changes its first part, which
@@ -83,7 +73,6 @@ void RegisterColours() {
     d.animationStep = model::AnimationStep;
     d.animationNames = model::AnimationNames;
     d.animationForLine = [](Machine &, int line) { return model::AnimationForLine(line); };
-    d.backgrounds = Backgrounds();
     colours::Register(d);
 }
 

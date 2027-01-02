@@ -62,6 +62,18 @@ own: every feature Vampire Savior has, they have, from the same code.
   and the character's number, the rival 30, Jedah E2, after Jedah is beaten 38 then 39 or 3A, game over 07. The
   others are named by number in `songs.txt` until found.
 
+## Darkstalkers Chronicle EX in widescreen (2026-12-29, issue #767)
+
+- **The fault**: the camera's ends were moved in for the wide picture from the rewrite of the camera's step, which Chronicle runs without
+  (`LeaveOutRewrites`), while the players were still let 64 further out. A hook at the same place does it now (`camera.cpp`).
+- **Darkstalkers' and Night Warriors' arcade fights** run on code of the patch's own, in its second ROM: the stage is Night Warriors' number at
+  FF9198, and the camera's ends are the words FF91A8 and FF91AA, always 256 and 640; the camera's record has none. Night Warriors' own facts for the wide
+  picture (`games/nwarr/wide_stages.h`) serve there: how far in the camera stops, and where the far planes are (`OldStage`, `widescreen.cpp`).
+- **Stage 11** is the wide one (160 to 736) only in Vampire Savior's stages: the camera's own right end says which it is.
+- **Checked**: arcade ladders of 26,000 frames in the Darkstalkers and Night Warriors modes and 27,000 in Vampire Savior's, 21 versus fights, and a corner
+  in each of the five modes; rollback the same over 7,000 frames; with invisible walls the game's memory is the board's; with widescreen off, and in
+  Vampire Savior 2 itself, every frame is as before. rc1's sets too. **Nobody has played it by hand.**
+
 ## Checked
 
 - `games/vsav2/check_rewrites.sh` (`games/vampire_savior/check_family.sh`): every rewrite beside the game's own code,

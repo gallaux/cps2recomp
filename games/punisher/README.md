@@ -77,6 +77,7 @@ Board page's **Players** set to "Three", from the next game on.
   whoever comes to him second has him in other colours: a black Punisher, a black Nick Fury.
 - Three panels along the top, narrower than the board's two: portrait, name, lives, points and health, and the enemy's or the
   weapon's under them. The clock is left out, and shows in the middle for its last ten seconds.
+  A boss's bar is two rows higher, over the middle one's grenades and weapon. Scenes, whose words are there, leave out everyone's.
 - The third deals and takes blows, picks up weapons, is gone after by the enemies, joins at any time and continues as the others.
 - He is in the scenes between the stages, in the stage's results, in the barrel bonus with a sight and a count of his own, in
   the ending and in the ranking.

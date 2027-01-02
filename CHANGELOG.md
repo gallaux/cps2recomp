@@ -6,6 +6,9 @@
   same one, the second in other colours. Whoever joins a game that is on chooses too.
 - **The Punisher: three players** (Board page: Players), the port's own: the third has his panel, his points and his place in the
   scenes, the results, the bonus round, the ranking and the ending. Off, the game is the board's.
+- **The Punisher's widescreen**: no more black strip beside the bar and the pool as their last scenes begin, the school bus is no longer cut
+  off at the street's end, the water goes all the way in the swim to the castle, rooms no longer slide into place as they come up, and a
+  shake at a room's left end no longer shows what is past it.
 - **CRT output on Linux** (X11: a CRT on Batocera, say): the game makes its own mode at the board's exact rate as it starts, as on
   Windows, and puts the desktop back at the end. CRT picture works there too. Before, it only took a mode the system listed.
 - **How the computer player works** ([docs/COMPUTER_PLAYER.md](docs/COMPUTER_PLAYER.md)): the design the Vampire Savior and Alpha games share,

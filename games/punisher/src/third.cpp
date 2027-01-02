@@ -92,6 +92,7 @@ namespace {
     }
     // Where the second's place's player was as his last turn ended (TurnsBegin), and the other: words, across and deep
     constexpr uint32_t kPlace = 0xFF23C0, kHomePlace = 0xFF23C4;
+    constexpr uint32_t kHeld = 0xFF23EE, kHomeHeld = 0xFF23EF; // ... bytes: and whether he was held still
     // Words that name a player's record, out of the objects' memory: who beat the boss (-2266) and the like
     constexpr uint32_t kNames[] = {kVars - 0x2266, kVars - 0x78EC, kVars - 0x1FF2, kVars - 0x1FE8};
 
@@ -201,6 +202,7 @@ void SwapThird() {
         }
     }
     std::swap_ranges(Ram(kPlace), Ram(kPlace) + 4, Ram(kHomePlace));
+    std::swap_ranges(Ram(kHeld), Ram(kHeld) + 1, Ram(kHomeHeld));
     SwapPointers(kObjectsFrom, kObjectsTo);
     for (const uint32_t name : kNames) {
         SwapPointers(name, name + 2);
@@ -247,6 +249,14 @@ namespace {
 
 bool OtherHas(uint32_t bits) {
     return Third() && HasBit(bits, true);
+}
+void SetOthers(uint32_t bits, bool on) {
+    for (size_t n = 0; n < std::size(kBits); n++) {
+        if (kBits[n].at == bits) {
+            const uint32_t home = kHomeBits + static_cast<uint32_t>(n);
+            SetRam8(home, static_cast<uint8_t>(on ? Ram8(home) | 2 : Ram8(home) & ~2));
+        }
+    }
 }
 uint8_t GoingBits(int seat) {
     constexpr size_t which = std::size(kBits) - 1;
@@ -549,26 +559,68 @@ namespace {
         return false;
     }
 
+    // The other is put beside the second, where a scene has just put the two: on his side away from the first (behind him, as
+    // he faces, if they are in line), and not as deep: in line with the first; between the two if they are far enough apart;
+    // on the second's near side if the first stands on something
+    constexpr int kApart = 0x28;
+    void Move(uint32_t record, int across, int deep) {
+        for (const uint32_t at : {0x20u, 0x48u}) {
+            SetRam16(record + at, static_cast<uint16_t>(Ram16(record + at) + across));
+        }
+        for (const uint32_t at : {0x28u, 0x4Au}) {
+            SetRam16(record + at, static_cast<uint16_t>(Ram16(record + at) + deep));
+        }
+    }
+    void StandApart() {
+        const uint32_t first = Player(0);
+        const auto place = [](uint32_t record, uint32_t at) { return static_cast<int>(static_cast<int16_t>(Ram16(record + at))); };
+        const bool two = Ram8(first) != 0;
+        const int across = two ? place(kSecond, 0x20) - place(first, 0x20) : 0, deep = two ? place(first, 0x28) - place(kSecond, 0x28) : 0;
+        int side = across >= 8 ? kApart : across <= -8 ? -kApart : Ram8(kSecond + 7) ? -kApart : kApart, nearer = deep;
+        if (two && std::abs(deep) >= 24) {
+            nearer = deep / 2;
+        } else if (two && (deep == 0 || place(first, 0x24) != place(kSecond, 0x24))) {
+            nearer = -12;
+        }
+        if (two && Ram8(kStage) == 1 && place(first, 0x28) == 0x270 && place(kSecond, 0x28) == 0x250) {
+            // (the swim to the castle, 00C222: a lane for each in the water's height)
+            Move(first, 0, 18);
+            Move(kSecond, 0, 22);
+            side = -0x10, nearer = -28;
+        } else if (two && Ram8(kStage) == 0 && std::abs(place(first, 0x20) - 284) <= 4 && std::abs(place(first, 0x28) - 1396) <= 4) {
+            // (the head of the stairs outside the bar: the three between the door's edge and the railing)
+            Move(first, -10, 0);
+            Move(kSecond, -10, 0);
+            side = 24, nearer = -12;
+        } else if (two && Ram8(kStage) == 4 && place(first, 0x28) == 0x50 && place(kSecond, 0x28) == 0x40 && across == -0x20) {
+            side = 0x40, nearer = 0; // (up from the sewer: the wall is at the second's side)
+        }
+        for (const uint32_t at : {0x20u, 0x24u, 0x28u, 0x48u, 0x4Au, 0x50u}) {
+            SetRam16(kHome + at, Ram16(kSecond + at));
+        }
+        Move(kHome, side, nearer);
+    }
+
     // 016DC4: the players' turns begin. A scene puts the two where it wants them, all at once; the other goes with the second
     bool TurnsBegin(M68K &) {
         if (!Third() || g_inner) {
             return false;
         }
-        // (scenes also hold the two still, +D7, and take them away, their records' first byte cleared with their bits left)
-        SetRam8(kHome + 0xD7, Ram8(kSecond + 0xD7));
+        SceneFlags();
+        // (scenes also hold the two still, +D7, and take them away, their records' first byte cleared with their bits left. Each
+        // one's own script holds him too, as he jumps down somewhere or comes in: that is not for the other)
+        const uint8_t held = Ram8(kSecond + 0xD7);
+        const bool stands = Ram32(kHome + 0x08) == 0x00040000 && Ram16(kHome + 0x0C) == 0;
+        if (held != Ram8(kHeld) || (Ram16(kStep) == kStepPlay && held == 0 && stands)) {
+            SetRam8(kHome + 0xD7, held);
+        }
         if (Ram8(Player(0)) == 0 && Ram8(kSecond) == 0 && HasBit(kVars - 0x2060, false)) {
             SetRam8(kHome, 0);
         }
         const int across = static_cast<int16_t>(Ram16(kSecond + 0x20)), deep = static_cast<int16_t>(Ram16(kSecond + 0x28));
         const int moved = std::abs(across - static_cast<int16_t>(Ram16(kPlace))) + std::abs(deep - static_cast<int16_t>(Ram16(kPlace + 2)));
         if (OtherIn() && Ram8(kSecond) != 0 && Ram8(kHome) != 0 && moved >= 40) {
-            const int side = Ram8(kSecond + 7) ? -0x1C : 0x1C; // (behind him, as he faces)
-            for (const uint32_t at : {0x20u, 0x48u}) {
-                SetRam16(kHome + at, static_cast<uint16_t>(Ram16(kSecond + at) + side));
-            }
-            for (const uint32_t at : {0x24u, 0x28u, 0x4Au, 0x50u}) {
-                SetRam16(kHome + at, Ram16(kSecond + at));
-            }
+            StandApart();
             SetRam8(kHome + 7, Ram8(kSecond + 7));
         }
         return false;
@@ -582,7 +634,7 @@ namespace {
         if (Ram16(kHome + 0x08) != 4 || Ram16(kHome + 0x0A) != 0x14) {
             to = 0;
         } else if (to != Ram16(kWalksTo) && to != 0 && to == Ram16(kSecond + 0xB0)) {
-            to = static_cast<uint16_t>(to + (static_cast<int16_t>(to - Ram16(kSecond + 0x20)) < 0 ? 0x1C : -0x1C));
+            to = static_cast<uint16_t>(to + (static_cast<int16_t>(to - Ram16(kSecond + 0x20)) < 0 ? kApart : -kApart));
             SetRam16(place, to);
         }
         SetRam16(kWalksTo, to);
@@ -620,6 +672,8 @@ namespace {
                 SetRam16(place, Ram16(record + 0x20));
                 SetRam16(place + 2, Ram16(record + 0x28));
             }
+            SetRam8(kHeld, Ram8(kSecond + 0xD7));
+            SetRam8(kHomeHeld, Ram8(kHome + 0xD7));
         }
         return false;
     }
@@ -862,6 +916,7 @@ void punisher::RegisterThird() {
     }
     AddHook(HookAt(At(0x0AE33A)), "Bars", Bars);
     RegisterTally();
+    RegisterWaits();
     RegisterGoOn();
 }
 

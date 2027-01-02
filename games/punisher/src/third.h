@@ -28,6 +28,8 @@ void SwapThird();
 void RunForTheOther(M68K &c, uint32_t address);
 // Whether whoever is not in the second's place has the second's bit of one of the bytes with a bit a player
 bool OtherHas(uint32_t bits);
+// ... and has it from now on, or no more
+void SetOthers(uint32_t bits, bool on);
 // ... and whether he plays now
 bool OtherPlaysNow();
 
@@ -58,6 +60,8 @@ void GoOnDrawn(M68K &c); // (one of its objects is about to be drawn)
 void RegisterGoOn();
 
 void RegisterJoins(); // joins.cpp
+void SceneFlags();    // waits.cpp: before the players' turns
+void RegisterWaits();
 void RegisterThird();
 
 } // namespace cps2recomp::punisher

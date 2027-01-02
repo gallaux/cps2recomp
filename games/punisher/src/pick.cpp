@@ -129,6 +129,17 @@ namespace {
         return kTwins + (static_cast<uint32_t>(seat) * kKinds + kind) * kTwinSize;
     }
 
+    // The board shows a list of sprites a frame after the palettes it was made with: a twin's sprites in the list before are still to
+    // be shown, in the palette he had. So what he leaves keeps his colours till the next list is done (as Twin: what was
+    // there is with it. Not his portrait's: the text has no such lag); and what the others were drawn in in the list before
+    // is not free yet (a bit each, for each seat)
+    constexpr uint32_t Left(int seat, Kind kind) {
+        return 0xFF2C80 + (static_cast<uint32_t>(seat) * kKinds + kind) * kTwinSize;
+    }
+    constexpr uint32_t UsedBefore(int seat) {
+        return 0xFF23F0 + static_cast<uint32_t>(seat) * 4;
+    }
+
     // Whether a seat's player is the second one of his character (who chose him last: select.cpp)
     bool IsTwin(int seat) {
         return Ram8(Chooser(seat) + 2) != 0;
@@ -136,19 +147,42 @@ namespace {
     constexpr uint32_t PalettesOf(Kind kind) {
         return kind == kFace ? kTextPalettes : kPalettes;
     }
-    void Leave(uint32_t twin, uint32_t palettes) {
+    // What the game has done to a twin's palette since it was written is done to what was there: new colours are in its place; a
+    // fade (0AF072: the brightness of whatever is there, a step up or down) is that step for it too
+    void Keep(uint32_t twin, uint32_t palettes) {
         const uint32_t palette = Ram8(twin);
         for (uint32_t n = 0; palette != 0 && n < 16; n++) {
-            const uint32_t at = palettes + palette * 32 + n * 2;
-            if (Ram16(at) == Ram16(twin + 2 + n * 2)) { // (not what the game has written there since)
-                SetRam16(at, Ram16(twin + 0x22 + n * 2));
+            const uint16_t now = Ram16(palettes + palette * 32 + n * 2), step = static_cast<uint16_t>(now - Ram16(twin + 2 + n * 2));
+            if (step != 0) {
+                const uint32_t was = twin + 0x22 + n * 2;
+                SetRam16(was, (step & 0xFFF) != 0 ? now : static_cast<uint16_t>(Ram16(was) + step));
+                SetRam16(twin + 2 + n * 2, now);
             }
         }
+    }
+    void Leave(uint32_t twin, uint32_t palettes) {
+        Keep(twin, palettes);
+        const uint32_t palette = Ram8(twin);
+        for (uint32_t n = 0; palette != 0 && n < 16; n++) {
+            SetRam16(palettes + palette * 32 + n * 2, Ram16(twin + 0x22 + n * 2));
+        }
         SetRam8(twin, 0);
+    }
+    // 004C6A, 004CC2: a stage's palettes are put in; 033C32, 06CEB6, 07975A: an object's own, over some of the last ones (Guardroid's
+    // and other bosses'). What the twins have is given back first (they take others as the frame's list is done)
+    bool PalettesPut(M68K &) {
+        for (int seat = 0; Picking() && seat < Seats(); seat++) {
+            for (const Kind kind : {kSuit, kFlashing, kFace}) {
+                Leave(Left(seat, kind), PalettesOf(kind));
+                Leave(Twin(seat, kind), PalettesOf(kind));
+            }
+        }
+        return false;
     }
     void Dress(int seat, Kind kind) {
         const uint32_t twin = Twin(seat, kind), palette = Ram8(twin);
         const int who = CharacterOf(seat);
+        Keep(twin, PalettesOf(kind));
         for (uint32_t n = 0; n < 16; n++) {
             // (his character's as it is now, faded or not)
             const uint32_t theirs = kind == kFace ? 6u + who : kind == kFlashing ? kFlash : static_cast<uint32_t>(who);
@@ -157,9 +191,6 @@ namespace {
                 colour = static_cast<uint16_t>((colour & 0xF000) | second);
             }
             const uint32_t at = PalettesOf(kind) + palette * 32 + n * 2;
-            if (Ram16(at) != Ram16(twin + 2 + n * 2)) {
-                SetRam16(twin + 0x22 + n * 2, Ram16(at)); // (the game's, new)
-            }
             SetRam16(at, colour);
             SetRam16(twin + 2 + n * 2, colour);
         }
@@ -174,19 +205,33 @@ namespace {
             SetRam8(kTwinOpen, 0);
         }
     }
-    // The arrow over the third player as he comes in (its task: 025458) and his sight in the bonus round (0263FA) say 3P: whose
-    // they are is at +56, his seat's record or his own
-    constexpr uint32_t kArrow = 0xFF23CC; // word: where its sprites begin in the frame's list, and 1
+    // The arrow over a player as he comes in (its task: 025458) and his sight in the bonus round (0263FA): whose they are is at
+    // +56, his seat's record or his own. The third's say 3P. The arrow is in the suit's colours of who he is (the game's, by his
+    // number: palette 0 or 1), the second one's for a twin (ListDone)
+    constexpr uint32_t Arrow(int seat) { // two words: where its sprites begin in the frame's list, and 1 until they end; where they end
+        return 0xFF23E0 + static_cast<uint32_t>(seat) * 4;
+    }
     void ArrowDrawn(M68K &c, bool begins) {
-        if (const uint16_t from = Ram16(kArrow)) {
-            for (uint32_t at = (c.a[4] & 0xFF0000) | (from & ~1u); at < (c.a[4] & 0xFFFFFF); at += 8) {
-                SetRam16(at + 4, ThreesTile(Ram16(at + 4)));
+        for (int seat = 0; seat < Seats(); seat++) {
+            const uint16_t from = Ram16(Arrow(seat));
+            if ((from & 1) == 0) {
+                continue;
             }
-            SetRam16(kArrow, 0);
+            for (uint32_t at = (c.a[4] & 0xFF0000) | (from & ~1u); at < (c.a[4] & 0xFFFFFF); at += 8) {
+                if (seat == 2) {
+                    SetRam16(at + 4, ThreesTile(Ram16(at + 4)));
+                }
+                if ((Ram8(at + 7) & 31) < 2) {
+                    SetRam8(at + 7, static_cast<uint8_t>((Ram8(at + 7) & 0xE0) | CharacterOf(seat)));
+                }
+            }
+            SetRam16(Arrow(seat), from & 0xFFFE);
+            SetRam16(Arrow(seat) + 2, static_cast<uint16_t>(c.a[4]));
         }
         const uint32_t task = Ram32(c.a[6] + 0x72);
-        if (begins && (task == At(0x025458) || task == At(0x0263FA)) && SeatOf(0xFF0000u | Ram16(c.a[6] + 0x56)) == 2) {
-            SetRam16(kArrow, static_cast<uint16_t>(c.a[4] | 1));
+        const int seat = begins && (task == At(0x025458) || task == At(0x0263FA)) ? SeatOf(0xFF0000u | Ram16(c.a[6] + 0x56)) : -1;
+        if (seat >= 0) {
+            SetRam16(Arrow(seat), static_cast<uint16_t>(c.a[4] | 1));
         }
     }
     bool Drawn(M68K &c) {
@@ -194,9 +239,7 @@ namespace {
             return false;
         }
         GoOnDrawn(c);
-        if (Third()) {
-            ArrowDrawn(c, true);
-        }
+        ArrowDrawn(c, true);
         Ends(c.a[4]);
         const int seat = SeatOf(c.a[6]);
         if (seat >= 0 && IsTwin(seat)) {
@@ -209,9 +252,7 @@ namespace {
     bool ShadowDrawn(M68K &c) {
         if (Picking()) {
             Ends(c.a[4]);
-            if (Third()) {
-                ArrowDrawn(c, false);
-            }
+            ArrowDrawn(c, false);
         }
         return false;
     }
@@ -228,6 +269,22 @@ namespace {
             SetRam16(twin + 0x22 + n * 2, was);
         }
     }
+    // A palette for `twin` that nothing is drawn in (`used`) and no other twin has, his own flash's too (0: there is none): what was
+    // in one they have is with them
+    uint8_t Free(uint32_t twin, uint32_t palettes, uint32_t used) {
+        for (int seat = 0; seat < Seats(); seat++) {
+            for (const Kind kind : {kSuit, kFlashing, kFace}) {
+                if (PalettesOf(kind) == palettes) {
+                    used |= (Twin(seat, kind) != twin ? 1u << (Ram8(Twin(seat, kind)) & 31) : 0) | 1u << (Ram8(Left(seat, kind)) & 31);
+                }
+            }
+        }
+        uint8_t next = 31;
+        while (next > 1 && (used >> next & 1)) {
+            next--;
+        }
+        return next > 1 ? next : 0;
+    }
     // One of a twin's palettes, as the frame's list is done: found, or another found where something else is drawn in it now, and
     // written; his sprites drawn in `from` (or in what he had) made to be in it. `used`: the palettes that are taken
     void Choose(int seat, Kind kind, bool is, uint8_t from, uint32_t begin, uint32_t end, uint32_t &used) {
@@ -235,11 +292,13 @@ namespace {
         const uint8_t now = Ram8(twin);
         uint8_t next = is ? now : 0;
         if (is && (now == 0 || (used >> now & 1))) {
-            next = 31;
-            while (next > 1 && (used >> next & 1)) {
-                next--;
+            next = Free(twin, kPalettes, used | Ram32(UsedBefore(seat))); // (none: he is drawn as the first is till there is one)
+        }
+        if (now != 0 && next != now) {
+            for (uint32_t n = 0; n < kTwinSize; n += 2) {
+                SetRam16(Left(seat, kind) + n, Ram16(twin + n));
             }
-            next = next > 1 ? next : 0; // (none: he is drawn as the first is till there is one)
+            SetRam8(twin, 0);
         }
         Move(twin, kPalettes, next);
         const uint8_t to = next != 0 ? next : from;
@@ -260,17 +319,16 @@ namespace {
             return false;
         }
         Ends(c.a[4]);
-        if (Third()) {
-            ArrowDrawn(c, false);
-        }
+        ArrowDrawn(c, false);
         DrawMarks(c);
+        for (int seat = 0; seat < Seats(); seat++) {
+            Leave(Left(seat, kSuit), kPalettes);
+            Leave(Left(seat, kFlashing), kPalettes);
+        }
         const uint32_t end = c.a[4] & 0xFFFFFF, start = end & 0xFFC000;
         for (int seat = 0; seat < Seats(); seat++) {
             const uint32_t twin = Twin(seat), record = Record(seat);
             const bool is = Ram8(record + kInPlay) != 0 && IsTwin(seat);
-            if (!is && Ram8(twin) == 0 && Ram8(Twin(seat, kFlashing)) == 0) {
-                continue;
-            }
             // What all the others are drawn in, and the characters' own two and their flash
             const uint32_t from = start | Ram16(twin + 0x42), to = start | Ram16(twin + 0x44);
             uint32_t used = 3 | 1u << kFlash;
@@ -279,15 +337,28 @@ namespace {
                     used |= 1u << (Ram8(at + 7) & 31);
                 }
             }
+            const uint32_t others = used;
+            if (!is && Ram8(twin) == 0 && Ram8(Twin(seat, kFlashing)) == 0) {
+                SetRam32(UsedBefore(seat), others);
+                continue;
+            }
             Choose(seat, kSuit, is, static_cast<uint8_t>(CharacterOf(seat)), from, to, used);
             Choose(seat, kFlashing, is, kFlash, from, to, used);
+            SetRam32(UsedBefore(seat), others);
             for (uint32_t at = from; is && CharacterOf(seat) == 1 && at < to; at += 8) {
                 SetRam16(at + 4, SecondsTile(Ram16(at + 4)));
+            }
+            const uint32_t arrow = start | Ram16(Arrow(seat)), arrowEnd = start | Ram16(Arrow(seat) + 2);
+            for (uint32_t at = arrow; is && Ram8(twin) != 0 && Ram16(Arrow(seat) + 2) != 0 && at < arrowEnd; at += 8) {
+                if ((Ram8(at + 7) & 31) == CharacterOf(seat)) {
+                    SetRam8(at + 7, static_cast<uint8_t>((Ram8(at + 7) & 0xE0) | Ram8(twin)));
+                }
             }
         }
         for (int seat = 0; seat < Seats(); seat++) { // (who is not drawn in the next list has none in it)
             SetRam16(Twin(seat) + 0x42, 0);
             SetRam16(Twin(seat) + 0x44, 0);
+            SetRam32(Arrow(seat), 0);
         }
         return false;
     }
@@ -351,13 +422,11 @@ void punisher::DressFaces(bool shown) {
     for (int seat = 0; seat < Seats(); seat++) {
         const uint32_t twin = Twin(seat, kFace);
         uint8_t next = Ram8(twin);
-        if (!shown || !IsTwin(seat) || Ram8(Record(seat) + kInPlay) == 0) {
+        const bool there = Ram8(Record(seat) + kInPlay) != 0 || Ram16(kJoins + static_cast<uint32_t>(seat) * 2) != 0; // (or chooses)
+        if (!shown || !IsTwin(seat) || !there) {
             next = 0;
         } else if (next == 0 || (used >> next & 1)) {
-            next = 31;
-            while (next > 1 && (used >> next & 1)) {
-                next--;
-            }
+            next = Free(twin, kTextPalettes, used);
         }
         Move(twin, kTextPalettes, next);
         if (next != 0) {
@@ -369,6 +438,9 @@ void punisher::DressFaces(bool shown) {
 
 void RegisterPick() {
     AddHook(HookAt(At(0x00421E)), "PickWiped", Wiped);
+    for (const uint32_t put : {HookAt(At(0x004C6A)), HookAt(At(0x004CC2)), HookAt(At(0x033C32)), HookAt(At(0x06CEB6)), HookAt(At(0x07975A))}) {
+        AddHook(put, "PickPalettesPut", PalettesPut);
+    }
     AddHook(HookAt(At(0x014FCC)), "PickDrawn", Drawn);
     AddHook(HookAt(At(0x0159A0)), "PickShadowDrawn", ShadowDrawn);
     AddHook(HookAt(At(0x014F68)), "PickListDone", ListDone);

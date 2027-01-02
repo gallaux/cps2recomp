@@ -87,7 +87,9 @@ and the viewer cannot begin a game at a later part. The model viewer's game is b
   places are by seat, its words by who is there (A5-2249: 1 the Punisher alone, 2 Nick Fury alone, 3 both; `Cast`).
 - The picks and all that goes with them are in work RAM the program names nothing in (FF1900-FF4DFF), so save states have them.
 - The second of a character: his sprites are changed in each frame's finished list to a palette nothing else is drawn in, and
-  so is his flash (the game's is palette 4 for both players: 017656).
+  so is his flash (the game's is palette 4 for both players: 017656). What was in that palette is kept, and has the game's fades too
+  (0AF072: a step up or down in whatever is there); it is put back as he leaves it, and before the game puts colours in (`PalettesPut`).
+  The board shows a list a frame after the palettes: one is left, and is free, a list later.
 - Two pouches of Nick Fury's belt are drawn in his skin's colours: the second one's have tiles of the port's own, after the board's
   (`src/belt.cpp`: which tiles and points, from all his pictures).
   So have three tiles of his picture on the select, where his neck meets his collar and his cigar's smoke his shoulder.
@@ -106,7 +108,12 @@ and the viewer cannot begin a game at a later part. The model viewer's game is b
 - The text map for three is a copy at 924000 (`panels.cpp`), the continue screen's background and palettes copies at 928000 and
   92A000: video memory the program has no use for.
 - The results run in turn for the second and the third (`tally.cpp`). A bonus round's sights, hits and totals are three.
-- A scene walks each player to a mark by his number: the third has one a step behind the second's.
+- A scene walks each player to a mark by his number: the third has one a step behind the second's. Where a scene puts the two
+  (31 places, 00C0A4 to 011372) he is put on the second's side away from the first, not as deep (`StandApart`); three have places of their own
+  (the swim, the stairs outside the bar, the platform over the sewer).
+- Scenes wait till all who play are where they were to go, and are done (A5-2006, A5-200A against A5-2060): `src/waits.cpp` has the third
+  waited for too, in the 17 places that look, and a scene not begin (00801A) before he is on his feet as well.
+- After a boss all but the one who beat him are on one knee (010A30).
 - The ranking takes three names; the third writes his under the picture.
 
 ## Checks (2026-11-01)

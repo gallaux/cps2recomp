@@ -45,8 +45,11 @@ namespace {
     }
 
     // His half of the panels (the third's is the second's: third.cpp), by the first's columns
+    uint32_t Place(int seat, int column, int row) {
+        return 0x90A000 + static_cast<uint32_t>((column + (seat == 0 ? 0 : 25)) * 0x80 + row * 4);
+    }
     void Cell(int seat, int column, int row, uint32_t cell) {
-        SetRam32(0x90A000 + static_cast<uint32_t>((column + (seat == 0 ? 0 : 25)) * 0x80 + row * 4), cell);
+        SetRam32(Place(seat, column, row), cell);
     }
     void Wipe(int seat) {
         for (int column = 1; column < 22; column++) {
@@ -61,17 +64,22 @@ namespace {
     void Draw(M68K &c, int seat, bool both, int seconds) {
         Wipe(seat);
         CallKeeping(c, At(0x0AE23C)); // (A6: his record)
+        for (int cell = 0; cell < 9; cell++) { // (in the second one's colours, if he would be)
+            SetRam16(Place(seat, 1 + cell % 3, 3 + cell / 3) + 2, static_cast<uint16_t>(FaceColours(seat)));
+        }
         for (int column = 4; column < 22; column++) {
             Cell(seat, column, 5, 0x00200000); // (no health yet)
         }
-        for (int row = 3; row < 5; row++) {
-            Cell(seat, 13, row, 0x00200000); // (nor lives)
+        for (int row = 3; row < 5; row++) { // (nor lives, and the x before them)
+            Cell(seat, 12, row, 0x00200000);
+            Cell(seat, 13, row, 0x00200000);
         }
-        const std::string_view words = both ? "< SELECT >" : "  SELECT  ";
-        for (size_t n = 0; n < words.size(); n++) { // (the small letters: a tile each, by their ASCII)
-            Cell(seat, 1 + static_cast<int>(n), 8, static_cast<uint32_t>(words[n]) << 16 | 2);
+        // (under the name, where his health will be. The small letters: a tile each, by their ASCII)
+        const std::string_view words = both ? "<SELECT> " : "SELECT ";
+        for (size_t n = 0; n <= words.size(); n++) {
+            const char letter = n < words.size() ? words[n] : static_cast<char>('0' + seconds);
+            Cell(seat, 4 + static_cast<int>(n), 5, static_cast<uint32_t>(letter) << 16 | 2);
         }
-        Cell(seat, 13, 8, static_cast<uint32_t>('0' + seconds) << 16 | 2);
     }
 
     // 00B4A0: a player who was out has pressed Start, and it is paid for

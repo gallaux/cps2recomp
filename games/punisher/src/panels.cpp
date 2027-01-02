@@ -12,8 +12,9 @@
 // - A panel's 14 columns: the portrait, the name and the lives as they are; his points above the name's end; his health bar and
 //   what he hits's, 10 tiles of them for the game's 17; what he hits's name. The best score is left out, and the clock
 //   too until its last ten seconds, when the game has it flash: then it is under the middle panel. The grenades and the weapon
-//   in hand stay in the picture's bottom corners, the middle one's between them, under the boss's bar. A player who is out
-//   has the game's own words there ("JOIN IN !", "CONTINUE? 20"), 14 columns at most.
+//   in hand stay in the picture's bottom corners, the middle one's between them: a boss's bar is two rows higher, over
+//   them, and they are left out of scenes, whose words are there. A player who is out has the game's own words in his panel
+//   ("JOIN IN !", "CONTINUE? 20"), 14 columns at most.
 #include "hook_calls.h"
 #include "pick.h"
 #include "third.h"
@@ -29,6 +30,7 @@ namespace {
     constexpr uint16_t kMapPlace = 0x9080, kCopyPlace = 0x9240;
     constexpr uint32_t kMapPlaceVar = kVars - 0x2476; // (word: the text's place the game gives the board: 000ADA)
     constexpr uint32_t kShown = 0xFF23C8;             // byte: the board has the copy's place
+    constexpr uint32_t kSceneLeft = 0xFF23DC;         // byte: frames the grenades are still left out for (SceneOn)
 
     constexpr uint32_t kBlankCell = 0x00200000;
     constexpr uint16_t kBarEmpty = 0x160, kBarFull = 0x168, kBarEnd = 0x169;
@@ -64,6 +66,10 @@ namespace {
     }
     uint16_t TileOf(uint32_t cell) {
         return static_cast<uint16_t>(cell >> 16);
+    }
+
+    bool Blank(uint32_t cell) {
+        return TileOf(cell) == 0x20 || TileOf(cell) == 0;
     }
 
     // A bar's row, from column 4 on: 17 tiles and an end, drawn in 10 and an end at (column, row)
@@ -119,7 +125,13 @@ namespace {
                 Put(left + 7 + n, 2, digit);
             }
         }
-        Bar(seat, 5, left + 3, 5);
+        if (const int health = TileOf(Theirs(seat, 4, 5)); health >= kBarEmpty && health <= kBarEnd) {
+            Bar(seat, 5, left + 3, 5);
+        } else { // (joins.cpp's words)
+            for (int n = 0; n < 11; n++) {
+                Put(left + 3 + n, 5, Theirs(seat, 4 + n, 5));
+            }
+        }
         for (int row = 6; row < 8; row++) {
             for (int n = 0; n < 3; n++) {
                 Put(left + n, row, Theirs(seat, 1 + n, row));
@@ -130,6 +142,41 @@ namespace {
             Put(left + n, 8, Theirs(seat, 1 + n, 8));
         }
     }
+    // A boss's picture, bar and name (columns 5 to 42, rows 27 to 29; a second one's bar in 28) go two rows up, for the middle
+    // one's grenades to be in line with the others'
+    bool BossRaised() {
+        constexpr int kFrom = 5, kTo = 43, kRow = 27, kUp = 2;
+        const auto shown = [](int column, int row) { return Ram32(At48(kMap + kShownHalf, column, row)); };
+        bool boss = !Blank(shown(kFrom, kRow)) && TileOf(shown(kFrom + 3, kRow)) >= kBarEmpty && TileOf(shown(kFrom + 3, kRow)) <= kBarEnd;
+        for (int column = kFrom; column < kTo; column++) {
+            boss = boss && Blank(shown(column, kRow - 1)); // (words are two rows high: this is their upper one)
+        }
+        for (int column = kFrom; boss && column < kTo; column++) {
+            for (int row = kRow; row < kRow + 3; row++) {
+                Put(column, row - kUp, shown(column, row));
+            }
+            Put(column, kRow + 1, kBlankCell);
+            Put(column, kRow + 2, kBlankCell);
+        }
+        return boss;
+    }
+    // A scene is on: between rooms, as a stage begins, all the players held still or walked about, or words at the bottom; and a
+    // moment more (their next page comes). The grenades and weapons would be in the words' way
+    bool SceneOn() {
+        constexpr int kHeld = 40;
+        bool held = true; // (nobody there: a stage's title)
+        for (int seat = 0; seat < 3; seat++) {
+            const uint32_t record = Record(seat);
+            held = held && (Ram8(record) == 0 || Ram8(record + 0xD7) != 0 || Ram32(record + 0x08) == 0x00040014);
+        }
+        bool scene = held || Ram16(kStep) == 0x04 || Ram16(kStep) == 0x0C;
+        for (int cell = 0; cell < 38 * 6 && !scene; cell++) {
+            scene = !Blank(Ram32(At48(kMap + kShownHalf, 5 + cell % 38, 24 + cell / 38)));
+        }
+        const int left = Ram8(kSceneLeft);
+        SetRam8(kSceneLeft, static_cast<uint8_t>(scene ? kHeld : std::max(left - 1, 0)));
+        return scene || left != 0;
+    }
     // The grenades (rows 28 and 29: 1-4 the first's, 18-21 the second's) and the weapon in hand (26 and 27: its picture and what is
     // left in it, 0-2 and 3-4; the second's 20-22 and 18-19)
     void Hands(int seat) {
@@ -138,7 +185,9 @@ namespace {
         const auto copy = [&](int from, int fromRow, int columns, int to, int toRow) {
             for (int row = 0; row < 2; row++) {
                 for (int n = 0; n < columns; n++) {
-                    Put(to + n, toRow + row, cell(from + n, fromRow + row));
+                    if (const uint32_t what = cell(from + n, fromRow + row); !Blank(what)) {
+                        Put(to + n, toRow + row, what);
+                    }
                 }
             }
         };
@@ -218,7 +267,15 @@ namespace {
         }
         for (int seat = 0; seat < 3; seat++) {
             Panel(seat);
-            Hands(seat);
+        }
+        const bool boss = results < 2 && BossRaised(), scene = results < 2 && !boss && SceneOn(); // (a boss's fight is none)
+        for (int cell = 0; scene && cell < 5 * 4; cell++) {
+            Put(cell % 5, 26 + cell / 5, kBlankCell); // (the first's)
+        }
+        for (int seat = 0; seat < 3; seat++) {
+            if (!scene) {
+                Hands(seat);
+            }
             if (results >= 2 && Ram8(Record(seat) + kInPlay) != 0) {
                 Results(seat, results);
             }

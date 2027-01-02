@@ -70,12 +70,50 @@ namespace {
         }
         return false;
     }
-    // 013452: what each point of health is worth goes by the lives left, which are put by
+    // 013452: the health is to be counted, from nothing; what each point of it is worth goes by the lives left, which are put by
     bool LivesPutBy(M68K &) {
         if (Counts()) {
+            SetRam32(HomeOf(kRow), 0);
             SetRam8(HomeOf(kThings), Ram8(HomeOf(kVars - 0x245B)));
         }
         return false;
+    }
+    // 01419C: a row of the table (two high, from A0 on, 42 columns) is lit as it is counted (D0 2), or no more (0): the third's half
+    bool RowLit(M68K &c) {
+        if (!Third() || Ram8(kTally) == 0) {
+            return false;
+        }
+        const uint32_t from = c.a[0] & 0xFFFFFF;
+        for (uint32_t column = 0; column < 42; column++) {
+            const uint32_t cell = from + column * 0x80;
+            if (cell < 0x90A000 + 26 * 0x80) {
+                continue;
+            }
+            const uint32_t home = HomeOfTallyCell(cell);
+            const bool grenade = Ram16(home) == 0x7EC || Ram16(home) == 0x7ED;
+            const uint16_t palette = (c.d[0] & 0xFFFF) != 0 ? (grenade ? 0x13 : 2) : (grenade ? 0x17 : 0);
+            SetRam16(home + 2, palette);
+            SetRam16(home + 6, palette);
+        }
+        return false;
+    }
+    // 010A30: a stage is over: of two, the one who did not beat the boss (-2266: who did) is on one knee from here on. Of three
+    // the other two are
+    bool Kneels(M68K &c) {
+        constexpr uint32_t kHere = kVars - 0x2060;
+        if (!Third() || !OtherHas(kHere)) {
+            return false;
+        }
+        const uint16_t beat = Ram16(kVars - 0x2266);
+        const uint8_t here = Ram8(kHere);
+        for (const uint32_t record : {Player(0), kSecondRecord, kHomeRecord}) {
+            const bool in = record == kHomeRecord || (here & (record == kSecondRecord ? 2 : 1)) != 0;
+            if (in && beat != 0 && (here & 3) != 0 && beat != static_cast<uint16_t>(record)) {
+                SetRam32(record + 0x0C, 0x008C0000);
+            }
+        }
+        c.pc = At(0x010A56);
+        return true;
     }
     // 0134BE: a tick of the health's count
     bool HealthTick(M68K &) {
@@ -206,6 +244,8 @@ void punisher::RegisterTally() {
     AddHook(HookAt(At(0x01333E)), "TallyTableComes", TableComes);
     AddHook(HookAt(At(0x013342)), "TallyTable", TableThere);
     AddHook(HookAt(At(0x013452)), "TallyLivesPutBy", LivesPutBy);
+    AddHook(HookAt(At(0x01419C)), "TallyRowLit", RowLit);
+    AddHook(HookAt(At(0x010A30)), "TallyKneels", Kneels);
     AddHook(HookAt(At(0x0134A6)), "TallyHealthMarked", HealthMarked);
     AddHook(HookAt(At(0x0134BE)), "TallyHealth", HealthTick);
     AddHook(HookAt(At(0x013544)), "TallyPerfect", Perfect);
